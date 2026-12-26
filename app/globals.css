@@ -11,6 +11,14 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 @layer base {
   html {
     color-scheme: only light;
@@ -27,3 +35,4 @@
     outline-offset: 2px;
   }
 }
+@custom-variant desktop (@media (min-height: 34rem) and (min-width: 62rem) and (min-aspect-ratio: 6/5));
