@@ -118,3 +118,41 @@ export function saveLayout(items: DesktopItem[]) {
   }
 }
 
+export function restoreItems(items: DesktopItem[], id?: Shortcut) {
+  const next = items.slice();
+  for (const [i, item] of next.entries()) {
+    if (!item.trashed || (id && item.id !== id)) continue;
+    next[i] = {
+      ...item,
+      trashed: false,
+      cell: occupied(item.cell, next) ? freeCell(next) : item.cell,
+    };
+  }
+  return next;
+}
+
+export function fitLayout(items: DesktopItem[], lastRow: number) {
+  const next = items.slice();
+  for (const [i, item] of items.entries()) {
+    if (item.cell.row > lastRow) next[i] = { ...item, cell: freeCell(next) };
+  }
+  return next;
+}
+
+export function arrangeLayout(
+  items: DesktopItem[],
+  order: "reset" | "asc" | "desc",
+) {
+  const sorted = items
+    .filter((item) => !item.trashed)
+    .sort((a, b) => a.name.localeCompare(b.name, "en"));
+  if (order === "desc") sorted.reverse();
+  return items.map((item, index) =>
+    item.trashed
+      ? item
+      : {
+          ...item,
+          cell: initial[order === "reset" ? index : sorted.indexOf(item)].cell,
+        },
+  );
+}
