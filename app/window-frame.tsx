@@ -1,4 +1,5 @@
 import { useEffect, useState, type RefObject } from "react";
+import { useDesktop } from "./desktop-state";
 import { Contents, type Panel } from "./contents";
 import { useDrag } from "./drag";
 import { Glyph, Icon } from "./icons";
@@ -41,7 +42,9 @@ export function WindowFrame({
     frame.current?.style.setProperty("--x", x + "px");
     frame.current?.style.setProperty("--y", y + "px");
   });
-  const title = name === "Community" ? "Join DevClub" : name;
+  const { label } = useDesktop();
+  const title =
+    name === "Community" && label(name) === name ? "Join DevClub" : label(name);
   const toggle = () => zoom(() => setMaximized((value) => !value));
   const controls = [
     {
