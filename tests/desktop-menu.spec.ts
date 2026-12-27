@@ -302,6 +302,19 @@ test("Navbar reveals section links, switches on hover and supports keyboard navi
         );
       })
       .toBeLessThan(1);
+    const highlight = nav.locator("[data-highlight]");
+    await expect
+      .poll(async () => {
+        const bounds = await highlight.boundingBox();
+        if (!bounds) return Infinity;
+        return Math.max(
+          Math.abs(bounds.x - trigger.x),
+          Math.abs(bounds.width - trigger.width),
+          Math.abs(bounds.y - trigger.y),
+          Math.abs(bounds.height - trigger.height),
+        );
+      })
+      .toBeLessThan(1);
     const tip = await arrow.boundingBox();
     const panel = await menu.boundingBox();
     const header = await page.locator("header").first().boundingBox();
@@ -327,4 +340,66 @@ test("Navbar reveals section links, switches on hover and supports keyboard navi
   await expect(page.getByRole("menu")).toHaveCount(0);
   await button("Projects").click();
   await expect(page.getByRole("dialog", { name: "Projects" })).toBeVisible();
+});
+
+test("Rapid navbar reversals retain one opaque panel and its arrow", async ({
+  page,
+}) => {
+  const nav = page.getByRole("navigation", { name: "Main" });
+  const button = (name: string) =>
+    nav.getByRole("button", { name, exact: true });
+  const panel = page.getByRole("menu");
+  await button("About").hover();
+  await expect(panel).toHaveCSS("opacity", "1");
+  const original = await panel.elementHandle();
+  const arrow = await panel
+    .locator('[aria-hidden="true"] > svg')
+    .first()
+    .elementHandle();
+  const highlight = await nav.locator("[data-highlight]").elementHandle();
+  if (!original || !arrow || !highlight)
+    throw Error("Missing navigation popup");
+  for (const name of [
+    "Community",
+    "Projects",
+    "Resources",
+    "About",
+    "Events",
+  ]) {
+    await button(name).hover();
+    await expect(panel).toHaveAccessibleName(name);
+    await expect(panel).toHaveCount(1);
+    const offset = await highlight.evaluate((surface, tip) => {
+      if (!surface.isConnected || getComputedStyle(surface).opacity !== "1")
+        return Infinity;
+      const box = surface.getBoundingClientRect();
+      const pointer = tip.getBoundingClientRect();
+      return Math.abs(box.x + box.width / 2 - pointer.x - pointer.width / 2);
+    }, arrow);
+    expect(offset).toBeLessThan(1);
+    expect(
+      await original.evaluate(
+        (node, tip) =>
+          node.isConnected &&
+          node.contains(tip) &&
+          getComputedStyle(node).opacity === "1",
+        arrow,
+      ),
+    ).toBe(true);
+  }
+  await expect(
+    panel.getByRole("menuitem", { name: "Ask about events" }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await button("About").hover();
+  await expect(panel).toBeVisible();
+  await button("Projects").hover();
+  await expect(panel).toHaveAccessibleName("Projects");
+  await expect
+    .poll(() =>
+      panel.evaluate((node) => node.parentElement?.getAnimations().length),
+    )
+    .toBe(0);
 });
