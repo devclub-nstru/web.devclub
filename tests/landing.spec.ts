@@ -271,3 +271,68 @@ test("Hover tooltips align above controls, flip when maximized, and dismiss smoo
   await expect(page.getByRole("tooltip")).toHaveCount(0);
 });
 
+test("Wallpaper selection tracks reverse drags and moves the group without opening windows", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const desktop = page.getByLabel("Desktop shortcuts");
+  const about = desktop.getByRole("button", { name: "About" });
+  const projects = desktop.getByRole("button", { name: "Projects" });
+  const selected = desktop.getByRole("button", { pressed: true });
+  await expect(about).toBeVisible();
+  await page.mouse.move(260, 250);
+  await page.mouse.down();
+  await page.mouse.move(20, 90, { steps: 8 });
+  const box = page.locator("[data-visible]");
+  await expect(box).toHaveCSS("opacity", "1");
+  expect(await box.boundingBox()).toMatchObject({
+    x: 20,
+    y: 90,
+    width: 240,
+    height: 160,
+  });
+  await expect(selected).toHaveCount(2);
+  await page.mouse.up();
+  await expect(box).toHaveCount(0);
+  await expect(about).toHaveAttribute("aria-pressed", "true");
+  await expect(projects).toHaveAttribute("aria-pressed", "true");
+  await about.hover();
+  await page.mouse.down();
+  await page.mouse.move(470, 710, { steps: 10 });
+  await page.mouse.up();
+  await expect(about).toHaveCSS("transform", "none");
+  const first = await about.boundingBox();
+  const second = await projects.boundingBox();
+  if (!first || !second) throw Error("Missing selected shortcut");
+  expect(first.x).toBeGreaterThan(350);
+  expect(first.x).toBe(second.x);
+  expect(second.y - first.y).toBe(96);
+  expect(second.y + second.height).toBeLessThanOrEqual(720);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.mouse.click(360, 340);
+  await expect(selected).toHaveCount(0);
+});
+
+test("Modifier selection and Escape preserve the original selection", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const desktop = page.getByLabel("Desktop shortcuts");
+  const about = desktop.getByRole("button", { name: "About" });
+  const projects = desktop.getByRole("button", { name: "Projects" });
+  await about.click({ modifiers: ["Shift"] });
+  await projects.press("Space");
+  const selected = desktop.getByRole("button", { pressed: true });
+  await expect(selected).toHaveCount(2);
+  await page.mouse.move(280, 270);
+  await page.mouse.down();
+  await page.mouse.move(570, 500);
+  await expect(selected).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  await expect(selected).toHaveCount(2);
+  await expect(page.locator("[data-visible]")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(selected).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
