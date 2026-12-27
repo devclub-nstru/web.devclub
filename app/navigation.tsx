@@ -152,7 +152,7 @@ export function Navigation({ open }: { open: (id: Topic) => void }) {
             <Menu.Portal>
               <Menu.Positioner
                 align={isJoin ? "end" : "start"}
-                sideOffset={12}
+                sideOffset={18}
                 collisionPadding={10}
                 className="z-50"
               >
@@ -162,14 +162,14 @@ export function Navigation({ open }: { open: (id: Topic) => void }) {
                 >
                   <Menu.Arrow
                     aria-hidden="true"
-                    className="pointer-events-none -top-[7px] h-2.5 w-5 text-paper drop-shadow-[0_1px_0_rgba(27,33,25,0.18)] data-[side=top]:hidden"
+                    className="pointer-events-none -top-[9px] h-2.5 w-5 -translate-x-px text-paper drop-shadow-[0_-1px_0_rgba(27,33,25,0.12)] data-[side=top]:hidden"
                   >
                     <svg
                       viewBox="0 0 20 10"
                       fill="currentColor"
                       className="size-full"
                     >
-                      <path d="M0 0h20l-9.3 9.3a1 1 0 0 1-1.4 0Z" />
+                      <path d="M0 10 9.3 1.3a1 1 0 0 1 1.4 0L20 10Z" />
                     </svg>
                   </Menu.Arrow>
                   <div className="max-h-(--available-height) overflow-y-auto overscroll-contain p-1">
