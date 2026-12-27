@@ -160,6 +160,18 @@ export function Navigation({ open }: { open: (id: Topic) => void }) {
                   aria-label={title}
                   className="relative w-72 origin-(--transform-origin) rounded-md border border-ink/10 bg-paper text-ink shadow-menu transition-[opacity,scale,translate] duration-200 ease-settle outline-none data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-96 motion-safe:data-starting-style:scale-96"
                 >
+                  <Menu.Arrow
+                    aria-hidden="true"
+                    className="pointer-events-none -top-[7px] h-2.5 w-5 text-paper drop-shadow-[0_1px_0_rgba(27,33,25,0.18)] data-[side=top]:hidden"
+                  >
+                    <svg
+                      viewBox="0 0 20 10"
+                      fill="currentColor"
+                      className="size-full"
+                    >
+                      <path d="M0 0h20l-9.3 9.3a1 1 0 0 1-1.4 0Z" />
+                    </svg>
+                  </Menu.Arrow>
                   <div className="max-h-(--available-height) overflow-y-auto overscroll-contain p-1">
                     <Menu.Item
                       className={row + " font-medium"}
@@ -187,7 +199,21 @@ export function Navigation({ open }: { open: (id: Topic) => void }) {
                         ))}
                       </Menu.Group>
                     )}
-{void group; void related;}
+                    <Menu.Group>
+                      <Menu.GroupLabel className={heading}>
+                        {group}
+                      </Menu.GroupLabel>
+                      {related.map((id) => (
+                        <Menu.Item
+                          key={id}
+                          className={row}
+                          onClick={() => open(id)}
+                        >
+                          <Icon name={id} />
+                          {labels[id]}
+                        </Menu.Item>
+                      ))}
+                    </Menu.Group>
                   </div>
                 </Menu.Popup>
               </Menu.Positioner>
