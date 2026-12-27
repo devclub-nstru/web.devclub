@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { left, shortcuts } from "./content";
 import { Icon, type Shortcut } from "./icons";
 import { clamp, useDrag, type Point } from "./drag";
+import { useTooltip } from "./tooltip";
 
 type Cell = { column: number; row: number };
 const rowSpacing = 96;
@@ -28,6 +29,11 @@ function DesktopIcon({
   open: () => void;
 }) {
   const button = useRef<HTMLButtonElement>(null);
+  const { triggerProps, portal } = useTooltip<HTMLButtonElement>({
+    label: `Open ${item}`,
+    placement: "top",
+    anchorRef: button,
+  });
   const { handlers, moved } = useDrag(({ x, y }) => {
     const element = button.current;
     const area = element?.parentElement;
@@ -55,38 +61,52 @@ function DesktopIcon({
     }
     move({ column, row });
   });
+  const describedBy = ["shortcut-help", triggerProps["aria-describedby"]]
+    .filter(Boolean)
+    .join(" ");
   return (
-    <button
-      {...handlers}
-      ref={button}
-      data-movable=""
-      aria-describedby="shortcut-help"
-      onClick={(event) => {
-        if (!event.detail || !moved.current) open();
-      }}
-      onKeyDown={(event) => {
-        const delta = arrows[event.key];
-        const area = event.currentTarget.parentElement;
-        if (!delta || !area) return;
-        event.preventDefault();
-        const lastRow = Math.floor(
-          (area.clientHeight - event.currentTarget.offsetHeight) /
-            Math.min(rowSpacing, area.clientHeight / 5),
-        );
-        move({
-          column: clamp(cell.column + delta.x, 9),
-          row: clamp(cell.row + delta.y, lastRow),
-        });
-      }}
-      style={{
-        left: `calc((100% - 6rem) * ${cell.column / 9})`,
-        top: `min(${cell.row * rowSpacing}px, ${cell.row * 20}%)`,
-      }}
-      className="absolute flex h-20 w-24 touch-none flex-col items-center justify-center gap-1 rounded-xl text-[13px] leading-5 font-medium text-white transition-[background-color,scale] duration-150 ease-out text-shadow-[0_1px_3px_#203318,0_0_4px_#203318] hover:bg-white/15 active:bg-black/10 motion-safe:active:not-focus-visible:scale-97 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:bg-white/20"
-    >
-      <Icon name={item} />
-      {item}
-    </button>
+    <>
+      <button
+        {...handlers}
+        ref={button}
+        data-movable=""
+        aria-describedby={describedBy}
+        onPointerEnter={triggerProps.onPointerEnter}
+        onPointerLeave={triggerProps.onPointerLeave}
+        onPointerDown={(event) => {
+          triggerProps.onPointerDown();
+          handlers.onPointerDown(event);
+        }}
+        onFocus={triggerProps.onFocus}
+        onBlur={triggerProps.onBlur}
+        onClick={(event) => {
+          if (!event.detail || !moved.current) open();
+        }}
+        onKeyDown={(event) => {
+          const delta = arrows[event.key];
+          const area = event.currentTarget.parentElement;
+          if (!delta || !area) return;
+          event.preventDefault();
+          const lastRow = Math.floor(
+            (area.clientHeight - event.currentTarget.offsetHeight) /
+              Math.min(rowSpacing, area.clientHeight / 5),
+          );
+          move({
+            column: clamp(cell.column + delta.x, 9),
+            row: clamp(cell.row + delta.y, lastRow),
+          });
+        }}
+        style={{
+          left: `calc((100% - 6rem) * ${cell.column / 9})`,
+          top: `min(${cell.row * rowSpacing}px, ${cell.row * 20}%)`,
+        }}
+        className="absolute flex h-20 w-24 touch-none flex-col items-center justify-center gap-1 rounded-xl text-[13px] leading-5 font-medium text-white transition-[background-color,scale] duration-150 ease-out text-shadow-[0_1px_3px_#203318,0_0_4px_#203318] hover:bg-white/15 active:bg-black/10 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:bg-white/20 motion-safe:active:not-focus-visible:scale-97"
+      >
+        <Icon name={item} />
+        {item}
+      </button>
+      {portal}
+    </>
   );
 }
 
