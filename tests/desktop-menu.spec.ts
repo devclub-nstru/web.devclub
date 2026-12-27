@@ -188,3 +188,136 @@ test("Trash is protected and restoring all preserves occupied slots", async ({
   await expect(page.getByText("Trash is empty")).toBeVisible();
 });
 
+test("Inline editing wraps long names beneath the icon and commits on blur", async ({
+  page,
+}) => {
+  const { icon, item } = desktop(page);
+  const name = "UnchartedOS-1.2.0-arm64.dmg";
+  await icon("Projects").click({ button: "right" });
+  await item("Rename").click();
+  const field = page.getByRole("textbox", { name: "Name" });
+  await field.fill(name);
+  const box = await field.boundingBox();
+  const next = await icon("Events").locator("svg").boundingBox();
+  if (!box || !next) throw Error("Missing inline editor or next icon");
+  expect(box.height).toBeGreaterThan(30);
+  expect(
+    await field.evaluate(
+      (element) => element.scrollHeight <= element.clientHeight,
+    ),
+  ).toBe(true);
+  expect(box.y + box.height).toBeLessThan(next.y);
+  await page.mouse.click(450, 370);
+  await expect(icon(name)).toBeVisible();
+  await page.reload();
+  await expect(icon(name)).toBeVisible();
+});
+
+test("Dragging shortcuts onto Trash updates the artwork and preserves their slots for restore", async ({
+  page,
+}) => {
+  const { icon } = desktop(page);
+  const bin = icon("Trash");
+  const state = bin.locator("[data-full]");
+  const start = await icon("Projects").boundingBox();
+  await expect(state).toHaveAttribute("data-full", "false");
+  await icon("Projects").hover();
+  await page.mouse.down();
+  const rect = await bin.boundingBox();
+  if (!rect) throw Error("Trash not found");
+  await page.mouse.move(rect.x + 48, rect.y + 40, { steps: 10 });
+  await expect(bin).toHaveAttribute("data-receiving", "");
+  const lid = bin.locator("[data-lid]");
+  await expect(bin.locator("svg")).toHaveCSS("overflow", "visible");
+  await expect(lid).toHaveCSS("rotate", "-45deg");
+  await expect
+    .poll(() =>
+      lid.evaluate((node) => {
+        const point =
+          node instanceof SVGGraphicsElement ? node.getScreenCTM() : null;
+        if (!point) return false;
+        const { x, y } = new DOMPoint(20, 9).matrixTransform(point);
+        return document.elementFromPoint(x, y) === node;
+      }),
+    )
+    .toBe(true);
+  await page.mouse.move(500, 350);
+  await expect(bin).not.toHaveAttribute("data-receiving", "");
+  await page.mouse.move(rect.x + 48, rect.y + 40);
+  await page.mouse.up();
+  await expect(icon("Projects")).toHaveCount(0);
+  await expect(state).toHaveAttribute("data-full", "true");
+  await page.reload();
+  await expect(state).toHaveAttribute("data-full", "true");
+  await bin.click();
+  await page.getByRole("button", { name: "Restore Projects" }).click();
+  await expect.poll(() => icon("Projects").boundingBox()).toEqual(start);
+  await expect(state).toHaveAttribute("data-full", "false");
+});
+
+test("Dropping a group removes only the selected shortcuts with reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const { icon } = desktop(page);
+  await icon("About").press("Space");
+  await icon("Projects").press("Space");
+  await icon("Projects").dragTo(icon("Trash"));
+  await expect(icon("About")).toHaveCount(0);
+  await expect(icon("Projects")).toHaveCount(0);
+  await expect(icon("Events")).toBeVisible();
+  await icon("Trash").click();
+  await page.getByRole("button", { name: "Restore all" }).click();
+  await expect(icon("About")).toBeVisible();
+  await expect(icon("Projects")).toBeVisible();
+});
+
+test("Navbar reveals section links, switches on hover and supports keyboard navigation", async ({
+  page,
+}) => {
+  const nav = page.getByRole("navigation", { name: "Main" });
+  const button = (name: string) =>
+    nav.getByRole("button", { name, exact: true });
+  for (const name of [
+    "About",
+    "Events",
+    "Community",
+    "Join DevClub",
+    "Resources",
+    "Projects",
+  ]) {
+    await button(name).hover();
+    const menu = page.getByRole("menu", { name, exact: true });
+    await expect(menu).toBeVisible();
+    const arrow = menu.locator('[aria-hidden="true"] > svg').first();
+    await expect(arrow).toBeVisible();
+    const trigger = await button(name).boundingBox();
+    if (!trigger) throw Error("Missing navigation trigger");
+    await expect
+      .poll(async () => {
+        const bounds = await arrow.boundingBox();
+        if (!bounds) return Infinity;
+        return Math.abs(
+          bounds.x + bounds.width / 2 - trigger.x - trigger.width / 2,
+        );
+      })
+      .toBeLessThan(1);
+    await expect(menu.getByRole("menuitem").first()).toBeInViewport();
+  }
+  const tracker = page.getByRole("menuitem", { name: "Open Source Tracker" });
+  await tracker.hover();
+  await expect(tracker).toHaveAttribute(
+    "href",
+    "https://github.com/nst-sdc/Open-Source-Tracker-NST",
+  );
+  await page.getByRole("menuitem", { name: "Learning resources" }).click();
+  await expect(page.getByRole("dialog", { name: "Resources" })).toBeVisible();
+  await button("Events").press("ArrowDown");
+  await expect(
+    page.getByRole("menuitem", { name: "Workshops & hackathons" }),
+  ).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  await button("Projects").click();
+  await expect(page.getByRole("dialog", { name: "Projects" })).toBeVisible();
+});
