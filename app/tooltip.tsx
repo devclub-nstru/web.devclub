@@ -22,7 +22,7 @@ type TooltipOptions = {
   keys?: readonly string[];
   placement?: Placement;
   disabled?: boolean;
-  anchorRef?: RefObject<HTMLElement | null>;
+  anchorRef: RefObject<HTMLElement | null>;
 };
 
 let lastClosedAt = 0;
@@ -35,7 +35,6 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
   anchorRef,
 }: TooltipOptions) {
   const id = useId();
-  const internalRef = useRef<T>(null);
   const tipRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<HTMLSpanElement>(null);
   const openTimer = useRef<number | null>(null);
@@ -103,7 +102,7 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
     if (phase === "closed") return;
     const tip = tipRef.current;
     const arrow = arrowRef.current;
-    const anchor = anchorRef?.current ?? internalRef.current;
+    const anchor = anchorRef.current;
     if (!tip || !arrow || !anchor) return;
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -215,7 +214,6 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
   const visible = !disabled && phase !== "closed";
 
   const triggerProps = {
-    ref: internalRef,
     "aria-describedby": visible ? id : undefined,
     onPointerEnter: (event: PointerEvent<T>) => {
       if (event.pointerType !== "touch") scheduleShow();
@@ -238,7 +236,7 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
             className="pointer-events-none fixed z-50 rounded-xl border border-ink/20 bg-paper px-3 py-1.5 text-ink shadow-[0_6px_20px_-4px_rgba(27,33,25,0.18),0_2px_6px_-1px_rgba(27,33,25,0.08)]"
           >
             <div className="flex flex-col items-center gap-1.5 text-center">
-              <span className="text-[13px] leading-snug font-medium whitespace-nowrap">
+              <span className="max-w-[min(18rem,75vw)] text-[13px] leading-snug font-medium wrap-anywhere">
                 {label}
               </span>
               {keys && keys.length > 0 && (
@@ -283,7 +281,9 @@ export function TooltipButton({
   keys?: readonly string[];
   placement?: Placement;
 }) {
+  const anchorRef = useRef<HTMLButtonElement>(null);
   const { triggerProps, portal } = useTooltip<HTMLButtonElement>({
+    anchorRef,
     label: tooltip,
     keys,
     placement,
@@ -298,7 +298,7 @@ export function TooltipButton({
     <>
       <button
         {...props}
-        ref={triggerProps.ref}
+        ref={anchorRef}
         aria-describedby={describedBy || undefined}
         onPointerEnter={(event) => {
           triggerProps.onPointerEnter(event);
