@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { left } from "./content";
 import { Glyph, Icon } from "./icons";
 import fox from "./icon.svg";
+import { DesktopProvider, useDesktop } from "./desktop-state";
+import { Navigation } from "./navigation";
 import { Shortcuts } from "./shortcuts";
 import { TooltipButton } from "./tooltip";
 import { WindowFrame } from "./window-frame";
@@ -21,6 +23,15 @@ const raised =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-orange-800/25 font-medium text-ink shadow-sm " +
   press;
 export default function Home() {
+  return (
+    <DesktopProvider>
+      <Desktop />
+    </DesktopProvider>
+  );
+}
+function Desktop() {
+  const { label, items } = useDesktop();
+
   const [windows, setWindows] = useState<Entry[]>([]);
   const keyboardInput = useRef(false);
   const launcher = useRef<HTMLElement | null>(null);
@@ -59,6 +70,12 @@ export default function Home() {
     if (!active && launcher.current?.isConnected)
       launcher.current.focus({ preventScroll: true });
     function keyboard(e: KeyboardEvent) {
+      if (
+        e.defaultPrevented ||
+        (e.target instanceof Element &&
+          e.target.closest('[role="menu"],textarea'))
+      )
+        return;
       keyboardInput.current = true;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -98,31 +115,13 @@ export default function Home() {
           <Image src={fox} width={33} height={32} alt="" />
           DevClub
         </h1>
-        <nav
-          aria-label="Main"
-          className="mr-auto hidden items-center desktop:flex"
-        >
-          {([...left.slice(0, 4), "Community"] as const).map((item) => (
-            <TooltipButton
-              key={item}
-              tooltip={`Open ${item}`}
-              placement="bottom"
-              onClick={() => open(item)}
-              className={
-                "rounded-md px-2 py-2 text-sm font-normal hover:bg-ink/6 lg:px-3 lg:text-[15px] " +
-                press
-              }
-            >
-              {item}
-            </TooltipButton>
-          ))}
-        </nav>
+        <Navigation open={open} />
         <TooltipButton
           tooltip="Join DevClub"
           placement="bottom"
           className={
             raised +
-            " mr-1 shrink-0 bg-tangerine px-3 py-1.5 text-sm hover:bg-orange-300 desktop:mr-0"
+            " mr-1 shrink-0 bg-tangerine px-3 py-1.5 text-sm hover:bg-orange-300 desktop:hidden"
           }
           onClick={() => open("Community")}
         >
@@ -148,21 +147,21 @@ export default function Home() {
           aria-label="Quick links"
           className="grid grid-cols-4 gap-1 pt-3 desktop:hidden"
         >
-          {left.slice(0, 4).map((item) => (
-            <TooltipButton
-              key={item}
-              tooltip={`Open ${item}`}
-              placement="bottom"
-              onClick={() => open(item)}
-              className={
-                "flex flex-col items-center gap-1 rounded-lg py-2 text-xs font-medium text-white text-shadow-[0_1px_3px_#203318,0_0_4px_#203318] hover:bg-white/15 active:bg-black/10 " +
-                press
-              }
-            >
-              <Icon name={item} />
-              {item}
-            </TooltipButton>
-          ))}
+          {left.map((item) => (
+              <TooltipButton
+                key={item}
+                tooltip={`Open ${item}`}
+                placement="bottom"
+                onClick={() => open(item)}
+                className={
+                  "flex flex-col items-center gap-1 rounded-lg py-2 text-xs font-medium text-white text-shadow-[0_1px_3px_#203318,0_0_4px_#203318] hover:bg-white/15 active:bg-black/10 " +
+                  press
+                }
+              >
+                <Icon name={item} />
+                <span className="max-w-full truncate">{item}</span>
+              </TooltipButton>
+            ))}
         </nav>
         <div
           className={
