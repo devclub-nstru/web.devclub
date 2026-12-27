@@ -1,0 +1,63 @@
+const illustrations = {
+  About: (
+    <>
+      <path fill="#fff0ce" d="M8 16h24v19H8z" />
+      <path fill="#ff824d" d="M2 18 20 3l18 15-3 4-15-12L5 22z" />
+      <path fill="#70c9c4" d="M16 35V24h8v11" />
+    </>
+  ),
+  Projects: (
+    <>
+      <path fill="#f99c24" d="M3 33V7h13l4 5h16v21Z" />
+      <path fill="#fffbe8" d="M7 14h26v14H7z" />
+      <path fill="#ffcf53" d="m3 34 4-16h31l-4 16Z" />
+      <path d="m18 23-4 3 3 3m8-6 3 3-4 3" fill="none" />
+    </>
+  ),
+  Events: (
+    <>
+      <rect x="4" y="7" width="32" height="29" rx="4" fill="#fff9df" />
+      <path fill="#fb6652" d="M4 16v-6q0-3 4-3h24q4 0 4 3v6Z" />
+      <path d="M12 4v6m16-6v6M11 22h3m5 0h3m5 0h2M11 29h3m5 0h3" />
+    </>
+  ),
+  Resources: (
+    <>
+      <path fill="#89c2ff" d="M3 8q9-3 17 2 8-5 17-2v25q-9-3-17 2-8-5-17-2Z" />
+      <path
+        fill="#fff8de"
+        d="M6 5q8-2 14 3 6-5 14-3v24q-8-2-14 4-6-6-14-4Zm14 3v24"
+      />
+      <path stroke="#fa7340" strokeWidth="4" d="M28 6v11" />
+    </>
+  ),
+  Community: (
+    <>
+      <path
+        fill="#ad97f9"
+        d="M6 6h22q4 0 4 4v13q0 4-4 4H14l-8 6v-6q-4 0-4-4V10q0-4 4-4Z"
+      />
+      <path
+        fill="#fff7dd"
+        d="M18 16h16q4 0 4 4v9q0 3-4 3v5l-7-5h-9q-4 0-4-4v-8q0-4 4-4Z"
+      />
+      <path d="M20 24h1m5 0h1m5 0h1" />
+    </>
+  ),
+};
+export type Shortcut = keyof typeof illustrations;
+export function Icon({ name }: { name: Shortcut }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className="size-9 shrink-0 drop-shadow-[0_1px_1px_#24341440]"
+      viewBox="0 0 40 40"
+      stroke="#343127"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      {illustrations[name]}
+    </svg>
+  );
+}
