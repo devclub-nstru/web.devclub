@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { left, shortcuts } from "./content";
+import { trashDrop } from "./trash-drop";
+import { ShortcutName } from "./shortcut-name";
+import { Selection } from "./selection";
+import { DesktopMenu } from "./desktop-menu";
+import { fitLayout, type Cell } from "./icon-layout";
+import { useDesktop } from "./desktop-state";
 import { Icon, type Shortcut } from "./icons";
 import { clamp, useDrag, type Point } from "./drag";
 import { useTooltip } from "./tooltip";
 
-type Cell = { column: number; row: number };
 const rowSpacing = 96;
-const initial = shortcuts.map((_, index) => ({
-  column: index < left.length ? 0 : 9,
-  row: index < left.length ? index : index - left.length,
-}));
 const arrows: Record<string, Point> = {
   ArrowUp: { x: 0, y: -1 },
   ArrowDown: { x: 0, y: 1 },
@@ -22,45 +22,79 @@ function DesktopIcon({
   cell,
   move,
   open,
+  selected,
+  rowsBelow,
+  toggle,
+  editing,
+  finish,
+  clear,
 }: {
   item: Shortcut;
   cell: Cell;
-  move: (next: Cell) => void;
+  move: (next: Cell, lastRow: number) => void;
+  selected: boolean;
+  rowsBelow: number;
+  toggle: () => void;
+  editing: boolean;
+  finish: () => void;
+  clear: () => void;
   open: () => void;
 }) {
+  const { label, items, commit } = useDesktop();
+  const count =
+    item === "Trash" ? items.filter((entry) => entry.trashed).length : 0;
   const button = useRef<HTMLButtonElement>(null);
   const { triggerProps, portal } = useTooltip<HTMLButtonElement>({
-    label: `Open ${item}`,
+    label: `Open ${label(item)}`,
     placement: "top",
     anchorRef: button,
   });
-  const { handlers, moved } = useDrag(({ x, y }) => {
-    const element = button.current;
-    const area = element?.parentElement;
-    if (!element || !area) return;
-    const step = (area.clientWidth - element.offsetWidth) / 9;
-    const rowHeight = Math.min(rowSpacing, area.clientHeight / 5);
-    const column = Math.round(x / step);
-    const row = clamp(
-      Math.round(y / rowHeight),
-      Math.floor((area.clientHeight - element.offsetHeight) / rowHeight),
-    );
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      element.animate(
-        [
-          {
-            transform: `translate(${x - column * step}px,${y - row * rowHeight}px)`,
-          },
-          { transform: "translate(0,0)" },
-        ],
-        {
-          duration: 150,
-          easing: getComputedStyle(element).getPropertyValue("--ease-out"),
-        },
+  const { handlers, moved } = useDrag(
+    ({ x, y }) => {
+      const element = button.current;
+      const area = element?.parentElement;
+      if (!element || !area) return;
+      const step = (area.clientWidth - element.offsetWidth) / 9;
+      const rowHeight = Math.min(rowSpacing, area.clientHeight / 5);
+      const column = Math.round(x / step);
+      const lastRow = Math.floor(
+        (area.clientHeight - element.offsetHeight) / rowHeight,
       );
-    }
-    move({ column, row });
-  });
+      const row = clamp(Math.round(y / rowHeight), lastRow - rowsBelow);
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const targets = selected
+          ? area.querySelectorAll("button[data-selected]")
+          : [element];
+        for (const target of targets)
+          target.animate(
+            [
+              {
+                transform: `translate(${x - column * step}px,${y - row * rowHeight}px)`,
+              },
+              { transform: "translate(0,0)" },
+            ],
+            {
+              duration: 150,
+              easing: getComputedStyle(element).getPropertyValue("--ease-out"),
+            },
+          );
+      }
+      move({ column, row }, lastRow);
+    },
+    (area, targets) =>
+      trashDrop(area, targets, (ids) => {
+        clear();
+        commit(
+          items.map((entry) =>
+            ids.has(entry.id) ? { ...entry, trashed: true } : entry,
+          ),
+        );
+      }),
+  );
+  const position = {
+    left: `calc((100% - 6rem) * ${cell.column / 9})`,
+    top: `min(${cell.row * rowSpacing}px, ${cell.row * 20}%)`,
+  };
   const describedBy = ["shortcut-help", triggerProps["aria-describedby"]]
     .filter(Boolean)
     .join(" ");
@@ -70,19 +104,41 @@ function DesktopIcon({
         {...handlers}
         ref={button}
         data-movable=""
+        data-shortcut={item}
+        data-selected={selected || undefined}
+        data-editing={editing || undefined}
+        aria-pressed={selected}
         aria-describedby={describedBy}
         onPointerEnter={triggerProps.onPointerEnter}
         onPointerLeave={triggerProps.onPointerLeave}
         onPointerDown={(event) => {
           triggerProps.onPointerDown();
+          if (
+            event.button === 0 &&
+            !selected &&
+            !event.ctrlKey &&
+            !event.shiftKey &&
+            !event.metaKey
+          )
+            clear();
           handlers.onPointerDown(event);
         }}
         onFocus={triggerProps.onFocus}
         onBlur={triggerProps.onBlur}
         onClick={(event) => {
-          if (!event.detail || !moved.current) open();
+          if (event.detail && moved.current) return;
+          if (event.shiftKey || event.metaKey || event.ctrlKey) toggle();
+          else {
+            clear();
+            open();
+          }
         }}
         onKeyDown={(event) => {
+          if (event.key === " ") {
+            event.preventDefault();
+            if (!event.repeat) toggle();
+            return;
+          }
           const delta = arrows[event.key];
           const area = event.currentTarget.parentElement;
           if (!delta || !area) return;
@@ -91,31 +147,47 @@ function DesktopIcon({
             (area.clientHeight - event.currentTarget.offsetHeight) /
               Math.min(rowSpacing, area.clientHeight / 5),
           );
-          move({
-            column: clamp(cell.column + delta.x, 9),
-            row: clamp(cell.row + delta.y, lastRow),
-          });
+          move(
+            {
+              column: clamp(cell.column + delta.x, 9),
+              row: clamp(cell.row + delta.y, lastRow),
+            },
+            lastRow,
+          );
         }}
-        style={{
-          left: `calc((100% - 6rem) * ${cell.column / 9})`,
-          top: `min(${cell.row * rowSpacing}px, ${cell.row * 20}%)`,
-        }}
-        className="absolute flex h-20 w-24 touch-none flex-col items-center justify-center gap-1 rounded-xl text-[13px] leading-5 font-medium text-white transition-[background-color,scale] duration-150 ease-out text-shadow-[0_1px_3px_#203318,0_0_4px_#203318] hover:bg-white/15 active:bg-black/10 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:bg-white/20 motion-safe:active:not-focus-visible:scale-97"
+        style={position}
+        className="group pointer-events-auto absolute flex h-20 w-24 touch-none flex-col items-center justify-center gap-1 rounded-xl text-[13px] leading-5 font-medium text-white transition-[background-color,scale,opacity,translate] duration-200 ease-settle text-shadow-[0_1px_3px_#203318,0_0_4px_#203318] hover:bg-white/15 active:bg-black/10 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:bg-white/20 group-has-[[data-receiving]]/desktop:data-dragging:opacity-60 data-editing:bg-black/20 data-receiving:z-20 data-receiving:bg-white/35 data-receiving:ring-2 data-receiving:ring-white data-selected:bg-blue-500/30 data-selected:ring-1 data-selected:ring-blue-100/85 data-selected:ring-inset motion-safe:active:not-data-dragging:not-focus-visible:scale-97 motion-safe:group-has-[[data-receiving]]/desktop:data-dragging:-translate-x-8 motion-safe:data-receiving:scale-110 group-has-[[data-receiving]]/desktop:data-dragging:[&>span]:invisible data-editing:[&>span]:invisible"
       >
         <Icon name={item} />
-        {item}
+        <span className="max-w-full truncate px-1">{label(item)}</span>
+{void count;}
       </button>
-      {portal}
+{void editing; void finish;} {portal}
     </>
   );
 }
 
 export function Shortcuts({ open }: { open: (item: Shortcut) => void }) {
-  const [cells, setCells] = useState(initial);
+  const [editing, setEditing] = useState<Shortcut>();
+  const [selection, setSelection] = useState<Shortcut[]>([]);
+  const { items, commit, saveFailed } = useDesktop();
+  const [lastVisibleRow, setLastVisibleRow] = useState(4);
+  const visible = fitLayout(
+    items.filter((item) => !item.trashed),
+    lastVisibleRow,
+  );
+  const selected = visible.flatMap(({ id }, index) =>
+    selection.includes(id) ? [index] : [],
+  );
+  function setSelected(indices: number[]) {
+    setSelection(indices.map((index) => visible[index].id));
+  }
+  const cells = visible.map((item) => item.cell);
   const area = useRef<HTMLElement>(null);
   useEffect(() => {
     const element = area.current;
     if (!element) return;
+
     const observer = new ResizeObserver(() => {
       if (!element.clientHeight) return;
       const height = element.querySelector("button")?.offsetHeight;
@@ -124,55 +196,100 @@ export function Shortcuts({ open }: { open: (item: Shortcut) => void }) {
         (element.clientHeight - height) /
           Math.min(rowSpacing, element.clientHeight / 5),
       );
-      setCells((previous) => {
-        if (previous.every((cell) => cell.row <= last)) return previous;
-        const next = previous.slice();
-        for (const [index, cell] of previous.entries()) {
-          if (cell.row <= last) continue;
-          const free = initial.find(
-            (slot) =>
-              !next.some(
-                (other) =>
-                  other.row === slot.row && other.column === slot.column,
-              ),
-          );
-          if (free) next[index] = free;
-        }
-        return next;
-      });
+      setLastVisibleRow(last);
     });
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  function move(index: number, next: Cell) {
-    setCells((current) =>
-      current.map((cell, i) =>
-        i === index
-          ? next
-          : cell.column === next.column && cell.row === next.row
-            ? current[index]
-            : cell,
-      ),
+  function move(index: number, to: Cell, lastRow: number) {
+    const group = selected.includes(index) ? selected : [index];
+    const dx = to.column - cells[index].column,
+      dy = to.row - cells[index].row;
+    const next = cells.slice();
+    for (const i of group) {
+      const column = cells[i].column + dx,
+        row = cells[i].row + dy;
+      if (column < 0 || column > 9 || row < 0 || row > lastRow) return;
+      next[i] = { column, row };
+    }
+    const occupied = (cell: Cell) =>
+      group.some(
+        (i) => next[i].column === cell.column && next[i].row === cell.row,
+      );
+    const vacated = group
+      .map((i) => cells[i])
+      .filter((cell) => !occupied(cell));
+    let free = 0;
+    cells.forEach((cell, i) => {
+      if (!group.includes(i) && occupied(cell)) next[i] = vacated[free++];
+    });
+    commit(
+      items.map((item) => {
+        const i = visible.findIndex((entry) => entry.id === item.id);
+        return i >= 0 && cells[i] !== next[i]
+          ? { ...item, cell: next[i] }
+          : item;
+      }),
     );
   }
   return (
-    <nav
-      ref={area}
-      aria-label="Desktop shortcuts"
-      className="absolute inset-x-2 top-2 bottom-16 hidden desktop:block"
-    >
-      <span className="sr-only" id="shortcut-help">
-        Drag or use the arrow keys to move. Press Enter to open.
-      </span>
-      {shortcuts.map((item, index) => (
-        <DesktopIcon
-          key={item}
-          item={item}
-          cell={cells[index]}
-          move={(next) => move(index, next)}
-          open={() => open(item)}
-        />
-      ))}
-    </nav>
+    <>
+      <DesktopMenu
+        editing={!!editing}
+        rename={(id) => {
+          setSelected([]);
+          setEditing(id);
+        }}
+        open={open}
+        clear={() => setSelected([])}
+      >
+        <Selection area={area} selected={selected} select={setSelected} />
+        <nav
+          ref={area}
+          aria-label="Desktop shortcuts"
+          className="group/desktop pointer-events-none absolute inset-x-2 top-2 bottom-16 hidden desktop:block"
+        >
+          <span className="sr-only" id="shortcut-help">
+            Drag on the desktop or press Space to select shortcuts. Drag or use
+            the arrow keys to move. Press Enter to open. Drop shortcuts onto
+            Trash to remove them.
+          </span>
+          {visible.map(({ id: item }, index) => (
+            <DesktopIcon
+              key={item}
+              editing={editing === item}
+              finish={() => setEditing(undefined)}
+              item={item}
+              cell={cells[index]}
+              selected={selected.includes(index)}
+              rowsBelow={
+                selected.includes(index)
+                  ? Math.max(...selected.map((i) => cells[i].row)) -
+                    cells[index].row
+                  : 0
+              }
+              clear={() => setSelected([])}
+              toggle={() =>
+                setSelection((current) =>
+                  current.includes(item)
+                    ? current.filter((id) => id !== item)
+                    : [...current, item],
+                )
+              }
+              move={(next, lastRow) => move(index, next, lastRow)}
+              open={() => open(item)}
+            />
+          ))}
+        </nav>
+      </DesktopMenu>
+      {saveFailed && (
+        <p
+          role="status"
+          className="absolute bottom-16 left-1/2 z-30 -translate-x-1/2 rounded-lg bg-paper px-4 py-2 text-sm shadow-md"
+        >
+          Browser storage unavailable. Changes will last until you reload.
+        </p>
+      )}
+    </>
   );
 }
