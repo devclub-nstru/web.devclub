@@ -1,7 +1,9 @@
 "use client";
 
+import { AnimatePresence } from "motion/react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { FloatingDock } from "@/components/ui/floating-dock";
 import { left } from "./content";
 import { Glyph, Icon } from "./icons";
 import fox from "./icon.svg";
@@ -11,7 +13,7 @@ import { Shortcuts } from "./shortcuts";
 import { TooltipButton } from "./tooltip";
 import { WindowFrame } from "./window-frame";
 import type { Panel } from "./contents";
-import type { WindowStatus } from "./window-motion";
+import { useWindowSnapshots, type WindowStatus } from "./window-motion";
 
 type Entry = { name: Panel; status: WindowStatus };
 
@@ -34,11 +36,13 @@ function Desktop() {
 
   const [windows, setWindows] = useState<Entry[]>([]);
   const keyboardInput = useRef(false);
+  const { layer, snapshots, capture } = useWindowSnapshots();
   const launcher = useRef<HTMLElement | null>(null);
   const active = windows.findLast((entry) => entry.status === "open")?.name;
   const dock = windows.filter((entry) => entry.status === "minimized");
 
   function open(name: Panel) {
+    if (dock.some((item) => item.name === name)) capture(name);
     if (
       document.activeElement instanceof HTMLElement &&
       !document.activeElement.closest('[role="dialog"]')
@@ -60,6 +64,7 @@ function Desktop() {
     setWindows((previous) => previous.filter((entry) => entry.name !== name));
   }, []);
   function changeStatus(name: Panel, status: WindowStatus) {
+    if (status === "minimized") capture(name);
     setWindows((previous) =>
       previous.map((entry) =>
         entry.name === name ? { ...entry, status } : entry,
@@ -168,6 +173,7 @@ function Desktop() {
             ))}
         </nav>
         <div
+          ref={layer}
           className={
             "[container-type:size] pointer-events-none absolute inset-x-0 top-0 z-20 " +
             (dock.length ? "bottom-16" : "bottom-0")
@@ -179,6 +185,8 @@ function Desktop() {
               <WindowFrame
                 key={name}
                 keyboard={keyboardInput}
+                snapshots={snapshots}
+                dockVisible={dock.length > 0}
                 name={name}
                 active={name === active}
                 status={status}
@@ -190,34 +198,26 @@ function Desktop() {
               />
             ))}
         </div>
-        {dock.length > 0 && (
-          <nav
-            aria-label="Minimized windows"
-            className="absolute bottom-0 left-1/2 flex max-w-full -translate-x-1/2 gap-1 overflow-x-auto rounded-xl border border-white/40 bg-paper/95 p-1 shadow-lg"
-          >
-            {dock.map(({ name }) => (
-              <TooltipButton
-                key={name}
-                id={`dock-${name}`}
-                aria-label={`Restore ${label(name)}`}
-                tooltip={`Restore ${label(name)}`}
-                placement="top"
-                onClick={() => open(name)}
-                className={
-                  "flex h-11 shrink-0 items-center gap-2 rounded-lg px-3 text-sm hover:bg-ink/6 " +
-                  press
-                }
-              >
-                {name === "Menu" || name === "Search" ? (
-                  <Glyph name={name === "Menu" ? "menu" : "search"} />
-                ) : (
-                  <Icon name={name} />
-                )}
-                <span className="max-w-40 truncate">{label(name)}</span>
-              </TooltipButton>
-            ))}
-          </nav>
-        )}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center">
+          <AnimatePresence>
+            {dock.length > 0 && (
+              <FloatingDock
+                items={dock.map(({ name }) => ({
+                  id: `dock-${name}`,
+                  title: label(name),
+                  ariaLabel: `Restore ${label(name)}`,
+                  onClick: () => open(name),
+                  icon:
+                    name === "Menu" || name === "Search" ? (
+                      <Glyph name={name === "Menu" ? "menu" : "search"} />
+                    ) : (
+                      <Icon name={name} />
+                    ),
+                }))}
+              />
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </main>
   );
