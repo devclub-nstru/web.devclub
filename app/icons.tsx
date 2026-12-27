@@ -44,6 +44,40 @@ const illustrations = {
       <path d="M20 24h1m5 0h1m5 0h1" />
     </>
   ),
+  Newsletter: (
+    <>
+      <rect x="2" y="9" width="36" height="25" rx="3" fill="#ffe2a1" />
+      <path fill="#fff6da" d="m3 32 17-13 17 13ZM3 10l17 14 17-14Z" />
+      <circle cx="33" cy="9" r="6" fill="#ff6543" />
+    </>
+  ),
+  Campus: (
+    <>
+      <path fill="#f3ad74" d="M6 15h28v17H6z" />
+      <path
+        fill="#fff4d9"
+        d="M2 15 20 4l18 11ZM3 32h34v4H3Zm6-16h4v16H9Zm9 0h4v16h-4Zm9 0h4v16h-4Z"
+      />
+    </>
+  ),
+  FAQ: (
+    <>
+      <circle cx="20" cy="20" r="17" fill="#78caed" />
+      <path
+        fill="none"
+        stroke="#fff"
+        strokeWidth="4"
+        d="M14 15a6 6 0 1 1 9 5q-3 1-3 4m0 5v.2"
+      />
+    </>
+  ),
+  Trash: (
+    <>
+      <path fill="#e5eee6" d="M7 11h26l-3 25H10Z" />
+      <path fill="#bfcacc" d="M4 7h11V4h10v3h11v5H4Z" />
+      <path d="m14 17 1 13m5-13v13m6-13-1 13" />
+    </>
+  ),
 };
 export type Shortcut = keyof typeof illustrations;
 export function Icon({ name }: { name: Shortcut }) {
