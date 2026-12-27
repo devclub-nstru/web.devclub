@@ -1,3 +1,4 @@
+import { useDesktop } from "./desktop-state";
 const illustrations = {
   About: (
     <>
@@ -71,14 +72,31 @@ const illustrations = {
       />
     </>
   ),
-  Trash: (
-    <>
-      <path fill="#e5eee6" d="M7 11h26l-3 25H10Z" />
-      <path fill="#bfcacc" d="M4 7h11V4h10v3h11v5H4Z" />
-      <path d="m14 17 1 13m5-13v13m6-13-1 13" />
-    </>
-  ),
+  Trash: <TrashIcon />,
 };
+function TrashIcon() {
+  const { items } = useDesktop();
+  const full = items.some((item) => item.trashed);
+  return (
+    <g data-full={full}>
+      {full && (
+        <>
+          <path fill="#fff4cb" d="m6 15 1-14 10 2 6 12Z" />
+          <path fill="#ff8751" d="M13 15 17-4l10 3-1 16Z" />
+          <path fill="#9dd8ff" d="m21 16 4-13 9-3-2 17Z" />
+        </>
+      )}
+      <path fill={full ? "#c2dfd7" : "#e5eee6"} d="M7 11h26l-3 25H10Z" />
+      <path d="m14 17 1 13m5-13v13m6-13-1 13" />
+      <path
+        data-lid=""
+        className="origin-[5px_11px] transition-transform duration-200 ease-settle motion-safe:group-data-receiving:-translate-y-1 motion-safe:group-data-receiving:-rotate-45"
+        fill="#bfcacc"
+        d="M4 7h11V4h10v3h11v5H4Z"
+      />
+    </g>
+  );
+}
 export type Shortcut = keyof typeof illustrations;
 export function Icon({ name }: { name: Shortcut }) {
   return (
