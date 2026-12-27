@@ -26,8 +26,12 @@ export function DesktopMenu({
   const { items, commit, restore, change } = useDesktop();
   const [target, setTarget] = useState<DesktopItem>();
 
-  function identify(_element: EventTarget) {
-    setTarget(undefined);
+  function identify(element: EventTarget) {
+    const id =
+      element instanceof Element
+        ? element.closest<HTMLElement>("[data-shortcut]")?.dataset.shortcut
+        : undefined;
+    setTarget(items.find((entry) => entry.id === id && !entry.trashed));
   }
   function arrange(order: "asc" | "desc" | "reset") {
     clear();
