@@ -147,3 +147,123 @@ test("All eight handles resize from the selected side and preserve the opposite 
   await page.mouse.up();
   expect(await frame.boundingBox()).toMatchObject({ width: 300, height: 180 });
 });
+
+test("Reduced motion and immediate reopening keep the window usable", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const shortcut = page.getByLabel("Desktop shortcuts").getByText("About");
+  await shortcut.click();
+  const about = page.getByRole("dialog", { name: "About" });
+  await expect(about).toHaveCSS("transform", "none");
+  await about.getByLabel("Minimize").click();
+  await page.getByLabel("Restore About").click();
+  await about.getByLabel("Close").click();
+  await shortcut.click();
+  await about.getByLabel("Maximize").click();
+  await expect(about).toHaveCSS("transform", "none");
+  await page.keyboard.press("Escape");
+  await expect(about).toHaveCount(0);
+});
+
+test("Light desktop and aligned window controls override a dark system preference", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", /light/);
+  await expect(page.locator("main > img")).toHaveCSS("filter", "none");
+  const desktop = page.getByLabel("Desktop shortcuts");
+  const icons = await desktop
+    .locator("svg")
+    .evaluateAll((nodes) =>
+      nodes.map((node) => node.getBoundingClientRect().toJSON()),
+    );
+  expect(icons).toHaveLength(9);
+  for (let i = 0; i < 4; i++) {
+    expect(icons[i].x).toBe(icons[0].x);
+    expect(icons[i + 4].x).toBe(icons[4].x);
+    expect(icons[i].y).toBe(icons[i + 4].y);
+  }
+  expect(icons[8].x).toBe(icons[4].x);
+  expect(icons[8].y).toBeGreaterThan(icons[7].y);
+  await desktop.getByText("About").click();
+  const frame = page.getByRole("dialog", { name: "About" });
+  await expect(frame).toHaveCSS("transform", "none");
+  await expect(frame.locator(":scope > div").first()).toHaveCSS(
+    "background-color",
+    "rgb(255, 255, 255)",
+  );
+  const controls = frame.getByRole("button");
+  await expect(controls).toHaveCount(3);
+  for (const [index, label] of ["Minimize", "Maximize", "Close"].entries()) {
+    await expect(controls.nth(index)).toHaveAccessibleName(label);
+  }
+  const box = await frame.boundingBox();
+  const controlBoxes = await Promise.all(
+    [0, 1, 2].map((index) => controls.nth(index).boundingBox()),
+  );
+  if (!box || controlBoxes.some((item) => !item))
+    throw Error("Window controls missing");
+  const [minBox, maxBox, closeBox] = controlBoxes as NonNullable<
+    (typeof controlBoxes)[number]
+  >[];
+  expect(minBox.y).toBe(maxBox.y);
+  expect(maxBox.y).toBe(closeBox.y);
+  expect(minBox.height).toBe(closeBox.height);
+  expect(minBox.x + minBox.width).toBeLessThan(maxBox.x);
+  expect(maxBox.x + maxBox.width).toBeLessThan(closeBox.x);
+  expect(closeBox.x + closeBox.width).toBeLessThan(box.x + box.width - 1);
+  expect(closeBox.x + closeBox.width).toBeGreaterThan(box.x + box.width - 16);
+});
+
+test("Reopening during close cancels dismissal", async ({ page }) => {
+  await page.goto("/");
+  const shortcut = page.getByLabel("Desktop shortcuts").getByText("About");
+  await shortcut.click();
+  const frame = page.getByRole("dialog", { name: "About" });
+  await expect(frame).toHaveCSS("transform", "none");
+  await frame.getByLabel("Close").click();
+  await shortcut.click();
+  await expect(frame).toHaveCSS("transform", "none");
+  await expect(frame).toHaveCSS("opacity", "1");
+  await expect(frame.getByLabel("Close")).toBeEnabled();
+});
+
+test("Hover tooltips align above controls, flip when maximized, and dismiss smoothly", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const shortcut = page.getByLabel("Desktop shortcuts").getByText("About");
+  await shortcut.hover();
+  const shortcutTip = page.getByRole("tooltip");
+  await expect(shortcutTip).toHaveText("Open About");
+
+  await shortcut.click();
+  const frame = page.getByRole("dialog", { name: "About" });
+  await expect(frame).toHaveCSS("transform", "none");
+
+  const close = frame.getByLabel("Close");
+  await close.hover();
+  const closeTip = page.getByRole("tooltip");
+  await expect(closeTip).toContainText("Close window");
+  await expect(closeTip).toContainText("Esc");
+  const closeBox = await close.boundingBox();
+  const tipBox = await closeTip.boundingBox();
+  if (!closeBox || !tipBox) throw Error("Tooltip missing");
+  expect(tipBox.y + tipBox.height).toBeLessThan(closeBox.y);
+
+  await frame.getByLabel("Maximize").click();
+  await expect(frame).toHaveCSS("transform", "none");
+  await close.hover();
+  const flippedTip = page.getByRole("tooltip");
+  await expect(flippedTip).toContainText("Close window");
+  const maxCloseBox = await close.boundingBox();
+  const flippedBox = await flippedTip.boundingBox();
+  if (!maxCloseBox || !flippedBox) throw Error("Flipped tooltip missing");
+  expect(flippedBox.y).toBeGreaterThan(maxCloseBox.y + maxCloseBox.height);
+
+  await page.mouse.move(10, 400);
+  await expect(page.getByRole("tooltip")).toHaveCount(0);
+});
