@@ -20,20 +20,19 @@ function beginResize(event: PointerEvent<HTMLSpanElement>, direction: string) {
   if (!frame || !area) return;
   event.preventDefault();
   handle.setPointerCapture(event.pointerId);
-  const {
-    offsetLeft: x,
-    offsetTop: y,
-    offsetWidth: width,
-    offsetHeight: height,
-  } = frame;
-  const maxWidth = area.clientWidth,
-    maxHeight = area.clientHeight;
+  const bounds = area.getBoundingClientRect();
+  const rect = frame.getBoundingClientRect();
+  const { width, height } = rect;
+  const x = rect.left - bounds.left,
+    y = rect.top - bounds.top;
+  const maxWidth = bounds.width,
+    maxHeight = bounds.height;
   const minWidth = Math.min(300, maxWidth),
     minHeight = Math.min(180, maxHeight);
   const resize = (move: globalThis.PointerEvent) => {
     if (move.pointerId !== event.pointerId) return;
-    const dx = move.clientX - event.clientX,
-      dy = move.clientY - event.clientY;
+    const dx = Math.round(move.clientX - event.clientX),
+      dy = Math.round(move.clientY - event.clientY);
     const left = direction.includes("w")
       ? clamp(x + dx, x + width - minWidth)
       : x;
