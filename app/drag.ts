@@ -71,11 +71,17 @@ export function useDrag(
       target.dataset.dragging = "true";
       target.style.transform = `translate3d(${x - origin.x}px,${y - origin.y}px,0)`;
     }
-    return { point: { x, y }, zone: undefined as DropZone | undefined };
+    return {
+      point: { x, y },
+      zone: state.zone?.hover(event.clientX, event.clientY)
+        ? state.zone
+        : undefined,
+    };
   }
   function cancel(event: PointerEvent<HTMLElement>) {
     const state = drag.current;
     if (!state || event.pointerId !== state.id) return;
+    state.zone?.clear();
     for (const target of state.targets) {
       target.style.removeProperty("transform");
       delete target.dataset.dragging;
@@ -84,8 +90,9 @@ export function useDrag(
   }
   function onPointerUp(event: PointerEvent<HTMLElement>) {
     const end = update(event);
+    end?.zone?.drop();
     cancel(event);
-    if (end) drop(end.point);
+    if (end && !end.zone) drop(end.point);
   }
   return {
     moved,
