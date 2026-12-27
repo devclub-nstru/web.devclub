@@ -93,16 +93,16 @@ export function WindowFrame({
         }),
       }}
       className={
-        "absolute rounded-xl shadow-xl outline-none " +
+        "absolute rounded-2xl shadow-xl outline-none " +
         (status === "open" ? "pointer-events-auto " : "pointer-events-none ") +
         (maximized ? "inset-0 " : "") +
         (active ? "shadow-ink/20" : "shadow-ink/10")
       }
     >
-      <div className="flex size-full flex-col overflow-hidden rounded-xl border border-ink/20 bg-white">
+      <div className="flex size-full flex-col overflow-hidden rounded-2xl border border-ink/20 bg-white">
         <div
           className={
-            "relative flex shrink-0 items-center border-b border-ink/10 select-none " +
+            "relative flex h-11 shrink-0 items-center gap-2 border-b border-ink/10 pr-1.5 select-none " +
             (active ? "bg-paper" : "bg-stone-50")
           }
         >
@@ -110,7 +110,7 @@ export function WindowFrame({
             {...(maximized ? {} : handlers)}
             onDoubleClick={toggle}
             className={
-              "flex h-11 min-w-0 flex-1 touch-none items-center gap-2 pl-3 [&>svg]:size-5 [&>svg]:drop-shadow-none " +
+              "flex h-full min-w-0 flex-1 touch-none items-center gap-2 pl-3.5 [&>svg]:size-5 [&>svg]:drop-shadow-none " +
               (maximized ? "" : "cursor-grab active:cursor-grabbing")
             }
           >
@@ -121,17 +121,18 @@ export function WindowFrame({
             )}
             <h2 className="truncate text-[15px] font-medium">{title}</h2>
           </div>
-          <div className="flex shrink-0 items-center">
+          <div className="flex shrink-0 items-center gap-1.5">
             {controls.map(({ label, glyph, action }) => (
               <button
                 key={glyph === "restore" ? "maximize" : glyph}
                 aria-label={label}
                 onClick={action}
                 className={
-                  "grid size-11 place-items-center text-ink/80 transition-[background-color,color,scale] duration-150 ease-out focus-visible:-outline-offset-4 active:bg-ink/10 motion-safe:active:not-focus-visible:scale-97 [&>svg]:size-[18px] " +
+                  "grid size-8 place-items-center rounded-full border border-transparent transition-[background-color,border-color,color,scale] duration-150 ease-out focus-visible:outline-offset-1 motion-safe:active:not-focus-visible:scale-92 [&>svg]:size-4 " +
+                  (active ? "text-ink/80 " : "text-ink/50 ") +
                   (glyph === "close"
-                    ? "hover:bg-red-100 hover:text-red-800"
-                    : "hover:bg-ink/6")
+                    ? "hover:border-red-600/35 hover:bg-red-500/12 hover:text-red-700 active:border-red-600/45 active:bg-red-500/20"
+                    : "hover:border-ink/15 hover:bg-ink/6 hover:text-ink active:border-ink/20 active:bg-ink/12")
                 }
               >
                 <Glyph name={glyph} />
