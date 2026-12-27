@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { github, sections, shortcuts } from "./content";
+import { github, sections } from "./content";
+import { useDesktop } from "./desktop-state";
 import { Glyph, Icon, type Shortcut } from "./icons";
 
 export type Panel = Shortcut | "Search" | "Menu";
@@ -13,9 +14,13 @@ export function Contents({
   open: (item: Panel) => void;
 }) {
   const [query, setQuery] = useState("");
+  const { items } = useDesktop();
+  if (panel === "Trash") return <p className="mb-3 leading-relaxed">Trash is empty.</p>;
   if (panel === "Search" || panel === "Menu") {
-    const matches = shortcuts.filter((item) =>
-      item.toLowerCase().includes(query.trim().toLowerCase()),
+    const matches = items.filter(
+      (item) =>
+        !item.trashed &&
+        item.name.toLowerCase().includes(query.trim().toLowerCase()),
     );
     return (
       <>
@@ -28,15 +33,15 @@ export function Contents({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && matches.length) open(matches[0]);
+              if (e.key === "Enter" && matches.length) open(matches[0].id);
             }}
           />
         )}
         <div className="grid grid-cols-1 @min-[24rem]:grid-cols-2">
-          {matches.map((item) => (
+          {matches.map(({ id: item, name }) => (
             <button className={row} key={item} onClick={() => open(item)}>
               <Icon name={item} />
-              {item}
+              <span className="min-w-0 wrap-anywhere">{name}</span>
             </button>
           ))}
         </div>
@@ -77,3 +82,4 @@ export function Contents({
     </>
   );
 }
+
