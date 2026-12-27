@@ -121,7 +121,7 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
 
       const rect = anchor.getBoundingClientRect();
       const tipRect = tip.getBoundingClientRect();
-      const gap = 10;
+      const gap = 8;
       const margin = 8;
 
       let chosen: Placement = placement;
@@ -158,7 +158,7 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
           window.innerWidth - tipRect.width - margin,
         ),
       );
-      const arrowX = Math.max(14, Math.min(center - left, tipRect.width - 14));
+      const arrowX = Math.max(10, Math.min(center - left, tipRect.width - 10));
 
       activePlacement.current = chosen;
       tip.style.left = `${left}px`;
@@ -233,10 +233,13 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
             ref={tipRef}
             id={id}
             role="tooltip"
-            className="pointer-events-none fixed z-50 rounded-xl border border-ink/20 bg-paper px-3 py-1.5 text-ink shadow-[0_6px_20px_-4px_rgba(27,33,25,0.18),0_2px_6px_-1px_rgba(27,33,25,0.08)]"
+            className={
+              "pointer-events-none fixed z-50 rounded-lg border border-ink/20 bg-paper px-2 text-ink shadow-[0_4px_14px_-4px_rgba(27,33,25,0.18),0_1px_4px_-1px_rgba(27,33,25,0.08)] " +
+              (keys && keys.length > 0 ? "py-1" : "py-0.5")
+            }
           >
-            <div className="flex flex-col items-center gap-1.5 text-center">
-              <span className="max-w-[min(18rem,75vw)] text-[13px] leading-snug font-medium wrap-anywhere">
+            <div className="flex flex-col items-center gap-1 text-center">
+              <span className="max-w-36 text-[11px] leading-tight font-medium wrap-anywhere">
                 {label}
               </span>
               {keys && keys.length > 0 && (
@@ -244,7 +247,7 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
                   {keys.map((key) => (
                     <kbd
                       key={key}
-                      className="rounded-md border border-ink/22 bg-white/90 px-1.5 py-0.5 text-[11px] leading-none font-medium text-ink/85 shadow-[0_1px_0_rgba(27,33,25,0.12)]"
+                      className="rounded border border-ink/22 bg-white/90 px-1 py-0.5 text-[10px] leading-none font-medium text-ink/85 shadow-[0_1px_0_rgba(27,33,25,0.12)]"
                     >
                       {key}
                     </kbd>
@@ -255,7 +258,7 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
             <span
               ref={arrowRef}
               aria-hidden="true"
-              className="absolute size-2.5 -translate-x-1/2 rotate-45 border-ink/20 bg-paper data-[placement=bottom]:-top-[5.5px] data-[placement=bottom]:border-t data-[placement=bottom]:border-l data-[placement=top]:-bottom-[5.5px] data-[placement=top]:border-r data-[placement=top]:border-b"
+              className="absolute size-1.5 -translate-x-1/2 rotate-45 border-ink/20 bg-paper data-[placement=bottom]:-top-[3.5px] data-[placement=bottom]:border-t data-[placement=bottom]:border-l data-[placement=top]:-bottom-[3.5px] data-[placement=top]:border-r data-[placement=top]:border-b"
             />
           </div>,
           document.body,
