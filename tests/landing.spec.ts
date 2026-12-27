@@ -336,3 +336,39 @@ test("Modifier selection and Escape preserve the original selection", async ({
   await expect(selected).toHaveCount(0);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+
+test("Minimized windows dock magnifies on hover and restores back to full size", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const desktop = page.getByLabel("Desktop shortcuts");
+  await desktop.getByRole("button", { name: "About" }).click();
+  const about = page.getByRole("dialog", { name: "About" });
+  await expect(about).toHaveCSS("transform", "none");
+  const initialBox = await about.boundingBox();
+  if (!initialBox) throw Error("About window missing");
+
+  await about.getByLabel("Minimize").click();
+  await expect(about).toBeHidden();
+
+  const dock = page.getByRole("navigation", { name: "Minimized windows" });
+  await expect(dock).toBeVisible();
+  const restoreButton = dock.getByRole("button", { name: "Restore About" });
+  await expect(restoreButton).toBeVisible();
+
+  const resting = await restoreButton.boundingBox();
+  if (!resting) throw Error("Dock button missing");
+  expect(resting.width).toBeCloseTo(44, 0);
+
+  await restoreButton.hover();
+  await expect(dock.getByRole("tooltip")).toHaveText("About");
+  await expect
+    .poll(async () => (await restoreButton.boundingBox())?.width ?? 0)
+    .toBeGreaterThan(56);
+
+  await restoreButton.click();
+  await expect(dock).toHaveCount(0);
+  await expect(about).toBeVisible();
+  await expect(about).toHaveCSS("transform", "none");
+  expect(await about.boundingBox()).toEqual(initialBox);
+});
