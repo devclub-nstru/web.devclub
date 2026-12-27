@@ -4,11 +4,25 @@ import type { Panel } from "./contents";
 
 export type WindowStatus = "open" | "minimized" | "closing";
 
-function criticalSpring(stiffness: number, duration: number) {
-  const frequency = Math.sqrt(stiffness);
+function springCurve(
+  stiffness: number,
+  dampingRatio: number,
+  duration: number,
+) {
+  const omega = Math.sqrt(stiffness);
   const response = (time: number) => {
-    const phase = (frequency * time) / 1000;
-    return 1 - (1 + phase) * Math.exp(-phase);
+    const t = time / 1000;
+    if (dampingRatio >= 1) {
+      const phase = omega * t;
+      return 1 - (1 + phase) * Math.exp(-phase);
+    }
+    const root = Math.sqrt(1 - dampingRatio * dampingRatio);
+    const omegaD = omega * root;
+    return (
+      1 -
+      Math.exp(-dampingRatio * omega * t) *
+        (Math.cos(omegaD * t) + (dampingRatio / root) * Math.sin(omegaD * t))
+    );
   };
   const end = response(duration);
   const samples = Array.from({ length: 61 }, (_, i) =>
@@ -18,10 +32,11 @@ function criticalSpring(stiffness: number, duration: number) {
 }
 
 const transitions = {
-  enter: criticalSpring(540, 280),
-  exit: criticalSpring(780, 205),
-  zoom: criticalSpring(480, 295),
-  dock: criticalSpring(425, 295),
+  enter: springCurve(620, 0.96, 275),
+  exit: springCurve(860, 1, 190),
+  zoom: springCurve(525, 0.98, 295),
+  dockIn: springCurve(400, 1, 295),
+  dockOut: springCurve(490, 0.95, 295),
 };
 
 function motion(
@@ -47,75 +62,131 @@ function transformBetween(from: DOMRect, to: DOMRect, uniform = false) {
   return `translate(${x}px,${y}px) scale(${scale})`;
 }
 
+type Snapshot = { bounds: DOMRect; opacity: string; fromDock: boolean };
+export type WindowSnapshots = RefObject<Map<Element, Snapshot>>;
+
+export function useWindowSnapshots() {
+  const layer = useRef<HTMLDivElement>(null);
+  const snapshots = useRef(new Map<Element, Snapshot>());
+  function capture(name: Panel) {
+    const slot = document.getElementById("dock-" + name);
+    snapshots.current.clear();
+    for (const frame of layer.current?.children ?? []) {
+      if (!(frame instanceof HTMLElement)) continue;
+      if (!frame.hidden) {
+        snapshots.current.set(frame, {
+          bounds: frame.getBoundingClientRect(),
+          opacity: getComputedStyle(frame).opacity,
+          fromDock: false,
+        });
+      } else if (slot && frame.dataset.panel === name) {
+        snapshots.current.set(frame, {
+          bounds: slot.getBoundingClientRect(),
+          opacity: "0",
+          fromDock: true,
+        });
+      }
+    }
+  }
+  return { layer, snapshots, capture };
+}
+
+function dockTarget(name: Panel) {
+  const slot = document.getElementById("dock-" + name)?.parentElement;
+  const nav = slot?.offsetParent;
+  if (!slot || !(nav instanceof HTMLElement) || !slot.offsetWidth) return;
+  const bounds = nav.getBoundingClientRect();
+  return new DOMRect(
+    bounds.x + slot.offsetLeft,
+    bounds.y + slot.offsetTop,
+    slot.offsetWidth,
+    slot.offsetHeight,
+  );
+}
+
 export function useWindowMotion(
   name: Panel,
   status: WindowStatus,
   keyboard: RefObject<boolean>,
   dismiss: (name: Panel) => void,
+  snapshots: WindowSnapshots,
+  dockVisible: boolean,
 ) {
   const frame = useRef<HTMLElement>(null);
-  const dock = useRef<DOMRect | null>(null);
-  const origin = useRef<DOMRect | null>(null);
+  const previous = useRef<WindowStatus | null>(null);
   const animation = useRef<Animation | null>(null);
-
   useLayoutEffect(() => {
     const element = frame.current;
     if (!element) return;
+    const last = previous.current;
+    previous.current = status;
     const opening = status === "open";
     const minimizing = status === "minimized";
+    const reflow = last === status;
+    const restoring = opening && last === "minimized";
+    const saved = snapshots.current.get(element);
+    snapshots.current.delete(element);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reflow && (!opening || !saved || reduced || keyboard.current)) return;
     const interrupted = animation.current?.playState === "running";
     const current = getComputedStyle(element);
     const snapshot = { opacity: current.opacity, transform: current.transform };
     animation.current?.cancel();
     element.hidden = false;
-    if (minimizing)
-      dock.current =
-        document.getElementById("dock-" + name)?.getBoundingClientRect() ??
-        null;
-    const compact = dock.current
-      ? transformBetween(dock.current, element.getBoundingClientRect(), true)
-      : opening
-        ? "translateY(10px) scale(.966)"
-        : "translateY(6px) scale(.975)";
-    const small = { opacity: 0, transform: reduced ? "none" : compact };
+    const bounds = element.getBoundingClientRect();
+    const target = minimizing ? dockTarget(name) : undefined;
     const full = { opacity: 1, transform: "none" };
+    const compact = target
+      ? transformBetween(target, bounds, true)
+      : "translateY(6px) scale(.975)";
+    const end = opening
+      ? full
+      : { opacity: 0, transform: reduced ? "none" : compact };
     const start =
-      minimizing && origin.current && !reduced
+      saved && (minimizing || restoring || reflow)
         ? {
-            opacity: snapshot.opacity,
-            transform: transformBetween(
-              origin.current,
-              element.getBoundingClientRect(),
-            ),
+            opacity: saved.opacity,
+            transform: reduced
+              ? "none"
+              : transformBetween(saved.bounds, bounds, saved.fromDock),
           }
         : interrupted
           ? snapshot
           : opening
-            ? small
+            ? {
+                opacity: 0,
+                transform: reduced ? "none" : "translateY(10px) scale(.966)",
+              }
             : full;
-    origin.current = null;
     const timing = keyboard.current
       ? { duration: 0 }
       : reduced
         ? { duration: 100 }
-        : dock.current
-          ? transitions.dock
-          : opening
-            ? transitions.enter
-            : transitions.exit;
-    const effect = motion(element, [start, opening ? full : small], {
+        : minimizing
+          ? transitions.dockIn
+          : restoring
+            ? transitions.dockOut
+            : reflow
+              ? transitions.zoom
+              : opening
+                ? transitions.enter
+                : transitions.exit;
+    const frames: Keyframe[] = [start];
+    if (!reduced && minimizing)
+      frames.push({ offset: 0.78, opacity: Number(start.opacity) * 0.92 });
+    if (!reduced && restoring) frames.push({ offset: 0.35, opacity: 1 });
+    frames.push(end);
+    const effect = motion(element, frames, {
       ...timing,
       fill: opening ? "none" : "forwards",
     });
     animation.current = effect;
-    if (opening) dock.current = null;
     effect.onfinish = () => {
       if (animation.current !== effect) return;
       if (minimizing) element.hidden = true;
       if (status === "closing") dismiss(name);
     };
-  }, [status, name, keyboard, dismiss]);
+  }, [status, name, keyboard, dismiss, snapshots, dockVisible]);
 
   useLayoutEffect(() => () => animation.current?.cancel(), []);
 
@@ -123,6 +194,7 @@ export function useWindowMotion(
     const element = frame.current;
     if (!element) return;
     const before = element.getBoundingClientRect();
+    const opacity = getComputedStyle(element).opacity;
     animation.current?.cancel();
     flushSync(toggle);
     if (
@@ -133,7 +205,10 @@ export function useWindowMotion(
     const transform = transformBetween(before, element.getBoundingClientRect());
     animation.current = motion(
       element,
-      [{ transform }, { transform: "none" }],
+      [
+        { transform, opacity },
+        { transform: "none", opacity: 1 },
+      ],
       transitions.zoom,
     );
   }
@@ -142,8 +217,5 @@ export function useWindowMotion(
     if (animation.current?.playState === "running") animation.current.finish();
   }
 
-  function captureOrigin() {
-    origin.current = frame.current?.getBoundingClientRect() ?? null;
-  }
-  return { frame, zoom, finishMotion, captureOrigin };
+  return { frame, zoom, finishMotion };
 }
