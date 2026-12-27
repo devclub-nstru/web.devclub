@@ -84,7 +84,7 @@ export function Icon({ name }: { name: Shortcut }) {
   return (
     <svg
       aria-hidden="true"
-      className="size-9 shrink-0 drop-shadow-[0_1px_1px_#24341440]"
+      className="size-9 shrink-0 overflow-visible drop-shadow-[0_1px_1px_#24341440]"
       viewBox="0 0 40 40"
       stroke="#343127"
       strokeWidth="1.8"
@@ -99,6 +99,18 @@ export function Glyph({
   name,
 }: {
   name:
+    | "chart"
+    | "ticket"
+    | "pulse"
+    | "mail"
+    | "open"
+    | "rename"
+    | "trash"
+    | "undo"
+    | "refresh"
+    | "sort"
+    | "grid"
+    | "chevron"
     | "search"
     | "minimize"
     | "maximize"
@@ -109,6 +121,18 @@ export function Glyph({
     | "github";
 }) {
   const paths = {
+    chart: "M3 20V10h4v10ZM10 20V4h4v16ZM17 20v-7h4v7Z",
+    ticket: "M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2",
+    pulse: "M2 12h5l3-8 4 16 3-8h5",
+    mail: "M3 5h18v14H3ZM3 6l9 7 9-7",
+    open: "M3 18V5h7l2 3h8v3M3 19l3-8h16l-3 8H3Z",
+    rename: "M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1 1-5ZM14 6l4 4",
+    trash: "M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7",
+    undo: "M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2",
+    refresh: "M20 11a8 8 0 1 0-2 6M20 4v7h-7",
+    sort: "M4 5h11M4 10h8M4 15h5M17 9v11m-4-4 4 4 4-4",
+    grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+    chevron: "m9 6 6 6-6 6",
     search: "M21 21l-5-5a8 8 0 1 0-.01.01",
     minimize: "M6 12h12",
     maximize:
