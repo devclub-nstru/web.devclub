@@ -147,10 +147,14 @@ function Desktop() {
           aria-label="Quick links"
           className="grid grid-cols-4 gap-1 pt-3 desktop:hidden"
         >
-          {left.map((item) => (
+          {left
+            .filter(
+              (id) => !items.some((entry) => entry.id === id && entry.trashed),
+            )
+            .map((item) => (
               <TooltipButton
                 key={item}
-                tooltip={`Open ${item}`}
+                tooltip={`Open ${label(item)}`}
                 placement="bottom"
                 onClick={() => open(item)}
                 className={
@@ -159,7 +163,7 @@ function Desktop() {
                 }
               >
                 <Icon name={item} />
-                <span className="max-w-full truncate">{item}</span>
+                <span className="max-w-full truncate">{label(item)}</span>
               </TooltipButton>
             ))}
         </nav>
@@ -195,8 +199,8 @@ function Desktop() {
               <TooltipButton
                 key={name}
                 id={`dock-${name}`}
-                aria-label={`Restore ${name}`}
-                tooltip={`Restore ${name}`}
+                aria-label={`Restore ${label(name)}`}
+                tooltip={`Restore ${label(name)}`}
                 placement="top"
                 onClick={() => open(name)}
                 className={
@@ -209,7 +213,7 @@ function Desktop() {
                 ) : (
                   <Icon name={name} />
                 )}
-                {name}
+                <span className="max-w-40 truncate">{label(name)}</span>
               </TooltipButton>
             ))}
           </nav>
