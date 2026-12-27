@@ -37,7 +37,10 @@ for (const [width, height] of [
     if (width < 992) await page.getByLabel("Open menu").click();
     await page.getByRole("button", { name: "FAQ" }).click();
     await expect(page.getByRole("dialog", { name: "FAQ" })).toBeVisible();
-    await page.getByLabel("Close").click();
+    await page
+      .getByRole("dialog", { name: "FAQ" })
+      .getByRole("button", { name: "Close" })
+      .click();
     await page.getByRole("button", { name: /^Join/ }).click();
     await expect(page.getByText("Ask to join DevClub")).toHaveAttribute(
       "href",
@@ -51,8 +54,8 @@ test("Drag, swap and keyboard positioning stay separate from opening a shortcut"
 }) => {
   await page.goto("/");
   const desktop = page.getByLabel("Desktop shortcuts");
-  const icon = desktop.getByText("About", { exact: true });
-  const other = desktop.getByText("Projects", { exact: true });
+  const icon = desktop.getByRole("button", { name: "About", exact: true });
+  const other = desktop.getByRole("button", { name: "Projects", exact: true });
   const start = await icon.boundingBox();
   const destination = await other.boundingBox();
   if (!start || !destination) throw Error("Shortcuts missing");
@@ -267,3 +270,4 @@ test("Hover tooltips align above controls, flip when maximized, and dismiss smoo
   await page.mouse.move(10, 400);
   await expect(page.getByRole("tooltip")).toHaveCount(0);
 });
+
