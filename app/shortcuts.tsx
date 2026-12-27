@@ -160,9 +160,28 @@ function DesktopIcon({
       >
         <Icon name={item} />
         <span className="max-w-full truncate px-1">{label(item)}</span>
-{void count;}
+        {count > 0 && (
+          <span
+            aria-hidden="true"
+            className="absolute top-8 right-4 grid size-5 place-items-center rounded-full border border-white bg-orange-500 text-xs font-medium text-white text-shadow-none"
+          >
+            {count}
+          </span>
+        )}
       </button>
-{void editing; void finish;} {portal}
+      {editing ? (
+        <ShortcutName
+          id={item}
+          position={position}
+          finish={() => {
+            finish();
+            button.current?.focus({ preventScroll: true });
+          }}
+          dismiss={finish}
+        />
+      ) : (
+        portal
+      )}
     </>
   );
 }
