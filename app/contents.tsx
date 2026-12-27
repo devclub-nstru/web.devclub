@@ -15,7 +15,7 @@ export function Contents({
 }) {
   const [query, setQuery] = useState("");
   const { items } = useDesktop();
-  if (panel === "Trash") return <p className="mb-3 leading-relaxed">Trash is empty.</p>;
+  if (panel === "Trash") return <TrashContents />;
   if (panel === "Search" || panel === "Menu") {
     const matches = items.filter(
       (item) =>
@@ -83,3 +83,51 @@ export function Contents({
   );
 }
 
+function TrashContents() {
+  const { items, restore } = useDesktop();
+  const removed = items.filter((item) => item.trashed);
+  if (!removed.length)
+    return (
+      <div className="grid justify-items-center gap-2 py-8 text-center">
+        <Icon name="Trash" />
+        <h3 className="text-lg font-medium">Trash is empty</h3>
+        <p className="text-sm text-ink/75">
+          Shortcuts you move to Trash will appear here.
+        </p>
+      </div>
+    );
+  return (
+    <>
+      <div className="mb-2 flex items-center justify-between text-sm">
+        <span>
+          {removed.length} {removed.length === 1 ? "shortcut" : "shortcuts"}
+        </span>
+        <button
+          className="rounded-lg px-3 py-2 font-medium hover:bg-ink/6 active:bg-ink/10"
+          onClick={() => restore()}
+        >
+          Restore all
+        </button>
+      </div>
+      <ul className="divide-y divide-ink/10 border-t border-ink/10">
+        {removed.map(({ id, name }) => (
+          <li key={id} className="flex items-center gap-3 py-3">
+            <Icon name={id} />
+            <div className="min-w-0 flex-1 wrap-anywhere">
+              {name}
+              {name !== id && <p className="text-xs text-ink/70">{id}</p>}
+            </div>
+            <button
+              aria-label={`Restore ${name}`}
+              onClick={() => restore(id)}
+              className="flex shrink-0 items-center gap-2 rounded-lg border border-ink/15 px-3 py-2 text-sm shadow-sm hover:bg-ink/5 active:bg-ink/10 [&>svg]:size-4"
+            >
+              <Glyph name="undo" />
+              Restore
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
