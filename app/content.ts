@@ -16,7 +16,7 @@ export const right: Shortcut[] = [
 export const shortcuts = [...left, ...right];
 
 export const sections: Record<
-  Shortcut,
+  Exclude<Shortcut, "Trash">,
   { description: string; links?: [string, string][] }
 > = {
   About: {
@@ -73,8 +73,5 @@ export const sections: Record<
   FAQ: {
     description: "Wondering where to start?",
     links: [["Contact the club", email]],
-  },
-  Trash: {
-    description: "Trash is empty. Even the bugs made it to production.",
   },
 };
