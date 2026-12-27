@@ -2,6 +2,7 @@ import { useEffect, useState, type RefObject } from "react";
 import { Contents, type Panel } from "./contents";
 import { useDrag } from "./drag";
 import { Glyph, Icon } from "./icons";
+import { TooltipButton } from "./tooltip";
 import { useWindowMotion, type WindowStatus } from "./window-motion";
 import { ResizeHandles } from "./window-resize";
 
@@ -45,7 +46,9 @@ export function WindowFrame({
   const controls = [
     {
       label: "Minimize",
+      tooltip: "Minimize window",
       glyph: "minimize",
+      keys: undefined,
       action: () => {
         captureOrigin();
         minimize();
@@ -53,10 +56,18 @@ export function WindowFrame({
     },
     {
       label: maximized ? "Restore" : "Maximize",
+      tooltip: maximized ? "Restore window" : "Maximize window",
       glyph: maximized ? "restore" : "maximize",
+      keys: undefined,
       action: toggle,
     },
-    { label: "Close", glyph: "close", action: close },
+    {
+      label: "Close",
+      tooltip: "Close window",
+      glyph: "close",
+      keys: active ? (["Esc"] as const) : undefined,
+      action: close,
+    },
   ] as const;
   useEffect(() => {
     const element = frame.current;
@@ -122,21 +133,24 @@ export function WindowFrame({
             <h2 className="truncate text-[15px] font-medium">{title}</h2>
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
-            {controls.map(({ label, glyph, action }) => (
-              <button
+            {controls.map(({ label, tooltip, glyph, keys, action }) => (
+              <TooltipButton
                 key={glyph === "restore" ? "maximize" : glyph}
                 aria-label={label}
+                tooltip={tooltip}
+                keys={keys}
+                placement={maximized ? "bottom" : "top"}
                 onClick={action}
                 className={
-                  "grid size-8 place-items-center rounded-full border border-transparent transition-[background-color,border-color,color,scale] duration-150 ease-out focus-visible:outline-offset-1 motion-safe:active:not-focus-visible:scale-92 [&>svg]:size-4 " +
+                  "grid size-8 place-items-center rounded-full border transition-[background-color,border-color,color,scale] duration-150 ease-out focus-visible:outline-offset-1 motion-safe:active:not-focus-visible:scale-92 [&>svg]:size-4 " +
                   (active ? "text-ink/80 " : "text-ink/50 ") +
                   (glyph === "close"
-                    ? "hover:border-red-600/35 hover:bg-red-500/12 hover:text-red-700 active:border-red-600/45 active:bg-red-500/20"
-                    : "hover:border-ink/15 hover:bg-ink/6 hover:text-ink active:border-ink/20 active:bg-ink/12")
+                    ? "border-transparent hover:border-red-600/35 hover:bg-red-500/12 hover:text-red-700 active:border-red-600/45 active:bg-red-500/20"
+                    : "border-transparent hover:border-ink/15 hover:bg-ink/6 hover:text-ink active:border-ink/20 active:bg-ink/12")
                 }
               >
                 <Glyph name={glyph} />
-              </button>
+              </TooltipButton>
             ))}
           </div>
         </div>
