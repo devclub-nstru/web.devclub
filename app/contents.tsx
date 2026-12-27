@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { shortcuts } from "./content";
-import { Icon, type Shortcut } from "./icons";
+import { github, sections, shortcuts } from "./content";
+import { Glyph, Icon, type Shortcut } from "./icons";
 
 export type Panel = Shortcut | "Search" | "Menu";
 const row =
@@ -44,5 +44,36 @@ export function Contents({
       </>
     );
   }
-  return null;
+  const section = sections[panel];
+  return (
+    <>
+      <p className="mb-3 leading-relaxed">{section.description}</p>
+      {panel === "FAQ" && (
+        <>
+          <h3 className="font-medium">Can I start as a beginner?</h3>
+          <p className="mb-3">
+            Yes. Open Resources and try the Open Source Dojo.
+          </p>
+          <h3 className="font-medium">How do I join?</h3>
+          <p className="mb-3">Contact the team to ask about the next intake.</p>
+        </>
+      )}
+      {panel === "Projects" && (
+        <a className={row} href={github}>
+          <Glyph name="github" />
+          GitHub
+        </a>
+      )}
+      {section.links?.map(([title, url]) => (
+        <a
+          key={url}
+          className={row + " justify-between border-t border-current/15"}
+          href={url}
+        >
+          {title}
+          <Glyph name="external" />
+        </a>
+      ))}
+    </>
+  );
 }
