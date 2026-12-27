@@ -82,15 +82,15 @@ export default function Home() {
         fill
         preload
         unoptimized
-        className="-z-10 hidden desktop:block"
+        className="-z-10 hidden scale-[1.02] blur-[3px] desktop:block"
       />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-[min(125vw,92%)] mask-t-from-85% desktop:hidden">
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-[min(125vw,92%)] overflow-hidden mask-t-from-85% desktop:hidden">
         <Image
           src="/campus.webp"
           alt=""
           fill
           unoptimized
-          className="object-cover object-[81%_center] sm:object-[90%_center]"
+          className="scale-[1.02] object-cover object-[81%_center] blur-[3px] sm:object-[90%_center]"
         />
       </div>
       <header className="flex items-center rounded-lg border border-white/40 bg-paper/95 px-2 py-1.5 shadow-[0_2px_8px_#22361612] sm:pr-2 sm:pl-4">
