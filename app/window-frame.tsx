@@ -3,6 +3,7 @@ import { Contents, type Panel } from "./contents";
 import { useDrag } from "./drag";
 import { Glyph, Icon } from "./icons";
 import { useWindowMotion, type WindowStatus } from "./window-motion";
+import { ResizeHandles } from "./window-resize";
 
 type Props = {
   name: Panel;
@@ -23,11 +24,13 @@ export function WindowFrame({
   keyboard,
   open,
   close,
+  minimize,
   dismiss,
   offset,
 }: Props) {
+  const [maximized, setMaximized] = useState(false);
   const [cascade] = useState((offset % 5) * 26);
-  const { frame, finishMotion } = useWindowMotion(
+  const { frame, zoom, finishMotion, captureOrigin } = useWindowMotion(
     name,
     status,
     keyboard,
@@ -38,6 +41,23 @@ export function WindowFrame({
     frame.current?.style.setProperty("--y", y + "px");
   });
   const title = name === "Community" ? "Join DevClub" : name;
+  const toggle = () => zoom(() => setMaximized((value) => !value));
+  const controls = [
+    {
+      label: "Minimize",
+      glyph: "minimize",
+      action: () => {
+        captureOrigin();
+        minimize();
+      },
+    },
+    {
+      label: maximized ? "Restore" : "Maximize",
+      glyph: maximized ? "restore" : "maximize",
+      action: toggle,
+    },
+    { label: "Close", glyph: "close", action: close },
+  ] as const;
   useEffect(() => {
     const element = frame.current;
     if (active && element && !element.contains(document.activeElement)) {
@@ -65,14 +85,17 @@ export function WindowFrame({
       }}
       style={{
         zIndex: offset,
-        width: "min(100%,var(--w,34rem))",
-        height: "min(100%,var(--h,24rem))",
-        left: `clamp(0px,var(--x,50cqw - 17rem + ${cascade}px),100cqw - var(--w,34rem))`,
-        top: `clamp(0px,var(--y,50cqh - 12rem + ${cascade}px),100cqh - var(--h,24rem))`,
+        ...(!maximized && {
+          width: "min(100%,var(--w,34rem))",
+          height: "min(100%,var(--h,24rem))",
+          left: `clamp(0px,var(--x,50cqw - 17rem + ${cascade}px),100cqw - var(--w,34rem))`,
+          top: `clamp(0px,var(--y,50cqh - 12rem + ${cascade}px),100cqh - var(--h,24rem))`,
+        }),
       }}
       className={
         "absolute rounded-xl shadow-xl outline-none " +
         (status === "open" ? "pointer-events-auto " : "pointer-events-none ") +
+        (maximized ? "inset-0 " : "") +
         (active ? "shadow-ink/20" : "shadow-ink/10")
       }
     >
@@ -84,8 +107,12 @@ export function WindowFrame({
           }
         >
           <div
-            {...handlers}
-            className="flex h-11 min-w-0 flex-1 cursor-grab touch-none items-center gap-2 pl-3 active:cursor-grabbing [&>svg]:size-5 [&>svg]:drop-shadow-none"
+            {...(maximized ? {} : handlers)}
+            onDoubleClick={toggle}
+            className={
+              "flex h-11 min-w-0 flex-1 touch-none items-center gap-2 pl-3 [&>svg]:size-5 [&>svg]:drop-shadow-none " +
+              (maximized ? "" : "cursor-grab active:cursor-grabbing")
+            }
           >
             {name === "Search" || name === "Menu" ? (
               <Glyph name={name === "Search" ? "search" : "menu"} />
@@ -94,13 +121,23 @@ export function WindowFrame({
             )}
             <h2 className="truncate text-[15px] font-medium">{title}</h2>
           </div>
-          <button
-            aria-label="Close"
-            onClick={close}
-            className="grid size-11 place-items-center text-ink/80 hover:bg-red-100 hover:text-red-800 [&>svg]:size-[18px]"
-          >
-            <Glyph name="close" />
-          </button>
+          <div className="flex shrink-0 items-center">
+            {controls.map(({ label, glyph, action }) => (
+              <button
+                key={glyph === "restore" ? "maximize" : glyph}
+                aria-label={label}
+                onClick={action}
+                className={
+                  "grid size-11 place-items-center text-ink/80 transition-[background-color,color,scale] duration-150 ease-out focus-visible:-outline-offset-4 active:bg-ink/10 motion-safe:active:not-focus-visible:scale-97 [&>svg]:size-[18px] " +
+                  (glyph === "close"
+                    ? "hover:bg-red-100 hover:text-red-800"
+                    : "hover:bg-ink/6")
+                }
+              >
+                <Glyph name={glyph} />
+              </button>
+            ))}
+          </div>
         </div>
         <div className="@container min-h-0 flex-1 overflow-auto overscroll-contain p-5 wrap-anywhere sm:p-6">
           <div className="mx-auto max-w-3xl">
@@ -108,6 +145,7 @@ export function WindowFrame({
           </div>
         </div>
       </div>
+      {!maximized && <ResizeHandles />}
     </section>
   );
 }
