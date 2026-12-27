@@ -302,6 +302,13 @@ test("Navbar reveals section links, switches on hover and supports keyboard navi
         );
       })
       .toBeLessThan(1);
+    const tip = await arrow.boundingBox();
+    const panel = await menu.boundingBox();
+    const header = await page.locator("header").first().boundingBox();
+    if (!tip || !panel || !header) throw Error("Missing dropdown geometry");
+    expect(tip.y).toBeGreaterThan(header.y + header.height);
+    expect(tip.y).toBeLessThan(panel.y);
+    expect(tip.y + tip.height).toBeGreaterThanOrEqual(panel.y);
     await expect(menu.getByRole("menuitem").first()).toBeInViewport();
   }
   const tracker = page.getByRole("menuitem", { name: "Open Source Tracker" });
