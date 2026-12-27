@@ -43,13 +43,14 @@ export function Selection({ area, selected, select }: SelectionProps) {
       } else if (!document.querySelector('[role="dialog"]:not([inert])'))
         select([]);
     }
+    window.addEventListener("keydown", escape, true);
     window.addEventListener("blur", cancel);
     window.addEventListener("resize", cancel);
     return () => {
+      window.removeEventListener("keydown", escape, true);
       window.removeEventListener("blur", cancel);
       window.removeEventListener("resize", cancel);
     };
-    void escape;
   }, [select]);
 
   function start(event: PointerEvent<HTMLDivElement>) {
