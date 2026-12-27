@@ -82,7 +82,7 @@ export default function Home() {
         fill
         preload
         unoptimized
-        className="-z-10 hidden scale-[1.02] blur-[3px] desktop:block"
+        className="-z-10 hidden scale-[1.01] blur-[1.5px] desktop:block"
       />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-[min(125vw,92%)] overflow-hidden mask-t-from-85% desktop:hidden">
         <Image
@@ -90,7 +90,7 @@ export default function Home() {
           alt=""
           fill
           unoptimized
-          className="scale-[1.02] object-cover object-[81%_center] blur-[3px] sm:object-[90%_center]"
+          className="scale-[1.01] object-cover object-[81%_center] blur-[1.5px] sm:object-[90%_center]"
         />
       </div>
       <header className="flex items-center rounded-lg border border-white/40 bg-paper/95 px-2 py-1.5 shadow-[0_2px_8px_#22361612] sm:pr-2 sm:pl-4">
