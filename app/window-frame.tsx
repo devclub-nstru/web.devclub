@@ -4,13 +4,19 @@ import { Contents, type Panel } from "./contents";
 import { useDrag } from "./drag";
 import { Glyph, Icon } from "./icons";
 import { TooltipButton } from "./tooltip";
-import { useWindowMotion, type WindowStatus } from "./window-motion";
+import {
+  useWindowMotion,
+  type WindowSnapshots,
+  type WindowStatus,
+} from "./window-motion";
 import { ResizeHandles } from "./window-resize";
 
 type Props = {
   name: Panel;
   active: boolean;
   status: WindowStatus;
+  snapshots: WindowSnapshots;
+  dockVisible: boolean;
   offset: number;
   keyboard: RefObject<boolean>;
   open: (name: Panel) => void;
@@ -23,6 +29,8 @@ export function WindowFrame({
   name,
   active,
   status,
+  snapshots,
+  dockVisible,
   keyboard,
   open,
   close,
@@ -32,11 +40,13 @@ export function WindowFrame({
 }: Props) {
   const [maximized, setMaximized] = useState(false);
   const [cascade] = useState((offset % 5) * 26);
-  const { frame, zoom, finishMotion, captureOrigin } = useWindowMotion(
+  const { frame, zoom, finishMotion } = useWindowMotion(
     name,
     status,
     keyboard,
     dismiss,
+    snapshots,
+    dockVisible,
   );
   const { handlers } = useDrag(({ x, y }) => {
     frame.current?.style.setProperty("--x", x + "px");
@@ -52,10 +62,7 @@ export function WindowFrame({
       tooltip: "Minimize window",
       glyph: "minimize",
       keys: undefined,
-      action: () => {
-        captureOrigin();
-        minimize();
-      },
+      action: minimize,
     },
     {
       label: maximized ? "Restore" : "Maximize",
@@ -88,6 +95,7 @@ export function WindowFrame({
       ref={frame}
       tabIndex={-1}
       data-movable=""
+      data-panel={name}
       inert={status !== "open"}
       onPointerDownCapture={(event) => {
         if (!active) open(name);
