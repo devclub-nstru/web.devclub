@@ -1,9 +1,11 @@
+import { organization, contact, projects, discord } from "./club";
 import type { Shortcut } from "./icons";
 
-export const github = "https://github.com/nst-sdc";
+export const github = organization;
+const campusProjects = "https://github.com/nst-sdc";
 const newsletter = "https://devclubnstru.substack.com/";
-const dojo = github + "/open-source-dojo";
-const email = "mailto:support@nstsdc.org?subject=Joining%20DevClub%20NST%20RU";
+const dojo = campusProjects + "/open-source-dojo";
+const email = "mailto:" + contact + "?subject=Joining%20DevClub%20NST%20RU";
 
 export const left: Shortcut[] = ["About", "Projects", "Events", "Resources"];
 export const right: Shortcut[] = [
@@ -21,15 +23,19 @@ export const sections: Record<
 > = {
   About: {
     description:
-      "DevClub is run by students at Newton School of Technology, Rishihood University. We build tools for campus, run hands-on workshops and help each other get a first pull request merged.",
+      "We’re a student developer community at Newton School of Technology, Rishihood University. We learn together by building open-source software, reviewing each other’s work and sharing what we discover.",
     links: [["Meet the club on GitHub", github]],
   },
   Projects: {
     description: "Browse the code behind student projects.",
     links: [
-      ["Open Source Tracker", github + "/Open-Source-Tracker-NST"],
-      ["Tekron · Festival check-in", github + "/tekron-2.0-APK"],
-      ["Cluster Watch · GPU monitoring", github + "/cluster-watch"],
+      ...projects.map(({ name, repo }): [string, string] => [
+        name,
+        organization + "/" + repo,
+      ]),
+      ["Open Source Tracker", campusProjects + "/Open-Source-Tracker-NST"],
+      ["Tekron · Festival check-in", campusProjects + "/tekron-2.0-APK"],
+      ["Cluster Watch · GPU monitoring", campusProjects + "/cluster-watch"],
       ["All repositories", github + "?tab=repositories"],
     ],
   },
@@ -39,7 +45,7 @@ export const sections: Record<
     links: [
       [
         "Ask about events",
-        "mailto:support@nstsdc.org?subject=Upcoming%20DevClub%20events",
+        "mailto:" + contact + "?subject=Upcoming%20DevClub%20events",
       ],
     ],
   },
@@ -57,6 +63,7 @@ export const sections: Record<
       "Studying at NST × RU? Email the team with your year, what you’re learning and a project you’d like to work on. You can also start contributing on GitHub.",
     links: [
       ["Ask to join DevClub", email],
+      ["Join Discord", discord],
       ["Try a first contribution", dojo],
     ],
   },
