@@ -1,3 +1,4 @@
+import { About } from "./about";
 import { useState } from "react";
 import { github, sections } from "./content";
 import { useDesktop } from "./desktop-state";
@@ -15,6 +16,7 @@ export function Contents({
 }) {
   const [query, setQuery] = useState("");
   const { items } = useDesktop();
+  if (panel === "About") return <About />;
   if (panel === "Trash") return <TrashContents />;
   if (panel === "Search" || panel === "Menu") {
     const matches = items.filter(
