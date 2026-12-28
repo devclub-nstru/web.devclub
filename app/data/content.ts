@@ -1,8 +1,9 @@
 import { organization, contact, projects, discord } from "./club";
+import { campusOrganization as campusProjects } from "./projects";
 import type { Shortcut } from "@/app/components/ui/icons";
 
 export const github = organization;
-const campusProjects = "https://github.com/nst-sdc";
+
 const newsletter = "https://devclubnstru.substack.com/";
 const dojo = campusProjects + "/open-source-dojo";
 const email = "mailto:" + contact + "?subject=Joining%20DevClub%20NST%20RU";
@@ -23,7 +24,7 @@ export const sections: Record<
 > = {
   About: {
     description:
-      "We’re a student developer community at Newton School of Technology, Rishihood University. We learn together by building open-source software, reviewing each other’s work and sharing what we discover.",
+      "We’re students at Newton School of Technology, Rishihood University. We build open-source tools together, review each other’s code and help new contributors get started.",
     links: [["Meet the club on GitHub", github]],
   },
   Projects: {
@@ -35,7 +36,7 @@ export const sections: Record<
       ]),
       ["Open Source Tracker", campusProjects + "/Open-Source-Tracker-NST"],
       ["Tekron · Festival check-in", campusProjects + "/tekron-2.0-APK"],
-      ["Cluster Watch · GPU monitoring", campusProjects + "/cluster-watch"],
+      ["Cluster Watch · CPU monitoring", campusProjects + "/cluster-watch"],
       ["All repositories", github + "?tab=repositories"],
     ],
   },
