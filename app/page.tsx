@@ -9,17 +9,20 @@ import {
   useRef,
   useState,
 } from "react";
-import { FloatingDock } from "@/components/ui/floating-dock";
-import { left } from "./content";
-import { Glyph, Icon } from "./icons";
+import { FloatingDock } from "@/app/components/ui/floating-dock";
+import { left } from "@/app/data/content";
+import { Glyph, Icon } from "@/app/components/ui/icons";
 import fox from "./icon.svg";
-import { DesktopProvider, useDesktop } from "./desktop-state";
-import { Navigation } from "./navigation";
-import { Shortcuts } from "./shortcuts";
-import { TooltipButton } from "./tooltip";
-import { WindowFrame } from "./window-frame";
-import type { Panel } from "./contents";
-import { useWindowSnapshots, type WindowStatus } from "./window-motion";
+import { DesktopProvider, useDesktop } from "@/app/context/desktop-state";
+import { Navigation } from "@/app/components/layout/navigation";
+import { Shortcuts } from "@/app/components/desktop/shortcuts";
+import { TooltipButton } from "@/app/components/ui/tooltip";
+import { WindowFrame } from "@/app/components/window/window-frame";
+import type { Panel } from "@/app/components/panels/contents";
+import {
+  useWindowSnapshots,
+  type WindowStatus,
+} from "@/app/hooks/window-motion";
 
 type Entry = { name: Panel; status: WindowStatus };
 
