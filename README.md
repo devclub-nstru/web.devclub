@@ -12,6 +12,6 @@ Hover over a desktop navigation button or focus it and press Arrow Down to brows
 
 In About, click a project tab or use the arrow keys to switch projects. Each example runs locally and keeps its state while you switch tabs or minimize the window. The checklist pauses when out of view and starts paused when reduced motion is enabled.
 
-Update the curated [DevClub GitHub](https://github.com/devclub-nstru) project details and contact links in `app/club.ts`. About and Projects share these entries. Other desktop links live in `app/content.ts`. Membership and event inquiries open the visitor’s mail app. The page does not store submissions.
+Update the curated [DevClub GitHub](https://github.com/devclub-nstru) project details and contact links in `app/data/club.ts`. About and Projects share these entries. Other desktop links live in `app/data/content.ts`. Membership and event inquiries open the visitor’s mail app. The page does not store submissions.
 
 Run `npm run lint`, `npm run format:check`, `npm run typecheck`, then `npm run build` and `npm test`. Playwright launches the production build on port 3170 and uses locally installed Google Chrome.

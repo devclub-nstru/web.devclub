@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "format:check": "prettier --check app components lib package.json tests playwright.config.ts README.md",
+    "format:check": "prettier --check app package.json tests playwright.config.ts README.md",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "playwright test"
   },
