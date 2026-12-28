@@ -2,7 +2,13 @@
 
 import { AnimatePresence } from "motion/react";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
 import { FloatingDock } from "@/components/ui/floating-dock";
 import { left } from "./content";
 import { Glyph, Icon } from "./icons";
@@ -71,6 +77,7 @@ function Desktop() {
       ),
     );
   }
+  const openSearch = useEffectEvent(() => open("Search"));
   useEffect(() => {
     if (!active && launcher.current?.isConnected)
       launcher.current.focus({ preventScroll: true });
@@ -84,7 +91,7 @@ function Desktop() {
       keyboardInput.current = true;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        open("Search");
+        openSearch();
       }
       if (e.key === "Escape" && active) dismiss(active);
     }

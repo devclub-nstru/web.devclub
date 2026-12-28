@@ -38,6 +38,9 @@ export function WindowFrame({
   dismiss,
   offset,
 }: Props) {
+  const about = name === "About";
+  const width = about ? "min(72rem,max(79cqw,min(100cqw,45rem)))" : "34rem";
+  const height = about ? "min(50rem,94cqh)" : "24rem";
   const [maximized, setMaximized] = useState(false);
   const [cascade] = useState((offset % 5) * 26);
   const { frame, zoom, finishMotion } = useWindowMotion(
@@ -108,10 +111,10 @@ export function WindowFrame({
       style={{
         zIndex: offset,
         ...(!maximized && {
-          width: "min(100%,var(--w,34rem))",
-          height: "min(100%,var(--h,24rem))",
-          left: `clamp(0px,var(--x,50cqw - 17rem + ${cascade}px),100cqw - var(--w,34rem))`,
-          top: `clamp(0px,var(--y,50cqh - 12rem + ${cascade}px),100cqh - var(--h,24rem))`,
+          width: `min(100%,var(--w,${width}))`,
+          height: `min(100%,var(--h,${height}))`,
+          left: `clamp(0px,var(--x,50cqw - ${width} / 2 + ${cascade}px),100cqw - var(--w,${width}))`,
+          top: `clamp(0px,var(--y,50cqh - ${height} / 2 + ${cascade}px),100cqh - var(--h,${height}))`,
         }),
       }}
       className={
@@ -143,7 +146,11 @@ export function WindowFrame({
             )}
             <h2 className="truncate text-[15px] font-medium">{title}</h2>
           </div>
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div
+            role="group"
+            aria-label="Window controls"
+            className="flex shrink-0 items-center gap-1.5"
+          >
             {controls.map(({ label, tooltip, glyph, keys, action }) => (
               <TooltipButton
                 key={glyph === "restore" ? "maximize" : glyph}
@@ -165,8 +172,13 @@ export function WindowFrame({
             ))}
           </div>
         </div>
-        <div className="@container min-h-0 flex-1 overflow-auto overscroll-contain p-5 wrap-anywhere sm:p-6">
-          <div className="mx-auto max-w-3xl">
+        <div
+          className={
+            "@container min-h-0 flex-1 overflow-auto overscroll-contain wrap-anywhere " +
+            (about ? "bg-paper" : "p-5 sm:p-6")
+          }
+        >
+          <div className={about ? undefined : "mx-auto max-w-3xl"}>
             <Contents panel={name} open={open} />
           </div>
         </div>
