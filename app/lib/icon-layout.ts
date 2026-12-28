@@ -1,5 +1,5 @@
-import { left, shortcuts } from "./content";
-import type { Shortcut } from "./icons";
+import { left, shortcuts } from "@/app/data/content";
+import type { Shortcut } from "@/app/components/ui/icons";
 
 export type Cell = { column: number; row: number };
 export type DesktopItem = {

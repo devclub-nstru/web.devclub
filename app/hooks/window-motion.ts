@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { flushSync } from "react-dom";
-import type { Panel } from "./contents";
+import type { Panel } from "@/app/components/panels/contents";
 
 export type WindowStatus = "open" | "minimized" | "closing";
 

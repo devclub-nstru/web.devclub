@@ -1,5 +1,5 @@
 import { organization, contact, projects, discord } from "./club";
-import type { Shortcut } from "./icons";
+import type { Shortcut } from "@/app/components/ui/icons";
 
 export const github = organization;
 const campusProjects = "https://github.com/nst-sdc";

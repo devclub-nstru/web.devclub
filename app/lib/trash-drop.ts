@@ -1,4 +1,4 @@
-import type { DropZone } from "./drag";
+import type { DropZone } from "@/app/hooks/drag";
 
 export function trashDrop(
   area: HTMLElement,

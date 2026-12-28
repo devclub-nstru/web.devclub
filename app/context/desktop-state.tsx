@@ -11,8 +11,8 @@ import {
   restoreItems,
   saveLayout,
   type DesktopItem,
-} from "./icon-layout";
-import type { Shortcut } from "./icons";
+} from "@/app/lib/icon-layout";
+import type { Shortcut } from "@/app/components/ui/icons";
 
 const subscribe = () => () => undefined;
 function useItems() {
