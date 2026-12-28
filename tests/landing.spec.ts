@@ -76,13 +76,15 @@ test("Windows move, maximize, minimize and preserve their contents independently
   const desktop = page.getByLabel("Desktop shortcuts");
   await desktop.getByText("About").click();
   const about = page.getByRole("dialog", { name: "About" });
-  const title = about.getByRole("heading");
+  const title = about.getByRole("heading", { name: "About", exact: true });
   await expect(about).toHaveCSS("transform", "none");
   const initial = await about.boundingBox();
   if (!initial) throw Error("About missing");
+  const handle = await title.boundingBox();
+  if (!handle) throw Error("About title missing");
   await title.hover();
   await page.mouse.down();
-  await page.mouse.move(initial.x - 100, 175, { steps: 8 });
+  await page.mouse.move(handle.x + handle.width / 2 - 30, 175, { steps: 8 });
   await page.mouse.up();
   const placed = await about.boundingBox();
   if (!placed) throw Error("Moved About missing");
@@ -198,7 +200,9 @@ test("Light desktop and aligned window controls override a dark system preferenc
     "background-color",
     "rgb(255, 255, 255)",
   );
-  const controls = frame.getByRole("button");
+  const controls = frame
+    .getByRole("group", { name: "Window controls" })
+    .getByRole("button");
   await expect(controls).toHaveCount(3);
   for (const [index, label] of ["Minimize", "Maximize", "Close"].entries()) {
     await expect(controls.nth(index)).toHaveAccessibleName(label);
