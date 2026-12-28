@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { useDesktop } from "./desktop-state";
-import { nameError, nameLimit } from "./icon-layout";
-import type { Shortcut } from "./icons";
+import { useDesktop } from "@/app/context/desktop-state";
+import { nameError, nameLimit } from "@/app/lib/icon-layout";
+import type { Shortcut } from "@/app/components/ui/icons";
 
 export function ShortcutName({
   id,

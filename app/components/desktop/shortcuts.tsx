@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { trashDrop } from "./trash-drop";
+import { trashDrop } from "@/app/lib/trash-drop";
 import { ShortcutName } from "./shortcut-name";
 import { Selection } from "./selection";
 import { DesktopMenu } from "./desktop-menu";
-import { fitLayout, type Cell } from "./icon-layout";
-import { useDesktop } from "./desktop-state";
-import { Icon, type Shortcut } from "./icons";
-import { clamp, useDrag, type Point } from "./drag";
-import { useTooltip } from "./tooltip";
+import { fitLayout, type Cell } from "@/app/lib/icon-layout";
+import { useDesktop } from "@/app/context/desktop-state";
+import { Icon, type Shortcut } from "@/app/components/ui/icons";
+import { clamp, useDrag, type Point } from "@/app/hooks/drag";
+import { useTooltip } from "@/app/components/ui/tooltip";
 
 const rowSpacing = 96;
 const arrows: Record<string, Point> = {

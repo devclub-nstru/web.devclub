@@ -1,5 +1,5 @@
 import type { PointerEvent } from "react";
-import { clamp } from "./drag";
+import { clamp } from "@/app/hooks/drag";
 
 const handles = {
   n: "inset-x-3 -top-1 h-2 cursor-n-resize",

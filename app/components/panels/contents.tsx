@@ -1,8 +1,8 @@
 import { About } from "./about";
 import { useState } from "react";
-import { github, sections } from "./content";
-import { useDesktop } from "./desktop-state";
-import { Glyph, Icon, type Shortcut } from "./icons";
+import { github, sections } from "@/app/data/content";
+import { useDesktop } from "@/app/context/desktop-state";
+import { Glyph, Icon, type Shortcut } from "@/app/components/ui/icons";
 
 export type Panel = Shortcut | "Search" | "Menu";
 const row =

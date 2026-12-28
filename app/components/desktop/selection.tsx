@@ -1,5 +1,5 @@
 import { useEffect, useRef, type PointerEvent, type RefObject } from "react";
-import { clamp } from "./drag";
+import { clamp } from "@/app/hooks/drag";
 
 type SelectionProps = {
   area: RefObject<HTMLElement | null>;

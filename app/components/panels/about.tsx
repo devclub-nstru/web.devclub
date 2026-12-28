@@ -19,10 +19,10 @@ import {
   discord,
   organization,
   projects,
-} from "./club";
-import { sections } from "./content";
-import fox from "./icon.svg";
-import { Glyph } from "./icons";
+} from "@/app/data/club";
+import { sections } from "@/app/data/content";
+import fox from "@/app/icon.svg";
+import { Glyph } from "@/app/components/ui/icons";
 import { ProjectPreview } from "./project-preview";
 
 const action =

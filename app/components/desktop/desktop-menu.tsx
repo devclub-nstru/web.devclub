@@ -1,9 +1,9 @@
 import { ContextMenu } from "@base-ui/react/context-menu";
 import { useState, type ReactNode } from "react";
-import { Glyph } from "./icons";
-import { useDesktop } from "./desktop-state";
-import type { Shortcut } from "./icons";
-import { arrangeLayout, type DesktopItem } from "./icon-layout";
+import { Glyph } from "@/app/components/ui/icons";
+import { useDesktop } from "@/app/context/desktop-state";
+import type { Shortcut } from "@/app/components/ui/icons";
+import { arrangeLayout, type DesktopItem } from "@/app/lib/icon-layout";
 
 const popup =
   "min-w-52 origin-(--transform-origin) rounded-md border border-ink/15 bg-white p-1 text-sm text-ink shadow-menu outline-none transition-[opacity,scale,translate] duration-200 ease-settle data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-100 motion-safe:data-starting-style:scale-97 motion-safe:data-starting-style:-translate-y-1 motion-safe:data-ending-style:scale-98 motion-safe:data-ending-style:-translate-y-0.5 data-ending-style:ease-out";

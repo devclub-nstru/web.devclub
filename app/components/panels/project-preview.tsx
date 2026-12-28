@@ -12,7 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { useReducedMotion } from "motion/react";
-import { TooltipButton } from "./tooltip";
+import { TooltipButton } from "@/app/components/ui/tooltip";
 
 const control =
   "inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-ink/15 bg-white shadow-sm transition-[background-color,scale] duration-150 ease-out hover:bg-stone-100 motion-safe:active:not-focus-visible:scale-95 [&>svg]:size-4";

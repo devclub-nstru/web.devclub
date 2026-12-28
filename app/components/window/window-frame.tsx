@@ -1,14 +1,14 @@
 import { useEffect, useState, type RefObject } from "react";
-import { useDesktop } from "./desktop-state";
-import { Contents, type Panel } from "./contents";
-import { useDrag } from "./drag";
-import { Glyph, Icon } from "./icons";
-import { TooltipButton } from "./tooltip";
+import { useDesktop } from "@/app/context/desktop-state";
+import { Contents, type Panel } from "@/app/components/panels/contents";
+import { useDrag } from "@/app/hooks/drag";
+import { Glyph, Icon } from "@/app/components/ui/icons";
+import { TooltipButton } from "@/app/components/ui/tooltip";
 import {
   useWindowMotion,
   type WindowSnapshots,
   type WindowStatus,
-} from "./window-motion";
+} from "@/app/hooks/window-motion";
 import { ResizeHandles } from "./window-resize";
 
 type Props = {
