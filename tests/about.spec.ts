@@ -32,6 +32,18 @@ test("About keeps the project, demo and repository in sync across window changes
   await panel.getByRole("button", { name: "Increase count" }).click();
   await expect(panel.locator("code")).toHaveText('{"count":1}');
   await about.getByLabel("Maximize").click();
+  await expect(
+    about.getByRole("heading", {
+      name: "How DevClub helps you build better products",
+    }),
+  ).toBeVisible();
+  await expect(
+    about.getByRole("heading", { name: "Tools we build with" }),
+  ).toBeVisible();
+  await about.getByRole("button", { name: "Switch showcase view" }).click();
+  await expect(
+    about.getByRole("heading", { name: "Engineering practices" }),
+  ).toBeVisible();
   await about.getByLabel("Minimize").click();
   await page.getByLabel("Restore About").click();
   await expect(about.getByLabel("Restore", { exact: true })).toBeVisible();
