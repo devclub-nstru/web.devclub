@@ -1,4 +1,4 @@
-import { useDesktop } from "./desktop-state";
+import { useDesktop } from "@/app/context/desktop-state";
 const illustrations = {
   About: (
     <>

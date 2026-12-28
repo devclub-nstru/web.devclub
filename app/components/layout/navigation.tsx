@@ -1,8 +1,8 @@
 import { Menu } from "@base-ui/react/menu";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { MenuSurface } from "./menu-surface";
-import { sections } from "./content";
-import { Glyph, Icon } from "./icons";
+import { MenuSurface } from "@/app/components/ui/menu-surface";
+import { sections } from "@/app/data/content";
+import { Glyph, Icon } from "@/app/components/ui/icons";
 
 type Topic = keyof typeof sections;
 type Entry = { title: string; topic: Topic; heading: string; related: Topic[] };
