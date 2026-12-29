@@ -30,6 +30,7 @@ import { useNewsletterStorage } from "@/app/hooks/newsletter-storage";
 import { ToolFilter } from "../window/tool-filter";
 import { WindowTools, toolLink } from "../window/window-tools";
 import { IllustrationPlayback } from "./illustration-motion";
+import { NewsletterMailbox } from "./newsletter-mailbox";
 import { NewsletterSidebar } from "./newsletter-sidebar";
 
 type TopicFilter = "All topics" | NewsletterCategory;
@@ -581,6 +582,26 @@ export function Newsletter() {
               </ul>
             </section>
 
+            <footer className="mt-8 flex items-center justify-between gap-4 border-t border-ink/15 pt-5">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold tracking-wider text-[#c2410c] uppercase">
+                  DevClub Dispatch
+                </p>
+                <p className="mt-0.5 text-sm text-ink/75">
+                  Engineering notes published by DevClub, NST × RU.
+                </p>
+                <a
+                  href={newsletterSubscribeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-[#c2410c] hover:underline"
+                >
+                  Subscribe on Substack
+                  <ArrowUpRight className="size-4" />
+                </a>
+              </div>
+              <NewsletterMailbox />
+            </footer>
           </>
         ) : (
           <div className="grid justify-items-center gap-3 py-16 text-center">
