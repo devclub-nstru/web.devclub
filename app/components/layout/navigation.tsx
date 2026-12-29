@@ -49,7 +49,7 @@ const labels: Record<Topic, string> = {
   Projects: "Browse projects",
   Events: "Workshops & hackathons",
   Resources: "Learning resources",
-  Community: "Join the community",
+  Community: "Meet the team",
   Newsletter: "Club newsletter",
   Cloud: "Cloud storage & tools",
   FAQ: "Frequently asked questions",
@@ -193,7 +193,11 @@ function MenuHighlight({
   );
 }
 
-export function Navigation({ open }: { open: (id: Topic) => void }) {
+export function Navigation({
+  open,
+}: {
+  open: (id: Topic | "Join DevClub") => void;
+}) {
   const actions = useRef<Menu.Root.Actions>(null);
   const [phase, setPhase] = useState<Phase>("closed");
   return (
@@ -245,7 +249,7 @@ export function Navigation({ open }: { open: (id: Topic) => void }) {
                   onClick={(event) => {
                     if (!event.detail) return;
                     actions.current?.close();
-                    open(entry.topic);
+                    open(isJoin ? "Join DevClub" : entry.topic);
                   }}
                 >
                   {entry.title}
