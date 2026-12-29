@@ -1,14 +1,18 @@
+import { ToolFilter } from "../window/tool-filter";
+import {
+  CalendarDays,
+  CalendarClock,
+  History,
+  ListFilter,
+  CodeXml,
+  Presentation,
+  Users,
+  RotateCcw,
+} from "lucide-react";
+import { WindowTools, toolLink } from "../window/window-tools";
 import { useWindowHistory } from "@/app/context/window-history";
 import { Collapsible } from "@base-ui/react/collapsible";
-import {
-  ArrowUpRight,
-  ChevronDown,
-  Mail,
-  MapPin,
-  Search,
-  X,
-} from "lucide-react";
-import Image from "next/image";
+import { ArrowUpRight, ChevronDown, Mail, MapPin, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { discord } from "@/app/data/club";
 import { sections } from "@/app/data/content";
@@ -19,14 +23,23 @@ import {
   onDay,
   type ClubEvent,
 } from "@/app/data/events";
-import fox from "@/app/icon.svg";
 import { EventCalendar } from "./event-calendar";
 import { IllustrationPlayback } from "./illustration-motion";
 import { ProjectArt } from "./project-art";
-import { Slider } from "./slider";
 
 const ranges = ["All events", "Upcoming", "Past"] as const;
-const kinds = ["Hackathon", "Masterclass", "Community"] as const;
+const kinds = ["All types", "Hackathon", "Masterclass", "Community"] as const;
+const formatIcons = {
+  "All types": ListFilter,
+  Hackathon: CodeXml,
+  Masterclass: Presentation,
+  Community: Users,
+};
+const scheduleIcons = {
+  "All events": CalendarDays,
+  Upcoming: CalendarClock,
+  Past: History,
+};
 const art = {
   Hackathon: { art: "code" },
   Masterclass: { art: "monitor" },
@@ -180,75 +193,56 @@ export function Events() {
   return (
     <IllustrationPlayback>
       <article className="mx-auto max-w-6xl px-3 py-4 @min-[21rem]:px-4 @min-[36rem]:p-7 @min-[52rem]:px-[6.5%] @min-[52rem]:py-9">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xl font-semibold tracking-tight @min-[24rem]:text-2xl">
-            <Image src={fox} width={37} height={35} alt="" />
-            DevClub
-            <span className="ml-1 hidden border-l border-ink/20 pl-3 text-sm font-medium tracking-normal text-ink/65 @min-[27rem]:inline">
-              NST × RU
-            </span>
-          </div>
-          <a className={linkStyle} href={sections.Events.links?.[0][1]}>
-            <Mail />
-            Contact club
-          </a>
-        </div>
-        <div className="my-4 @min-[36rem]:my-5">
-          <h3 className="text-3xl leading-tight font-semibold tracking-tight @min-[52rem]:text-[2.4rem]">
-            Club <span className="text-[#7553bb]">events.</span>
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-ink/75 @min-[34rem]:text-base">
-            Hackathons, masterclasses and meetups at NST × RU.
-          </p>
-        </div>
-        <div className="flex flex-col gap-3 @min-[42rem]:flex-row">
-          <Slider
+        <WindowTools
+          label="Search events"
+
+          value={query}
+          change={(value) => {
+            setQuery(value);
+            resetCalendar();
+          }}
+        >
+          <ToolFilter<(typeof ranges)[number]>
             label="Event schedule"
-            items={ranges.map((name) => ({ name, content: name }))}
-            index={range}
-            onChange={(index) => {
-              setRange(index);
+            value={ranges[range]}
+            options={ranges.map((name) => ({
+              name,
+              icon: scheduleIcons[name],
+            }))}
+            onChange={(name) => {
+              setRange(ranges.indexOf(name));
               resetCalendar();
             }}
           />
-          <label className="flex h-11 items-center gap-2 rounded-lg border border-ink/15 bg-white px-3 shadow-sm focus-within:border-violet-500 focus-within:ring-2 focus-within:ring-violet-100 @min-[42rem]:flex-1">
-            <Search className="size-4 shrink-0 text-ink/60" />
-            <input
-              aria-label="Search events"
-              type="search"
-              placeholder="Search events…"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                resetCalendar();
-              }}
-              className="min-w-0 flex-1 outline-none"
-            />
-          </label>
-        </div>
-        <div className="my-4 flex flex-wrap gap-1.5">
-          {kinds.map((type) => (
-            <button
-              key={type}
-              aria-pressed={kind === type}
-              onClick={() => {
-                setKind(kind === type ? undefined : type);
-                resetCalendar();
-              }}
-              className="min-h-8 rounded-md border border-ink/15 bg-white px-2 text-xs font-medium text-ink/75 transition-colors hover:border-ink/35 focus-visible:transition-none aria-pressed:border-violet-300 aria-pressed:bg-violet-100 aria-pressed:text-violet-950 @min-[30rem]:px-3 @min-[30rem]:text-sm"
-            >
-              {type}
-            </button>
-          ))}
+          <ToolFilter<(typeof kinds)[number]>
+            label="Event type"
+            value={kind ?? "All types"}
+            options={kinds.map((name) => ({ name, icon: formatIcons[name] }))}
+            onChange={(name) => {
+              setKind(name === "All types" ? undefined : name);
+              resetCalendar();
+            }}
+          />
           {(day || kind || query || range !== 0) && (
             <button
-              className="min-h-8 px-2 text-sm text-ink/70 hover:underline"
+              title="Reset filters"
+              aria-label="Reset filters"
+              className={toolLink}
               onClick={reset}
             >
-              Reset filters
+              <RotateCcw />
             </button>
           )}
-        </div>
+          <a
+            aria-label="Contact club"
+            title="Contact club"
+            className={toolLink}
+            href={sections.Events.links?.[0][1]}
+          >
+            <Mail />
+            <span className="hidden @min-[54rem]:inline">Contact club</span>
+          </a>
+        </WindowTools>
         <div className="grid items-start gap-5 @min-[43rem]:grid-cols-[minmax(17rem,34%)_1fr] @min-[52rem]:gap-7">
           <aside className="grid gap-3 @min-[43rem]:sticky @min-[43rem]:top-3">
             <EventCalendar
