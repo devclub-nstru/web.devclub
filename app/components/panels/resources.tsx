@@ -1,4 +1,4 @@
-import { Bookmark, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import Image from "next/image";
 import { type MouseEvent, useLayoutEffect, useRef, useState } from "react";
 import { useWindowHistory } from "@/app/context/window-history";
@@ -29,7 +29,6 @@ export function Resources() {
   const [topic, setTopic] = useState(0);
   const [level, setLevel] = useState<Resource["level"]>();
   const [stage, setStage] = useState<(typeof stages)[number]>();
-  const [saved, setSaved] = useState(false);
   const { marks, toggle, warning } = useResourceProgress();
   const {
     value: current,
@@ -56,13 +55,11 @@ export function Resources() {
   }, [current]);
 
   const terms = query.toLowerCase().trim().split(/\s+/);
-  const savedCount = resources.filter((item) => marks.has(item.id)).length;
   const matches = resources.filter((item) => {
     const count = completedSteps(item, marks);
     return (
       (!topic || item.category === topics[topic]) &&
       (!level || item.level === level) &&
-      (!saved || marks.has(item.id)) &&
       (!stage ||
         (stage === "Completed"
           ? count === item.steps.length
@@ -82,7 +79,6 @@ export function Resources() {
     setQuery("");
     setLevel(undefined);
     setStage(undefined);
-    setSaved(false);
   }
   return (
     <IllustrationPlayback>
@@ -124,15 +120,6 @@ export function Resources() {
                 NST × RU
               </span>
             </div>
-            <button
-              aria-label="Saved resources"
-              aria-pressed={saved}
-              onClick={() => setSaved(!saved)}
-              className="inline-flex min-h-9 items-center gap-2 rounded-md border border-ink/15 bg-white px-3 text-sm font-medium shadow-sm hover:border-ink/35 aria-pressed:border-violet-300 aria-pressed:bg-violet-100 aria-pressed:text-violet-950"
-            >
-              <Bookmark size={15} className={saved ? "fill-current" : ""} />
-              Saved <span className="tabular-nums">{savedCount}</span>
-            </button>
           </div>
           <div className="my-5 flex flex-col gap-3 @min-[42rem]:flex-row @min-[42rem]:items-center @min-[42rem]:justify-between">
             <h3 className="text-3xl font-semibold tracking-tight @min-[52rem]:text-[2.4rem]">
@@ -203,7 +190,7 @@ export function Resources() {
                   {matches.length}{" "}
                   {matches.length === 1 ? "resource" : "resources"}
                 </p>
-                {Boolean(query || topic || level || saved || stage) && (
+                {Boolean(query || topic || level || stage) && (
                   <button
                     className="font-medium text-violet-800 hover:underline"
                     onClick={clear}
@@ -216,28 +203,15 @@ export function Resources() {
                 <ResourcePath
                   matches={matches}
                   marks={marks}
-                  toggle={toggle}
                   open={open}
                 />
               ) : (
                 <div className="grid justify-items-center gap-3 rounded-xl border border-dashed border-ink/20 px-4 py-9 text-center">
-                  {saved && !savedCount ? (
-                    <>
-                      <Bookmark size={24} />
-                      <h4 className="font-semibold">No saved resources yet</h4>
-                      <p className="text-sm text-ink/70">
-                        Use the bookmark on a guide to save it here.
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <Search size={24} />
-                      <h4 className="font-semibold">No matching resources</h4>
-                      <p className="text-sm text-ink/70">
-                        Try another topic or remove a filter.
-                      </p>
-                    </>
-                  )}
+                  <Search size={24} />
+                  <h4 className="font-semibold">No matching resources</h4>
+                  <p className="text-sm text-ink/70">
+                    Try another topic or remove a filter.
+                  </p>
                   <button className={chip} onClick={clear}>
                     Browse all resources
                   </button>

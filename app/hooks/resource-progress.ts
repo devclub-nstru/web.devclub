@@ -3,10 +3,7 @@ import { resources } from "@/app/data/resources";
 
 const storageKey = "devclub.resources.v1";
 const keys = new Set(
-  resources.flatMap((item) => [
-    item.id,
-    ...item.steps.map((_, i) => item.id + ":" + i),
-  ]),
+  resources.flatMap((item) => item.steps.map((_, i) => item.id + ":" + i)),
 );
 
 function readProgress() {

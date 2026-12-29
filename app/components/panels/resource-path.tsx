@@ -1,5 +1,4 @@
 import {
-  Bookmark,
   Check,
   ChevronRight,
   CircleCheck,
@@ -17,19 +16,6 @@ export type ResourceProps = {
 
 export function completedSteps(item: Resource, marks: ReadonlySet<string>) {
   return item.steps.filter((_, i) => marks.has(item.id + ":" + i)).length;
-}
-
-export function SaveButton({ item, marks, toggle }: ResourceProps) {
-  return (
-    <button
-      aria-label={"Save " + item.title}
-      aria-pressed={marks.has(item.id)}
-      onClick={() => toggle(item.id)}
-      className="relative grid size-9 shrink-0 place-items-center rounded-md text-ink/60 transition-colors hover:bg-violet-50 hover:text-violet-800 focus-visible:transition-none aria-pressed:text-violet-800 motion-safe:active:not-focus-visible:scale-95 aria-pressed:[&>svg]:fill-current"
-    >
-      <Bookmark size={17} />
-    </button>
-  );
 }
 
 export function ProgressLine({
@@ -236,9 +222,12 @@ export function UpNext({
 export function ResourcePath({
   matches,
   marks,
-  toggle,
   open,
-}: { matches: Resource[]; open: OpenGuide } & Omit<ResourceProps, "item">) {
+}: {
+  matches: Resource[];
+  marks: ReadonlySet<string>;
+  open: OpenGuide;
+}) {
   return (
     <div className="grid gap-6">
       {tracks.slice(1).map(({ name, items }) => {
@@ -312,7 +301,6 @@ export function ResourcePath({
                       </span>
                       <ChevronRight className="hidden size-4 text-ink/50 motion-safe:transition-transform motion-safe:group-hover/lesson:translate-x-0.5 @min-[34rem]:block" />
                     </button>
-                    <SaveButton item={item} marks={marks} toggle={toggle} />
                   </li>
                 );
               })}
