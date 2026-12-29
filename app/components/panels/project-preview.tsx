@@ -57,7 +57,7 @@ export function ProjectPreview({ index }: { index: number }) {
   return (
     <div
       ref={ref}
-      className="relative grid min-h-64 min-w-0 place-items-center rounded-md border border-ink/15 bg-paper bg-[radial-gradient(#20211918_1px,transparent_1px)] bg-size-[14px_14px] px-3 pt-14 pb-5 @min-[42rem]:px-5"
+      className="relative grid min-h-64 min-w-0 place-items-center rounded-md border border-ink/15 bg-paper bg-[radial-gradient(#20211918_1px,transparent_1px)] bg-size-[14px_14px] px-3 pt-14 pb-5 @2xl:px-5"
     >
       <div className="absolute inset-x-0 top-0 flex h-11 items-center gap-2 border-b border-ink/10 bg-white/85 px-2.5 text-sm font-medium">
         <span className="flex items-center gap-2">
