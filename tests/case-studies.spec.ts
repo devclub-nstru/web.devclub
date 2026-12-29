@@ -30,7 +30,8 @@ test("Every project has an illustrated study with traceable credits and decision
     ).toHaveAttribute("href", url + "/graphs/contributors");
     const commit = frame.locator('[data-chapter="7"] a');
     expect(await commit.getAttribute("href")).toContain(url + "/commit/");
-    await frame.getByRole("button", { name: "All projects" }).click();
+    await frame.getByRole("heading", { name: "Projects", exact: true }).hover();
+    await frame.getByRole("button", { name: "Back", exact: true }).click();
   }
 });
 
@@ -49,6 +50,17 @@ test("Study rail and compact menu follow the chapter inside the Projects window"
   if (!bounds || !windowBounds) throw Error("Missing study rail");
   expect(bounds.height).toBeLessThanOrEqual(170);
   expect(bounds.x - windowBounds.x).toBeLessThan(16);
+  const scrollerBounds = await frame
+    .locator("[data-window-scroll]")
+    .boundingBox();
+  if (!scrollerBounds) throw Error("Missing study viewport");
+  expect(
+    Math.abs(
+      bounds.y +
+        bounds.height / 2 -
+        (scrollerBounds.y + scrollerBounds.height / 2),
+    ),
+  ).toBeLessThan(4);
   await final.hover();
   await expect(rail.locator('[aria-hidden="true"]')).toHaveCSS("opacity", "1");
   await expect(rail).toContainText("Trigger the sample issue");
@@ -66,14 +78,14 @@ test("Study rail and compact menu follow the chapter inside the Projects window"
   const index = frame.getByRole("button", { name: "Case study sections" });
   await index.click();
   await page.getByRole("menuitem", { name: /Impact at a Glance/ }).click();
-  await expect(index).toContainText("02 / 12");
+  await expect(index).toHaveAttribute("title", "Impact at a Glance");
   await expect(
     frame.getByText("AI providers", { exact: true }),
   ).toBeInViewport();
   await frame
     .locator("[data-window-scroll]")
     .evaluate((node) => (node.scrollTop = 0));
-  await expect(index).toContainText("01 / 12");
+  await expect(index).toHaveAttribute("title", "Project Overview");
 });
 
 test("Compact Events illustrations have transparent backgrounds", async ({
