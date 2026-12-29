@@ -28,7 +28,8 @@ test("Projects combines filters, keeps the result through restore and resets emp
   );
   await frame.getByLabel("Minimize").click();
   await page.getByLabel("Restore Projects").click();
-  await control("All projects").click();
+  await frame.getByRole("heading", { name: "Projects", exact: true }).hover();
+  await frame.getByRole("button", { name: "Back", exact: true }).click();
   await expect(control("Trace")).toBeFocused();
   await expect(control("List view")).toHaveAttribute("aria-pressed", "true");
   await expect(count).toHaveText("1 project");
@@ -61,7 +62,8 @@ test("Narrow Projects supports campus filters and the shared About demo", async 
     "https://github.com/nst-sdc/Open-Source-Tracker-NST/issues",
   );
   await fits();
-  await frame.getByRole("button", { name: "All projects" }).click();
+  await frame.getByRole("heading", { name: "Projects", exact: true }).hover();
+  await frame.getByRole("button", { name: "Back", exact: true }).click();
   await frame.getByRole("combobox", { name: "Project source" }).click();
   await page.getByRole("option", { name: "All sources", exact: true }).click();
   await frame.getByRole("button", { name: "YASML" }).click();
@@ -116,7 +118,15 @@ test("Project filters follow keyboard and pointer changes without closing the wi
   );
   await frame.getByRole("button", { name: /Trace/ }).click();
   await expect(frame.getByRole("heading", { name: "Trace" })).toBeVisible();
-  await frame.getByRole("button", { name: "All projects" }).click();
+  await frame.getByRole("heading", { name: "Projects", exact: true }).hover();
+  await frame.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(
+    frame.getByRole("heading", { name: "Cluster Watch" }),
+  ).toBeVisible();
+  await frame.getByRole("button", { name: "Forward", exact: true }).click();
+  await expect(frame.getByRole("heading", { name: "Trace" })).toBeVisible();
+  await frame.getByRole("button", { name: "Back", exact: true }).click();
+  await frame.getByRole("button", { name: "Back", exact: true }).click();
   await expect(
     frame.getByRole("button", { name: "Cluster Watch" }),
   ).toBeFocused();
@@ -159,7 +169,8 @@ test("Project artwork animates only in view and preserves playback across naviga
     0,
   );
   await frame.getByRole("button", { name: "Trace", exact: true }).click();
-  await frame.getByRole("button", { name: "All projects" }).click();
+  await frame.getByRole("heading", { name: "Projects", exact: true }).hover();
+  await frame.getByRole("button", { name: "Back", exact: true }).click();
   await layers.scrollIntoViewIfNeeded();
   await expect.poll(running).toBeGreaterThan(0);
   await frame
@@ -174,4 +185,59 @@ test("Project artwork animates only in view and preserves playback across naviga
   await expect.poll(running).toBeGreaterThan(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(running).toBe(0);
+});
+
+test("Title hover reveals navigation and related projects end with a compact inset", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Desktop shortcuts").getByText("Projects").click();
+  const frame = page.getByRole("dialog", { name: "Projects" });
+  const history = frame.getByRole("group", { name: "Window history" });
+  await frame.getByRole("button", { name: "DevClub UI", exact: true }).click();
+  await expect(history).toHaveCSS("opacity", "0");
+  await expect(frame.getByRole("button", { name: "All projects" })).toHaveCount(
+    0,
+  );
+  await expect(frame.locator('[data-chapter="0"]')).not.toContainText(
+    "Project Overview",
+  );
+  await frame.locator("h2").hover();
+  await expect(history).toHaveCSS("opacity", "1");
+  await expect(history.getByRole("button", { name: "Forward" })).toBeDisabled();
+  await expect
+    .poll(() =>
+      history.evaluate((el) => {
+        const frame = el.closest('[role="dialog"]');
+        if (!frame) throw Error("Missing window");
+        const outer = frame.getBoundingClientRect();
+        const inner = el.getBoundingClientRect();
+        const radiusDifference =
+          parseFloat(getComputedStyle(frame).borderTopLeftRadius) -
+          parseFloat(getComputedStyle(el).borderTopLeftRadius);
+        return Math.max(
+          Math.abs(inner.x - outer.x - radiusDifference),
+          Math.abs(inner.y - outer.y - radiusDifference),
+        );
+      }),
+    )
+    .toBeLessThan(1);
+  await frame.getByLabel("Maximize").click();
+  await expect(history).toHaveCSS("opacity", "0");
+  const viewport = frame.locator("[data-window-scroll]");
+  await viewport.evaluate((node) => (node.scrollTop = node.scrollHeight));
+  const last = frame.getByRole("button", { name: /YASML/ });
+  await expect(last).toBeInViewport();
+  await expect
+    .poll(() =>
+      last.evaluate((el) => {
+        const scroller = el.closest("[data-window-scroll]");
+        if (!scroller) throw Error("Missing viewport");
+        return Math.round(
+          scroller.getBoundingClientRect().bottom -
+            el.getBoundingClientRect().bottom,
+        );
+      }),
+    )
+    .toBe(24);
 });
