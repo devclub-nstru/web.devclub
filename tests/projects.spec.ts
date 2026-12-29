@@ -124,6 +124,16 @@ test("Project filters follow keyboard and pointer changes without closing the wi
   await expect(categories).toHaveAttribute("aria-expanded", "true");
   await expect(category("Tools")).toHaveAttribute("aria-selected", "true");
   await expect(category("Tools")).toContainText("2");
+  await expect(category("Tools").locator("svg")).toHaveCount(1);
+  await expect(category("Tools")).not.toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)",
+  );
+  expect(
+    await page
+      .getByRole("listbox")
+      .evaluate((el) => el.getBoundingClientRect().width),
+  ).toBeLessThan(180);
   await page.keyboard.press("Escape");
   await expect(categories).toBeFocused();
   await frame.getByRole("button", { name: "Cluster Watch" }).click();
