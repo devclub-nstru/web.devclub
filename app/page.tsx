@@ -191,7 +191,7 @@ function Desktop() {
         <div
           ref={layer}
           className={
-            "[container-type:size] pointer-events-none absolute inset-x-0 top-0 z-20 " +
+            "@container-size pointer-events-none absolute inset-x-0 top-0 z-20 " +
             (dock.length ? "bottom-16" : "bottom-0")
           }
         >
