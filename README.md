@@ -14,7 +14,9 @@ Events uses the campus date in India. Filter by schedule or format, search by to
 
 Projects shows a curated snapshot of public repositories, grouped by DevClub and campus source. Search by project or technology, combine a source with a category, or switch between grid and list views. Category counts reflect the search and selected source. Source counts reflect the search and selected category. Navigate the segmented controls with the arrow keys, Home or End. Select a project for feature highlights, its README, issue tracker, pull requests, commit history, clone command and related projects. All projects returns to the filtered results. Update the catalog in `app/data/projects.ts` and the shared About demo entries in `app/data/club.ts`.
 
-Use the play or pause control in Projects to control all isometric illustrations. The illustrations pause when out of view, minimized or in a hidden tab. They start paused with reduced motion. Interactive demos have their own controls.
+Each project has a 12-section case study. Use the progress rail or the section menu to jump between chapters. Choose an illustration under Proposed Solution to explore a three-step workflow, or use the arrow keys while a step is focused. Edit the steps in `app/data/project-walkthroughs.ts`. The Final Product section includes local demos where available. Update the repository-specific evidence, metrics and selected contributor handles in `app/data/case-studies.ts` alongside the catalog. Use documented scope when production outcomes are unavailable.
+
+Isometric illustrations pause when out of view, minimized or in a hidden tab. They start paused with reduced motion. Interactive demos have their own controls.
 
 In About, click a project tab or use the arrow keys to switch projects. Each example runs locally and keeps its state while you switch tabs or minimize the window. Use the play and pause buttons to control the checklist or issue workflow. Both pause out of view and start paused with reduced motion. Use the switch between the two showcase lists to explore more tools and projects.
 
