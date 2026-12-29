@@ -8,8 +8,8 @@ import {
   type ReactNode,
 } from "react";
 
-const Playback = createContext(false);
-const Running = createContext(false);
+export const Playback = createContext(false);
+export const Running = createContext(false);
 
 export function IllustrationPlayback({ children }: { children: ReactNode }) {
   const [playing, setPlaying] = useState(false);
