@@ -24,15 +24,14 @@ function Overview({ project, url }: { project: Project; url: string }) {
   return (
     <section
       data-chapter={0}
-      className="grid items-center gap-3 py-6 @min-[44rem]:grid-cols-[1.55fr_1fr] @min-[44rem]:gap-6 @min-[44rem]:py-9"
+      className="grid items-center gap-3 pb-6 @min-[44rem]:grid-cols-[1.55fr_1fr] @min-[44rem]:gap-6 @min-[44rem]:pb-8"
     >
       <div className="grid min-w-0 gap-4">
-        <p className="text-sm font-medium text-[#75469b]">
-          <span className="mr-3">01</span>
-          {chapters[0][0]}
-        </p>
         <div>
-          <h3 className="text-3xl leading-tight font-semibold tracking-tight @min-[44rem]:text-[2.6rem]">
+          <h3
+            tabIndex={-1}
+            className="text-3xl leading-tight font-semibold tracking-tight outline-none @min-[44rem]:text-[2.6rem]"
+          >
             {project.name}
           </h3>
           <div className="mt-2 flex items-center gap-1.5 text-sm text-ink/65 [&>svg]:size-4 [&>svg]:shrink-0">
@@ -221,7 +220,7 @@ export function ProjectDetails({
           </div>
         </section>
       ))}
-      <section className="grid min-h-[calc(100cqh-21rem)] content-start gap-4 border-t border-ink/15 py-6">
+      <section className="grid gap-4 border-t border-ink/15 pt-6">
         <h4 className="text-xl font-semibold tracking-tight">
           Related projects
         </h4>
