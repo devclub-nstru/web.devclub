@@ -273,7 +273,7 @@ export function Navigation({ open }: { open: (id: Topic) => void }) {
                       <div {...props} style={horizontalPosition(style)} />
                     )}
                     aria-hidden="true"
-                    className="pointer-events-none -top-[9px] -ml-px h-2.5 w-5 text-paper drop-shadow-[0_-1px_0_rgba(27,33,25,0.12)] data-[side=top]:hidden motion-safe:group-data-sliding/nav:transition-[translate] motion-safe:group-data-sliding/nav:duration-225 motion-safe:group-data-sliding/nav:ease-settle"
+                    className="pointer-events-none -top-2.25 -ml-px h-2.5 w-5 text-paper drop-shadow-[0_-1px_0_rgba(27,33,25,0.12)] data-[side=top]:hidden motion-safe:group-data-sliding/nav:transition-[translate] motion-safe:group-data-sliding/nav:duration-225 motion-safe:group-data-sliding/nav:ease-settle"
                   >
                     <svg
                       viewBox="0 0 20 10"
@@ -285,7 +285,7 @@ export function Navigation({ open }: { open: (id: Topic) => void }) {
                   </Menu.Arrow>
 
                   <MenuSurface>
-                    <Menu.Viewport className="relative *:w-full *:transition-[opacity,translate] *:duration-150 *:ease-out [&>[data-ending-style]]:opacity-0 motion-safe:data-[activation-direction~=left]:[&>[data-ending-style]]:translate-x-3 motion-safe:data-[activation-direction~=right]:[&>[data-ending-style]]:-translate-x-3 [&>[data-previous]]:pointer-events-none [&>[data-starting-style]]:opacity-0 motion-safe:data-[activation-direction~=left]:[&>[data-starting-style]]:-translate-x-3 motion-safe:data-[activation-direction~=right]:[&>[data-starting-style]]:translate-x-3">
+                    <Menu.Viewport className="relative *:w-full *:transition-[opacity,translate] *:duration-150 *:ease-out *:data-ending-style:opacity-0 *:data-previous:pointer-events-none *:data-starting-style:opacity-0 motion-safe:data-[activation-direction~=left]:*:data-ending-style:translate-x-3 motion-safe:data-[activation-direction~=left]:*:data-starting-style:-translate-x-3 motion-safe:data-[activation-direction~=right]:*:data-ending-style:-translate-x-3 motion-safe:data-[activation-direction~=right]:*:data-starting-style:translate-x-3">
                       {payload && <MenuContent entry={payload} open={open} />}
                     </Menu.Viewport>
                   </MenuSurface>
