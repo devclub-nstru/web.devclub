@@ -1,3 +1,4 @@
+import { useWindowHistory } from "@/app/context/window-history";
 import { Collapsible } from "@base-ui/react/collapsible";
 import {
   ArrowUpRight,
@@ -126,8 +127,12 @@ export function Events() {
   const [range, setRange] = useState(0);
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<ClubEvent["kind"]>();
-  const [month, setMonth] = useState("");
-  const [day, setDay] = useState("");
+  const { value: date, visit, reset: resetCalendar } = useWindowHistory("");
+  const month = date.slice(0, 7);
+  const day = date.length === 10 ? date : "";
+  function setDay(value: string) {
+    visit(value || month);
+  }
   useEffect(() => {
     const refresh = () => setToday(campusToday());
     const timer = window.setInterval(refresh, 60000);
@@ -164,12 +169,11 @@ export function Events() {
     });
   const shown = day ? matches.filter((entry) => onDay(entry, day)) : matches;
   const noUpcoming = !events.some((entry) => upcoming(entry, today));
-  function browse(value = "") {
-    setMonth(value);
-    setDay("");
+  function browse(value: string) {
+    visit(value);
   }
   function reset() {
-    browse();
+    resetCalendar();
     setQuery("");
     setRange(0);
     setKind(undefined);
@@ -208,7 +212,7 @@ export function Events() {
             index={range}
             onChange={(index) => {
               setRange(index);
-              browse();
+              resetCalendar();
             }}
           />
           <label className="flex h-11 items-center gap-2 rounded-lg border border-ink/15 bg-white px-3 shadow-sm focus-within:border-violet-500 focus-within:ring-2 focus-within:ring-violet-100 @min-[42rem]:flex-1">
@@ -220,7 +224,7 @@ export function Events() {
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
-                browse();
+                resetCalendar();
               }}
               className="min-w-0 flex-1 outline-none"
             />
@@ -233,7 +237,7 @@ export function Events() {
               aria-pressed={kind === type}
               onClick={() => {
                 setKind(kind === type ? undefined : type);
-                browse();
+                resetCalendar();
               }}
               className="min-h-8 rounded-md border border-ink/15 bg-white px-2 text-xs font-medium text-ink/75 transition-colors hover:border-ink/35 focus-visible:transition-none aria-pressed:border-violet-300 aria-pressed:bg-violet-100 aria-pressed:text-violet-950 @min-[30rem]:px-3 @min-[30rem]:text-sm"
             >
@@ -298,7 +302,7 @@ export function Events() {
                     entry={entry}
                     today={today}
                     locate={() => {
-                      if (!day) setMonth(entry.start.slice(0, 7));
+                      if (!day) browse(entry.start.slice(0, 7));
                     }}
                   />
                 ))}
