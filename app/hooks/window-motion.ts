@@ -4,7 +4,7 @@ import type { Panel } from "@/app/components/panels/contents";
 
 export type WindowStatus = "open" | "minimized" | "closing";
 
-function springCurve(
+export function springCurve(
   stiffness: number,
   dampingRatio: number,
   duration: number,
