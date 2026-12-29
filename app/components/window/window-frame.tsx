@@ -43,7 +43,11 @@ export function WindowFrame({
   dismiss,
   offset,
 }: Props) {
-  const wide = name === "About" || name === "Projects" || name === "Events";
+  const wide =
+    name === "About" ||
+    name === "Projects" ||
+    name === "Events" ||
+    name === "Resources";
   const width = wide ? "min(72rem,max(79cqw,min(100cqw,45rem)))" : "34rem";
   const height =
     name === "Projects"

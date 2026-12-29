@@ -1,6 +1,7 @@
 import { About } from "./about";
 import { useState } from "react";
 import { Events } from "./events";
+import { Resources } from "./resources";
 import { Projects } from "./projects";
 import { sections } from "@/app/data/content";
 import { useDesktop } from "@/app/context/desktop-state";
@@ -18,6 +19,7 @@ export function Contents({
 }) {
   const [query, setQuery] = useState("");
   const { items } = useDesktop();
+  if (panel === "Resources") return <Resources />;
   if (panel === "Events") return <Events />;
   if (panel === "Projects") return <Projects />;
   if (panel === "About") return <About />;
