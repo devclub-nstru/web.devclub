@@ -1,3 +1,4 @@
+import { Cloud } from "./cloud";
 import { Community } from "./community";
 import { About } from "./about";
 import { useState } from "react";
@@ -20,6 +21,7 @@ export function Contents({
 }) {
   const [query, setQuery] = useState("");
   const { items } = useDesktop();
+  if (panel === "Cloud") return <Cloud />;
   if (panel === "Community") return <Community />;
   if (panel === "Resources") return <Resources />;
   if (panel === "Events") return <Events />;
