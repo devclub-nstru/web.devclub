@@ -34,7 +34,7 @@ export function WindowTitle({
       </span>
       <h2
         className={
-          "truncate text-[15px] font-medium group-hover/title:translate-x-10.5 group-has-focus-visible/title:translate-x-10.5 group-has-focus-visible/title:transition-none motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-settle " +
+          "truncate text-base font-semibold group-hover/title:translate-x-10.5 group-has-focus-visible/title:translate-x-10.5 group-has-focus-visible/title:transition-none motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-settle " +
           (enabled ? "[@media(hover:none)]:translate-x-10.5" : "")
         }
       >
@@ -46,7 +46,7 @@ export function WindowTitle({
         onPointerDown={(event) => event.stopPropagation()}
         onDoubleClick={(event) => event.stopPropagation()}
         className={
-          "pointer-events-none absolute top-1.5 -left-1.5 flex h-8 w-17 origin-top-left items-center overflow-hidden rounded-[calc(var(--radius-2xl)-0.375rem-1px)] border border-ink/15 bg-white opacity-0 shadow-sm transition-opacity duration-150 ease-out group-hover/title:opacity-100 group-has-focus-visible/title:opacity-100 group-has-focus-visible/title:transition-none motion-safe:scale-95 motion-safe:transition-[scale,opacity] motion-safe:group-hover/title:scale-100 motion-safe:group-has-focus-visible/title:scale-100 " +
+          "pointer-events-none absolute top-1.5 -left-1.5 flex h-8 w-17 origin-top-left items-center overflow-hidden rounded-tool border border-ink/15 bg-white opacity-0 shadow-sm transition-opacity duration-150 ease-out group-hover/title:opacity-100 group-has-focus-visible/title:opacity-100 group-has-focus-visible/title:transition-none motion-safe:scale-95 motion-safe:transition-[scale,opacity] motion-safe:group-hover/title:scale-100 motion-safe:group-has-focus-visible/title:scale-100 " +
           (enabled
             ? "group-hover/title:pointer-events-auto group-has-focus-visible/title:pointer-events-auto [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100"
             : "")

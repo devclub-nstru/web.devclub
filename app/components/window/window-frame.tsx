@@ -1,3 +1,4 @@
+import { ToolSlot } from "./window-tools";
 import { useEffect, useState, type RefObject } from "react";
 import { useDesktop } from "@/app/context/desktop-state";
 import { Contents, type Panel } from "@/app/components/panels/contents";
@@ -55,6 +56,7 @@ export function WindowFrame({
       : wide
         ? "min(50rem,94cqh)"
         : "24rem";
+  const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const [history, setHistory] = useState<HistoryControls>({});
   const [maximized, setMaximized] = useState(false);
   const [cascade] = useState((offset % 5) * 26);
@@ -108,6 +110,26 @@ export function WindowFrame({
     }
   }, [active, frame, name]);
 
+  useEffect(() => {
+    if (!active || status !== "open" || !slot) return;
+    function find(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented ||
+        !(event.metaKey || event.ctrlKey) ||
+        event.key.toLowerCase() !== "f"
+      )
+        return;
+      const trigger = slot?.querySelector<HTMLButtonElement>(
+        "[data-window-search]",
+      );
+      if (!trigger) return;
+      event.preventDefault();
+      trigger.click();
+    }
+    window.addEventListener("keydown", find);
+    return () => window.removeEventListener("keydown", find);
+  }, [active, status, slot]);
+
   return (
     <section
       role="dialog"
@@ -141,10 +163,10 @@ export function WindowFrame({
         (active ? "shadow-ink/20" : "shadow-ink/10")
       }
     >
-      <div className="flex size-full flex-col overflow-hidden rounded-2xl border border-ink/20 bg-white">
+      <div className="@container flex size-full flex-col overflow-hidden rounded-2xl border border-ink/20 bg-white">
         <div
           className={
-            "relative flex h-11 shrink-0 items-center gap-2 border-b border-ink/10 pr-1.5 select-none " +
+            "relative flex shrink-0 flex-wrap items-center gap-x-1.5 border-b border-ink/15 select-none " +
             (active ? "bg-paper" : "bg-stone-50")
           }
         >
@@ -152,16 +174,17 @@ export function WindowFrame({
             {...(maximized ? {} : handlers)}
             onDoubleClick={toggle}
             className={
-              "flex h-full min-w-0 flex-1 touch-none items-center pl-3 " +
+              "flex h-11 min-w-0 flex-1 touch-none items-center pl-3 " +
               (maximized ? "" : "cursor-grab active:cursor-grabbing")
             }
           >
             <WindowTitle name={name} title={title} history={history} />
           </div>
+          <div ref={setSlot} className="contents" />
           <div
             role="group"
             aria-label="Window controls"
-            className="flex shrink-0 items-center gap-1.5"
+            className="mr-1.5 flex shrink-0 items-center gap-1.5"
           >
             {controls.map(({ label, tooltip, glyph, keys, action }) => (
               <TooltipButton
@@ -172,7 +195,7 @@ export function WindowFrame({
                 placement={maximized ? "bottom" : "top"}
                 onClick={action}
                 className={
-                  "grid size-8 place-items-center rounded-full border transition-[background-color,border-color,color,scale] duration-150 ease-out focus-visible:outline-offset-1 motion-safe:active:not-focus-visible:scale-92 [&>svg]:size-4 " +
+                  "grid size-8 place-items-center rounded-tool border transition-[background-color,border-color,color,scale] duration-150 ease-out focus-visible:outline-offset-1 motion-safe:active:not-focus-visible:scale-92 [&>svg]:size-4 " +
                   (active ? "text-ink/80 " : "text-ink/50 ") +
                   (glyph === "close"
                     ? "border-transparent hover:border-red-600/35 hover:bg-red-500/12 hover:text-red-700 active:border-red-600/45 active:bg-red-500/20"
@@ -194,7 +217,9 @@ export function WindowFrame({
         >
           <div className={wide ? undefined : "mx-auto max-w-3xl"}>
             <WindowHistory.Provider value={setHistory}>
-              <Contents panel={name} open={open} />
+              <ToolSlot.Provider value={slot}>
+                <Contents panel={name} open={open} />
+              </ToolSlot.Provider>
             </WindowHistory.Provider>
           </div>
         </div>
