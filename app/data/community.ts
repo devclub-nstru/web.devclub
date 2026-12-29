@@ -941,4 +941,121 @@ export const members: readonly Member[] = [
       },
     ],
   },
+  {
+    name: "Swastik Mishra",
+    nickname: "Packet",
+    batch: "2025-2029",
+    role: "Associates",
+    focus: "Networking & queues",
+    portrait: {
+      hair: "side",
+      tone: "peach",
+      accessory: "headphones",
+      accent: "#f28482",
+    },
+    overview: [
+      "Swastik explores custom transport protocols, message framing and peer discovery from the socket layer up.",
+      "BrokerLite implements partitioned queues over raw TCP, while PeerLink investigates WebRTC data channels for fast local file transfers.",
+    ],
+    projects: [
+      {
+        name: "BrokerLite",
+        summary:
+          "A partitioned message queue over TCP with explicit consumer ACKs and offset checkpoints.",
+        art: "flow",
+        status: "Scoped",
+        stack: "Rust · Tokio · TCP",
+        milestone:
+          "Demonstrate at-least-once delivery across consumer disconnects and partition recovery.",
+      },
+      {
+        name: "PeerLink",
+        summary:
+          "Streams files directly between two campus browsers over WebRTC with NAT path diagnostics.",
+        art: "mesh",
+        status: "Concept",
+        stack: "Go · WebRTC · ICE/STUN",
+        milestone:
+          "Transfer chunks directly between two peers with integrity hashes and connection stats.",
+      },
+    ],
+  },
+  {
+    name: "Vansh Jain",
+    nickname: "Atlas",
+    batch: "2025-2029",
+    role: "Associates",
+    focus: "Full-stack web",
+    portrait: {
+      hair: "quiff",
+      tone: "honey",
+      accessory: "freckles",
+      accent: "#a88bfa",
+    },
+    overview: [
+      "Vansh builds end-to-end campus web tools that replace scattered spreadsheets with reliable workflows for organizers and teams.",
+      "EventDesk coordinates hackathon registration and gate check-ins, while LabReserve prevents double-booked hardware kits.",
+    ],
+    projects: [
+      {
+        name: "EventDesk",
+        summary:
+          "A hackathon registration and QR check-in platform built for smooth auditorium entry queues.",
+        art: "ticket",
+        status: "Scoped",
+        stack: "Next.js · TypeScript · PostgreSQL · Prisma",
+        milestone:
+          "Issue signed QR passes and reconcile offline volunteer scans without duplicate entries.",
+      },
+      {
+        name: "LabReserve",
+        summary:
+          "Tracks club microcontrollers, cables and test devices with conflict-free lending windows.",
+        art: "layers",
+        status: "Scoped",
+        stack: "React · Node.js · PostgreSQL",
+        milestone:
+          "Prevent overlapping equipment reservations and send overdue return reminders.",
+      },
+    ],
+  },
+  {
+    name: "Yuvansh Juneja",
+    nickname: "Stream",
+    batch: "2025-2029",
+    role: "Associates",
+    focus: "Media & audio tools",
+    portrait: {
+      hair: "fringe",
+      tone: "peach",
+      accessory: "headphones",
+      accent: "#72d6ff",
+    },
+    overview: [
+      "Yuvansh builds low-latency media utilities in the browser, turning Web Audio and WebCodecs APIs into lightweight creative tools.",
+      "BeatSync keeps shared listening rooms aligned across clocks, while ClipCut trims project demo videos without heavy uploads.",
+    ],
+    projects: [
+      {
+        name: "BeatSync",
+        summary:
+          "Synchronizes shared audio playback across browsers in the same study room using clock-offset estimation.",
+        art: "stream",
+        status: "Scoped",
+        stack: "TypeScript · Web Audio API · WebSockets",
+        milestone:
+          "Keep play/pause and seek positions aligned within tens of milliseconds across connected tabs.",
+      },
+      {
+        name: "ClipCut",
+        summary:
+          "A browser-based video trimmer for cutting and compressing crisp project demos client-side.",
+        art: "wave",
+        status: "Scoped",
+        stack: "React · WebCodecs · TypeScript",
+        milestone:
+          "Trim sample screen recordings in-browser and export compact MP4 clips without a backend encoder.",
+      },
+    ],
+  },
 ];
