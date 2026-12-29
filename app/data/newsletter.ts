@@ -155,4 +155,84 @@ export const fallbackIssues: readonly NewsletterIssue[] = [
       "That experience rests on two engineering decisions. For syncing, Figma skipped operational transformation, the technique behind Google Docs, and built a simpler protocol around its own document model and its own server. For the editor, it wrote the core in C++ compiled to WebAssembly drawing through WebGL.",
     ],
   },
+  {
+    id: "kyverno-kubernetes-e2e-gate",
+    issue: 8,
+    title: "Kyverno Guards Kubernetes. Who Guards Kyverno?",
+    subtitle:
+      "A broken main branch, a wall of green checks, and the engineering idea behind a signal that people can trust",
+    category: "Infrastructure",
+    author: "DevClub NSTXRU",
+    publishedAt: "2026-12-01",
+    readingTime: "13 min read",
+    coverImage:
+      "https://substackcdn.com/image/fetch/$s_!G7KS!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8d657dd7-7a9d-4ca4-bce1-6b192f73a643_900x336.png",
+    url: "https://devclubnstru.substack.com/p/kyverno-kubernetes-e2e-gate",
+    paragraphs: [
+      "Imagine that you change a few lines in one of the largest open source projects in the Kubernetes world. You open a pull request. Every check turns green. A maintainer reads your code, approves it, and merges it.",
+      "Everything seems normal. But the project was already broken before you arrived, and nothing on your screen told you.",
+      "You did nothing wrong. The maintainer did nothing wrong. The tests that found the problem had done their job too. The result was simply in a place where nobody who merged code would see it.",
+      "Why would a careful project work like that? Because finding a failure and showing a failure are two different jobs. A test can fail correctly, many times, and change nothing, if the result never reaches the person who makes the next decision.",
+    ],
+  },
+  {
+    id: "why-google-maps-lies-uber-h3",
+    issue: 7,
+    title: "Your Map Is Lying to You: How Uber Reimagined Geospatial Indexing",
+    subtitle:
+      "How Uber turned a geometric problem into a smarter way of organising geographical data.",
+    category: "AI & Data",
+    author: "DevClub NSTXRU",
+    publishedAt: "2026-11-24",
+    readingTime: "14 min read",
+    coverImage:
+      "https://substackcdn.com/image/fetch/$s_!3CF9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4904532b-0038-429d-aa0c-07b17440ac7c_1536x1024.png",
+    url: "https://devclubnstru.substack.com/p/why-google-maps-lies-uber-h3",
+    paragraphs: [
+      "Imagine it’s raining. You’re running late, so you open Uber to book a ride.",
+      "The estimated fare is higher than you expected. You check with a friend who lives a few streets away. They’re booking around the same time, but their experience looks completely different.",
+      "Your first thought might be surge pricing. But behind that one number is a much bigger engineering question: how do you partition an entire spherical planet into cells that let matching engines reason cleanly about distance?",
+      "Hexagonal spatial indexing in H3 gives every neighbor an equidistant center, avoiding the diagonal distortion that square grids introduce.",
+    ],
+  },
+  {
+    id: "why-google-docs-doesnt-wait-for-server",
+    issue: 6,
+    title: "Why Google Docs Doesn’t Wait for the Server",
+    subtitle:
+      "The engineering behind instant edits, real-time collaboration, and the illusion of zero latency.",
+    category: "Product",
+    author: "DevClub NSTXRU",
+    publishedAt: "2026-11-17",
+    readingTime: "15 min read",
+    coverImage:
+      "https://substackcdn.com/image/fetch/$s_!dXjq!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F00f0f32e-e5a2-4129-9991-086e7ad2ef6f_932x308.png",
+    url: "https://devclubnstru.substack.com/p/why-google-docs-doesnt-wait-for-server",
+    paragraphs: [
+      "You’re on a train, typing a report in a shared document. The signal drops to one bar, then to none. You keep typing anyway, and the words keep appearing on the screen as if you were sitting at your desk on fast Wi-Fi.",
+      "Nothing about that feels like an achievement. You don’t think about it at all. But it depends on a decision made long before you opened the document: the server doesn’t get to be the first to hear about your keystrokes.",
+      "Now imagine the alternative. Every letter you type travels to the server, gets checked and confirmed, and travels back before it appears on your screen. Typing stops feeling like writing and starts feeling like sending commands across town.",
+      "Optimistic local mutation paired with operational transformation gives writers immediate keystroke feedback while converging all collaborators on one canonical history.",
+    ],
+  },
+  {
+    id: "anthropic-ran-out-of-git",
+    issue: 5,
+    title: "Anthropic Ran Out of Git",
+    subtitle:
+      "How a 100 GB monorepo and 25 million daily checkouts forced a rethink of source control.",
+    category: "Infrastructure",
+    author: "DevClub NSTXRU",
+    publishedAt: "2026-11-10",
+    readingTime: "19 min read",
+    coverImage:
+      "https://substackcdn.com/image/fetch/$s_!i81i!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc5e4b57a-2c8c-4b4b-85a8-f00b84365c6d_1672x941.png",
+    url: "https://devclubnstru.substack.com/p/anthropic-ran-out-of-git",
+    paragraphs: [
+      "For most of Git’s history, the interesting question was: how do we let developers collaborate safely across machines, branches, and time zones? Git answered that question exceptionally well. Every clone is a complete repository.",
+      "But Anthropic’s engineering team recently confronted a different question: what happens when the clients are not primarily human developers, but thousands of online agents and CI jobs?",
+      "In May 2026, Anthropic merged roughly 2,500 changes per day into its monorepo. By September, that number had exceeded 30,000 per day. Main-branch history approached 100 GB, and CI alone performed around 25 million checkouts per day.",
+      "At that scale, operating Git looked less like distributed version control and more like an elaborate caching problem—prompting a custom server-coordinated virtualized source system.",
+    ],
+  },
 ];
