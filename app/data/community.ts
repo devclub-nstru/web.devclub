@@ -670,4 +670,158 @@ export const members: readonly Member[] = [
       },
     ],
   },
+  {
+    name: "Kevish Sewliya",
+    nickname: "Signal",
+    batch: "2024-2028",
+    focus: "Real-time & sync",
+    portrait: {
+      hair: "waves",
+      tone: "cocoa",
+      accessory: "headphones",
+      accent: "#69c2ff",
+    },
+    overview: [
+      "Kevish works on collaborative browser applications that stay responsive even on flaky hostel Wi-Fi and reconcile concurrent edits once reconnected.",
+      "CRDTBoard merges simultaneous canvas moves without locks, while PresenceHub broadcasts low-latency room state.",
+    ],
+    projects: [
+      {
+        name: "CRDTBoard",
+        summary:
+          "A multiplayer sticky-note board that keeps edits working offline and merges conflicts automatically.",
+        art: "canvas",
+        status: "Scoped",
+        stack: "TypeScript · Yjs · WebSockets · React",
+        milestone:
+          "Demonstrate offline edits from two tabs converging identically after reconnecting.",
+      },
+      {
+        name: "PresenceHub",
+        summary:
+          "An ephemeral cursor and room-roster fanout server built for collaborative web tools.",
+        art: "mesh",
+        status: "Concept",
+        stack: "Go · WebSockets · Redis",
+        milestone:
+          "Broadcast batched cursor frames across active room subscribers with clean disconnect cleanup.",
+      },
+    ],
+  },
+  {
+    name: "Kushagar Garg",
+    nickname: "Forge",
+    batch: "2025-2029",
+    role: "Mavens",
+    focus: "Cloud & containers",
+    portrait: {
+      hair: "quiff",
+      tone: "peach",
+      accessory: "glasses",
+      accent: "#7ee081",
+    },
+    overview: [
+      "Kushagar builds developer infrastructure that turns manual server setups into reproducible container workflows for student teams.",
+      "PodPulse summarizes namespace health without noisy alerts, and PreviewBox spins up disposable environments for every pull request.",
+    ],
+    projects: [
+      {
+        name: "PodPulse",
+        summary:
+          "A compact dashboard highlighting container restarts, resource limits and recent pod events by namespace.",
+        art: "cluster",
+        status: "Scoped",
+        stack: "Go · Kubernetes · React · TypeScript",
+        milestone:
+          "Stream live pod status changes without dropping active filter selections.",
+      },
+      {
+        name: "PreviewBox",
+        summary:
+          "Provisions isolated pull-request preview routes on campus servers with automatic branch teardown.",
+        art: "code",
+        status: "Scoped",
+        stack: "Docker · Caddy · Node.js",
+        milestone:
+          "Deploy a branch container on webhook push and remove its route when merged.",
+      },
+    ],
+  },
+  {
+    name: "Piyush Yadav",
+    nickname: "Frame",
+    batch: "2024-2028",
+    focus: "Motion & UI",
+    portrait: {
+      hair: "side",
+      tone: "maple",
+      accessory: "glasses",
+      accent: "#b895ff",
+    },
+    github: "PiyushY111",
+    overview: [
+      "Piyush works on interactive interfaces where spring physics, interruption handling and GPU shaders make complex controls feel effortless.",
+      "MotionKit packages interruptible components tuned for reduced motion, while ShaderLab makes GLSL parameters tangible in the browser.",
+    ],
+    projects: [
+      {
+        name: "MotionKit",
+        summary:
+          "A set of interruptible React UI transitions tested across pointer, keyboard and reduced-motion modes.",
+        art: "canvas",
+        status: "Scoped",
+        stack: "React · TypeScript · Motion · Tailwind CSS",
+        milestone:
+          "Demonstrate smooth mid-flight reversal on drawers and tabs without layout shift.",
+      },
+      {
+        name: "ShaderLab",
+        summary:
+          "A WebGL playground for tuning procedural gradients, noise fields and dithering uniforms live.",
+        art: "wave",
+        status: "Scoped",
+        stack: "TypeScript · WebGL · Next.js",
+        milestone:
+          "Export clean shader presets and React wrapper snippets directly from slider controls.",
+      },
+    ],
+  },
+  {
+    name: "Rajdeep Sanyal",
+    nickname: "Index",
+    batch: "2024-2028",
+    focus: "Database internals",
+    portrait: {
+      hair: "crop",
+      tone: "maple",
+      accessory: "freckles",
+      accent: "#ff9a62",
+    },
+    overview: [
+      "Rajdeep digs under query planners and storage engines to see how bytes move on disk when keys split, compact and recover.",
+      "BTreeInspector turns page splits into interactive steps, while LogStore explores append-only segmented persistence in Rust.",
+    ],
+    projects: [
+      {
+        name: "BTreeInspector",
+        summary:
+          "Visualizes B+ tree inserts, node splits and range scans directly in the browser.",
+        art: "diagram",
+        status: "Scoped",
+        stack: "Rust · WebAssembly · TypeScript",
+        milestone:
+          "Step forward and backward through balanced page splits for arbitrary insert sequences.",
+      },
+      {
+        name: "LogStore",
+        summary:
+          "An append-only segmented key-value log engine with CRC verification and background compaction.",
+        art: "state",
+        status: "Scoped",
+        stack: "Rust · Tokio",
+        milestone:
+          "Recover the in-memory index cleanly from log segments after an abrupt shutdown.",
+      },
+    ],
+  },
 ];
