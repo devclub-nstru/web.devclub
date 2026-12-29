@@ -1,6 +1,7 @@
 import { About } from "./about";
 import { useState } from "react";
-import { github, sections } from "@/app/data/content";
+import { Projects } from "./projects";
+import { sections } from "@/app/data/content";
 import { useDesktop } from "@/app/context/desktop-state";
 import { Glyph, Icon, type Shortcut } from "@/app/components/ui/icons";
 
@@ -16,6 +17,7 @@ export function Contents({
 }) {
   const [query, setQuery] = useState("");
   const { items } = useDesktop();
+  if (panel === "Projects") return <Projects />;
   if (panel === "About") return <About />;
   if (panel === "Trash") return <TrashContents />;
   if (panel === "Search" || panel === "Menu") {
@@ -64,12 +66,6 @@ export function Contents({
           <h3 className="font-medium">How do I join?</h3>
           <p className="mb-3">Contact the team to ask about the next intake.</p>
         </>
-      )}
-      {panel === "Projects" && (
-        <a className={row} href={github}>
-          <Glyph name="github" />
-          GitHub
-        </a>
       )}
       {section.links?.map(([title, url]) => (
         <a
