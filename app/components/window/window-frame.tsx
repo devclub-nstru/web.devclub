@@ -48,7 +48,8 @@ export function WindowFrame({
     name === "About" ||
     name === "Projects" ||
     name === "Events" ||
-    name === "Resources";
+    name === "Resources" ||
+    name === "Community";
   const width = wide ? "min(72rem,max(79cqw,min(100cqw,45rem)))" : "34rem";
   const height =
     name === "Projects"
@@ -73,8 +74,7 @@ export function WindowFrame({
     frame.current?.style.setProperty("--y", y + "px");
   });
   const { label } = useDesktop();
-  const title =
-    name === "Community" && label(name) === name ? "Join DevClub" : label(name);
+  const title = label(name);
   const toggle = () => zoom(() => setMaximized((value) => !value));
   const controls = [
     {

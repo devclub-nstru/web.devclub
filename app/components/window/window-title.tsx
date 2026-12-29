@@ -29,7 +29,7 @@ export function WindowTitle({
         {name === "Search" || name === "Menu" ? (
           <Glyph name={name === "Search" ? "search" : "menu"} />
         ) : (
-          <Icon name={name} />
+          <Icon name={name === "Join DevClub" ? "Community" : name} />
         )}
       </span>
       <h2
