@@ -144,7 +144,7 @@ function Desktop() {
             raised +
             " mr-1 shrink-0 bg-tangerine px-3 py-1.5 text-sm hover:bg-orange-300 desktop:hidden"
           }
-          onClick={() => open("Community")}
+          onClick={() => open("Join DevClub")}
         >
           <span>
             Join<span className="hidden sm:inline"> DevClub</span>
@@ -227,7 +227,9 @@ function Desktop() {
                     name === "Menu" || name === "Search" ? (
                       <Glyph name={name === "Menu" ? "menu" : "search"} />
                     ) : (
-                      <Icon name={name} />
+                      <Icon
+                        name={name === "Join DevClub" ? "Community" : name}
+                      />
                     ),
                 }))}
               />
