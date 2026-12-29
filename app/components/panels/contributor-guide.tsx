@@ -238,7 +238,7 @@ export function ContributorGuide() {
   return (
     <>
       <Sprint />
-      <section className={section}>
+      <section id="about-contribute" tabIndex={-1} className={section}>
         <h3 className={heading}>
           Your first <span className="text-teal-700">contribution</span>
         </h3>
