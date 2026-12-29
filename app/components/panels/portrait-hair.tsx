@@ -22,6 +22,7 @@ export function PortraitHair({
   const curls = cut === "waves";
   const swept = cut === "side";
   const base = "url(#" + id + "hair)";
+  const variant = seed % 9;
   const glint = [
     "#72504c",
     "#493938",
@@ -32,7 +33,7 @@ export function PortraitHair({
     "#3f3943",
     "#633338",
     "#443545",
-  ][seed];
+  ][variant];
   return (
     <>
       <defs>
@@ -98,7 +99,7 @@ export function PortraitHair({
         ].map(([x, y], i) => (
           <g
             key={x}
-            transform={`translate(${x} ${y + (seed === 5 ? 3 : 0)}) rotate(${i * 32 - 90})`}
+            transform={`translate(${x} ${y + (variant === 5 ? 3 : 0)}) rotate(${i * 32 - 90})`}
           >
             <ellipse
               rx={i % 2 ? 17 : 14}
