@@ -1,4 +1,5 @@
 import { useDesktop } from "@/app/context/desktop-state";
+import { useNewsletterIssues } from "@/app/context/newsletter-state";
 const illustrations = {
   About: (
     <>
@@ -45,13 +46,7 @@ const illustrations = {
       <path d="M20 24h1m5 0h1m5 0h1" />
     </>
   ),
-  Newsletter: (
-    <>
-      <rect x="2" y="9" width="36" height="25" rx="3" fill="#ffe2a1" />
-      <path fill="#fff6da" d="m3 32 17-13 17 13ZM3 10l17 14 17-14Z" />
-      <circle cx="33" cy="9" r="6" fill="#ff6543" />
-    </>
-  ),
+  Newsletter: <NewsletterIcon />,
   Cloud: (
     <>
       <path
@@ -76,6 +71,28 @@ const illustrations = {
   ),
   Trash: <TrashIcon />,
 };
+function NewsletterIcon() {
+  const issues = useNewsletterIssues();
+  return (
+    <>
+      <rect x="2" y="9" width="36" height="25" rx="3" fill="#ffe2a1" />
+      <path fill="#fff6da" d="m3 32 17-13 17 13ZM3 10l17 14 17-14Z" />
+      <circle cx="33" cy="9" r="7.5" fill="#ff6543" />
+      <text
+        x="33"
+        y="9.4"
+        fill="#fff"
+        stroke="none"
+        fontSize="8.5"
+        fontWeight="700"
+        textAnchor="middle"
+        dominantBaseline="central"
+      >
+        {issues.length}
+      </text>
+    </>
+  );
+}
 function TrashIcon() {
   const { items } = useDesktop();
   const full = items.some((item) => item.trashed);
