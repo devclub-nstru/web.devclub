@@ -39,7 +39,7 @@ export function EventCalendar({
   return (
     <section
       aria-label="Event calendar"
-      className="rounded-xl border border-ink/15 bg-white p-3 shadow-sm @min-[24rem]:p-4"
+      className="rounded-xl border border-ink/15 bg-white p-3 shadow-sm @sm:p-4"
     >
       <div className="mb-3 flex items-center justify-between">
         <h4 aria-live="polite" className="text-lg font-semibold tracking-tight">
