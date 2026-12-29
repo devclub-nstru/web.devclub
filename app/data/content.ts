@@ -42,7 +42,7 @@ export const sections: Record<
   },
   Events: {
     description:
-      "We host coding workshops and hackathons on campus. No upcoming dates are listed here yet. Ask the club about the next session.",
+      "Explore campus hackathons, masterclasses and community sessions on the DevClub calendar.",
     links: [
       [
         "Ask about events",
