@@ -609,6 +609,62 @@ const illustrations = {
       </Part>
     </>
   ),
+  cluster: (
+    <>
+      <g transform="matrix(.866 .5 -.866 .5 0 -1)">
+        <path d="M-20 -18H18V16" strokeWidth="4" />
+        <path d="M-20 -18H18V16" stroke="white" strokeWidth="1.6" />
+      </g>
+      <Block
+        x={-34}
+        y={-30}
+        w={24}
+        d={24}
+        h={38}
+        color="blue"
+        front={
+          <>
+            <path d="M5 9h14M5 16h14M5 23h10" stroke="white" strokeWidth="2" />
+            <circle cx="17" cy="29" r="2" fill="#71ffd2" stroke="none" />
+          </>
+        }
+      />
+      <Part duration={3300} delay={160} frames={lift(5, 0.72)} linear>
+        <Block
+          x={-6}
+          y={-30}
+          w={24}
+          d={24}
+          h={52}
+          color="violet"
+          front={
+            <>
+              <path
+                d="M5 10h14M5 18h14M5 26h14M5 34h10"
+                stroke="white"
+                strokeWidth="2"
+              />
+              <circle cx="17" cy="42" r="2.2" fill="#ffdc73" stroke="none" />
+            </>
+          }
+        />
+      </Part>
+      <Block
+        x={10}
+        y={2}
+        w={26}
+        d={30}
+        h={28}
+        color="mint"
+        front={
+          <>
+            <rect x="5" y="7" width="16" height="8" rx="2" fill="#fff8ef" />
+            <path d="M6 20h14" stroke="white" strokeWidth="2" />
+          </>
+        }
+      />
+    </>
+  ),
 };
 export function ProjectArt({
   project,
