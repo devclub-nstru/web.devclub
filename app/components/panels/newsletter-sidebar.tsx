@@ -139,14 +139,8 @@ export function NewsletterSidebar({
                   setVisible(false);
                   onSelect(entry.id, e.detail > 0);
                 }}
-                className="group relative flex h-3.5 w-8 items-center rounded-sm pl-2"
+                className="group flex h-3.5 w-8 items-center rounded-sm pl-2"
               >
-                {!read.has(entry.id) && (
-                  <span
-                    aria-hidden="true"
-                    className="mr-1 size-1.5 shrink-0 rounded-full bg-[#c2410c]"
-                  />
-                )}
                 <span className="h-px w-4 origin-left scale-x-35 rounded-full bg-ink/35 transition-[scale,background-color] duration-150 ease-settle group-hover:scale-x-75 group-hover:bg-ink/70 group-focus-visible:scale-x-75 group-focus-visible:transition-none group-aria-[current=location]:scale-x-100 group-aria-[current=location]:bg-[#c2410c] motion-reduce:transition-none" />
               </button>
             );
