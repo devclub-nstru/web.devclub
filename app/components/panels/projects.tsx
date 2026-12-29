@@ -138,7 +138,7 @@ export function Projects() {
     <IllustrationPlayback>
       <article
         ref={area}
-        className="mx-auto max-w-6xl px-3 py-4 @min-[21rem]:px-4 @min-[36rem]:px-7 @min-[36rem]:pt-7 @min-[36rem]:pb-6 @min-[52rem]:px-[6.5%] @min-[52rem]:pt-9"
+        className="mx-auto max-w-6xl px-3 py-4 @min-[21rem]:px-4 @xl:px-7 @xl:pt-7 @xl:pb-6 @min-[52rem]:px-[6.5%] @min-[52rem]:pt-9"
       >
         {selected && (
           <div
