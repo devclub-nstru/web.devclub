@@ -1,3 +1,4 @@
+import { WindowTools } from "../window/window-tools";
 import { useWindowHistory } from "@/app/context/window-history";
 import { Tabs } from "@base-ui/react/tabs";
 import {
@@ -189,17 +190,19 @@ export function About() {
       tabIndex={-1}
       className="mx-auto max-w-6xl space-y-9 p-4 @min-[36rem]:p-7 @min-[52rem]:space-y-12 @min-[52rem]:px-[6.5%] @min-[52rem]:py-9"
     >
-      <header>
-        <div className="mb-6 grid gap-3 @min-[42rem]:mb-8 @min-[42rem]:flex @min-[42rem]:items-center @min-[42rem]:justify-between">
-          <div className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
-            <Image src={fox} width={37} height={35} alt="" />
-            DevClub
-            <span className="ml-1 border-l border-ink/20 pl-3 text-sm font-medium tracking-normal text-ink/65">
-              NST × RU
-            </span>
-          </div>
-          <AboutNavigation />
-        </div>
+      <div>
+        <WindowTools>
+          <header className="flex w-full items-center justify-between gap-1 rounded-tool border border-ink/15 bg-white px-2 shadow-sm">
+            <Image
+              src={fox}
+              width={21}
+              height={20}
+              alt=""
+              className="hidden @min-[24rem]:block"
+            />
+            <AboutNavigation />
+          </header>
+        </WindowTools>
         <div className="grid items-start gap-6 @min-[42rem]:grid-cols-[1.15fr_1fr] @min-[42rem]:gap-9 @min-[56rem]:gap-14">
           <div className="space-y-3">
             <h3 className="text-3xl leading-[1.1] font-semibold tracking-tight text-balance @min-[52rem]:text-[2.4rem]">
@@ -243,7 +246,7 @@ export function About() {
             </div>
           </div>
         </div>
-      </header>
+      </div>
       <ProjectTabs selected={selected} onSelect={setSelected} />
       <AboutShowcase />
 
