@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import {
   classifyNewsletterCategory,
   fallbackIssues,
@@ -122,6 +123,26 @@ function parseFeed(xml: string): NewsletterIssue[] {
     .filter((entry): entry is NewsletterIssue => entry !== null);
 }
 
-export function getFallbackNewsletterIssues(): readonly NewsletterIssue[] {
-  return fallbackIssues;
+export async function getNewsletterIssues(): Promise<
+  readonly NewsletterIssue[]
+> {
+  "use cache";
+  cacheLife({ revalidate: 900 });
+
+  try {
+    const response = await fetch(newsletterFeedUrl, {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (compatible; DevClubDispatch/1.0; +https://devclubnstru.substack.com)",
+        Accept: "application/rss+xml, application/xml, text/xml",
+      },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!response.ok) return fallbackIssues;
+    const xml = await response.text();
+    const parsed = parseFeed(xml);
+    return parsed.length ? parsed : fallbackIssues;
+  } catch {
+    return fallbackIssues;
+  }
 }
