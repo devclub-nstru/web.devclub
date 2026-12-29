@@ -25,7 +25,7 @@ type SearchProps = {
 export function WindowTools({
   children,
   ...search
-}: { children: ReactNode } & (SearchProps | { label?: never })) {
+}: { children?: ReactNode } & (SearchProps | { label?: never })) {
   const slot = useContext(ToolSlot);
   if (!slot) return null;
   return createPortal(
@@ -45,7 +45,7 @@ function SearchTools({
   label,
   value,
   change,
-}: SearchProps & { children: ReactNode }) {
+}: SearchProps & { children?: ReactNode }) {
   const [expanded, setExpanded] = useState(Boolean(value));
   const [animate, setAnimate] = useState(false);
   const input = useRef<HTMLInputElement>(null);
