@@ -87,10 +87,10 @@ function EventCard({
                 </span>
                 {onDay(entry, today) && <span>Today</span>}
               </span>
-              <span className="my-1 block text-base leading-tight font-semibold tracking-tight @min-[32rem]:text-lg">
+              <span className="my-1 block text-base leading-tight font-semibold tracking-tight @lg:text-lg">
                 {entry.title}
               </span>
-              <span className="flex items-center gap-1 text-xs text-ink/70 @min-[32rem]:text-sm">
+              <span className="flex items-center gap-1 text-xs text-ink/70 @lg:text-sm">
                 <MapPin className="size-3.5 shrink-0" />
                 {entry.venue}
               </span>
@@ -192,7 +192,7 @@ export function Events() {
   }
   return (
     <IllustrationPlayback>
-      <article className="mx-auto max-w-6xl px-3 py-4 @min-[21rem]:px-4 @min-[36rem]:p-7 @min-[52rem]:px-[6.5%] @min-[52rem]:py-9">
+      <article className="mx-auto max-w-6xl px-3 py-4 @min-[21rem]:px-4 @xl:p-7 @min-[52rem]:px-[6.5%] @min-[52rem]:py-9">
         <WindowTools
           label="Search events"
 
