@@ -36,39 +36,16 @@ export function classifyNewsletterCategory(
   subtitle: string,
 ): NewsletterCategory {
   const haystack = `${title} ${subtitle}`.toLowerCase();
-  if (
-    haystack.includes("ai") ||
-    haystack.includes("embedding") ||
-    haystack.includes("geospatial") ||
-    haystack.includes("uber") ||
-    haystack.includes("agents")
-  ) {
+  if (/\b(ai|embeddings?|geospatial|uber|agents)\b/.test(haystack)) {
     return "AI & Data";
   }
-  if (
-    haystack.includes("kubernetes") ||
-    haystack.includes("kyverno") ||
-    haystack.includes("netflix") ||
-    haystack.includes("chaos") ||
-    haystack.includes("git") ||
-    haystack.includes("monorepo")
-  ) {
+  if (/\b(kubernetes|kyverno|netflix|chaos|git|monorepo)\b/.test(haystack)) {
     return "Infrastructure";
   }
-  if (
-    haystack.includes("figma") ||
-    haystack.includes("canvasflow") ||
-    haystack.includes("docs") ||
-    haystack.includes("forms")
-  ) {
+  if (/\b(figma|canvasflow|docs|forms)\b/.test(haystack)) {
     return "Product";
   }
-  if (
-    haystack.includes("database") ||
-    haystack.includes("transaction") ||
-    haystack.includes("crdt") ||
-    haystack.includes("sync")
-  ) {
+  if (/\b(database|transactions?|crdt|sync)\b/.test(haystack)) {
     return "Architecture";
   }
   return "Systems";
