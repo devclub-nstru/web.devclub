@@ -8,16 +8,21 @@ test("Projects combines filters, keeps the result through restore and resets emp
   const frame = page.getByRole("dialog", { name: "Projects" });
   const control = (name: string) =>
     frame.getByRole("button", { name, exact: true });
-  const count = frame.getByRole("status");
-  await expect(count).toHaveText("12 projects");
+  const cards = frame.getByRole("listitem");
+  await expect(frame.getByRole("status")).toHaveCount(0);
+  await expect(cards).toHaveCount(12);
   await frame.getByRole("combobox", { name: "Project source" }).click();
   await page.getByRole("option", { name: "DevClub", exact: true }).click();
-  await expect(count).toHaveText("8 projects");
-  await control("Tools").click();
-  await expect(count).toHaveText("2 projects");
+  await expect(cards).toHaveCount(8);
+  await frame.getByRole("combobox", { name: "Project category" }).click();
+  await page.getByRole("option", { name: "Tools", exact: true }).click();
+  await expect(cards).toHaveCount(2);
   const search = frame.getByRole("searchbox");
+  await frame
+    .getByRole("button", { name: "Search projects", exact: true })
+    .click();
   await search.fill("  YJS  mermaid ");
-  await expect(count).toHaveText("1 project");
+  await expect(cards).toHaveCount(1);
   await control("List view").click();
   await control("Trace").press("Enter");
   await expect(
@@ -32,10 +37,10 @@ test("Projects combines filters, keeps the result through restore and resets emp
   await frame.getByRole("button", { name: "Back", exact: true }).click();
   await expect(control("Trace")).toBeFocused();
   await expect(control("List view")).toHaveAttribute("aria-pressed", "true");
-  await expect(count).toHaveText("1 project");
+  await expect(cards).toHaveCount(1);
   await search.fill("z".repeat(160));
   await control("Reset filters").click();
-  await expect(count).toHaveText("12 projects");
+  await expect(cards).toHaveCount(12);
   await expect(search).toHaveValue("");
 });
 
@@ -55,7 +60,7 @@ test("Narrow Projects supports campus filters and the shared About demo", async 
   await fits();
   await frame.getByRole("combobox", { name: "Project source" }).click();
   await page.getByRole("option", { name: "Campus", exact: true }).click();
-  await expect(frame.getByRole("status")).toHaveText("4 projects");
+  await expect(frame.getByRole("listitem")).toHaveCount(4);
   await frame.getByRole("button", { name: "Open Source Tracker" }).click();
   await expect(frame.getByRole("link", { name: "Issues" })).toHaveAttribute(
     "href",
@@ -90,25 +95,35 @@ test("Project filters follow keyboard and pointer changes without closing the wi
   await expect(page.getByRole("option", { name: "Campus" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(source).toHaveText("Campus");
-  const categories = frame.getByRole("group", { name: "Project category" });
+  const categories = frame.getByRole("combobox", { name: "Project category" });
   const category = (name: string) =>
-    categories.getByRole("button", { name, exact: true });
-  await category("All").press("ArrowRight");
+    page.getByRole("option", { name, exact: true });
+  await categories.press("Enter");
+  await expect(category("All")).toBeFocused();
+  await page.keyboard.press("ArrowDown");
   await expect(category("Libraries")).toBeFocused();
-  await expect(frame.getByRole("status")).toHaveText("0 projects");
-  await category("Libraries").press("End");
-  await expect(frame.getByRole("status")).toHaveText("1 project");
-  for (const name of ["Tools", "Apps", "All", "Tools"])
+  await page.keyboard.press("Enter");
+  await expect(frame.getByRole("listitem")).toHaveCount(0);
+  await categories.press("Enter");
+  await expect(category("Libraries")).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(category("Learning")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(frame.getByRole("listitem")).toHaveCount(1);
+  for (const name of ["Tools", "Apps", "All", "Tools"]) {
+    await categories.click();
     await category(name).click();
-  await expect(category("Tools")).toHaveAttribute("aria-pressed", "true");
-  await expect(frame.getByRole("status")).toHaveText("2 projects");
-  await expect
-    .poll(() =>
-      categories
-        .locator("[data-slider]")
-        .evaluate((el) => getComputedStyle(el).clipPath),
-    )
-    .toContain("40%");
+    await expect(categories).toHaveAttribute("aria-expanded", "false");
+    await expect(categories).toHaveText(name);
+  }
+  await expect(categories).toHaveText("Tools");
+  await expect(frame.getByRole("listitem")).toHaveCount(2);
+  await categories.click();
+  await expect(categories).toHaveAttribute("aria-expanded", "true");
+  await expect(category("Tools")).toHaveAttribute("aria-selected", "true");
+  await expect(category("Tools")).toContainText("2");
+  await page.keyboard.press("Escape");
+  await expect(categories).toBeFocused();
   await frame.getByRole("button", { name: "Cluster Watch" }).click();
   await expect(
     frame.getByRole("link", { name: "Commit history" }),
