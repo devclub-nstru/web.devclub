@@ -110,7 +110,7 @@ function ChartBar({ color, index }: { color: Color; index: number }) {
       <g transform="matrix(.866 .5 0 1 -24.248 14)">
         <Part
           {...timing}
-          className="origin-bottom [transform-box:fill-box]"
+          className="origin-bottom transform-fill"
           frames={stretch}
         >
           <rect y={-height} width="15" height={height} fill={left} />
@@ -119,7 +119,7 @@ function ChartBar({ color, index }: { color: Color; index: number }) {
       <g transform="matrix(-.866 .5 0 1 12.99 7.5)">
         <Part
           {...timing}
-          className="origin-bottom [transform-box:fill-box]"
+          className="origin-bottom transform-fill"
           frames={stretch}
         >
           <rect y={-height} width="28" height={height} fill={right} />
@@ -316,7 +316,7 @@ const illustrations = {
         <path d="M12 40h55" stroke="white" />
         <Part
           duration={5200}
-          className="origin-left [transform-box:fill-box]"
+          className="origin-left transform-fill"
           frames={{
             transform: ["scaleX(.06)", "scaleX(1)", "scaleX(1)", "scaleX(.06)"],
             opacity: [1, 1, 0, 0],
@@ -384,7 +384,7 @@ const illustrations = {
           opacity: [0, 0, 0.9, 0, 0],
           offset: [0, 0.3, 0.4, 0.73, 1],
         }}
-        className="origin-center [transform-box:fill-box]"
+        className="origin-center transform-fill"
         linear
       >
         <ellipse cy="-34" rx="25" ry="13" stroke="white" strokeWidth="2" />
