@@ -62,3 +62,47 @@ test("Events respects campus midnight and reduced motion", async ({ page }) => {
       ),
   ).toBe(false);
 });
+
+test("Event cards animate in both directions and accept an interrupted close", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Desktop shortcuts").getByText("Events").click();
+  const frame = page.getByRole("dialog", { name: "Events" });
+  const trigger = frame.getByRole("button", { name: /Hacktoberfest Hack Day/ });
+  const listing = frame.getByRole("link", { name: "MLH event listing" });
+  await trigger.evaluate((node) => {
+    const card = node.closest("li");
+    if (!card) throw Error("Event card missing");
+    card.addEventListener("transitionrun", (e) => {
+      if (e.propertyName === "height")
+        node.dataset.transitions = String(
+          Number(node.dataset.transitions ?? 0) + 1,
+        );
+    });
+  });
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("data-transitions", "1");
+  await expect(listing).toBeVisible();
+  await expect
+    .poll(() =>
+      listing.evaluate(
+        (el) =>
+          el.getBoundingClientRect().bottom <=
+          (el.closest("li")?.getBoundingClientRect().bottom ?? 0),
+      ),
+    )
+    .toBe(true);
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("data-transitions", "2");
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(listing).toBeVisible();
+  await trigger.press("Space");
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(listing).toBeHidden();
+  await trigger.press("Enter");
+  await expect(listing).toBeVisible();
+  await trigger.click();
+  await expect(listing).toBeHidden();
+});
