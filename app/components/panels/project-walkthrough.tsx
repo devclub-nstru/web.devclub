@@ -12,7 +12,7 @@ export function ProjectWalkthrough({ project }: { project: Project }) {
       <legend className="mb-2 text-sm font-semibold text-ink">
         Explore the workflow
       </legend>
-      <div className="grid grid-cols-3 gap-1.5 @min-[24rem]:gap-3">
+      <div className="grid grid-cols-3 gap-1.5 @sm:gap-3">
         {steps.map(([art, label], i) => (
           <label
             key={label}
