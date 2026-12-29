@@ -23,12 +23,23 @@ test("Events keeps the schedule, date markers and search in sync", async ({
   await expect(
     frame.getByRole("link", { name: "MLH event listing" }),
   ).toHaveAttribute("href", /^https:\/\/events.mlh.com\//);
-  await button("Upcoming").click();
+  const schedule = frame.getByRole("combobox", { name: "Event schedule" });
+  await schedule.click();
+  await page.getByRole("option", { name: "Upcoming" }).click();
   await expect(
     frame.getByText("No upcoming dates announced yet."),
   ).toBeVisible();
-  await button("Upcoming").press("ArrowRight");
-  await button("Hackathon").click();
+  await schedule.press("Enter");
+  await expect(page.getByRole("option", { name: "Upcoming" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("option", { name: "Past" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(schedule).toHaveText("Past");
+  await frame.getByRole("combobox", { name: "Event type" }).click();
+  await page.getByRole("option", { name: "Hackathon" }).click();
+  await frame
+    .getByRole("button", { name: "Search events", exact: true })
+    .click();
   await frame.getByRole("searchbox").fill("codespire");
   await button("16 May 2026 · 1 event").click();
   await expect(frame.getByText("Codespire Hackathon · Phase 2")).toBeVisible();
@@ -47,7 +58,8 @@ test("Events respects campus midnight and reduced motion", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Desktop shortcuts").getByText("Events").click();
   const frame = page.getByRole("dialog", { name: "Events" });
-  await frame.getByRole("button", { name: "Upcoming", exact: true }).click();
+  await frame.getByRole("combobox", { name: "Event schedule" }).click();
+  await page.getByRole("option", { name: "Upcoming" }).click();
   await expect(
     frame.getByRole("button", { name: "31 Oct 2026 · 1 event" }),
   ).toHaveAttribute("aria-current", "date");
