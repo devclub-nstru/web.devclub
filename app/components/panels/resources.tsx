@@ -1,5 +1,5 @@
+import { WindowTools } from "../window/window-tools";
 import { Search } from "lucide-react";
-import Image from "next/image";
 import { type MouseEvent, useLayoutEffect, useRef, useState } from "react";
 import { useWindowHistory } from "@/app/context/window-history";
 import {
@@ -9,14 +9,9 @@ import {
   type Resource,
 } from "@/app/data/resources";
 import { useResourceProgress } from "@/app/hooks/resource-progress";
-import fox from "@/app/icon.svg";
 import { IllustrationPlayback } from "./illustration-motion";
 import { ResourceGuide } from "./resource-guide";
-import {
-  PathProgress,
-  ResourcePath,
-  UpNext,
-} from "./resource-path";
+import { PathProgress, ResourcePath, UpNext } from "./resource-path";
 
 const chip =
   "min-h-8 rounded-md border border-ink/15 bg-white px-2 text-xs font-medium text-ink/75 transition-colors hover:border-ink/35 focus-visible:transition-none aria-pressed:border-violet-300 aria-pressed:bg-violet-100 aria-pressed:text-violet-950 @min-[30rem]:px-3 @min-[30rem]:text-sm";
@@ -43,12 +38,16 @@ export function Resources() {
       viewport.scrollTop = scroll.current;
       const target = last.current.isConnected
         ? last.current
-        : area.current?.querySelector("input");
+        : area.current?.closest("[role=dialog]")?.querySelector("input");
       target?.focus({ preventScroll: true });
       target?.scrollIntoView({ block: "nearest" });
     }
   }, [current]);
 
+  useLayoutEffect(() => {
+    const viewport = area.current?.closest("[data-window-scroll]");
+    if (viewport) viewport.scrollTop = 0;
+  }, [query, topic]);
   const terms = query.toLowerCase().trim().split(/\s+/);
   const matches = resources.filter(
     (item) =>
@@ -97,49 +96,33 @@ export function Resources() {
           </div>
         )}
         <div hidden={!!current}>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xl font-semibold tracking-tight @min-[24rem]:text-2xl">
-              <Image src={fox} width={37} height={35} alt="" />
-              DevClub
-              <span className="ml-1 hidden border-l border-ink/20 pl-3 text-sm font-medium tracking-normal text-ink/65 @min-[27rem]:inline">
-                NST × RU
+          {!current && (
+            <WindowTools
+              label="Search resources"
+
+              value={query}
+              change={setQuery}
+            >
+              <span
+                role="status"
+                className="shrink-0 px-2 text-xs text-ink/65 tabular-nums"
+              >
+                {matches.length} {matches.length === 1 ? "guide" : "guides"}
               </span>
-            </div>
-          </div>
-          <div className="my-5 flex flex-col gap-3 @min-[42rem]:flex-row @min-[42rem]:items-center @min-[42rem]:justify-between">
-            <h3 className="text-3xl font-semibold tracking-tight @min-[52rem]:text-[2.4rem]">
-              Learning <span className="text-[#75469b]">paths.</span>
-            </h3>
-            <label className="flex h-11 min-w-0 items-center gap-2 rounded-lg border border-ink/15 bg-white px-3 shadow-sm focus-within:border-violet-500 focus-within:ring-2 focus-within:ring-violet-100 @min-[42rem]:w-80">
-              <Search className="size-4 shrink-0 text-ink/60" />
-              <input
-                type="search"
-                aria-label="Search resources"
-                placeholder="Search resources…"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                className="min-w-0 flex-1 outline-none"
-              />
-            </label>
-          </div>
-          <div className="grid min-w-0 items-start gap-5 border-t border-ink/15 pt-5 @min-[48rem]:grid-cols-[13.5rem_minmax(0,1fr)] @min-[48rem]:gap-7">
+            </WindowTools>
+          )}
+          <div className="grid min-w-0 items-start gap-5 @min-[48rem]:grid-cols-[13.5rem_minmax(0,1fr)] @min-[48rem]:gap-7">
             <PathProgress marks={marks} topic={topic} choose={setTopic} />
             <div className="min-w-0">
-              {matches.length > 0 && (
-                <UpNext items={matches} marks={marks} />
-              )}
+              {matches.length > 0 && <UpNext items={matches} marks={marks} />}
               {matches.length ? (
-                <ResourcePath
-                  matches={matches}
-                  marks={marks}
-                  open={open}
-                />
+                <ResourcePath matches={matches} marks={marks} open={open} />
               ) : (
                 <div className="grid justify-items-center gap-3 rounded-xl border border-dashed border-ink/20 px-4 py-9 text-center">
                   <Search size={24} />
                   <h4 className="font-semibold">No matching resources</h4>
                   <p className="text-sm text-ink/70">
-                    Try another topic or remove a filter.
+                    Try another topic or search term.
                   </p>
                   <button className={chip} onClick={clear}>
                     Browse all resources
