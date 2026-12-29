@@ -5,7 +5,7 @@ import { TooltipButton } from "@/app/components/ui/tooltip";
 import { showcaseSets } from "@/app/data/club";
 import { brandLogos } from "./brand-logos";
 
-const fadeEase = [0.23, 1, 0.32, 1] as const;
+const fadeEase = [0.4, 0, 0.2, 1] as const;
 
 function ShowcaseCard({
   title,
@@ -18,20 +18,25 @@ function ShowcaseCard({
   setIndex: number;
   reduced: boolean | null;
 }) {
+  const transition = {
+    duration: reduced ? 0 : 0.28,
+    ease: fadeEase,
+  };
   return (
-    <div className="min-w-0 rounded-md border border-ink/15 bg-white p-5 shadow-sm @min-[44rem]:p-6">
-      <AnimatePresence mode="wait" initial={false}>
+    <div className="grid min-w-0 content-start rounded-md border border-ink/15 bg-white p-5 shadow-sm @min-[44rem]:p-6">
+      <AnimatePresence initial={false}>
         <motion.div
           key={setIndex}
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
-          transition={{ duration: reduced ? 0.1 : 0.16, ease: fadeEase }}
+          initial={reduced ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={reduced ? undefined : { opacity: 0 }}
+          transition={transition}
+          className="col-start-1 row-start-1"
         >
-          <h4 className="mb-4 text-center text-xs font-semibold tracking-wider text-ink/65 uppercase">
+          <h4 className="mb-4 px-4 text-center text-xs leading-4 font-semibold tracking-wider text-ink/65 uppercase">
             {title}
           </h4>
-          <div className="grid grid-cols-2 items-center gap-x-2 gap-y-2.5">
+          <div className="mx-auto grid w-full max-w-sm grid-cols-2 items-center gap-x-4 gap-y-2.5 sm:gap-x-6">
             {items.map((name) => (
               <div
                 key={name}
@@ -71,7 +76,7 @@ export function AboutShowcase() {
           setIndex={setIndex}
           reduced={reduced}
         />
-        <div className="flex justify-center @min-[44rem]:pointer-events-none @min-[44rem]:absolute @min-[44rem]:top-5 @min-[44rem]:left-1/2 @min-[44rem]:z-10 @min-[44rem]:-translate-x-1/2">
+        <div className="flex justify-center @min-[44rem]:pointer-events-none @min-[44rem]:absolute @min-[44rem]:top-3.5 @min-[44rem]:left-1/2 @min-[44rem]:z-10 @min-[44rem]:-translate-x-1/2">
           <TooltipButton
             type="button"
             aria-label="Switch showcase view"
@@ -84,7 +89,7 @@ export function AboutShowcase() {
           >
             <motion.span
               animate={reduced ? undefined : { rotate: rotations * 180 }}
-              transition={{ type: "spring", stiffness: 320, damping: 24 }}
+              transition={{ duration: reduced ? 0 : 0.28, ease: fadeEase }}
               className="grid place-items-center [&>svg]:size-4"
             >
               <RefreshCw />
