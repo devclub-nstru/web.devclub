@@ -1,10 +1,12 @@
+import { Check, ChevronRight, CircleCheck, Flag } from "lucide-react";
 import {
-  Check,
-  ChevronRight,
-  CircleCheck,
-  Flag,
-} from "lucide-react";
-import type { MouseEvent } from "react";
+  motion,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+import { useLayoutEffect, useRef, type MouseEvent } from "react";
 import { resources, topics, type Resource } from "@/app/data/resources";
 import { ProjectArt } from "./project-art";
 
@@ -22,23 +24,25 @@ export function ProgressLine({
   value,
   total,
   label,
+  decorative = false,
 }: {
   value: number;
   total: number;
   label: string;
+  decorative?: boolean;
 }) {
   return (
     <span
-      role="progressbar"
-      aria-label={label}
-      aria-valuenow={value}
-      aria-valuemax={total}
+      role={decorative ? undefined : "progressbar"}
+      aria-label={decorative ? undefined : label}
+      aria-valuenow={decorative ? undefined : value}
+      aria-valuemax={decorative ? undefined : total}
       className="block h-1.5 w-full overflow-hidden rounded-full bg-ink/10"
     >
       <span
         style={{ transform: "scaleX(" + value / total + ")" }}
         className={
-          "block h-full origin-left rounded-full motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-settle " +
+          "block h-full origin-left rounded-full group-has-focus-visible/checklist:transition-none motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-settle " +
           (value === total ? "bg-teal-600" : "bg-[#8050a3]")
         }
       />
@@ -57,6 +61,51 @@ const tracks = topics.map((name, index) => {
   };
 });
 
+const categoryGrid =
+  "grid grid-cols-[.7fr_.7fr_1.3fr_1.2fr_1.1fr] gap-1 @min-[26rem]:grid-cols-5 @min-[48rem]:grid-cols-1 @min-[48rem]:gap-2";
+const categoryTab =
+  "grid min-h-11 min-w-0 content-center gap-1.5 rounded-md px-0.5 py-2 text-[11px] font-medium @min-[23rem]:px-1 @min-[23rem]:text-xs @min-[32rem]:text-sm @min-[48rem]:px-3 @min-[48rem]:py-3";
+const sliderSpring = {
+  stiffness: 520,
+  damping: 38,
+  mass: 0.75,
+  restDelta: 0.25,
+};
+
+function syncCategorySlider(
+  container: HTMLElement | null,
+  target: HTMLElement | null | undefined,
+  springs: [
+    MotionValue<number>,
+    MotionValue<number>,
+    MotionValue<number>,
+    MotionValue<number>,
+  ],
+  animate: boolean,
+) {
+  if (
+    !container ||
+    !target ||
+    !container.clientWidth ||
+    !container.clientHeight
+  )
+    return false;
+  const values = [
+    target.offsetTop,
+    Math.max(0, container.clientWidth - target.offsetLeft - target.offsetWidth),
+    Math.max(
+      0,
+      container.clientHeight - target.offsetTop - target.offsetHeight,
+    ),
+    target.offsetLeft,
+  ];
+  springs.forEach((spring, i) => {
+    if (animate) spring.set(values[i]);
+    else spring.jump(values[i]);
+  });
+  return true;
+}
+
 export function PathProgress({
   marks,
   topic,
@@ -66,6 +115,53 @@ export function PathProgress({
   topic: number;
   choose: (index: number) => void;
 }) {
+  const group = useRef<HTMLDivElement>(null);
+  const pointer = useRef(false);
+  const ready = useRef(false);
+  const reduced = useReducedMotion();
+  const top = useSpring(0, sliderSpring);
+  const right = useSpring(0, sliderSpring);
+  const bottom = useSpring(0, sliderSpring);
+  const left = useSpring(0, sliderSpring);
+  const clipPath = useTransform(
+    [top, right, bottom, left],
+    ([t, r, b, l]: number[]) => `inset(${t}px ${r}px ${b}px ${l}px round 6px)`,
+  );
+  useLayoutEffect(() => {
+    const container = group.current;
+    const target = container?.querySelectorAll("button")[topic];
+    const shouldAnimate = ready.current && pointer.current && !reduced;
+    if (
+      syncCategorySlider(
+        container,
+        target,
+        [top, right, bottom, left],
+        shouldAnimate,
+      )
+    ) {
+      ready.current = true;
+      if (container) container.dataset.ready = "true";
+    }
+    pointer.current = false;
+  }, [topic, reduced, top, right, bottom, left]);
+  useLayoutEffect(() => {
+    const container = group.current;
+    if (!container) return;
+    const observer = new ResizeObserver(() => {
+      const target = container.querySelector<HTMLButtonElement>(
+        'button[aria-pressed="true"]',
+      );
+      if (
+        syncCategorySlider(container, target, [top, right, bottom, left], false)
+      ) {
+        ready.current = true;
+        container.dataset.ready = "true";
+      }
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [top, right, bottom, left]);
+
   const progress = tracks.map(({ items, total, name }) => ({
     name,
     total,
@@ -117,7 +213,8 @@ export function PathProgress({
         </div>
       </div>
       <div
-        className="mt-4 grid grid-cols-5 gap-1 @min-[48rem]:mt-6 @min-[48rem]:grid-cols-1 @min-[48rem]:gap-2"
+        ref={group}
+        className={"group/tabs relative mt-4 @min-[48rem]:mt-6 " + categoryGrid}
         role="group"
         aria-label="Resource category"
       >
@@ -126,8 +223,14 @@ export function PathProgress({
             key={name}
             aria-label={name}
             aria-pressed={i === topic}
-            className="grid min-h-11 min-w-0 content-center gap-1.5 rounded-md px-0.5 py-2 text-[11px] font-medium hover:bg-ink/5 aria-pressed:bg-violet-100 aria-pressed:text-violet-950 @min-[23rem]:px-1 @min-[23rem]:text-xs @min-[32rem]:text-sm @min-[48rem]:px-3 @min-[48rem]:py-3"
-            onClick={() => choose(i)}
+            className={
+              categoryTab +
+              " hover:bg-ink/5 focus-visible:outline-offset-1 aria-pressed:bg-violet-100 aria-pressed:text-violet-950 group-data-[ready=true]/tabs:aria-pressed:bg-transparent group-data-[ready=true]/tabs:aria-pressed:text-inherit group-data-[ready=true]/tabs:aria-pressed:hover:bg-transparent"
+            }
+            onClick={(e) => {
+              pointer.current = i !== topic && e.detail > 0;
+              choose(i);
+            }}
             onKeyDown={(e) => {
               const offset = ["ArrowRight", "ArrowDown"].includes(e.key)
                 ? 1
@@ -142,6 +245,7 @@ export function PathProgress({
                   : e.key === "End"
                     ? tracks.length - 1
                     : (i + tracks.length + offset) % tracks.length;
+              pointer.current = false;
               choose(next);
               e.currentTarget.parentElement
                 ?.querySelectorAll("button")
@@ -161,6 +265,32 @@ export function PathProgress({
             />
           </button>
         ))}
+        <motion.div
+          aria-hidden="true"
+          data-slider=""
+          style={{ clipPath }}
+          className={
+            "pointer-events-none absolute inset-0 hidden bg-violet-100 text-violet-950 group-data-[ready=true]/tabs:grid " +
+            categoryGrid
+          }
+        >
+          {progress.map(({ name, total, done }) => (
+            <span key={name} className={categoryTab}>
+              <span className="flex items-center justify-center gap-1 @min-[48rem]:justify-between">
+                {name}
+                <span className="hidden text-xs text-violet-950/70 tabular-nums @min-[48rem]:inline">
+                  {done}/{total}
+                </span>
+              </span>
+              <ProgressLine
+                decorative
+                value={done}
+                total={total}
+                label={name + " practice steps"}
+              />
+            </span>
+          ))}
+        </motion.div>
       </div>
     </aside>
   );
@@ -253,12 +383,12 @@ export function ResourcePath({
                 return (
                   <li
                     key={item.id}
-                    className="group relative flex items-center gap-1 border-b border-ink/10"
+                    className="group relative border-b border-ink/10"
                   >
                     <button
                       aria-label={item.title}
                       onClick={(e) => open(item, e)}
-                      className="group/lesson flex min-w-0 flex-1 items-center gap-3 rounded-md py-4 text-left @min-[28rem]:gap-4"
+                      className="group/lesson flex w-full min-w-0 items-center gap-3 rounded-md py-4 text-left @min-[28rem]:gap-4"
                     >
                       <span
                         aria-hidden="true"
@@ -299,7 +429,7 @@ export function ResourcePath({
                           label={item.title}
                         />
                       </span>
-                      <ChevronRight className="hidden size-4 text-ink/50 motion-safe:transition-transform motion-safe:group-hover/lesson:translate-x-0.5 @min-[34rem]:block" />
+                      <ChevronRight className="hidden size-4 text-ink/50 motion-safe:transition-transform @min-[34rem]:block motion-safe:pointer-fine:group-hover/lesson:translate-x-0.5" />
                     </button>
                   </li>
                 );
