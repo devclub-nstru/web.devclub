@@ -19,6 +19,21 @@ test("About keeps the project, demo and repository in sync across window changes
     "href",
     "https://github.com/devclub-nstru/component_library",
   );
+  await expect(panel.getByText("Interactive example")).toHaveCount(0);
+  await expect(about.getByRole("tablist")).toBeInViewport();
+  await expect(about.locator('img[src="/club-fox.svg"]')).toHaveJSProperty(
+    "complete",
+    true,
+  );
+  expect(
+    await about
+      .locator('img[src="/club-fox.svg"]')
+      .evaluate((image: HTMLImageElement) => image.naturalWidth),
+  ).toBeGreaterThan(0);
+  await panel.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => panel.getByRole("button", { pressed: true }).count())
+    .toBeGreaterThan(0);
   await panel.getByRole("button", { name: "Pause preview" }).click();
   await expect(
     panel.getByRole("button", { name: "Play preview" }),
@@ -42,7 +57,7 @@ test("About keeps the project, demo and repository in sync across window changes
   ).toBeVisible();
   await about.getByRole("button", { name: "Switch showcase view" }).click();
   await expect(
-    about.getByRole("heading", { name: "Engineering practices" }),
+    about.getByRole("heading", { name: "Stack & infrastructure" }),
   ).toBeVisible();
   await about.getByLabel("Minimize").click();
   await page.getByLabel("Restore About").click();
@@ -64,6 +79,7 @@ test("Narrow About fits its window and respects reduced motion", async ({
     .getByRole("button", { name: "About" })
     .click();
   const frame = page.getByRole("dialog", { name: "About" });
+  await expect(frame.getByText("Interactive example")).toHaveCount(0);
   await expect(
     frame.getByRole("button", { name: "Play preview" }),
   ).toBeVisible();
@@ -76,4 +92,99 @@ test("Narrow About fits its window and respects reduced motion", async ({
         .evaluate((node) => node.scrollWidth <= node.clientWidth),
     ).toBe(true);
   }
+});
+
+test("The sprint example stays aligned and FAQ answers open independently", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByLabel("Desktop shortcuts")
+    .getByRole("button", { name: "About" })
+    .click();
+  const about = page.getByRole("dialog", { name: "About" });
+  const sprint = about.getByRole("region", { name: "Build sprint" });
+  await sprint.scrollIntoViewIfNeeded();
+  await expect(about).toHaveCSS("transform", "none");
+  const height = await sprint.evaluate((el) => el.clientHeight);
+  await sprint.getByRole("button", { name: /Build and review/ }).click();
+  await expect(
+    sprint.getByRole("heading", { name: "Guard against repeat scans" }),
+  ).toBeVisible();
+  await sprint
+    .getByRole("button", { name: /Ship and document/ })
+    .press("Enter");
+  await expect(
+    sprint.getByRole("heading", { name: "A clearer check-in screen" }),
+  ).toBeVisible();
+  expect(await sprint.evaluate((el) => el.clientHeight)).toBe(height);
+  await expect(
+    about.getByRole("link", { name: /Browse GitHub/ }),
+  ).toHaveAttribute(
+    "href",
+    "https://github.com/devclub-nstru?tab=repositories",
+  );
+  const first = about.getByRole("button", { name: /prior open-source/ });
+  const second = about.getByRole("button", { name: /kind of products/ });
+  await first.click();
+  await expect(about.getByText(/running a project locally/)).toBeVisible();
+  await second.press("Enter");
+  await expect(second).toHaveAttribute("aria-expanded", "true");
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await first.press("Space");
+  await expect(about.getByText(/running a project locally/)).toBeHidden();
+  await expect(about.getByText(/Try a React component/)).toBeVisible();
+});
+
+test("About navigation and the contribution planner share the selected project", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page
+    .getByLabel("Desktop shortcuts")
+    .getByRole("button", { name: "About" })
+    .click();
+  const about = page.getByRole("dialog", { name: "About" });
+  const nav = about.getByRole("navigation", { name: "About sections" });
+  const planner = about.getByRole("region", { name: "Contribution planner" });
+  await about.getByRole("tab", { name: "Async Node" }).click();
+  await nav.getByRole("button", { name: "Contribute" }).click();
+  await expect(planner).toBeInViewport();
+  await expect(
+    planner.getByRole("button", { name: "Async Node" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await planner.getByRole("button", { name: "Design" }).click();
+  await planner.getByRole("button", { name: "YASML" }).click();
+  await expect(
+    planner.getByText(/interested in YASML.*design fix/),
+  ).toBeVisible();
+  await expect(
+    planner.getByRole("link", { name: "Explore issues" }),
+  ).toHaveAttribute(
+    "href",
+    "https://github.com/devclub-nstru/YASML_experimental/issues",
+  );
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await planner.getByRole("button", { name: "Copy message" }).click();
+  await expect(planner.getByText("Copied")).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "interested in YASML",
+  );
+  await nav.getByRole("button", { name: "Projects" }).press("Enter");
+  await expect(about.getByRole("tablist")).toBeInViewport();
+  await expect(about.getByRole("tabpanel")).toHaveAccessibleName("YASML");
+  await expect(about.getByRole("tabpanel").locator("samp")).toHaveText(
+    "git clone https://github.com/devclub-nstru/YASML_experimental.git",
+  );
+  await nav.getByRole("button", { name: "Campus" }).click();
+  await expect(
+    about.getByRole("region", { name: "Campus life" }),
+  ).toBeInViewport();
+  await nav.getByRole("button", { name: "FAQ" }).click();
+  await expect(
+    about.getByRole("heading", { name: "Good to know" }),
+  ).toBeInViewport();
+  await about.getByRole("button", { name: "Back to top" }).click();
+  await expect(nav).toBeInViewport();
 });
