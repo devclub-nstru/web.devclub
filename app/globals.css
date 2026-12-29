@@ -5,6 +5,8 @@
 }
 
 @theme static {
+  --radius-tool: calc(var(--radius-2xl) - 0.375rem - 1px);
+  --radius-tool-inset: calc(var(--radius-tool) - 2px);
   --color-paper: #f9faf4;
   --color-ink: #1b2119;
   --color-tangerine: #ffb34d;
