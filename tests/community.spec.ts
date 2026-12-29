@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { members } from "../app/data/community";
+import { batches, members } from "../app/data/community";
 
-test("Community keeps personal portfolios separate and navigates the roster", async ({
+test("Community categorizes batches, keeps portfolios separate, and navigates cleanly", async ({
   page,
 }) => {
   await page.goto("/");
@@ -9,14 +9,48 @@ test("Community keeps personal portfolios separate and navigates the roster", as
   const frame = page.getByRole("dialog", { name: "Community" });
   const button = (name: string) =>
     frame.getByRole("button", { name, exact: true });
-  await expect(frame.getByRole("status")).toHaveText("9 people");
-  expect(members.flatMap((member) => member.projects)).toHaveLength(25);
-  const first = frame.getByRole("button", { name: /Nimit Sharma/ });
+  await expect(frame.getByRole("status")).toHaveText("24 people");
+  await expect(frame.getByRole("combobox", { name: "Batch" })).toHaveCount(0);
+  await expect(frame.getByText("24 people", { exact: true })).toBeAttached();
+  await expect(
+    frame.getByRole("heading", { name: "Batch 2024-2028" }),
+  ).toBeVisible();
+  await expect(
+    frame.getByRole("heading", { name: "Batch 2025-2029" }),
+  ).toBeVisible();
+  expect(members.filter((m) => m.batch === "2024-2028" && m.role)).toHaveLength(
+    0,
+  );
+  expect(members.filter((m) => m.role === "Mavens")).toHaveLength(9);
+  expect(members.filter((m) => m.role === "Associates")).toHaveLength(11);
+  expect(members.flatMap((member) => member.projects)).toHaveLength(55);
+  await expect(
+    frame.getByRole("button", { name: /Aryan Vibhuti/ }),
+  ).not.toContainText(/Mavens|Associates/);
+  await expect(
+    frame.getByRole("button", { name: /Yatharth Khandelwal/ }),
+  ).toContainText("Mavens");
+  await expect(
+    frame.getByRole("button", { name: /Khanak Jain/ }),
+  ).toContainText("Associates");
+  const orderedMembers = batches.flatMap((batch) =>
+    members.filter((member) => member.batch === batch),
+  );
+  const first = frame.getByRole("button", { name: /Aryan Vibhuti/ });
   await first.click();
-  for (const member of members) {
+  for (const member of orderedMembers) {
     const heading = frame.getByRole("heading", { name: member.name });
     await expect(heading).toBeFocused();
     await expect(heading).toContainText(member.nickname);
+    const meta = frame
+      .locator("p")
+      .filter({ hasText: "Batch " + member.batch });
+    await expect(meta).toBeVisible();
+    if (member.role) {
+      await expect(meta).toContainText(member.role);
+    } else {
+      await expect(meta).not.toContainText(/Mavens|Associates/);
+    }
     await expect(frame.getByRole("listitem")).toHaveCount(
       member.projects.length,
     );
@@ -28,6 +62,13 @@ test("Community keeps personal portfolios separate and navigates the roster", as
       await expect(
         item.locator('svg[viewBox="-96 -95 192 154"]'),
       ).toBeVisible();
+      if (project.name === "Ferrum") {
+        await button("Ferrum").click();
+        await expect(frame.getByText("Demo goal")).toBeVisible();
+        await expect(
+          frame.getByText(/Rust · Axum · Tokio · PostgreSQL/),
+        ).toBeVisible();
+      }
       if (project.repo)
         await expect(
           item.getByRole("link", { name: "GitHub" }),
@@ -39,15 +80,18 @@ test("Community keeps personal portfolios separate and navigates the roster", as
     await button("Next member").click();
   }
   await expect(
-    frame.getByRole("heading", { name: "Nimit Sharma" }),
+    frame.getByRole("heading", { name: "Aryan Vibhuti" }),
   ).toBeVisible();
   await button("Previous member").click();
+  await expect(
+    frame.getByRole("heading", { name: "Yuvansh Juneja" }),
+  ).toBeVisible();
   await button("Star eyes").click();
   await expect(button("Star eyes")).toHaveAttribute("aria-pressed", "true");
-  await button("Ferrum").click();
+  await button("BeatSync").click();
   await expect(frame.getByText("Demo goal")).toBeVisible();
   await expect(
-    frame.getByText(/Rust · Axum · Tokio · PostgreSQL/),
+    frame.getByText(/TypeScript · Web Audio API · WebSockets/),
   ).toBeVisible();
   await button("Everyone").click();
   await expect(first).toBeFocused();
