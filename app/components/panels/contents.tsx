@@ -1,3 +1,4 @@
+import { Newsletter } from "./newsletter";
 import { Cloud } from "./cloud";
 import { Community } from "./community";
 import { About } from "./about";
@@ -21,6 +22,7 @@ export function Contents({
 }) {
   const [query, setQuery] = useState("");
   const { items } = useDesktop();
+  if (panel === "Newsletter") return <Newsletter />;
   if (panel === "Cloud") return <Cloud />;
   if (panel === "Community") return <Community />;
   if (panel === "Resources") return <Resources />;

@@ -50,7 +50,8 @@ export function WindowFrame({
     name === "Events" ||
     name === "Resources" ||
     name === "Community" ||
-    name === "Cloud";
+    name === "Cloud" ||
+    name === "Newsletter";
   const width = wide ? "min(72rem,max(79cqw,min(100cqw,45rem)))" : "34rem";
   const height =
     name === "Projects"
