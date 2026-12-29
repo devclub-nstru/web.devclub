@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   Bookmark,
   Check,
   ChevronRight,
@@ -186,11 +185,9 @@ type OpenGuide = (item: Resource, event: MouseEvent<HTMLButtonElement>) => void;
 export function UpNext({
   items,
   marks,
-  open,
 }: {
   items: Resource[];
   marks: ReadonlySet<string>;
-  open: OpenGuide;
 }) {
   const pending = items.filter(
     (item) => completedSteps(item, marks) < item.steps.length,
@@ -228,13 +225,6 @@ export function UpNext({
         <p className="max-w-lg text-sm leading-relaxed text-pretty text-ink/75">
           {task}
         </p>
-        <button
-          onClick={(e) => open(next, e)}
-          className="mt-1 inline-flex min-h-9 items-center gap-2 rounded-md border border-ink/15 bg-tangerine px-3 text-sm font-semibold shadow-sm hover:bg-orange-300 motion-safe:active:not-focus-visible:scale-97"
-        >
-          {count ? "Resume guide" : "Start guide"}
-          <ArrowRight size={15} />
-        </button>
       </div>
       <div className="[&_svg]:w-20 @min-[24rem]:[&_svg]:w-32 @min-[36rem]:[&_svg]:w-44 [&>div]:h-auto">
         <ProjectArt project={next} />

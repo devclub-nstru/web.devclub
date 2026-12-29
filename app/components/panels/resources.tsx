@@ -154,7 +154,7 @@ export function Resources() {
             <PathProgress marks={marks} topic={topic} choose={setTopic} />
             <div className="min-w-0">
               {matches.length > 0 && (
-                <UpNext items={matches} marks={marks} open={open} />
+                <UpNext items={matches} marks={marks} />
               )}
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <div
