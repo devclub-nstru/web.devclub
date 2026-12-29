@@ -20,7 +20,6 @@ import {
   type ClubEvent,
 } from "@/app/data/events";
 import fox from "@/app/icon.svg";
-import { CalendarArt } from "./calendar-art";
 import { EventCalendar } from "./event-calendar";
 import { IllustrationPlayback } from "./illustration-motion";
 import { ProjectArt } from "./project-art";
@@ -194,16 +193,13 @@ export function Events() {
             Contact club
           </a>
         </div>
-        <div className="my-3 flex items-center justify-between gap-2">
-          <div>
-            <h3 className="text-3xl leading-tight font-semibold tracking-tight @min-[52rem]:text-[2.4rem]">
-              Club <span className="text-[#7553bb]">events.</span>
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink/75 @min-[34rem]:text-base">
-              Hackathons, masterclasses and meetups at NST × RU.
-            </p>
-          </div>
-          <CalendarArt />
+        <div className="my-4 @min-[36rem]:my-5">
+          <h3 className="text-3xl leading-tight font-semibold tracking-tight @min-[52rem]:text-[2.4rem]">
+            Club <span className="text-[#7553bb]">events.</span>
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-ink/75 @min-[34rem]:text-base">
+            Hackathons, masterclasses and meetups at NST × RU.
+          </p>
         </div>
         <div className="flex flex-col gap-3 @min-[42rem]:flex-row">
           <Slider
