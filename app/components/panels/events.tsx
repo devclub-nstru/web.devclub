@@ -27,9 +27,9 @@ import { Slider } from "./slider";
 const ranges = ["All events", "Upcoming", "Past"] as const;
 const kinds = ["Hackathon", "Masterclass", "Community"] as const;
 const art = {
-  Hackathon: { art: "code", tint: "bg-orange-100" },
-  Masterclass: { art: "monitor", tint: "bg-violet-100" },
-  Community: { art: "flow", tint: "bg-emerald-100" },
+  Hackathon: { art: "code" },
+  Masterclass: { art: "monitor" },
+  Community: { art: "flow" },
 } as const;
 const linkStyle =
   "inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-ink/15 bg-white px-3 text-sm font-medium shadow-sm transition-colors duration-150 hover:border-ink/35 hover:bg-paper focus-visible:transition-none [&>svg]:size-4";
