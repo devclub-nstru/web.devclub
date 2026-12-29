@@ -2,8 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import {
   Check,
   Minus,
-  Pause,
-  Play,
   Plus,
   GitPullRequest,
   Bell,
@@ -30,11 +28,11 @@ export function ProjectPreview({ index }: { index: number }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const [play, setPlay] = useState<boolean>();
+  const [manual, setManual] = useState(false);
   const [tick, setTick] = useState(0);
   const [checked, setChecked] = useState<number[]>([]);
   const [count, setCount] = useState(0);
-  const playing = play ?? (reduced === false && index === 0);
+  const playing = !manual && reduced === false && index === 0;
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
@@ -48,36 +46,24 @@ export function ProjectPreview({ index }: { index: number }) {
   useEffect(() => {
     if (!playing || !visible) return;
     const timer = setInterval(() => {
-      if (index === 0)
-        setChecked((previous) =>
-          previous.length === tasks.length
-            ? []
-            : [...previous, tasks.findIndex((_, i) => !previous.includes(i))],
-        );
-      if (index === 1) setTick((previous) => (previous + 1) % 4);
+      setChecked((previous) =>
+        previous.length === tasks.length
+          ? []
+          : [...previous, tasks.findIndex((_, i) => !previous.includes(i))],
+      );
     }, 1400);
     return () => clearInterval(timer);
-  }, [index, visible, playing]);
+  }, [visible, playing]);
   return (
     <div
       ref={ref}
       className="relative grid min-h-64 min-w-0 place-items-center rounded-md border border-ink/15 bg-paper bg-[radial-gradient(#20211918_1px,transparent_1px)] bg-size-[14px_14px] px-3 pt-14 pb-5 @min-[42rem]:px-5"
     >
-      <div className="absolute inset-x-0 top-0 flex h-11 items-center justify-between gap-2 border-b border-ink/10 bg-white/85 px-2.5 text-sm font-medium">
+      <div className="absolute inset-x-0 top-0 flex h-11 items-center gap-2 border-b border-ink/10 bg-white/85 px-2.5 text-sm font-medium">
         <span className="flex items-center gap-2">
           {brandLogos[projects[index].name]}
           {projects[index].name}
         </span>
-        {index < 2 && (
-          <button
-            type="button"
-            className={control}
-            aria-label={playing ? "Pause preview" : "Play preview"}
-            onClick={() => setPlay(!playing)}
-          >
-            {playing ? <Pause /> : <Play />}
-          </button>
-        )}
       </div>
       {index === 0 ? (
         <div className="w-full max-w-72 rounded-lg border border-ink/15 bg-white p-3 shadow-menu">
@@ -100,7 +86,7 @@ export function ProjectPreview({ index }: { index: number }) {
               aria-pressed={checked.includes(i)}
               className="group flex min-h-8 w-full items-center gap-2 rounded px-1 text-start text-sm hover:bg-violet-50 aria-pressed:text-ink/60 aria-pressed:line-through"
               onClick={() => {
-                setPlay(false);
+                setManual(true);
                 setChecked((previous) =>
                   previous.includes(i)
                     ? previous.filter((id) => id !== i)
@@ -139,7 +125,7 @@ export function ProjectPreview({ index }: { index: number }) {
           <button
             className="mt-5 rounded-md border border-ink/20 bg-white px-3 py-1.5 text-sm shadow-sm hover:bg-teal-50"
             onClick={() => {
-              setPlay(false);
+              setManual(true);
               setTick((previous) => (previous + 1) % 4);
             }}
           >
