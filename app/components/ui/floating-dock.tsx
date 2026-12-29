@@ -87,7 +87,7 @@ export function FloatingDock({
               transition: { duration: 0.14, ease: "easeOut" },
             }}
             transition={transition}
-            className="relative aspect-square w-[44px] min-w-0 focus-within:z-10 hover:z-10"
+            className="relative aspect-square w-11 min-w-0 focus-within:z-10 hover:z-10"
           >
             <DockItem mouseX={mouseX} item={item} />
           </motion.div>
@@ -147,7 +147,7 @@ function DockItem({
           {item.title}
           <span
             aria-hidden="true"
-            className="absolute -bottom-[3.5px] left-1/2 size-1.5 -translate-x-1/2 rotate-45 border-r border-b border-ink/20 bg-paper"
+            className="absolute bottom-[-3.5px] left-1/2 size-1.5 -translate-x-1/2 rotate-45 border-r border-b border-ink/20 bg-paper"
           />
         </motion.span>
       )}
