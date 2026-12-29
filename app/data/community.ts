@@ -515,4 +515,159 @@ export const members: readonly Member[] = [
       },
     ],
   },
+  {
+    name: "Aryan Vibhuti",
+    nickname: "Shard",
+    batch: "2024-2028",
+    focus: "Data pipelines",
+    portrait: {
+      hair: "quiff",
+      tone: "maple",
+      accessory: "headphones",
+      accent: "#6bd4b8",
+    },
+    overview: [
+      "Aryan works on moving high-volume event streams safely from producers to analytics tables without dropping records or breaking downstream schemas.",
+      "StreamIngest focuses on batched throughput and backpressure, while SchemaGuard validates payload evolution before changes reach production.",
+    ],
+    projects: [
+      {
+        name: "StreamIngest",
+        summary:
+          "A batched telemetry ingestion pipeline that buffers events under bursts before writing columnar partitions.",
+        art: "flow",
+        status: "Scoped",
+        stack: "Go · Kafka · ClickHouse",
+        milestone:
+          "Demonstrate backpressure handling and replayable topic offsets across simulated collector restarts.",
+      },
+      {
+        name: "SchemaGuard",
+        summary:
+          "Checks event producers and database migrations for breaking field changes in CI.",
+        art: "vault",
+        status: "Scoped",
+        stack: "TypeScript · PostgreSQL · JSON Schema",
+        milestone:
+          "Flag incompatible payload mutations with line-level diffs before merge.",
+      },
+    ],
+  },
+  {
+    name: "Bhavya Saini",
+    nickname: "Vector",
+    batch: "2025-2029",
+    role: "Associates",
+    focus: "Search & ranking",
+    portrait: {
+      hair: "waves",
+      tone: "peach",
+      accessory: "freckles",
+      accent: "#8c9eff",
+    },
+    overview: [
+      "Bhavya explores how students actually search for answers across messy lecture slides, PDFs and codebase notes when exact keywords fall short.",
+      "CampusIndex pairs lexical matching with vector embeddings, and RankBench measures whether a ranking change genuinely improves top results.",
+    ],
+    projects: [
+      {
+        name: "CampusIndex",
+        summary:
+          "A course-notes search engine blending BM25 keyword filters with dense semantic retrieval.",
+        art: "scan",
+        status: "Scoped",
+        stack: "Python · FastAPI · PostgreSQL · Qdrant",
+        milestone:
+          "Return highlight snippets with page citations across indexed lab handouts.",
+      },
+      {
+        name: "RankBench",
+        summary:
+          "An offline evaluation harness scoring retrieval pipelines against labeled campus query sets.",
+        art: "chart",
+        status: "Scoped",
+        stack: "Python · TypeScript · Next.js",
+        milestone:
+          "Compare nDCG and recall metrics side by side across two chunking strategies.",
+      },
+    ],
+  },
+  {
+    name: "Devishi Grover",
+    nickname: "Prism",
+    batch: "2025-2029",
+    role: "Associates",
+    focus: "Design systems",
+    portrait: {
+      hair: "bob",
+      tone: "peach",
+      accessory: "glasses",
+      accent: "#f48fb1",
+    },
+    overview: [
+      "Devishi cares about the bridge between visual craft and keyboard-accessible primitives so interfaces stay consistent as projects grow.",
+      "TokenStudio translates palette decisions into CSS variables with contrast validation, while FormCraft standardizes accessible multi-step inputs.",
+    ],
+    projects: [
+      {
+        name: "TokenStudio",
+        summary:
+          "An interactive design-token editor that checks WCAG contrast pairs and exports CSS themes.",
+        art: "canvas",
+        status: "Scoped",
+        stack: "TypeScript · React · Tailwind CSS",
+        milestone:
+          "Preview light and dark surface contrast ratios live and export ready-to-paste CSS theme blocks.",
+      },
+      {
+        name: "FormCraft",
+        summary:
+          "Composable accessible form primitives supporting step validation, field descriptions and screen-reader announcements.",
+        art: "layers",
+        status: "Scoped",
+        stack: "React · Base UI · TypeScript",
+        milestone:
+          "Demonstrate full keyboard navigation and error recovery across a three-step registration flow.",
+      },
+    ],
+  },
+  {
+    name: "Kapish Garg",
+    nickname: "Ledger",
+    batch: "2025-2029",
+    role: "Associates",
+    focus: "Backend & reliability",
+    portrait: {
+      hair: "fringe",
+      tone: "honey",
+      accessory: "beard",
+      accent: "#ffbe55",
+    },
+    overview: [
+      "Kapish builds financial and webhook workflows where every penny and every delivery attempt must stay auditable even when external services fail.",
+      "SplitLedger enforces immutable double-entry records, while WebhookRelay tracks signed deliveries across retries.",
+    ],
+    projects: [
+      {
+        name: "SplitLedger",
+        summary:
+          "An immutable double-entry ledger for tracking club budgets, reimbursements and event expenses.",
+        art: "vault",
+        status: "Scoped",
+        stack: "Go · PostgreSQL · Docker",
+        milestone:
+          "Guarantee balanced debit-credit transactions with idempotent settlement keys.",
+      },
+      {
+        name: "WebhookRelay",
+        summary:
+          "Dispatches HMAC-signed webhooks with exponential backoff, delivery logs and manual replay.",
+        art: "branch",
+        status: "Scoped",
+        stack: "Node.js · TypeScript · BullMQ · Redis",
+        milestone:
+          "Inspect failed deliveries, verify signatures and replay paused endpoints.",
+      },
+    ],
+  },
 ];
