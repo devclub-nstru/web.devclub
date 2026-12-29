@@ -52,7 +52,7 @@ export function ToolFilter<T extends string>({
         >
           <Select.Popup
             className={
-              "w-48 max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-tool border border-ink/15 bg-white p-1 shadow-menu data-ending-style:opacity-0 data-starting-style:opacity-0 " +
+              "w-42 max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-tool border border-ink/15 bg-white p-1 shadow-menu data-ending-style:opacity-0 data-starting-style:opacity-0 " +
               (keyboard
                 ? ""
                 : "transition-[opacity,scale] duration-150 ease-out motion-safe:data-ending-style:scale-95 motion-safe:data-starting-style:scale-95")
