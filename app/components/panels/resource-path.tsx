@@ -62,9 +62,9 @@ const tracks = topics.map((name, index) => {
 });
 
 const categoryGrid =
-  "grid grid-cols-[.7fr_.7fr_1.3fr_1.2fr_1.1fr] gap-1 @min-[26rem]:grid-cols-5 @min-[48rem]:grid-cols-1 @min-[48rem]:gap-2";
+  "grid grid-cols-[.7fr_.7fr_1.3fr_1.2fr_1.1fr] gap-1 @min-[26rem]:grid-cols-5 @3xl:grid-cols-1 @3xl:gap-2";
 const categoryTab =
-  "grid min-h-11 min-w-0 content-center gap-1.5 rounded-md px-0.5 py-2 text-[11px] font-medium @min-[23rem]:px-1 @min-[23rem]:text-xs @min-[32rem]:text-sm @min-[48rem]:px-3 @min-[48rem]:py-3";
+  "grid min-h-11 min-w-0 content-center gap-1.5 rounded-md px-0.5 py-2 text-[11px] font-medium @min-[23rem]:px-1 @min-[23rem]:text-xs @lg:text-sm @3xl:px-3 @3xl:py-3";
 const sliderSpring = {
   stiffness: 520,
   damping: 38,
@@ -173,7 +173,7 @@ export function PathProgress({
     (item) => completedSteps(item, marks) === item.steps.length,
   ).length;
   return (
-    <aside className="min-w-0 @min-[48rem]:sticky @min-[48rem]:top-5 @min-[48rem]:border-r @min-[48rem]:border-ink/15 @min-[48rem]:pr-5">
+    <aside className="min-w-0 @3xl:sticky @3xl:top-5 @3xl:border-r @3xl:border-ink/15 @3xl:pr-5">
       <div className="flex items-center gap-3">
         <div className="relative grid size-16 shrink-0 place-items-center">
           <svg
@@ -214,7 +214,7 @@ export function PathProgress({
       </div>
       <div
         ref={group}
-        className={"group/tabs relative mt-4 @min-[48rem]:mt-6 " + categoryGrid}
+        className={"group/tabs relative mt-4 @3xl:mt-6 " + categoryGrid}
         role="group"
         aria-label="Resource category"
       >
@@ -252,9 +252,9 @@ export function PathProgress({
                 [next]?.focus();
             }}
           >
-            <span className="flex items-center justify-center gap-1 @min-[48rem]:justify-between">
+            <span className="flex items-center justify-center gap-1 @3xl:justify-between">
               {name}
-              <span className="hidden text-xs text-ink/65 tabular-nums @min-[48rem]:inline">
+              <span className="hidden text-xs text-ink/65 tabular-nums @3xl:inline">
                 {done}/{total}
               </span>
             </span>
@@ -276,9 +276,9 @@ export function PathProgress({
         >
           {progress.map(({ name, total, done }) => (
             <span key={name} className={categoryTab}>
-              <span className="flex items-center justify-center gap-1 @min-[48rem]:justify-between">
+              <span className="flex items-center justify-center gap-1 @3xl:justify-between">
                 {name}
-                <span className="hidden text-xs text-violet-950/70 tabular-nums @min-[48rem]:inline">
+                <span className="hidden text-xs text-violet-950/70 tabular-nums @3xl:inline">
                   {done}/{total}
                 </span>
               </span>
@@ -329,20 +329,20 @@ export function UpNext({
   const count = completedSteps(next, marks);
   const task = next.steps.find((_, i) => !marks.has(next.id + ":" + i));
   return (
-    <div className="grid grid-cols-[1fr_auto] items-center gap-2 pb-5 @min-[36rem]:gap-5">
+    <div className="grid grid-cols-[1fr_auto] items-center gap-2 pb-5 @xl:gap-5">
       <div className="grid min-w-0 justify-items-start gap-2">
         <span className="flex items-center gap-1.5 text-xs font-semibold text-[#75469b]">
           <Flag size={14} />
           {count ? "Continue learning" : "Up next"} · {next.category}
         </span>
-        <h4 className="text-xl leading-tight font-semibold tracking-tight text-balance @min-[36rem]:text-2xl">
+        <h4 className="text-xl leading-tight font-semibold tracking-tight text-balance @xl:text-2xl">
           {next.title}
         </h4>
         <p className="max-w-lg text-sm leading-relaxed text-pretty text-ink/75">
           {task}
         </p>
       </div>
-      <div className="[&_svg]:w-20 @min-[24rem]:[&_svg]:w-32 @min-[36rem]:[&_svg]:w-44 [&>div]:h-auto">
+      <div className="[&_svg]:w-20 @sm:[&_svg]:w-32 @xl:[&_svg]:w-44 [&>div]:h-auto">
         <ProjectArt project={next} />
       </div>
     </div>
@@ -388,7 +388,7 @@ export function ResourcePath({
                     <button
                       aria-label={item.title}
                       onClick={(e) => open(item, e)}
-                      className="group/lesson flex w-full min-w-0 items-center gap-3 rounded-md py-4 text-left @min-[28rem]:gap-4"
+                      className="group/lesson flex w-full min-w-0 items-center gap-3 rounded-md py-4 text-left @md:gap-4"
                     >
                       <span
                         aria-hidden="true"
