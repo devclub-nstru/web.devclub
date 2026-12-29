@@ -23,7 +23,7 @@ export function AboutNavigation({ back = false }: { back?: boolean }) {
     });
   }
   const button =
-    "inline-flex min-h-8 items-center justify-center gap-1 rounded-tool px-1 text-xs @min-[24rem]:text-sm font-medium text-ink/75 transition-colors duration-150 hover:bg-ink/5 hover:text-ink focus-visible:transition-none @min-[34rem]:px-3";
+    "inline-flex min-h-8 items-center justify-center gap-1 rounded-tool px-1 text-xs @sm:text-sm font-medium text-ink/75 transition-colors duration-150 hover:bg-ink/5 hover:text-ink focus-visible:transition-none @min-[34rem]:px-3";
   if (back)
     return (
       <button
