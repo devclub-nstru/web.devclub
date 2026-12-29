@@ -1,0 +1,456 @@
+import type { Portrait } from "@/app/components/panels/member-avatar";
+import type { Project } from "./projects";
+
+export type PersonalProject = {
+  name: string;
+  summary: string;
+  art: Project["art"];
+  status: "Scoped" | "Concept" | "Partially built";
+  stack: string;
+  milestone: string;
+  repo?: string;
+  live?: string;
+};
+export type Member = {
+  name: string;
+  nickname: string;
+  focus: string;
+  portrait: Portrait;
+  github?: string;
+  linkedin?: string;
+  email?: string;
+  overview: [string, string];
+  projects: PersonalProject[];
+};
+export const members: readonly Member[] = [
+  {
+    name: "Nimit Sharma",
+    nickname: "Quorum",
+    focus: "Distributed storage",
+    portrait: {
+      hair: "quiff",
+      tone: "honey",
+      accessory: "glasses",
+      accent: "#ffbb50",
+    },
+    overview: [
+      "Nimit works on what happens after a database says a write succeeded. If a server goes down a moment later, the next machine in charge still needs to have that data.",
+      "Kario explores agreement across machines. Ferro approaches the problem through a Redis-compatible store, where even deciding what to evict changes how the system behaves under pressure.",
+    ],
+    projects: [
+      {
+        name: "Kario",
+        summary:
+          "A distributed key-value store that uses Raft to keep writes consistent across machines.",
+        art: "layers",
+        status: "Scoped",
+        stack: "Go",
+        milestone:
+          "Demonstrate leader election, majority-committed writes and restart catch-up in a multi-node test cluster.",
+      },
+      {
+        name: "Ferro",
+        summary:
+          "A Redis-compatible store with automatic expiry, persistence and failover.",
+        art: "state",
+        status: "Scoped",
+        stack: "Go",
+        milestone: "Demonstrate persistence recovery and primary failover.",
+      },
+    ],
+  },
+  {
+    name: "Abhimanyu",
+    nickname: "Socket",
+    focus: "Real-time backends",
+    portrait: {
+      hair: "waves",
+      tone: "maple",
+      accessory: "headphones",
+      accent: "#80ccff",
+    },
+    github: "4bhiy23",
+    overview: [
+      "Abhimanyu designs backends for moments when several things happen at once. A conversation might span two servers, or two buyers might reach for the last item in stock.",
+      "Across chat, inventory and research tools, the interesting question is what a user sees when two parts of a system disagree. Tether is a good place to start.",
+    ],
+    projects: [
+      {
+        name: "Tether",
+        summary:
+          "A chat app that delivers messages even when the sender and recipient connect to different servers.",
+        art: "flow",
+        status: "Scoped",
+        stack: "React · TypeScript · Node.js · Socket.IO",
+        milestone:
+          "Demonstrate cross-instance message delivery with an integration test covering the Redis Pub/Sub path.",
+        repo: "Tether",
+      },
+      {
+        name: "Order and Inventory Backend",
+        summary:
+          "Reserves scarce stock, releases abandoned carts and handles repeated payment notifications.",
+        art: "scan",
+        status: "Scoped",
+        stack: "Node.js · TypeScript · Express.js · PostgreSQL",
+        milestone:
+          "Demonstrate concurrent stock reservation, abandoned-cart release and idempotent webhook handling.",
+      },
+      {
+        name: "Hybrid Search RAG",
+        summary:
+          "Searches academic papers by both exact terms and meaning to answer research questions.",
+        art: "monitor",
+        status: "Scoped",
+        stack:
+          "OpenSearch or PostgreSQL full-text search · a vector database · Redis · LLMs",
+        milestone:
+          "Demonstrate an end-to-end hybrid retrieval flow with query rewriting, reranking and caching.",
+      },
+    ],
+  },
+  {
+    name: "Sarthak Gupta",
+    nickname: "Retry",
+    focus: "Reliability",
+    portrait: {
+      hair: "side",
+      tone: "peach",
+      accessory: "freckles",
+      accent: "#ad91fc",
+    },
+    github: "sarthak-gupta229",
+    linkedin: "sarthak-gupta-58b7793b9",
+    email: "sggupta281@gmail.com",
+    overview: [
+      "Sarthak builds simulations that make failures easier to see. Feed a burst of requests into RateLab and the goal is to watch exactly where each algorithm draws the line.",
+      "QueueLab takes the same approach to background jobs. Relay brings those lessons into a chat system where a dropped connection should never turn one message into two.",
+    ],
+    projects: [
+      {
+        name: "Relay",
+        summary:
+          "Keeps chat history and presence in sync across multiple servers and offline sessions.",
+        art: "branch",
+        status: "Scoped",
+        stack: "Next.js · TypeScript · Tailwind CSS · Node.js",
+        milestone:
+          "Demonstrate cross-instance delivery, offline history and duplicate prevention across the three-instance topology.",
+      },
+      {
+        name: "RateLab",
+        summary:
+          "Replays traffic bursts to compare five ways of limiting requests.",
+        art: "chart",
+        status: "Scoped",
+        stack: "Next.js · TypeScript · Tailwind CSS · Node.js",
+        milestone:
+          "Compare all five algorithms under repeatable traffic patterns, including distributed mode.",
+      },
+      {
+        name: "QueueLab",
+        summary:
+          "Simulates unreliable notification providers to show when jobs retry, recover or stop.",
+        art: "layers",
+        status: "Scoped",
+        stack: "Next.js · TypeScript · Tailwind CSS · Node.js",
+        milestone:
+          "Demonstrate lease recovery, retry policy, dead-letter handling and live queue visibility.",
+      },
+    ],
+  },
+  {
+    name: "Shikhar Srivastava",
+    nickname: "Pulse",
+    focus: "Backend & ML",
+    portrait: {
+      hair: "fringe",
+      tone: "honey",
+      accessory: "beard",
+      accent: "#76d8b7",
+    },
+    github: "itzshikharofficial12",
+    linkedin: "itzshikhar12",
+    email: "itzshikharofficial@gmail.com",
+    overview: [
+      "Shikhar starts with familiar campus problems. What happens when everyone books a seat at the same time, or a popular link suddenly brings in a crowd?",
+      "His projects pair user-facing services with ways to measure them. The ML pipeline extends that habit to experiments by keeping track of what went into each prediction.",
+    ],
+    projects: [
+      {
+        name: "Chat Service",
+        summary:
+          "A backend for busy college channels with quick history retrieval after reconnecting.",
+        art: "flow",
+        status: "Scoped",
+        stack: "TypeScript · Node.js · Socket.IO · BullMQ",
+        milestone:
+          "Demonstrate reliable reconnect and fast message-history retrieval for a busy group channel.",
+      },
+      {
+        name: "URL Shortener with Analytics",
+        summary:
+          "Keeps popular links fast while recording click analytics separately.",
+        art: "branch",
+        status: "Scoped",
+        stack: "Go · Chi · PostgreSQL · Redis",
+        milestone:
+          "Demonstrate the redirect path under a burst-load test and record link analytics.",
+      },
+      {
+        name: "SeatBooking System",
+        summary:
+          "Coordinates competing reservations for a limited set of festival seats.",
+        art: "ticket",
+        status: "Scoped",
+        stack: "Next.js · React · Prisma · JWT",
+        milestone: "Demonstrate concurrent booking without overselling seats.",
+      },
+      {
+        name: "ML Pipeline",
+        summary:
+          "Turns a messy dataset into repeatable training runs and a prediction API.",
+        art: "chart",
+        status: "Scoped",
+        stack: "Python · scikit-learn · Pandas · FastAPI",
+        milestone:
+          "Demonstrate a reproducible training pipeline and a working prediction API.",
+      },
+    ],
+  },
+  {
+    name: "Saksham",
+    nickname: "Echo",
+    focus: "Real-time media",
+    portrait: {
+      hair: "crop",
+      tone: "cocoa",
+      accessory: "glasses",
+      accent: "#f69272",
+    },
+    overview: [
+      "Saksham explores how people stay connected as a conversation grows from a small group into a university-wide network.",
+      "Chat at Scale focuses on finding recent messages after a reconnect. Circle looks at the live side of communication and how a media server can forward a call to multiple people.",
+    ],
+    projects: [
+      {
+        name: "Chat at Scale",
+        summary:
+          "A messaging design for a university of 50,000 students with independently scalable services.",
+        art: "branch",
+        status: "Scoped",
+        stack: "Go · Apache Cassandra or ScyllaDB for messages",
+        milestone:
+          "Demonstrate a first vertical slice covering stateless reconnect and query-oriented recent-history retrieval.",
+      },
+      {
+        name: "Circle",
+        summary:
+          "A group calling concept that forwards video through a shared media server.",
+        art: "stream",
+        status: "Concept",
+        stack: "Go · WebSockets · WebRTC · SFU architecture",
+        milestone:
+          "Demonstrate a multi-participant call through an SFU-based media path.",
+      },
+    ],
+  },
+  {
+    name: "Dittya Maity",
+    nickname: "Pixel",
+    focus: "Developer tools",
+    portrait: {
+      hair: "waves",
+      tone: "peach",
+      accessory: "glasses",
+      accent: "#b097ff",
+    },
+    github: "thedittya471",
+    linkedin: "dittya-maity25150",
+    email: "dittyamaity@gmail.com",
+    overview: [
+      "Dittya builds tools for the two sides of a code change. One helps a developer work through an idea in the browser. The other helps a reviewer make sense of the result.",
+      "Both depend on keeping the right context close at hand, from the files open in an editor to the surrounding code that explains a pull request.",
+    ],
+    projects: [
+      {
+        name: "AI PR Reviewer",
+        summary:
+          "Uses surrounding repository context to suggest specific changes on pull requests.",
+        art: "code",
+        status: "Scoped",
+        stack: "TypeScript · Next.js · PostgreSQL · Pinecone",
+        milestone:
+          "Demonstrate the end-to-end pull-request review flow with contextual findings and safe handling of secrets.",
+        repo: "Orvix----Code-Reviewer",
+      },
+      {
+        name: "Web Code Editor / IDE",
+        summary:
+          "A browser workspace for editing files, saving changes and previewing projects.",
+        art: "monitor",
+        status: "Scoped",
+        stack: "Next.js · TypeScript · Inngest · Convex",
+        milestone:
+          "Demonstrate the editor MVP with file management, persistence and a safe preview path where feasible.",
+        repo: "DevLoom",
+      },
+    ],
+  },
+  {
+    name: "Sayed Al Amaan Zaidi",
+    nickname: "Byte",
+    focus: "Execution & networking",
+    portrait: {
+      hair: "quiff",
+      tone: "maple",
+      accessory: "beard",
+      accent: "#ffc354",
+    },
+    github: "amaan1114",
+    linkedin: "amaan-zaidi-1214801b9",
+    email: "amaan.zaidi05@gmail.com",
+    overview: [
+      "Amaan works on infrastructure for learning to code. In Arbiter, a submission travels from source text to a verdict, with each program running in an isolated environment.",
+      "The next design question is where work should run. His load balancer concept explores how to choose a healthy server when requests arrive faster than one machine can handle.",
+    ],
+    projects: [
+      {
+        name: "Arbiter",
+        summary:
+          "Runs code submissions in an isolated environment and checks results against test cases.",
+        art: "code",
+        status: "Partially built",
+        stack: "Node.js · TypeScript · Docker · PostgreSQL",
+        milestone:
+          "Prototype an asynchronous judge-worker path and document or demonstrate one stronger sandbox-isolation option.",
+        repo: "Arbiter",
+      },
+      {
+        name: "Load Balancer Service",
+        summary:
+          "A reverse proxy concept for directing requests to healthy backend servers.",
+        art: "flow",
+        status: "Concept",
+        stack: "",
+        milestone:
+          "Demonstrate a reverse-proxy MVP with backend selection and health-check behavior.",
+      },
+    ],
+  },
+  {
+    name: "Khanak Jain",
+    nickname: "Orbit",
+    focus: "Applied AI & storage",
+    portrait: {
+      hair: "bob",
+      tone: "honey",
+      accessory: "hoops",
+      accent: "#ed97bc",
+    },
+    github: "khanakjain511",
+    linkedin: "khanakjain0511",
+    email: "khanakjain511@gmail.com",
+    overview: [
+      "Khanak explores how students share files, find answers and meet collaborators. Each project begins with something that gets difficult when a group grows.",
+      "DocChat connects answers to the documents they came from. Synora connects people to project ideas and gives a new team somewhere to continue the conversation.",
+    ],
+    projects: [
+      {
+        name: "File Sharing Service",
+        summary:
+          "A shared drive for streaming large uploads and managing access to folders and files.",
+        art: "layers",
+        status: "Scoped",
+        stack: "Go · Chi · PostgreSQL · Redis",
+        milestone:
+          "Demonstrate streamed file transfer without buffering the whole file in application memory.",
+      },
+      {
+        name: "DocChat",
+        summary:
+          "Answers questions from uploaded documents and points back to supporting passages.",
+        art: "scan",
+        status: "Scoped",
+        stack: "FastAPI · PostgreSQL · Redis",
+        milestone:
+          "Demonstrate citation-linked answers and a reliable not-found response for unsupported questions.",
+      },
+      {
+        name: "Synora",
+        summary:
+          "Helps students pitch projects, apply to teams and stay in touch after matching.",
+        art: "wave",
+        status: "Scoped",
+        stack: "Socket.IO · JWT-based authentication",
+        milestone:
+          "Demonstrate registration, profiles, project listings, applications and team formation with persistent chat.",
+        repo: "Synora",
+      },
+    ],
+  },
+  {
+    name: "Yatharth Khandelwal",
+    nickname: "Kernel",
+    focus: "Systems & interfaces",
+    portrait: {
+      hair: "side",
+      tone: "honey",
+      accessory: "headphones",
+      accent: "#9f8bff",
+    },
+    github: "Heyykrishnna",
+    linkedin: "khandelwalyatharth",
+    email: "khandelwalyatharth39@gmail.com",
+    overview: [
+      "Yatharth works across Rust services and the interfaces people use to understand them. Ferrum follows a program through execution, while Codaryn maps the structure of a repository.",
+      "That interest in connected systems also shows up in Tantu, where tasks, notes and calendars share a workspace, and in an identity service designed for reuse across applications.",
+    ],
+    projects: [
+      {
+        name: "Ferrum",
+        summary:
+          "A Rust execution engine for compiling, running and judging submitted programs.",
+        art: "code",
+        status: "Partially built",
+        stack: "Rust · Axum · Tokio · PostgreSQL",
+        milestone:
+          "Demonstrate the submission-to-execution path with infrastructure hardening in place.",
+        repo: "Ferrum",
+      },
+      {
+        name: "Auth Rust Service",
+        summary:
+          "A shared identity service for account access, verification and session management.",
+        art: "state",
+        status: "Partially built",
+        stack: "Rust · Axum · Tokio · SvelteKit 5",
+        milestone:
+          "Demonstrate the core authentication flows on the Kubernetes-based deployment, with security improvements applied.",
+        repo: "signet",
+      },
+      {
+        name: "Codaryn",
+        summary:
+          "Reconstructs the architecture of a codebase by tracing relationships in its source files.",
+        art: "diagram",
+        status: "Partially built",
+        stack: "TypeScript · Node.js · Next.js · React",
+        milestone:
+          "Demonstrate repository analysis with improved performance, scalability and operational readiness.",
+        repo: "codaryn",
+      },
+      {
+        name: "Tantu",
+        summary:
+          "A collaborative workspace that brings tasks, calendars, notes and files together.",
+        art: "monitor",
+        status: "Partially built",
+        stack: "TypeScript · Node.js 24 · Next.js 16 · React 19",
+        milestone:
+          "Demonstrate the core workspace with hardened Google and Microsoft integrations.",
+        repo: "tantu",
+      },
+    ],
+  },
+];
