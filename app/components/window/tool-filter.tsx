@@ -1,5 +1,5 @@
 import { Select } from "@base-ui/react/select";
-import { Check, ChevronDown, type LucideIcon } from "lucide-react";
+import { ChevronDown, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 
 export function ToolFilter<T extends string>({
@@ -65,11 +65,6 @@ export function ToolFilter<T extends string>({
                   value={name}
                   className="flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2 text-sm font-medium text-ink outline-none select-none first:mb-1 first:border-b first:border-ink/10 data-highlighted:bg-violet-50 data-selected:text-violet-900"
                 >
-                  <span className="size-4">
-                    <Select.ItemIndicator>
-                      <Check className="size-4" />
-                    </Select.ItemIndicator>
-                  </span>
                   <Icon className="size-4 text-[#8050a3]" />
                   <Select.ItemText>{name}</Select.ItemText>
                   <span
