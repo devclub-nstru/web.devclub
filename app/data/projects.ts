@@ -1,3 +1,4 @@
+import type { studies } from "./case-studies";
 import { organization, projects } from "./club";
 
 export const campusOrganization = "https://github.com/nst-sdc";
@@ -5,7 +6,7 @@ export const categories = ["Libraries", "Tools", "Apps", "Learning"] as const;
 
 export type Project = {
   name: string;
-  repo: string;
+  repo: keyof typeof studies;
   owner: typeof organization | typeof campusOrganization;
   category: (typeof categories)[number];
   summary: string;
