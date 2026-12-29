@@ -10,7 +10,15 @@ Right-click a shortcut or focus it and press Shift + F10 to open, rename or move
 
 Hover over a desktop navigation button or focus it and press Arrow Down to browse related pages and links. Click the button to open its main window. Press Escape to close a menu.
 
-In About, click a project tab or use the arrow keys to switch projects. Each example runs locally and keeps its state while you switch tabs or minimize the window. The checklist pauses when out of view and starts paused when reduced motion is enabled.
+Projects shows a curated snapshot of public repositories, grouped by DevClub and campus source. Search by project or technology, combine a source with a category, or switch between grid and list views. Category counts reflect the search and selected source. Source counts reflect the search and selected category. Navigate the segmented controls with the arrow keys, Home or End. Select a project for feature highlights, its README, issue tracker, pull requests, commit history, clone command and related projects. All projects returns to the filtered results. Update the catalog in `app/data/projects.ts` and the shared About demo entries in `app/data/club.ts`.
+
+Use the play or pause control in Projects to control all isometric illustrations. The illustrations pause when out of view, minimized or in a hidden tab. They start paused with reduced motion. Interactive demos have their own controls.
+
+In About, click a project tab or use the arrow keys to switch projects. Each example runs locally and keeps its state while you switch tabs or minimize the window. Use the play and pause buttons to control the checklist or issue workflow. Both pause out of view and start paused with reduced motion. Use the switch between the two showcase lists to explore more tools and projects.
+
+Use the About shortcuts to jump to projects, contributions, campus life or questions. The active demo, clone command and contribution planner share one project selection. Choose a contribution type to draft an introduction. Copying text never posts to Discord.
+
+Select a sprint step to follow an illustrative check-in bug from issue to release. The contribution cards link to the community guide, Discord and GitHub. Expand multiple questions in Good to know to compare answers.
 
 Update the curated [DevClub GitHub](https://github.com/devclub-nstru) project details and contact links in `app/data/club.ts`. About and Projects share these entries. Other desktop links live in `app/data/content.ts`. Membership and event inquiries open the visitor’s mail app. The page does not store submissions.
 
