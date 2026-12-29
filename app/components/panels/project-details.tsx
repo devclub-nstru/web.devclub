@@ -205,9 +205,9 @@ export function ProjectDetails({
         <section
           key={chapters[index + 1][0]}
           data-chapter={index + 1}
-          className="grid items-start gap-4 border-t border-ink/15 py-5 @min-[48rem]:grid-cols-[29%_1fr] @min-[48rem]:gap-6 @min-[48rem]:py-6"
+          className="grid items-start gap-4 border-t border-ink/15 py-5 @3xl:grid-cols-[29%_1fr] @3xl:gap-6 @3xl:py-6"
         >
-          <h4 className="flex items-baseline gap-3 text-xl leading-tight font-semibold tracking-tight text-balance @min-[48rem]:grid @min-[48rem]:gap-2">
+          <h4 className="flex items-baseline gap-3 text-xl leading-tight font-semibold tracking-tight text-balance @3xl:grid @3xl:gap-2">
             <span className="text-sm font-medium tracking-normal text-[#75469b] tabular-nums">
               {chapterNumber(index + 1)}
             </span>
