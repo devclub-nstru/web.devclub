@@ -2,7 +2,12 @@ import { useEffect, useState, type RefObject } from "react";
 import { useDesktop } from "@/app/context/desktop-state";
 import { Contents, type Panel } from "@/app/components/panels/contents";
 import { useDrag } from "@/app/hooks/drag";
-import { Glyph, Icon } from "@/app/components/ui/icons";
+import {
+  WindowHistory,
+  type HistoryControls,
+} from "@/app/context/window-history";
+import { WindowTitle } from "./window-title";
+import { Glyph } from "@/app/components/ui/icons";
 import { TooltipButton } from "@/app/components/ui/tooltip";
 import {
   useWindowMotion,
@@ -46,6 +51,7 @@ export function WindowFrame({
       : wide
         ? "min(50rem,94cqh)"
         : "24rem";
+  const [history, setHistory] = useState<HistoryControls>({});
   const [maximized, setMaximized] = useState(false);
   const [cascade] = useState((offset % 5) * 26);
   const { frame, zoom, finishMotion } = useWindowMotion(
@@ -142,16 +148,11 @@ export function WindowFrame({
             {...(maximized ? {} : handlers)}
             onDoubleClick={toggle}
             className={
-              "flex h-full min-w-0 flex-1 touch-none items-center gap-2 pl-3.5 [&>svg]:size-5 [&>svg]:drop-shadow-none " +
+              "flex h-full min-w-0 flex-1 touch-none items-center pl-3 " +
               (maximized ? "" : "cursor-grab active:cursor-grabbing")
             }
           >
-            {name === "Search" || name === "Menu" ? (
-              <Glyph name={name === "Search" ? "search" : "menu"} />
-            ) : (
-              <Icon name={name} />
-            )}
-            <h2 className="truncate text-[15px] font-medium">{title}</h2>
+            <WindowTitle name={name} title={title} history={history} />
           </div>
           <div
             role="group"
@@ -188,7 +189,9 @@ export function WindowFrame({
           }
         >
           <div className={wide ? undefined : "mx-auto max-w-3xl"}>
-            <Contents panel={name} open={open} />
+            <WindowHistory.Provider value={setHistory}>
+              <Contents panel={name} open={open} />
+            </WindowHistory.Provider>
           </div>
         </div>
       </div>
