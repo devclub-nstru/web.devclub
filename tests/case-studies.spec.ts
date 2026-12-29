@@ -1,0 +1,95 @@
+import { expect, test } from "@playwright/test";
+import { catalog } from "../app/data/projects";
+
+test("Every project has an illustrated study with traceable credits and decisions", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByLabel("Desktop shortcuts").getByText("Projects").click();
+  const frame = page.getByRole("dialog", { name: "Projects" });
+  for (const project of catalog) {
+    await frame
+      .getByRole("button", { name: project.name, exact: true })
+      .click();
+    await expect(frame.locator("[data-chapter]")).toHaveCount(12);
+    await expect(
+      frame.locator('[data-chapter="0"] svg[viewBox="-96 -95 192 154"]'),
+    ).toBeVisible();
+    const walkthrough = frame.getByRole("group", {
+      name: "Explore the workflow",
+    });
+    await expect(walkthrough.getByRole("radio")).toHaveCount(3);
+    await expect(walkthrough.locator("svg")).toHaveCount(3);
+    await walkthrough.getByRole("radio").first().press("ArrowRight");
+    await expect(walkthrough.getByRole("radio").nth(1)).toBeChecked();
+    await expect(walkthrough.locator('p[aria-hidden="false"]')).toHaveCount(1);
+    const url = project.owner + "/" + project.repo;
+    await expect(
+      frame.getByRole("link", { name: "All contributors" }),
+    ).toHaveAttribute("href", url + "/graphs/contributors");
+    const commit = frame.locator('[data-chapter="7"] a');
+    expect(await commit.getAttribute("href")).toContain(url + "/commit/");
+    await frame.getByRole("button", { name: "All projects" }).click();
+  }
+});
+
+test("Study rail and compact menu follow the chapter inside the Projects window", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByLabel("Desktop shortcuts").getByText("Projects").click();
+  const frame = page.getByRole("dialog", { name: "Projects" });
+  await frame.getByRole("button", { name: "Async Node", exact: true }).click();
+  const rail = frame.getByRole("navigation", { name: "Case study progress" });
+  const final = rail.getByRole("button", { name: "09 Final Product" });
+  const bounds = await rail.boundingBox();
+  const windowBounds = await frame.boundingBox();
+  if (!bounds || !windowBounds) throw Error("Missing study rail");
+  expect(bounds.height).toBeLessThanOrEqual(170);
+  expect(bounds.x - windowBounds.x).toBeLessThan(16);
+  await final.hover();
+  await expect(rail.locator('[aria-hidden="true"]')).toHaveCSS("opacity", "1");
+  await expect(rail).toContainText("Trigger the sample issue");
+  await final.click();
+  await expect(final).toHaveAttribute("aria-current", "location");
+  await expect(
+    frame.getByRole("button", { name: "Trigger issue" }),
+  ).toBeInViewport();
+  await rail.getByRole("button", { name: "12 Team & Credits" }).press("Enter");
+  await expect(
+    frame.getByRole("link", { name: "All contributors" }),
+  ).toBeInViewport();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(rail).toBeHidden();
+  const index = frame.getByRole("button", { name: "Case study sections" });
+  await index.click();
+  await page.getByRole("menuitem", { name: /Impact at a Glance/ }).click();
+  await expect(index).toContainText("02 / 12");
+  await expect(
+    frame.getByText("AI providers", { exact: true }),
+  ).toBeInViewport();
+  await frame
+    .locator("[data-window-scroll]")
+    .evaluate((node) => (node.scrollTop = 0));
+  await expect(index).toContainText("01 / 12");
+});
+
+test("Compact Events illustrations have transparent backgrounds", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Desktop shortcuts").getByText("Events").click();
+  const images = page
+    .getByRole("dialog", { name: "Events" })
+    .locator('h5 button > [aria-hidden]:has(svg[viewBox="-96 -95 192 154"])');
+  await expect(images.first()).toBeVisible();
+  expect(
+    await images.evaluateAll((nodes) =>
+      nodes.every(
+        (node) => getComputedStyle(node).backgroundColor === "rgba(0, 0, 0, 0)",
+      ),
+    ),
+  ).toBe(true);
+});
