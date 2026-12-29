@@ -68,3 +68,34 @@ test("Newsletter displays DevClub Dispatch issues, filters, sidebar preview, boo
   ).toContainText("1");
 });
 
+test("Newsletter adapts cleanly to phone width and reduced motion", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByLabel("Open menu").click();
+  await page
+    .getByRole("dialog", { name: "Menu" })
+    .getByRole("button", { name: "Newsletter" })
+    .click();
+
+  const frame = page.getByRole("dialog", { name: "Newsletter" });
+  await expect(
+    frame.getByRole("button", { name: "Dispatch issues" }),
+  ).toBeVisible();
+  const fits = await frame
+    .locator("article")
+    .evaluate(
+      (el) =>
+        el.scrollWidth <= el.clientWidth &&
+        !el
+          .getAnimations({ subtree: true })
+          .some(
+            (a) =>
+              a.playState === "running" &&
+              a.effect?.getTiming().iterations === Infinity,
+          ),
+    );
+  expect(fits).toBe(true);
+});
