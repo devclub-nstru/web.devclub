@@ -13,7 +13,7 @@ const palette = {
   ink: ["#706988", "#48425c", "#363147"],
 };
 type Color = keyof typeof palette;
-function Block({
+export function Block({
   x = 0,
   y = 0,
   z = 0,
@@ -589,7 +589,7 @@ export function ProjectArt({
   project,
   compact = false,
 }: {
-  project: Project;
+  project: Pick<Project, "art" | "tint">;
   compact?: boolean;
 }) {
   return (
