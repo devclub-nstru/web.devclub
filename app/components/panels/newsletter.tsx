@@ -484,6 +484,103 @@ export function Newsletter() {
               </AnimatePresence>
             </div>
 
+            <section aria-label="All issues" className="mt-8">
+              <div className="mb-3 flex items-baseline justify-between gap-2 border-b border-ink/15 pb-2">
+                <h4 className="text-base font-semibold tracking-tight text-ink">
+                  Issue Archive
+                </h4>
+                <span className="text-xs font-medium text-ink/60 tabular-nums">
+                  {filtered.length} {filtered.length === 1 ? "issue" : "issues"}
+                </span>
+              </div>
+              <ul className="grid gap-3 @xl:grid-cols-2">
+                {filtered.map((entry) => {
+                  const isSelected = entry.id === activeIssue.id;
+                  const isSaved = bookmarks.has(entry.id);
+                  const isUnread = !read.has(entry.id);
+                  return (
+                    <li
+                      key={entry.id}
+                      className={
+                        "group relative flex items-start gap-3 rounded-xl border p-3 shadow-sm transition-colors duration-150 " +
+                        (isSelected
+                          ? "border-[#c2410c]/55 bg-orange-50/45"
+                          : "border-ink/15 bg-white hover:border-[#c2410c]/35")
+                      }
+                    >
+                      {entry.coverImage && !coverErrored[entry.id] && (
+                        <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border border-ink/10 bg-stone-100">
+                          <Image
+                            src={entry.coverImage}
+                            alt=""
+                            fill
+                            unoptimized
+                            sizes="120px"
+                            onError={() =>
+                              setCoverErrored((prev) => ({
+                                ...prev,
+                                [entry.id]: true,
+                              }))
+                            }
+                            className="object-cover transition-transform duration-200 group-hover:scale-105"
+                          />
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#c2410c] tabular-nums">
+                          <span>ISSUE {formatIssueNumber(entry.issue)}</span>
+                          <span aria-hidden="true" className="text-ink/30">
+                            ·
+                          </span>
+                          <span className="font-medium text-ink/65">
+                            {entry.category}
+                          </span>
+                          {isUnread && (
+                            <span
+                              title="Unread"
+                              aria-label="Unread"
+                              className="ml-0.5 size-1.5 rounded-full bg-[#c2410c]"
+                            />
+                          )}
+                        </div>
+                        <h5 className="mt-0.5">
+                          <button
+                            type="button"
+                            onClick={(e) => selectIssue(entry.id, e.detail > 0)}
+                            className="line-clamp-2 text-left text-sm leading-snug font-semibold tracking-tight text-ink after:absolute after:inset-0 hover:text-[#9a3412] focus-visible:outline-none focus-visible:after:rounded-xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-blue-700"
+                          >
+                            {entry.title}
+                          </button>
+                        </h5>
+                        <p className="mt-1 text-xs text-ink/65">
+                          {formatIssueDate(entry.publishedAt)} ·{" "}
+                          {entry.readingTime}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        aria-label={
+                          isSaved
+                            ? `Remove ${entry.title} from bookmarks`
+                            : `Save ${entry.title} to bookmarks`
+                        }
+                        aria-pressed={isSaved}
+                        onClick={() => toggleBookmark(entry.id)}
+                        className="relative z-10 grid size-8 shrink-0 place-items-center rounded-tool text-ink/60 transition-colors hover:bg-orange-50 hover:text-[#c2410c] motion-safe:active:scale-92"
+                      >
+                        <Bookmark
+                          className={
+                            "size-4 " +
+                            (isSaved ? "fill-[#c2410c] text-[#c2410c]" : "")
+                          }
+                        />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+
           </>
         ) : (
           <div className="grid justify-items-center gap-3 py-16 text-center">
