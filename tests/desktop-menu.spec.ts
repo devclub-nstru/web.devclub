@@ -65,7 +65,7 @@ test("Sort orders, edge placement and keyboard dismissal work with an open windo
   await show(250, windowBox.y - 20);
   await item("Sort icons").hover();
   await item("Name (A–Z)").click();
-  await expect.poll(() => icon("Campus").boundingBox()).toEqual(second);
+  await expect.poll(() => icon("Cloud").boundingBox()).toEqual(second);
   await show(250, windowBox.y - 20);
   await item("Sort icons").click();
   await item("Name (Z–A)").click();
