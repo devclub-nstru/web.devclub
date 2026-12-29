@@ -61,6 +61,17 @@ const illustrations = {
       />
     </>
   ),
+  Cloud: (
+    <>
+      <path
+        fill="#e3f0ff"
+        d="M10 26h20c3.3 0 6-2.5 6-5.7 0-2.9-2.2-5.3-5-5.7C30.1 10.7 26.7 8 22.5 8c-4 0-7.4 2.4-8.7 5.9-.8-.2-1.7-.4-2.8-.4-3.9 0-7 3-7 6.7C4 23.4 6.6 26 10 26Z"
+      />
+      <rect x="11" y="22" width="18" height="10" rx="3" fill="#fff8de" />
+      <circle cx="15.5" cy="27" r="1" fill="#343127" stroke="none" />
+      <path d="M19.5 27h5.5" />
+    </>
+  ),
   FAQ: (
     <>
       <circle cx="20" cy="20" r="17" fill="#78caed" />
