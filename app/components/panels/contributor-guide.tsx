@@ -20,7 +20,7 @@ import {
   sprintSteps,
 } from "@/app/data/club";
 
-const section = "space-y-5 border-t border-ink/12 pt-8 @min-[42rem]:pt-10";
+const section = "space-y-5 border-t border-ink/12 pt-8 @2xl:pt-10";
 const heading = "text-2xl font-medium tracking-tight text-balance";
 const stages = [
   {
@@ -83,7 +83,7 @@ function Sprint() {
           Select a step to follow a campus check-in bug from report to release.
         </p>
       </div>
-      <div className="grid gap-4 @min-[42rem]:grid-cols-2 @min-[42rem]:gap-7">
+      <div className="grid gap-4 @2xl:grid-cols-2 @2xl:gap-7">
         <ol className="grid gap-1">
           {sprintSteps.map(({ title, description }, index) => (
             <li key={title}>
@@ -94,23 +94,23 @@ function Sprint() {
                   setKeyboard(event.detail === 0);
                   setActive(index);
                 }}
-                className="group flex w-full items-center gap-3 rounded-md border border-transparent px-3 py-2 text-left transition-colors duration-150 hover:bg-ink/5 focus-visible:transition-none aria-pressed:border-orange-200 aria-pressed:bg-orange-50 @min-[42rem]:py-3"
+                className="group flex w-full items-center gap-3 rounded-md border border-transparent px-3 py-2 text-left transition-colors duration-150 hover:bg-ink/5 focus-visible:transition-none aria-pressed:border-orange-200 aria-pressed:bg-orange-50 @2xl:py-3"
               >
                 <span className="grid size-7 shrink-0 place-items-center rounded-full border border-ink/15 bg-white text-sm font-medium tabular-nums group-aria-pressed:border-orange-400 group-aria-pressed:bg-tangerine">
                   {index + 1}
                 </span>
                 <span className="flex-1">
                   <strong className="font-medium">{title}</strong>
-                  <span className="mt-1 hidden text-sm leading-snug text-ink/75 @min-[42rem]:block">
+                  <span className="mt-1 hidden text-sm leading-snug text-ink/75 @2xl:block">
                     {description}
                   </span>
                 </span>
-                <ChevronRight className="size-4 shrink-0 text-ink/40 group-aria-pressed:text-orange-800 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 @max-[42rem]:rotate-90" />
+                <ChevronRight className="size-4 shrink-0 text-ink/40 group-aria-pressed:text-orange-800 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 @max-2xl:rotate-90" />
               </button>
             </li>
           ))}
         </ol>
-        <div className="grid text-sm leading-snug text-ink/75 @min-[42rem]:hidden">
+        <div className="grid text-sm leading-snug text-ink/75 @2xl:hidden">
           {sprintSteps.map(({ description }, index) => (
             <p
               key={description}
@@ -181,7 +181,7 @@ export function Questions() {
   const [keyboard, setKeyboard] = useState(false);
   return (
     <section id="about-questions" tabIndex={-1} className={section}>
-      <div className="grid gap-5 @min-[42rem]:grid-cols-[1fr_2fr] @min-[42rem]:gap-7">
+      <div className="grid gap-5 @2xl:grid-cols-[1fr_2fr] @2xl:gap-7">
         <div className="space-y-2">
           <h3 className={heading}>
             Good to <span className="text-[#7553bb]">know</span>
@@ -242,7 +242,7 @@ export function ContributorGuide() {
         <h3 className={heading}>
           Your first <span className="text-teal-700">contribution</span>
         </h3>
-        <ul className="grid gap-4 @min-[42rem]:grid-cols-3">
+        <ul className="grid gap-4 @2xl:grid-cols-3">
           {links.map(({ icon, title, href, detail, label }) => (
             <li key={title}>
               <a
