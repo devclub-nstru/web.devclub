@@ -1,3 +1,4 @@
+import { Community } from "./community";
 import { About } from "./about";
 import { useState } from "react";
 import { Events } from "./events";
@@ -7,7 +8,7 @@ import { sections } from "@/app/data/content";
 import { useDesktop } from "@/app/context/desktop-state";
 import { Glyph, Icon, type Shortcut } from "@/app/components/ui/icons";
 
-export type Panel = Shortcut | "Search" | "Menu";
+export type Panel = Shortcut | "Search" | "Menu" | "Join DevClub";
 const row =
   "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start font-medium transition-[background-color,scale,opacity] duration-150 ease-out hover:bg-ink/6 active:opacity-80 motion-safe:active:not-focus-visible:scale-[0.99]";
 export function Contents({
@@ -19,6 +20,7 @@ export function Contents({
 }) {
   const [query, setQuery] = useState("");
   const { items } = useDesktop();
+  if (panel === "Community") return <Community />;
   if (panel === "Resources") return <Resources />;
   if (panel === "Events") return <Events />;
   if (panel === "Projects") return <Projects />;
@@ -57,7 +59,7 @@ export function Contents({
       </>
     );
   }
-  const section = sections[panel];
+  const section = sections[panel === "Join DevClub" ? "Community" : panel];
   return (
     <>
       <p className="mb-3 leading-relaxed">{section.description}</p>
