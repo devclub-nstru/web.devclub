@@ -11,9 +11,14 @@ export type PersonalProject = {
   repo?: string;
   live?: string;
 };
+export const batches = ["2024-2028", "2025-2029"] as const;
+export type Batch = (typeof batches)[number];
+
 export type Member = {
   name: string;
   nickname: string;
+  batch: Batch;
+  role?: "Mavens" | "Associates";
   focus: string;
   portrait: Portrait;
   github?: string;
@@ -26,6 +31,8 @@ export const members: readonly Member[] = [
   {
     name: "Nimit Sharma",
     nickname: "Quorum",
+    batch: "2025-2029",
+    role: "Mavens",
     focus: "Distributed storage",
     portrait: {
       hair: "quiff",
@@ -62,6 +69,8 @@ export const members: readonly Member[] = [
   {
     name: "Abhimanyu",
     nickname: "Socket",
+    batch: "2025-2029",
+    role: "Mavens",
     focus: "Real-time backends",
     portrait: {
       hair: "waves",
@@ -112,6 +121,8 @@ export const members: readonly Member[] = [
   {
     name: "Sarthak Gupta",
     nickname: "Retry",
+    batch: "2025-2029",
+    role: "Mavens",
     focus: "Reliability",
     portrait: {
       hair: "side",
@@ -162,6 +173,8 @@ export const members: readonly Member[] = [
   {
     name: "Shikhar Srivastava",
     nickname: "Pulse",
+    batch: "2025-2029",
+    role: "Associates",
     focus: "Backend & ML",
     portrait: {
       hair: "fringe",
@@ -219,8 +232,10 @@ export const members: readonly Member[] = [
     ],
   },
   {
-    name: "Saksham",
+    name: "Saksham Saini",
     nickname: "Echo",
+    batch: "2025-2029",
+    role: "Mavens",
     focus: "Real-time media",
     portrait: {
       hair: "crop",
@@ -258,6 +273,8 @@ export const members: readonly Member[] = [
   {
     name: "Dittya Maity",
     nickname: "Pixel",
+    batch: "2025-2029",
+    role: "Associates",
     focus: "Developer tools",
     portrait: {
       hair: "waves",
@@ -300,6 +317,8 @@ export const members: readonly Member[] = [
   {
     name: "Sayed Al Amaan Zaidi",
     nickname: "Byte",
+    batch: "2025-2029",
+    role: "Mavens",
     focus: "Execution & networking",
     portrait: {
       hair: "quiff",
@@ -341,6 +360,8 @@ export const members: readonly Member[] = [
   {
     name: "Khanak Jain",
     nickname: "Orbit",
+    batch: "2025-2029",
+    role: "Associates",
     focus: "Applied AI & storage",
     portrait: {
       hair: "bob",
@@ -392,6 +413,8 @@ export const members: readonly Member[] = [
   {
     name: "Yatharth Khandelwal",
     nickname: "Kernel",
+    batch: "2025-2029",
+    role: "Mavens",
     focus: "Systems & interfaces",
     portrait: {
       hair: "side",
@@ -450,6 +473,45 @@ export const members: readonly Member[] = [
         milestone:
           "Demonstrate the core workspace with hardened Google and Microsoft integrations.",
         repo: "tantu",
+      },
+    ],
+  },
+  {
+    name: "Arpit Chhimpa",
+    nickname: "Beacon",
+    batch: "2025-2029",
+    role: "Associates",
+    focus: "Edge & caching",
+    portrait: {
+      hair: "crop",
+      tone: "honey",
+      accessory: "glasses",
+      accent: "#ff8f70",
+    },
+    overview: [
+      "Arpit focuses on what happens in the milliseconds before a request ever touches the origin database. Smart cache keys and stale-while-revalidate policies keep campus apps responsive under traffic spikes.",
+      "EdgeCache explores targeted cache invalidation at the proxy tier, while PingMesh tracks regional latency and node health in real time.",
+    ],
+    projects: [
+      {
+        name: "EdgeCache",
+        summary:
+          "A reverse-proxy caching layer with surrogate-key invalidation and stale-while-revalidate headers.",
+        art: "cluster",
+        status: "Scoped",
+        stack: "Go · Redis · HTTP/2",
+        milestone:
+          "Demonstrate tag-based cache purges under concurrent read traffic without thundering-herd origin hits.",
+      },
+      {
+        name: "PingMesh",
+        summary:
+          "Distributed health probes that measure handshake time, jitter and endpoint availability.",
+        art: "mesh",
+        status: "Scoped",
+        stack: "Rust · Tokio · Prometheus",
+        milestone:
+          "Collect synthetic checks across worker nodes and surface p95 latency regressions.",
       },
     ],
   },
