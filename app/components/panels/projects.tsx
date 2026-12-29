@@ -1,11 +1,4 @@
-import {
-  Search,
-  ArrowLeft,
-  ArrowUpRight,
-  ChevronRight,
-  GitBranch,
-  CheckCircle2,
-} from "lucide-react";
+import { Search, ArrowUpRight, ChevronRight } from "lucide-react";
 import {
   ProjectFilters,
   projectSource,
@@ -18,158 +11,12 @@ import fox from "@/app/icon.svg";
 import { organization } from "@/app/data/club";
 import { catalog, type Project } from "@/app/data/projects";
 import { Glyph } from "@/app/components/ui/icons";
-import { CopyButton } from "./about-actions";
+import { ProjectDetails } from "./project-details";
 import { IllustrationPlayback } from "./illustration-motion";
 import { ProjectArt } from "./project-art";
-import { ProjectPreview } from "./project-preview";
 
 const button =
   "inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-ink/15 bg-white px-3 text-sm font-medium shadow-sm transition-colors duration-150 hover:border-ink/35 hover:bg-paper focus-visible:transition-none [&>svg]:size-4";
-const repoUrl = (project: Project) => project.owner + "/" + project.repo;
-
-function ProjectDetails({
-  project,
-  back,
-  explore,
-}: {
-  project: Project;
-  back: () => void;
-  explore: (project: Project, pointer: boolean) => void;
-}) {
-  const url = repoUrl(project);
-  const related = catalog
-    .filter(
-      (item) =>
-        item.category === project.category && item.repo !== project.repo,
-    )
-    .slice(0, 2);
-  const command = "git clone " + url + ".git";
-  return (
-    <>
-      <div className="flex items-center justify-between gap-2">
-        <button type="button" className={button} onClick={back}>
-          <ArrowLeft />
-          All projects
-        </button>
-      </div>
-      <div className="mt-6 grid items-start gap-6 @min-[44rem]:grid-cols-2 @min-[52rem]:gap-9">
-        <div className="grid gap-4">
-          <div className="flex items-center gap-2 text-sm text-ink/70 [&>svg]:size-4 [&>svg]:shrink-0">
-            <Glyph name="github" />
-            <span>
-              {project.owner.split("/").pop()} / {project.repo}
-            </span>
-          </div>
-          <h3 className="text-3xl font-semibold tracking-tight">
-            {project.name}
-          </h3>
-          <p className="leading-relaxed text-ink/80">{project.overview}</p>
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span
-                className="rounded border border-ink/10 bg-white px-2 py-1 text-xs"
-                key={tag}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <a
-              href={url}
-              className="inline-flex min-h-10 items-center gap-2 rounded-md border border-ink/20 bg-tangerine px-3 text-sm font-medium shadow-[0_3px_0_#37270830] transition-colors hover:bg-orange-300"
-            >
-              View repository
-              <ArrowUpRight className="size-4" />
-            </a>
-            <a href={url + "/issues"} className={button}>
-              Issues <ArrowUpRight />
-            </a>
-            <a href={url + "/pulls"} className={button}>
-              Pull requests <ArrowUpRight />
-            </a>
-          </div>
-        </div>
-        {project.demo === undefined ? (
-          <div className="overflow-hidden rounded-md border border-ink/15 shadow-sm [&_svg]:w-48 [&>div]:h-60">
-            <ProjectArt project={project} />
-          </div>
-        ) : (
-          <div className="grid gap-2">
-            <ProjectPreview index={project.demo} />
-            <p className="text-center text-xs text-ink/65">
-              Local demo · Changes stay in this preview
-            </p>
-          </div>
-        )}
-      </div>
-      <section className="mt-8 space-y-4 border-t border-ink/15 pt-6">
-        <h4 className="text-xl font-medium tracking-tight">
-          {project.art === "state" ? "Proposed features" : "Inside the project"}
-        </h4>
-        <ul className="grid gap-3 @min-[42rem]:grid-cols-3">
-          {project.highlights.map((text) => (
-            <li
-              key={text}
-              className="flex items-start gap-2 rounded-md border border-ink/10 bg-white p-3 text-sm leading-relaxed"
-            >
-              <CheckCircle2 className="mt-1 size-4 shrink-0 text-teal-700" />
-              {text}
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="mt-8 space-y-3 border-t border-ink/15 pt-6">
-        <h4 className="text-xl font-medium tracking-tight">
-          Where to <span className="text-[#7553bb]">start</span>
-        </h4>
-        <p className="text-ink/80">{project.exercise}</p>
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-ink/15 bg-white p-3 shadow-sm">
-          <code className="min-w-0 text-xs leading-relaxed wrap-anywhere select-text">
-            {command}
-          </code>
-          <CopyButton label="Copy command" value={command} />
-        </div>
-        <a
-          href={url + "#readme"}
-          className="inline-flex items-center gap-1 py-1 text-sm font-medium underline underline-offset-4 hover:text-violet-800"
-        >
-          Read the README
-          <ArrowUpRight className="size-4" />
-        </a>
-        <a
-          href={url + "/commits/main/"}
-          className="ml-4 inline-flex items-center gap-1 py-1 text-sm font-medium underline underline-offset-4 hover:text-violet-800"
-        >
-          <GitBranch className="size-4" />
-          Commit history
-        </a>
-      </section>
-      <section className="mt-8 space-y-4 border-t border-ink/15 pt-6">
-        <h4 className="text-xl font-medium tracking-tight">Related projects</h4>
-        <div className="grid gap-3 @min-[38rem]:grid-cols-2">
-          {related.map((item) => (
-            <button
-              type="button"
-              key={item.repo}
-              className="group flex items-center gap-3 rounded-md border border-ink/15 bg-white p-3 text-left transition-colors hover:border-violet-400"
-              onClick={(event) => explore(item, event.detail > 0)}
-            >
-              <ProjectArt project={item} compact />
-              <span className="flex-1">
-                <strong className="font-medium">{item.name}</strong>
-                <span className="block text-xs text-ink/65">
-                  {projectSource(item)} · {item.category}
-                </span>
-              </span>
-              <ChevronRight className="size-4 text-ink/60 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
-            </button>
-          ))}
-        </div>
-      </section>
-    </>
-  );
-}
 
 function ProjectCard({
   project,
