@@ -2,71 +2,37 @@ import { Tabs } from "@base-ui/react/tabs";
 import {
   ArrowUpRight,
   Check,
-  Copy,
-  GitPullRequest,
+  Terminal,
   Layers,
   Workflow,
   Braces,
-  MessageCircle,
-  BookOpen,
   Mail,
-  Hammer,
-  Eye,
-  Sparkles,
-  GitCommitHorizontal,
 } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import fox from "@/app/icon.svg";
+import { brandLogos } from "./brand-logos";
+import { useState } from "react";
 import {
-  clubHighlights,
-  communityGuide,
   contact,
   discord,
-  newcomerQuestions,
   organization,
   productPillars,
   projects,
-  sprintSteps,
 } from "@/app/data/club";
 import { sections } from "@/app/data/content";
-import fox from "@/app/icon.svg";
-import { Glyph } from "@/app/components/ui/icons";
+import { Glyph, Icon } from "@/app/components/ui/icons";
+import { AboutNavigation, CopyButton } from "./about-actions";
+import { ClubLife } from "./club-life";
+import { ContributionPicker } from "./contribution-picker";
+import { ContributorGuide, Questions } from "./contributor-guide";
 import { AboutShowcase } from "./about-showcase";
 import { ProjectPreview } from "./project-preview";
 
 const action =
-  "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-ink/20 px-3 py-2 text-sm font-medium shadow-[0_2px_0_#1b211926] transition-[background-color,scale] duration-150 ease-out motion-safe:active:not-focus-visible:scale-97 [&>svg]:size-4";
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-ink/20 px-3 py-2 text-sm font-medium shadow-[0_3px_0_#37270830] transition-[background-color,scale] duration-150 ease-out motion-safe:active:not-focus-visible:scale-97 [&>svg]:size-4";
 const icons = [Layers, Workflow, Braces];
-const pillarIcons = [Hammer, Eye, Sparkles, GitCommitHorizontal];
-const links = [
-  {
-    icon: BookOpen,
-    title: "Read the community guide",
-    href: communityGuide,
-    detail: "Start with the code of conduct and contribution guidelines.",
-  },
-  {
-    icon: MessageCircle,
-    title: "Find a first issue",
-    href: discord,
-    detail: "Ask in Discord about a bug, design task or documentation change.",
-  },
-  {
-    icon: GitPullRequest,
-    title: "Propose your change",
-    href: organization + "?tab=repositories",
-    detail:
-      "Discuss the issue first. In your pull request, explain what changed and how you tested it.",
-  },
-];
 
 function Contact() {
-  const [result, setResult] = useState("");
-  useEffect(() => {
-    if (!result) return;
-    const id = setTimeout(() => setResult(""), 2500);
-    return () => clearTimeout(id);
-  }, [result]);
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">
       <a
@@ -76,37 +42,27 @@ function Contact() {
         <Mail className="size-4 shrink-0" />
         <span className="wrap-anywhere">{contact}</span>
       </a>
-      <button
-        className="inline-flex items-center gap-1 rounded px-2 py-1.5 hover:bg-ink/5"
-        aria-label="Copy email address"
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(contact);
-            setResult("Copied");
-          } catch {
-            setResult("Select the address to copy it");
-          }
-        }}
-      >
-        {result === "Copied" ? (
-          <Check className="size-4 text-teal-700" />
-        ) : (
-          <Copy className="size-4" />
-        )}
-        <span role="status">{result}</span>
-      </button>
+      <CopyButton value={contact} label="Copy email address" />
     </div>
   );
 }
 
-function ProjectTabs() {
-  const [selected, setSelected] = useState(0);
+function ProjectTabs({
+  selected,
+  onSelect,
+}: {
+  selected: number;
+  onSelect: (index: number) => void;
+}) {
   const [keyboard, setKeyboard] = useState(false);
   return (
     <Tabs.Root
+      id="about-projects"
+      tabIndex={-1}
+      className="scroll-mt-5"
       value={selected}
       onValueChange={(value) => {
-        if (typeof value === "number" && projects[value]) setSelected(value);
+        if (typeof value === "number" && projects[value]) onSelect(value);
       }}
       onKeyDownCapture={() => setKeyboard(true)}
       onPointerDownCapture={() => setKeyboard(false)}
@@ -142,7 +98,7 @@ function ProjectTabs() {
       </Tabs.List>
       <div
         className={
-          "rounded-b-md border-4 bg-white " +
+          "rounded-b-md border-4 bg-white shadow-sm " +
           (keyboard ? "" : "transition-colors duration-200 ease-settle ") +
           projects[selected].border
         }
@@ -154,7 +110,7 @@ function ProjectTabs() {
             aria-hidden={selected !== index}
             keepMounted
             className={
-              "hidden:hidden grid items-stretch gap-5 p-3 outline-offset-2 data-ending-style:hidden @min-[40rem]:grid-cols-[1.14fr_1fr] @min-[40rem]:gap-7 @min-[40rem]:p-6" +
+              "hidden:hidden grid items-stretch gap-5 p-3 outline-offset-2 data-ending-style:hidden @min-[40rem]:grid-cols-[1.35fr_1fr] @min-[40rem]:gap-7 @min-[40rem]:p-6" +
               (keyboard
                 ? ""
                 : " motion-safe:transition-[opacity,translate] motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:translate-y-1 motion-safe:starting:opacity-0")
@@ -168,12 +124,13 @@ function ProjectTabs() {
               <p className="text-sm leading-relaxed text-ink/80 @min-[48rem]:text-base">
                 {project.description}
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-3">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded border border-ink/10 bg-paper px-2 py-0.5 text-xs"
+                    className="inline-flex items-center gap-1.5 text-xs text-ink/75 [&>svg]:size-4"
                   >
+                    {brandLogos[tag]}
                     {tag}
                   </span>
                 ))}
@@ -195,6 +152,28 @@ function ProjectTabs() {
                 </a>
               </div>
             </div>
+            <div className="col-span-full grid min-w-0 gap-3 border-t border-ink/10 pt-4">
+              <div className="flex items-start gap-2 text-sm text-ink/80">
+                <Terminal className="mt-0.5 size-4 shrink-0" />
+                <p>
+                  <strong className="font-medium text-ink">
+                    Try it locally.{" "}
+                  </strong>
+                  {project.exercise}
+                </p>
+              </div>
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-1 rounded-md border border-ink/10 bg-paper px-3 py-1">
+                <samp className="min-w-0 font-mono text-xs leading-relaxed wrap-anywhere select-text">
+                  git clone {organization}/{project.repo}.git
+                </samp>
+                <CopyButton
+                  value={
+                    "git clone " + organization + "/" + project.repo + ".git"
+                  }
+                  label="Copy command"
+                />
+              </div>
+            </div>
           </Tabs.Panel>
         ))}
       </div>
@@ -203,213 +182,108 @@ function ProjectTabs() {
 }
 
 export function About() {
+  const [selected, setSelected] = useState(0);
   return (
-    <article className="mx-auto max-w-6xl space-y-10 p-4 @min-[36rem]:p-7 @min-[52rem]:space-y-12 @min-[52rem]:px-14 @min-[52rem]:py-10">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/12 pb-5">
-        <div className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
-          <Image src={fox} alt="" width={35} height={33} />
-          DevClub
-          <span className="ml-1 border-l border-ink/20 pl-3 text-sm font-normal tracking-normal text-ink/65">
-            NST × RU
-          </span>
+    <article
+      id="about-top"
+      tabIndex={-1}
+      className="mx-auto max-w-6xl space-y-9 p-4 @min-[36rem]:p-7 @min-[52rem]:space-y-12 @min-[52rem]:px-[6.5%] @min-[52rem]:py-9"
+    >
+      <header>
+        <div className="mb-6 grid gap-3 @min-[42rem]:mb-8 @min-[42rem]:flex @min-[42rem]:items-center @min-[42rem]:justify-between">
+          <div className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
+            <Image src={fox} width={37} height={35} alt="" />
+            DevClub
+            <span className="ml-1 border-l border-ink/20 pl-3 text-sm font-medium tracking-normal text-ink/65">
+              NST × RU
+            </span>
+          </div>
+          <AboutNavigation />
         </div>
-        <span className="rounded-full border border-ink/15 bg-white px-3 py-1 text-xs font-medium text-ink/75">
-          About Us · Student Engineering Collective
-        </span>
-      </header>
-
-      <section className="grid items-start gap-6 @min-[40rem]:grid-cols-[1.18fr_1fr] @min-[40rem]:gap-9">
-        <div className="min-w-0 space-y-4">
-          <p className="text-xs font-semibold tracking-wider text-violet-700 uppercase">
-            About DevClub
-          </p>
-          <h3 className="text-3xl leading-tight font-semibold tracking-tight text-balance @min-[52rem]:text-4xl">
-            Student builders,{" "}
-            <span className="text-violet-700">built in the open.</span>
-          </h3>
-          <p className="max-w-xl leading-relaxed text-ink/80">
-            {sections.About.description}
-          </p>
-          <p className="max-w-xl text-sm leading-relaxed text-ink/75">
-            From reusable UI primitives and state experiments to campus-wide
-            event tooling, every project is designed, reviewed, and shipped
-            collaboratively by students learning production engineering
-            together.
-          </p>
-          <div className="flex flex-wrap gap-2 pt-1">
-            {clubHighlights.map((item) => (
-              <span
-                key={item}
-                className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white px-3 py-1 text-xs font-medium text-ink/85 shadow-2xs"
+        <div className="grid items-start gap-6 @min-[42rem]:grid-cols-[1.15fr_1fr] @min-[42rem]:gap-9 @min-[56rem]:gap-14">
+          <div className="space-y-3">
+            <h3 className="text-3xl leading-[1.1] font-semibold tracking-tight text-balance @min-[52rem]:text-[2.4rem]">
+              We build <span className="text-[#7553bb]">in the open.</span>
+            </h3>
+            <p className="leading-relaxed text-ink/85 @min-[56rem]:text-lg">
+              {sections.About.description}
+            </p>
+          </div>
+          <div className="relative rounded-md border border-ink/15 bg-white p-4 shadow-menu">
+            <Image
+              src="/club-fox.svg"
+              width={124}
+              height={84}
+              alt=""
+              className="absolute -top-4 right-2 w-18 @min-[42rem]:-top-12 @min-[42rem]:w-24 @min-[52rem]:w-30"
+            />
+            <h3 className="pr-16 text-lg font-medium @min-[42rem]:pr-20">
+              Join DevClub
+            </h3>
+            <ul className="mt-2 mb-4 space-y-1.5 text-sm">
+              {[
+                "Choose a project on GitHub",
+                "Ask for a first issue on Discord",
+                "Contribute code, design or documentation",
+              ].map((text) => (
+                <li key={text} className="flex items-start gap-2">
+                  <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" />
+                  {text}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={discord}
+                className={action + " grow bg-tangerine hover:bg-orange-300"}
               >
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-full bg-tangerine ring-1 ring-orange-600/30"
-                />
-                {item}
-              </span>
-            ))}
+                Join Discord
+                <ArrowUpRight />
+              </a>
+              <a
+                href={organization}
+                className={action + " grow bg-paper hover:bg-stone-100"}
+              >
+                <Glyph name="github" />
+                GitHub
+              </a>
+            </div>
           </div>
         </div>
-        <div className="min-w-0 rounded-xl border border-ink/12 bg-white p-5 shadow-menu @min-[52rem]:p-6">
-          <h3 className="text-lg font-medium">Join the community</h3>
-          <p className="mt-1 text-sm text-ink/70">
-            Open to NST × RU students across every year and skill level.
-          </p>
-          <ul className="my-4 space-y-2 text-sm">
-            {[
-              "Find a project that interests you",
-              "Ask for a first issue on Discord",
-              "Contribute code, design or documentation",
-            ].map((text) => (
-              <li key={text} className="flex gap-2">
-                <Check className="mt-0.5 size-4 shrink-0 text-teal-700" />
-                {text}
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-2">
-            <a
-              href={discord}
-              className={action + " grow bg-tangerine hover:bg-orange-300"}
-            >
-              Join Discord
-              <ArrowUpRight />
-            </a>
-            <a
-              href={organization}
-              className={action + " grow bg-paper hover:bg-stone-100"}
-            >
-              <Glyph name="github" />
-              GitHub
-            </a>
-          </div>
-        </div>
-      </section>
+      </header>
+      <ProjectTabs selected={selected} onSelect={setSelected} />
+      <AboutShowcase />
 
-      <section className="space-y-4">
-        <div>
-          <h3 className="text-2xl font-medium tracking-tight">
-            Explore <span className="text-violet-700">interactive demos</span>
-          </h3>
-          <p className="mt-1 text-sm text-ink/75">
-            Try live sandboxes of our open-source libraries and workflows right
-            inside this window.
-          </p>
-        </div>
-        <ProjectTabs />
-      </section>
-
-      <section className="space-y-4">
-        <div>
+      <section className="space-y-5 border-t border-ink/12 pt-10">
+        <div className="max-w-2xl space-y-2">
           <h3 className="text-2xl font-medium tracking-tight">
             How DevClub helps you{" "}
             <span className="text-teal-700">build better products</span>
           </h3>
-          <p className="mt-1 text-sm text-ink/75">
-            Real feedback loops, clear standards, and hands-on ownership from
-            your first commit.
+          <p className="leading-relaxed text-ink/75">
+            Work with other students on campus tools, reusable components and
+            developer libraries.
           </p>
         </div>
-        <div className="grid gap-3 @min-[40rem]:grid-cols-2 @min-[40rem]:gap-4">
-          {productPillars.map(({ title, description }, index) => {
-            const Symbol = pillarIcons[index];
-            return (
-              <div
-                key={title}
-                className="min-w-0 rounded-xl border border-ink/12 bg-white p-4 shadow-sm @min-[44rem]:p-5"
-              >
-                <div className="mb-3 inline-flex size-9 items-center justify-center rounded-lg border border-ink/10 bg-paper text-teal-700">
-                  <Symbol className="size-4" />
-                </div>
-                <h4 className="font-medium text-ink">{title}</h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink/75">
+        <ol className="grid gap-7 @min-[42rem]:grid-cols-2 @min-[42rem]:gap-x-10">
+          {productPillars.map(({ title, description, icon }) => (
+            <li key={title} className="flex items-start gap-4">
+              <Icon name={icon} />
+              <div>
+                <h4 className="mb-1 text-lg font-medium">{title}</h4>
+                <p className="text-sm leading-relaxed text-ink/75">
                   {description}
                 </p>
               </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <AboutShowcase />
-
-      <section className="space-y-4">
-        <div>
-          <h3 className="text-2xl font-medium tracking-tight">
-            How a <span className="text-orange-700">build sprint</span> works
-          </h3>
-          <p className="mt-1 text-sm text-ink/75">
-            A repeatable rhythm that keeps codebases clean and contributors
-            unblocked.
-          </p>
-        </div>
-        <div className="grid gap-3 @min-[44rem]:grid-cols-3">
-          {sprintSteps.map(({ step, title, description }) => (
-            <div
-              key={step}
-              className="min-w-0 rounded-xl border border-ink/12 bg-white p-4 shadow-sm"
-            >
-              <span className="inline-block rounded-md border border-ink/10 bg-paper px-2 py-0.5 text-xs font-semibold text-orange-700">
-                {step}
-              </span>
-              <h4 className="mt-3 font-medium text-ink">{title}</h4>
-              <p className="mt-1 text-sm leading-relaxed text-ink/75">
-                {description}
-              </p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      <section className="space-y-4">
-        <div>
-          <h3 className="text-2xl font-medium tracking-tight">
-            Your first <span className="text-orange-700">contribution</span>
-          </h3>
-          <p className="mt-1 text-sm text-ink/75">
-            Three straightforward steps to merge your first pull request with
-            DevClub.
-          </p>
-        </div>
-        <div className="grid gap-3 @min-[44rem]:grid-cols-3">
-          {links.map(({ icon: Symbol, title, href, detail }) => (
-            <a
-              key={title}
-              href={href}
-              className="group min-w-0 rounded-xl border border-ink/15 bg-white p-4 shadow-sm transition-colors hover:border-ink/35"
-            >
-              <div className="mb-3 flex justify-between">
-                <Symbol className="size-5 text-violet-700" />
-                <ArrowUpRight className="size-4 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
-              </div>
-              <strong className="font-medium">{title}</strong>
-              <p className="mt-1 text-sm leading-relaxed text-ink/75">
-                {detail}
-              </p>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section className="space-y-4">
-        <h3 className="text-2xl font-medium tracking-tight">
-          Good to <span className="text-violet-700">know</span>
-        </h3>
-        <div className="grid gap-3 @min-[40rem]:grid-cols-2">
-          {newcomerQuestions.map(({ question, answer }) => (
-            <div
-              key={question}
-              className="min-w-0 rounded-xl border border-ink/12 bg-white p-4 shadow-sm"
-            >
-              <h4 className="font-medium text-ink">{question}</h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink/75">
-                {answer}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <ContributionPicker selected={selected} onSelect={setSelected} />
+      <ContributorGuide />
+      <ClubLife />
+      <Questions />
 
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/15 pt-5">
         <Contact />
@@ -419,6 +293,7 @@ export function About() {
           </a>
           <a href="https://www.instagram.com/devclub.nstru/">Instagram</a>
         </div>
+        <AboutNavigation back />
       </footer>
     </article>
   );
