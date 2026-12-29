@@ -1,3 +1,4 @@
+import { Collapsible } from "@base-ui/react/collapsible";
 import {
   ArrowUpRight,
   ChevronDown,
@@ -45,6 +46,7 @@ function EventCard({
   today: string;
   locate: () => void;
 }) {
+  const [keyboard, setKeyboard] = useState(false);
   const date = entry.end
     ? formatDate(entry.start, { day: "numeric", month: "short" }) +
       " – " +
@@ -52,48 +54,69 @@ function EventCard({
     : formatDate(entry.start);
   return (
     <li className="rounded-xl border border-ink/15 bg-white shadow-sm transition-colors hover:border-ink/30">
-      <details className="group">
-        <summary
-          onClick={(e) => {
-            if (!e.currentTarget.parentElement?.hasAttribute("open")) locate();
-          }}
-          className="flex cursor-pointer list-none items-center gap-2.5 rounded-xl p-3 select-none @min-[25rem]:gap-4 @min-[25rem]:p-4 [&::-webkit-details-marker]:hidden"
-        >
-          <ProjectArt compact project={art[entry.kind]} />
-          <div className="min-w-0 flex-1 wrap-anywhere">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#75469b]">
-              <time dateTime={entry.start}>{date}</time>
-              <span className="rounded bg-paper px-1.5 py-0.5 text-ink/70">
-                {entry.kind}
+      <Collapsible.Root
+        onOpenChange={(open) => {
+          if (open) locate();
+        }}
+      >
+        <h5>
+          <Collapsible.Trigger
+            onPointerDownCapture={() => setKeyboard(false)}
+            onKeyDownCapture={() => setKeyboard(true)}
+            className="group flex w-full items-center gap-2.5 rounded-xl p-3 text-left select-none focus-visible:-outline-offset-2 @min-[25rem]:gap-4 @min-[25rem]:p-4"
+          >
+            <ProjectArt compact project={art[entry.kind]} />
+            <span className="min-w-0 flex-1 wrap-anywhere">
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#75469b]">
+                <time dateTime={entry.start}>{date}</time>
+                <span className="rounded bg-paper px-1.5 py-0.5 text-ink/70">
+                  {entry.kind}
+                </span>
+                {onDay(entry, today) && <span>Today</span>}
               </span>
-              {onDay(entry, today) && <span>Today</span>}
-            </div>
-            <h5 className="my-1 text-base leading-tight font-semibold tracking-tight @min-[32rem]:text-lg">
-              {entry.title}
-            </h5>
-            <p className="flex items-center gap-1 text-xs text-ink/70 @min-[32rem]:text-sm">
-              <MapPin className="size-3.5 shrink-0" />
-              {entry.venue}
-            </p>
+              <span className="my-1 block text-base leading-tight font-semibold tracking-tight @min-[32rem]:text-lg">
+                {entry.title}
+              </span>
+              <span className="flex items-center gap-1 text-xs text-ink/70 @min-[32rem]:text-sm">
+                <MapPin className="size-3.5 shrink-0" />
+                {entry.venue}
+              </span>
+            </span>
+            <ChevronDown
+              className={
+                "size-4 shrink-0 text-ink/65 group-aria-expanded:rotate-180 group-aria-expanded:text-[#75469b] " +
+                (keyboard
+                  ? ""
+                  : "transition-colors duration-200 ease-settle motion-safe:transition-[rotate,color]")
+              }
+            />
+          </Collapsible.Trigger>
+        </h5>
+        <Collapsible.Panel
+          className={
+            "h-(--collapsible-panel-height) overflow-hidden data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 " +
+            (keyboard
+              ? ""
+              : "transition-opacity duration-150 ease-out motion-safe:transition-[height,opacity] motion-safe:duration-250 motion-safe:ease-settle motion-safe:data-ending-style:duration-200")
+          }
+        >
+          <div className="mx-3 border-t border-ink/10 py-3 text-sm leading-relaxed text-ink/80 @min-[25rem]:mx-4">
+            {entry.time && (
+              <p className="mb-1 font-medium text-ink">{entry.time} IST</p>
+            )}
+            <p>{entry.details}</p>
+            {entry.link && (
+              <a
+                className="mt-2 inline-flex items-center gap-1 font-medium text-violet-800 hover:underline"
+                href={entry.link[1]}
+              >
+                {entry.link[0]}
+                <ArrowUpRight size={15} />
+              </a>
+            )}
           </div>
-          <ChevronDown className="size-4 shrink-0 text-ink/65 group-open:rotate-180 group-has-focus-visible:transition-none motion-safe:transition-transform motion-safe:duration-150" />
-        </summary>
-        <div className="mx-3 border-t border-ink/10 py-3 text-sm leading-relaxed text-ink/80 @min-[25rem]:mx-4">
-          {entry.time && (
-            <p className="mb-1 font-medium text-ink">{entry.time} IST</p>
-          )}
-          <p>{entry.details}</p>
-          {entry.link && (
-            <a
-              className="mt-2 inline-flex items-center gap-1 font-medium text-violet-800 hover:underline"
-              href={entry.link[1]}
-            >
-              {entry.link[0]}
-              <ArrowUpRight size={15} />
-            </a>
-          )}
-        </div>
-      </details>
+        </Collapsible.Panel>
+      </Collapsible.Root>
     </li>
   );
 }
