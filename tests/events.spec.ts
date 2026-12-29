@@ -10,6 +10,9 @@ test("Events keeps the schedule, date markers and search in sync", async ({
   const button = (name: string) =>
     frame.getByRole("button", { name, exact: true });
   await expect(frame.getByRole("status")).toHaveText("7 events");
+  await expect(
+    frame.locator('article svg[viewBox="-98 -85 196 144"]'),
+  ).toHaveCount(0);
   await button("Previous month").click();
   await expect(
     frame.getByText("September 2026", { exact: true }),
