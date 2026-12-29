@@ -168,7 +168,6 @@ export function Projects() {
               compact={compact}
               setCompact={setCompact}
               matches={matches}
-              count={results.length}
             />
           )}
           <ul

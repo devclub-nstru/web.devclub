@@ -46,7 +46,6 @@ type FilterProps = {
   compact: boolean;
   setCompact: (value: boolean) => void;
   matches: readonly Project[];
-  count: number;
 };
 
 export function ProjectFilters({
@@ -59,7 +58,6 @@ export function ProjectFilters({
   compact,
   setCompact,
   matches,
-  count,
 }: FilterProps) {
   const fromOwner = matches.filter(
     (p) => owner === "All sources" || projectSource(p) === owner,
