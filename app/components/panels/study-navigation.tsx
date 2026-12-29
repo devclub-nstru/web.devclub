@@ -128,7 +128,7 @@ export function StudyNavigation({ project }: { project: Project }) {
             <List size={16} />
           </Menu.Trigger>
           <Menu.Portal>
-            <Menu.Positioner sideOffset={6} align="end" className="z-[200]">
+            <Menu.Positioner sideOffset={6} align="end" className="z-200">
               <Menu.Popup className="max-h-(--available-height) w-72 max-w-(--available-width) overflow-y-auto overscroll-contain rounded-lg border border-ink/15 bg-white p-1 shadow-menu">
                 {chapters.map(([title], i) => (
                   <Menu.Item
