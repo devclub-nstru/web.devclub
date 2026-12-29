@@ -531,6 +531,42 @@ export function CloudPreview({
           </button>
         </div>
 
+        <nav
+          ref={stripRef}
+          aria-label="Preview thumbnails"
+          className="flex shrink-0 [scrollbar-width:none] items-center gap-1.5 overflow-x-auto border-t border-ink/15 bg-paper px-3 py-2 [&::-webkit-scrollbar]:hidden"
+        >
+          {photos.map((item) => {
+            const active = item.id === photo.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                data-preview-thumb={item.id}
+                aria-label={item.title}
+                aria-current={active ? "true" : undefined}
+                onClick={() => selectAt(item)}
+                className={
+                  "relative h-11 w-11 shrink-0 overflow-hidden rounded-md border transition-[transform,border-color,opacity] duration-150 " +
+                  (active
+                    ? "scale-105 border-violet-600 ring-2 ring-violet-300"
+                    : "border-ink/15 opacity-65 hover:opacity-100")
+                }
+              >
+                <Image
+                  src={cloudPhotoUrl(item.id, 180)}
+                  alt=""
+                  width={180}
+                  height={Math.round((180 * item.height) / item.width)}
+                  loading="lazy"
+                  unoptimized
+                  referrerPolicy="no-referrer"
+                  className="size-full object-cover"
+                />
+              </button>
+            );
+          })}
+        </nav>
       </div>
     </div>,
     document.body,
