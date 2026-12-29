@@ -3,3 +3,4 @@ export * from "./topics";
 export * from "./controls";
 export * from "./objects";
 export * from "./actions";
+export * from "./brands";
