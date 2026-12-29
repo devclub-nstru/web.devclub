@@ -38,9 +38,14 @@ export function WindowFrame({
   dismiss,
   offset,
 }: Props) {
-  const about = name === "About";
-  const width = about ? "min(72rem,max(79cqw,min(100cqw,45rem)))" : "34rem";
-  const height = about ? "min(50rem,94cqh)" : "24rem";
+  const wide = name === "About" || name === "Projects";
+  const width = wide ? "min(72rem,max(79cqw,min(100cqw,45rem)))" : "34rem";
+  const height =
+    name === "Projects"
+      ? "min(50rem,84cqh)"
+      : wide
+        ? "min(50rem,94cqh)"
+        : "24rem";
   const [maximized, setMaximized] = useState(false);
   const [cascade] = useState((offset % 5) * 26);
   const { frame, zoom, finishMotion } = useWindowMotion(
@@ -85,11 +90,13 @@ export function WindowFrame({
   useEffect(() => {
     const element = frame.current;
     if (active && element && !element.contains(document.activeElement)) {
-      (element.querySelector("input") ?? element).focus({
-        preventScroll: true,
-      });
+      const target =
+        name === "Search" || name === "Menu"
+          ? (element.querySelector("input") ?? element)
+          : element;
+      target.focus({ preventScroll: true });
     }
-  }, [active, frame]);
+  }, [active, frame, name]);
 
   return (
     <section
@@ -173,12 +180,13 @@ export function WindowFrame({
           </div>
         </div>
         <div
+          data-window-scroll=""
           className={
             "@container min-h-0 flex-1 overflow-auto overscroll-contain wrap-anywhere " +
-            (about ? "bg-paper" : "p-5 sm:p-6")
+            (wide ? "bg-paper" : "p-5 sm:p-6")
           }
         >
-          <div className={about ? undefined : "mx-auto max-w-3xl"}>
+          <div className={wide ? undefined : "mx-auto max-w-3xl"}>
             <Contents panel={name} open={open} />
           </div>
         </div>
