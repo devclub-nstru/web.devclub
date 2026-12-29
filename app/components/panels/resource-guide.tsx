@@ -1,5 +1,4 @@
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { useState } from "react";
 import { lessons } from "@/app/data/resource-lessons";
 import type { Resource } from "@/app/data/resources";
 import { ProjectArt } from "./project-art";
@@ -9,45 +8,6 @@ import {
   ProgressLine,
   type ResourceProps,
 } from "./resource-path";
-
-function QuickCheck({ item }: { item: Resource }) {
-  const lesson = lessons[item.id];
-  const [choice, select] = useState<number>();
-  const correct = choice === lesson.answer;
-  return (
-    <fieldset className="mt-6 border-t border-ink/15 pt-4">
-      <legend className="float-left mb-2 w-full text-xl font-semibold tracking-tight">
-        Quick check
-      </legend>
-      <p className="clear-both mb-3">{lesson.question}</p>
-      <div className="grid gap-2">
-        {lesson.choices.map((answer, i) => (
-          <button
-            key={answer}
-            aria-pressed={choice === i}
-            onClick={() => select(i)}
-            className={`flex min-h-11 items-center gap-3 rounded-md border border-ink/15 bg-white px-3 py-2 text-left text-sm hover:border-violet-400 ${correct ? "aria-pressed:border-teal-600 aria-pressed:bg-teal-50" : "aria-pressed:border-amber-600 aria-pressed:bg-amber-50"}`}
-          >
-            <span aria-hidden="true" className="font-semibold text-ink/60">
-              {String.fromCharCode(65 + i)}
-            </span>
-            {answer}
-          </button>
-        ))}
-      </div>
-      <p aria-live="polite" className="mt-3 text-sm leading-relaxed">
-        {choice !== undefined && (
-          <>
-            <strong className={correct ? "text-teal-800" : "text-amber-800"}>
-              {correct ? "Correct." : "Try again."}
-            </strong>{" "}
-            {lesson.why}
-          </>
-        )}
-      </p>
-    </fieldset>
-  );
-}
 
 export function ResourceGuide({
   finish,
@@ -109,7 +69,6 @@ export function ResourceGuide({
               <p className="leading-relaxed text-pretty text-ink/80">{body}</p>
             </section>
           ))}
-          <QuickCheck item={item} />
         </div>
         <aside className="@min-[44rem]:sticky @min-[44rem]:top-5 @min-[44rem]:border-l @min-[44rem]:border-ink/15 @min-[44rem]:pl-6">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
