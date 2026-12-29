@@ -89,3 +89,40 @@ test("Cloud displays an imperfect Drive grid and opens macOS Preview with direct
   await expect(secondTile).toBeFocused();
 });
 
+test("Cloud fits mobile width and respects reduced motion", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByLabel("Open menu").click();
+  await page
+    .getByRole("dialog", { name: "Menu" })
+    .getByRole("button", { name: "Cloud" })
+    .click();
+  const frame = page.getByRole("dialog", { name: "Cloud" });
+  const fits = await frame
+    .locator("article")
+    .evaluate(
+      (el) =>
+        el.scrollWidth <= el.clientWidth &&
+        !el
+          .getAnimations({ subtree: true })
+          .some(
+            (a) =>
+              a.playState === "running" &&
+              a.effect?.getTiming().iterations === Infinity,
+          ),
+    );
+  expect(fits).toBe(true);
+  await frame
+    .getByRole("button", { name: "Preview " + cloudPhotos[0].title })
+    .click();
+  const preview = page.getByRole("dialog", { name: /^Preview: / });
+  await expect(preview).toBeVisible();
+  await preview.getByRole("button", { name: "Next photo" }).click();
+  await expect(preview.locator("h2")).toHaveText(cloudPhotos[1].title);
+  await page.keyboard.press("Escape");
+  await expect(preview).toBeHidden();
+  await expect(frame).toBeVisible();
+});
