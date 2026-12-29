@@ -3,12 +3,8 @@ import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
 import { ArrowUpRight, ChevronDown, Mail, MonitorPlay } from "lucide-react";
 import { Collapsible } from "@base-ui/react/collapsible";
 import { contact } from "@/app/data/club";
-import {
-  members,
-  type Member,
-  type PersonalProject,
-} from "@/app/data/community";
-import { MemberAvatar } from "./member-avatar";
+import { type Member, type PersonalProject } from "@/app/data/community";
+
 import { ProjectArt } from "./project-art";
 
 const link =
