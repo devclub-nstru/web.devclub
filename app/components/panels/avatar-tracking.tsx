@@ -112,7 +112,8 @@ export function usePortraitMotion(
       for (const spring of [x, y, eyeX, eyeY, react]) spring.jump(0);
     };
   }, [ref, cursor, running, x, y, eyeX, eyeY, react]);
-  const { tilt, lift, brow } = reactions[seed];
+  const variant = seed % reactions.length;
+  const { tilt, lift, brow } = reactions[variant];
   return {
     running,
     head: {
@@ -138,10 +139,11 @@ export function usePortraitMotion(
     squint: useTransform(
       () =>
         1 -
-        react.get() * ([2, 7].includes(seed) ? 0.94 : seed === 1 ? 0.7 : 0.12),
+        react.get() *
+          ([2, 7].includes(variant) ? 0.94 : variant === 1 ? 0.7 : 0.12),
     ),
     smile: useTransform(
-      () => 1 + react.get() * ([3, 5, 8].includes(seed) ? 0.42 : 0.13),
+      () => 1 + react.get() * ([3, 5, 8].includes(variant) ? 0.42 : 0.13),
     ),
   };
 }
