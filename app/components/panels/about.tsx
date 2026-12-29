@@ -1,3 +1,4 @@
+import { useWindowHistory } from "@/app/context/window-history";
 import { Tabs } from "@base-ui/react/tabs";
 import {
   ArrowUpRight,
@@ -182,7 +183,7 @@ function ProjectTabs({
 }
 
 export function About() {
-  const [selected, setSelected] = useState(0);
+  const { value: selected, visit: setSelected } = useWindowHistory(0);
   return (
     <article
       id="about-top"
@@ -210,13 +211,6 @@ export function About() {
             </p>
           </div>
           <div className="relative rounded-md border border-ink/15 bg-white p-4 shadow-menu">
-            <Image
-              src="/club-fox.svg"
-              width={124}
-              height={84}
-              alt=""
-              className="absolute -top-4 right-2 w-18 @min-[42rem]:-top-12 @min-[42rem]:w-24 @min-[52rem]:w-30"
-            />
             <h3 className="pr-16 text-lg font-medium @min-[42rem]:pr-20">
               Join DevClub
             </h3>
