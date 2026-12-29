@@ -589,18 +589,21 @@ export function ProjectArt({
   project,
   compact = false,
 }: {
-  project: Pick<Project, "art" | "tint">;
+  project: Pick<Project, "art"> & Partial<Pick<Project, "tint">>;
   compact?: boolean;
 }) {
+  const Container = compact ? "span" : "div";
   return (
-    <div
+    <Container
       aria-hidden="true"
       className={
         "grid shrink-0 place-items-center overflow-hidden " +
-        project.tint +
         (compact
-          ? " size-12 rounded-md"
-          : " h-36 bg-[radial-gradient(#2021191c_1px,transparent_1px)] bg-size-[14px_14px]")
+          ? "size-12"
+          : project.tint
+            ? project.tint +
+              " h-36 bg-[radial-gradient(#2021191c_1px,transparent_1px)] bg-size-[14px_14px]"
+            : "h-36")
       }
     >
       <svg
@@ -623,6 +626,6 @@ export function ProjectArt({
           {illustrations[project.art]}
         </Scene>
       </svg>
-    </div>
+    </Container>
   );
 }
