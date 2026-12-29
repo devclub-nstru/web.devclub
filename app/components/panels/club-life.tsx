@@ -30,7 +30,7 @@ export function ClubLife() {
       id="about-campus"
       tabIndex={-1}
       aria-label="Campus life"
-      className="space-y-5 border-t border-ink/12 pt-8 @min-[42rem]:pt-10"
+      className="space-y-5 border-t border-ink/12 pt-8 @2xl:pt-10"
     >
       <div className="grid overflow-hidden rounded-md border border-ink/15 bg-[#eff2e0] @min-[40rem]:grid-cols-2">
         <div className="flex flex-col items-start justify-center gap-3 p-5 @min-[52rem]:p-8">
