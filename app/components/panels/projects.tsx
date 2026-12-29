@@ -190,9 +190,21 @@ export function Projects() {
             ))}
           </ul>
           {!results.length && (
-            <div className="grid justify-items-center gap-3 rounded-lg border border-dashed border-ink/20 bg-white py-10 text-center">
+            <div className="grid justify-items-center gap-4 rounded-xl border border-dashed border-ink/20 bg-white px-5 py-10 text-center shadow-sm">
               <Search className="size-7 text-ink/50" />
-              <h4 className="text-lg font-medium">No matching projects</h4>
+              <div className="space-y-1">
+                <h4 className="text-xl font-semibold tracking-tight">
+                  0 repos found. Not even inside{" "}
+                  <code className="rounded bg-paper px-1.5 py-0.5 text-[#75469b]">
+                    node_modules
+                  </code>
+                  .
+                </h4>
+                <p className="text-sm text-ink/70">
+                  We checked every branch, stashed commit, and rubber duck on
+                  campus.
+                </p>
+              </div>
               <button className={button} onClick={reset}>
                 Reset filters
               </button>
