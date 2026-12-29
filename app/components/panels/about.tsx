@@ -24,7 +24,6 @@ import { sections } from "@/app/data/content";
 import { Glyph, Icon } from "@/app/components/ui/icons";
 import { AboutNavigation, CopyButton } from "./about-actions";
 import { ClubLife } from "./club-life";
-import { ContributionPicker } from "./contribution-picker";
 import { ContributorGuide, Questions } from "./contributor-guide";
 import { AboutShowcase } from "./about-showcase";
 import { ProjectPreview } from "./project-preview";
@@ -274,7 +273,6 @@ export function About() {
         </ol>
       </section>
 
-      <ContributionPicker selected={selected} onSelect={setSelected} />
       <ContributorGuide />
       <ClubLife />
       <Questions />

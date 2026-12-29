@@ -115,7 +115,7 @@ export const newcomerQuestions = [
   {
     question: "How do I join DevClub?",
     answer:
-      "Introduce yourself in Discord or email the club with your year, what you’re learning and a project you’d like to explore. You can use the introduction builder above.",
+      "Introduce yourself in Discord or email the club with your year, what you’re learning and a project you’d like to explore.",
   },
   {
     question: "Where can I find the next workshop?",
