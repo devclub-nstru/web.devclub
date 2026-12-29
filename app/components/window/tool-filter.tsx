@@ -63,7 +63,7 @@ export function ToolFilter<T extends string>({
                 <Fragment key={name}>
                   <Select.Item
                     value={name}
-                    className="flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2 text-sm font-medium text-ink outline-none select-none data-highlighted:bg-violet-50 data-selected:text-violet-900"
+                    className="group/item flex min-h-8 cursor-pointer items-center gap-2 rounded-md px-2.5 text-sm font-medium text-ink transition-colors duration-150 ease-out outline-none select-none data-highlighted:bg-violet-50 data-selected:bg-violet-100/80 data-selected:text-violet-950"
                   >
                     <Icon className="size-4 shrink-0 text-[#8050a3]" />
                     <Select.ItemText className="min-w-0 truncate">
@@ -72,7 +72,7 @@ export function ToolFilter<T extends string>({
                     {count !== undefined && (
                       <span
                         aria-hidden="true"
-                        className="ml-auto shrink-0 text-xs text-ink/60 tabular-nums"
+                        className="ml-auto shrink-0 text-xs text-ink/60 tabular-nums group-data-selected/item:text-violet-900/75"
                       >
                         {count}
                       </span>
