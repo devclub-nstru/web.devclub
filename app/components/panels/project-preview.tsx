@@ -2,17 +2,17 @@ import { useState, useEffect, useRef } from "react";
 import {
   Check,
   Minus,
-  Plus,
   Pause,
   Play,
-  RotateCcw,
+  Plus,
   GitPullRequest,
   Bell,
   Tag,
   ArrowRight,
 } from "lucide-react";
+import { projects } from "@/app/data/club";
+import { brandLogos } from "./brand-logos";
 import { useReducedMotion } from "motion/react";
-import { TooltipButton } from "@/app/components/ui/tooltip";
 
 const control =
   "inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-ink/15 bg-white shadow-sm transition-[background-color,scale] duration-150 ease-out hover:bg-stone-100 motion-safe:active:not-focus-visible:scale-95 [&>svg]:size-4";
@@ -39,7 +39,7 @@ export function ProjectPreview({ index }: { index: number }) {
     const element = ref.current;
     if (!element) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
+      ([entry]) => setVisible(entry.intersectionRatio >= 0.25),
       { threshold: 0.25 },
     );
     observer.observe(element);
@@ -58,32 +58,25 @@ export function ProjectPreview({ index }: { index: number }) {
     }, 1400);
     return () => clearInterval(timer);
   }, [index, visible, playing]);
-  const toggleLabel = playing ? "Pause preview" : "Play preview";
   return (
     <div
       ref={ref}
-      className="relative grid min-h-60 min-w-0 place-items-center rounded-md border border-ink/10 bg-stone-100 bg-[radial-gradient(#20211918_1px,transparent_1px)] bg-size-[14px_14px] px-3 pt-12 pb-5"
+      className="relative grid min-h-64 min-w-0 place-items-center rounded-md border border-ink/15 bg-paper bg-[radial-gradient(#20211918_1px,transparent_1px)] bg-size-[14px_14px] px-3 pt-14 pb-5 @min-[42rem]:px-5"
     >
-      <div className="absolute inset-x-3 top-2 flex items-center justify-between text-xs font-medium text-ink/65">
-        Interactive example
-        {index === 2 ? (
-          <TooltipButton
-            aria-label="Reset counter"
-            tooltip="Reset counter"
+      <div className="absolute inset-x-0 top-0 flex h-11 items-center justify-between gap-2 border-b border-ink/10 bg-white/85 px-2.5 text-sm font-medium">
+        <span className="flex items-center gap-2">
+          {brandLogos[projects[index].name]}
+          {projects[index].name}
+        </span>
+        {index < 2 && (
+          <button
+            type="button"
             className={control}
-            onClick={() => setCount(0)}
-          >
-            <RotateCcw />
-          </TooltipButton>
-        ) : (
-          <TooltipButton
-            aria-label={toggleLabel}
-            tooltip={toggleLabel}
-            className={control}
+            aria-label={playing ? "Pause preview" : "Play preview"}
             onClick={() => setPlay(!playing)}
           >
             {playing ? <Pause /> : <Play />}
-          </TooltipButton>
+          </button>
         )}
       </div>
       {index === 0 ? (
@@ -96,7 +89,7 @@ export function ProjectPreview({ index }: { index: number }) {
           </div>
           <div className="mb-2 h-1 overflow-hidden rounded-full bg-stone-100">
             <div
-              className="h-full origin-left rounded-full bg-violet-600 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-settle"
+              className="h-full origin-left rounded-full bg-[#8652ac] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-settle"
               style={{ transform: `scaleX(${checked.length / tasks.length})` }}
             />
           </div>
@@ -115,7 +108,7 @@ export function ProjectPreview({ index }: { index: number }) {
                 );
               }}
             >
-              <span className="grid size-4 shrink-0 place-items-center rounded border border-ink/25 text-transparent transition-colors group-aria-pressed:border-violet-600 group-aria-pressed:bg-violet-600 group-aria-pressed:text-white">
+              <span className="grid size-4 shrink-0 place-items-center rounded border border-ink/25 text-transparent transition-colors group-aria-pressed:border-[#8652ac] group-aria-pressed:bg-[#8652ac] group-aria-pressed:text-white">
                 <Check className="size-3" />
               </span>
               {task}
