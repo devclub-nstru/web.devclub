@@ -96,7 +96,13 @@ function Desktop() {
         e.preventDefault();
         openSearch();
       }
-      if (e.key === "Escape" && active) dismiss(active);
+      if (e.key === "Escape" && active) {
+        if (e.target instanceof Element && e.target.closest('[role="listbox"]'))
+          return;
+        if (document.querySelector('[role="combobox"][aria-expanded="true"]'))
+          return;
+        dismiss(active);
+      }
     }
     window.addEventListener("keydown", keyboard);
     return () => window.removeEventListener("keydown", keyboard);
