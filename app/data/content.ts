@@ -12,7 +12,7 @@ export const left: Shortcut[] = ["About", "Projects", "Events", "Resources"];
 export const right: Shortcut[] = [
   "Community",
   "Newsletter",
-  "Campus",
+  "Cloud",
   "FAQ",
   "Trash",
 ];
@@ -52,7 +52,7 @@ export const sections: Record<
   },
   Resources: {
     description:
-      "New to open source? Practice your first pull request in the club’s Dojo, then try a real issue.",
+      "Explore Git, frontend, backend and DevOps guides with practical exercises from DevClub, campus projects and official documentation.",
     links: [
       ["Open Source Dojo", dojo],
       ["GitHub Skills", "https://skills.github.com/"],
@@ -73,10 +73,10 @@ export const sections: Record<
       "Read about the decisions behind the software we build, the trade-offs we made and what broke along the way.",
     links: [["Read DevClub on Substack", newsletter]],
   },
-  Campus: {
+  Cloud: {
     description:
-      "Find us at Newton School of Technology, Rishihood University in Sonipat, Haryana.",
-    links: [["Rishihood University", "https://rishihood.edu.in/"]],
+      "Shared cloud storage, deployments and infrastructure tools maintained by DevClub.",
+    links: [["Meet the club on GitHub", github]],
   },
   FAQ: {
     description: "Wondering where to start?",

@@ -38,25 +38,27 @@ export function ClubLife() {
             DevClub <span className="text-teal-800">on campus</span>
           </h3>
           <p className="leading-relaxed text-ink/80">
-            {sections.Campus.description}
+            Find us at Newton School of Technology, Rishihood University in
+            Sonipat, Haryana.
           </p>
           <p className="text-sm leading-relaxed text-ink/75">
             Studying at NST × RU? Introduce yourself with your year, a skill
             you’re learning and a project you’d like to try.
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-1">
-            {[sections.Community, sections.Campus].map((section) =>
-              section.links?.slice(0, 1).map(([label, href]) => (
-                <a
-                  key={label}
-                  className="inline-flex items-center gap-1 py-2 text-sm font-medium underline underline-offset-4 hover:text-teal-800"
-                  href={href}
-                >
-                  {label}
-                  <ArrowUpRight className="size-4" />
-                </a>
-              )),
-            )}
+            {[
+              ...(sections.Community.links?.slice(0, 1) ?? []),
+              ["Rishihood University", "https://rishihood.edu.in/"],
+            ].map(([label, href]) => (
+              <a
+                key={label}
+                className="inline-flex items-center gap-1 py-2 text-sm font-medium underline underline-offset-4 hover:text-teal-800"
+                href={href}
+              >
+                {label}
+                <ArrowUpRight className="size-4" />
+              </a>
+            ))}
           </div>
         </div>
         <div className="relative min-h-48">

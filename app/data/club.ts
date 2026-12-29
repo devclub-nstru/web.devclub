@@ -5,7 +5,7 @@ export const communityGuide = organization + "#-join-devclub-community";
 
 export const productPillars = [
   {
-    icon: "Campus",
+    icon: "About",
     title: "Build for campus",
     description:
       "Start with a problem students can show you, like a slow check-in queue at a festival. Try a small fix and ask the people using it what changed.",

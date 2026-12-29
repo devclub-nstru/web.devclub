@@ -11,7 +11,7 @@ const entries: Entry[] = [
     title: "About",
     topic: "About",
     heading: "The club",
-    related: ["Campus", "Community", "FAQ"],
+    related: ["Cloud", "Community", "FAQ"],
   },
   {
     title: "Projects",
@@ -23,7 +23,7 @@ const entries: Entry[] = [
     title: "Events",
     topic: "Events",
     heading: "Plan your visit",
-    related: ["Campus", "Newsletter", "FAQ"],
+    related: ["Cloud", "Newsletter", "FAQ"],
   },
   {
     title: "Resources",
@@ -35,7 +35,7 @@ const entries: Entry[] = [
     title: "Community",
     topic: "Community",
     heading: "Stay connected",
-    related: ["Newsletter", "Events", "Campus"],
+    related: ["Newsletter", "Events", "Cloud"],
   },
   {
     title: "Join DevClub",
@@ -51,7 +51,7 @@ const labels: Record<Topic, string> = {
   Resources: "Learning resources",
   Community: "Join the community",
   Newsletter: "Club newsletter",
-  Campus: "Find our campus",
+  Cloud: "Cloud storage & tools",
   FAQ: "Frequently asked questions",
 };
 function LinkIcon({ href }: { href: string }) {
