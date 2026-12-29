@@ -1,0 +1,89 @@
+import { Select } from "@base-ui/react/select";
+import { Check, ChevronDown, type LucideIcon } from "lucide-react";
+import { useState } from "react";
+
+export function ToolFilter<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: readonly { name: T; icon: LucideIcon; count?: number }[];
+  onChange: (value: T) => void;
+}) {
+  const [keyboard, setKeyboard] = useState(false);
+  const Symbol =
+    options.find((item) => item.name === value)?.icon ?? options[0].icon;
+  return (
+    <Select.Root<T>
+      value={value}
+      modal={false}
+      onValueChange={(value) => {
+        if (value) onChange(value);
+      }}
+    >
+      <Select.Trigger
+        aria-label={label}
+        title={label + " · " + value}
+        data-filtered={value !== options[0].name}
+        onPointerDownCapture={() => setKeyboard(false)}
+        onKeyDownCapture={() => setKeyboard(true)}
+        className="group flex h-8 shrink-0 items-center gap-1.5 rounded-tool border border-ink/15 bg-white px-2 text-sm font-medium shadow-sm transition-colors hover:border-ink/35 focus-visible:transition-none data-popup-open:border-violet-500 data-popup-open:ring-2 data-popup-open:ring-violet-100 data-[filtered=true]:border-violet-300 data-[filtered=true]:bg-violet-50"
+      >
+        <Symbol className="size-4 text-[#8050a3]" />
+        <Select.Value className="sr-only">{value}</Select.Value>
+        <ChevronDown
+          className={
+            "ml-auto hidden size-3.5 text-ink/60 group-data-popup-open:rotate-180 @min-[25rem]:block " +
+            (keyboard
+              ? ""
+              : "motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-settle")
+          }
+        />
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Positioner
+          sideOffset={6}
+          align="end"
+          alignItemWithTrigger={false}
+          className="z-200"
+        >
+          <Select.Popup
+            className={
+              "w-48 max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-tool border border-ink/15 bg-white p-1 shadow-menu data-ending-style:opacity-0 data-starting-style:opacity-0 " +
+              (keyboard
+                ? ""
+                : "transition-[opacity,scale] duration-150 ease-out motion-safe:data-ending-style:scale-95 motion-safe:data-starting-style:scale-95")
+            }
+          >
+            <Select.List className="max-h-(--available-height) overflow-y-auto overscroll-contain">
+              {options.map(({ name, icon: Icon, count }) => (
+                <Select.Item
+                  key={name}
+                  value={name}
+                  className="flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2 text-sm font-medium text-ink outline-none select-none first:mb-1 first:border-b first:border-ink/10 data-highlighted:bg-violet-50 data-selected:text-violet-900"
+                >
+                  <span className="size-4">
+                    <Select.ItemIndicator>
+                      <Check className="size-4" />
+                    </Select.ItemIndicator>
+                  </span>
+                  <Icon className="size-4 text-[#8050a3]" />
+                  <Select.ItemText>{name}</Select.ItemText>
+                  <span
+                    aria-hidden="true"
+                    className="ml-auto text-xs text-ink/60 tabular-nums"
+                  >
+                    {count}
+                  </span>
+                </Select.Item>
+              ))}
+            </Select.List>
+          </Select.Popup>
+        </Select.Positioner>
+      </Select.Portal>
+    </Select.Root>
+  );
+}
