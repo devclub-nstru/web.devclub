@@ -824,4 +824,121 @@ export const members: readonly Member[] = [
       },
     ],
   },
+  {
+    name: "Shreyansh Agrawal",
+    nickname: "Router",
+    batch: "2025-2029",
+    role: "Mavens",
+    focus: "API infrastructure",
+    portrait: {
+      hair: "fringe",
+      tone: "honey",
+      accessory: "glasses",
+      accent: "#5cc8ff",
+    },
+    overview: [
+      "Shreyansh focuses on the edge rules, auth checks and trace headers that sit in front of internal microservices.",
+      "Gatekeeper enforces per-tenant quotas with minimal overhead, while TraceProxy makes slow upstream hops easy to pinpoint in staging.",
+    ],
+    projects: [
+      {
+        name: "Gatekeeper",
+        summary:
+          "An API gateway enforcing JWT validation, sliding-window rate limits and structured audit logs.",
+        art: "vault",
+        status: "Scoped",
+        stack: "Go · Redis · PostgreSQL",
+        milestone:
+          "Enforce per-route burst quotas atomically with Redis scripts and surface Retry-After headers.",
+      },
+      {
+        name: "TraceProxy",
+        summary:
+          "A lightweight proxy capturing HTTP span timings and controllable latency fault injection.",
+        art: "monitor",
+        status: "Scoped",
+        stack: "Go · OpenTelemetry · React",
+        milestone:
+          "Simulate upstream timeouts safely while inspecting distributed trace waterfalls.",
+      },
+    ],
+  },
+  {
+    name: "Shubham Rao",
+    nickname: "Node",
+    batch: "2025-2029",
+    role: "Mavens",
+    focus: "DevOps & observability",
+    portrait: {
+      hair: "crop",
+      tone: "cocoa",
+      accessory: "beard",
+      accent: "#ffd166",
+    },
+    overview: [
+      "Shubham works on keeping student deployments predictable after launch day by pairing crisp metrics with clear incident visibility.",
+      "ClusterWatchUI groups workloads by maintainer, while MetricFlow keeps lightweight time-series rollups easy to self-host.",
+    ],
+    projects: [
+      {
+        name: "ClusterWatchUI",
+        summary:
+          "A clean cluster health board grouping running services, quotas and alerts by student owner.",
+        art: "cluster",
+        status: "Scoped",
+        stack: "TypeScript · Next.js · Valkey",
+        milestone:
+          "Preserve unsaved compute requests while live node metrics refresh in the background.",
+      },
+      {
+        name: "MetricFlow",
+        summary:
+          "A single-binary metrics scraper with compact time-series rollups and threshold alerts.",
+        art: "chart",
+        status: "Scoped",
+        stack: "Go · Prometheus · SQLite",
+        milestone:
+          "Scrape sample endpoints on a fixed schedule and render 24-hour percentile charts.",
+      },
+    ],
+  },
+  {
+    name: "Subrat Kumar",
+    nickname: "Matrix",
+    batch: "2025-2029",
+    role: "Associates",
+    focus: "Applied ML & vision",
+    portrait: {
+      hair: "waves",
+      tone: "maple",
+      accessory: "glasses",
+      accent: "#6be5c8",
+    },
+    overview: [
+      "Subrat builds practical ML workflows that turn noisy campus photos and ungraded prompt experiments into structured, testable outputs.",
+      "NoteLens extracts diagrams and equations from whiteboard snapshots, while EvalGrid tracks accuracy against regression suites.",
+    ],
+    projects: [
+      {
+        name: "NoteLens",
+        summary:
+          "Extracts clean Markdown notes and LaTeX equations from skewed whiteboard and notebook photos.",
+        art: "scan",
+        status: "Scoped",
+        stack: "Python · FastAPI · PyTorch · React",
+        milestone:
+          "Perspective-correct sample board photos and output editable equation blocks.",
+      },
+      {
+        name: "EvalGrid",
+        summary:
+          "Compares prompt and model revisions across golden datasets with latency and cost budgets.",
+        art: "monitor",
+        status: "Scoped",
+        stack: "Python · DuckDB · TypeScript",
+        milestone:
+          "Run a repeatable evaluation suite and highlight per-case regressions cleanly.",
+      },
+    ],
+  },
 ];
