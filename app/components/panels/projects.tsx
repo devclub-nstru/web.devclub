@@ -1,3 +1,4 @@
+import { useWindowHistory } from "@/app/context/window-history";
 import { Search, ArrowUpRight, ChevronRight } from "lucide-react";
 import {
   ProjectFilters,
@@ -79,24 +80,35 @@ export function Projects() {
   const [category, setCategory] = useState<Category>("All");
   const [owner, setOwner] = useState<Source>("All sources");
   const [compact, setCompact] = useState(false);
-  const [selected, setSelected] = useState<Project>();
+  const {
+    value: selected,
+    visit,
+    pointer: animateOpen,
+    index,
+  } = useWindowHistory<Project | undefined>(undefined);
   const area = useRef<HTMLElement>(null);
-  const [animateOpen, setAnimateOpen] = useState(false);
   const lastCard = useRef<HTMLButtonElement | null>(null);
-  const scrollPosition = useRef(0);
+  const positions = useRef<number[]>([]);
   useLayoutEffect(() => {
     const viewport = area.current?.closest<HTMLElement>("[data-window-scroll]");
     if (!viewport) return;
+    viewport.scrollTop = positions.current[index] ?? 0;
     if (selected) {
-      viewport.scrollTop = 0;
-      area.current?.querySelector("button")?.focus({ preventScroll: true });
-    } else if (lastCard.current) {
-      viewport.scrollTop = scrollPosition.current;
+      area.current?.querySelector("h3")?.focus({ preventScroll: true });
+    } else if (lastCard.current?.isConnected) {
       lastCard.current.focus({ preventScroll: true });
       lastCard.current.scrollIntoView({ block: "nearest" });
-      lastCard.current = null;
     }
-  }, [selected]);
+    function save() {
+      if (viewport) positions.current[index] = viewport.scrollTop;
+    }
+    viewport.addEventListener("scroll", save, { passive: true });
+    return () => viewport.removeEventListener("scroll", save);
+  }, [selected, index]);
+  function explore(item: Project, pointer: boolean) {
+    positions.current.length = index + 1;
+    visit(item, pointer);
+  }
   const terms = query.trim().toLowerCase().split(/\s+/);
   const matches = catalog.filter((project) => {
     const text = [
@@ -126,10 +138,11 @@ export function Projects() {
     <IllustrationPlayback>
       <article
         ref={area}
-        className="mx-auto max-w-6xl px-3 py-4 @min-[21rem]:px-4 @min-[36rem]:p-7 @min-[52rem]:px-[6.5%] @min-[52rem]:py-9"
+        className="mx-auto max-w-6xl px-3 py-4 @min-[21rem]:px-4 @min-[36rem]:px-7 @min-[36rem]:pt-7 @min-[36rem]:pb-6 @min-[52rem]:px-[6.5%] @min-[52rem]:pt-9"
       >
         {selected && (
           <div
+            key={index}
             className={
               animateOpen
                 ? "motion-safe:transition-[opacity,translate] motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:translate-y-1 motion-safe:starting:opacity-0"
@@ -138,12 +151,8 @@ export function Projects() {
           >
             <ProjectDetails
               key={selected.repo}
-              explore={(item, pointer) => {
-                setAnimateOpen(pointer);
-                setSelected(item);
-              }}
+              explore={explore}
               project={selected}
-              back={() => setSelected(undefined)}
             />
           </div>
         )}
@@ -195,12 +204,8 @@ export function Projects() {
                 key={project.repo}
                 compact={compact}
                 onOpen={(trigger, pointer) => {
-                  setAnimateOpen(pointer);
-                  scrollPosition.current =
-                    area.current?.closest<HTMLElement>("[data-window-scroll]")
-                      ?.scrollTop ?? 0;
                   lastCard.current = trigger;
-                  setSelected(project);
+                  explore(project, pointer);
                 }}
               />
             ))}

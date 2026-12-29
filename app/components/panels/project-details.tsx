@@ -105,11 +105,9 @@ function Credits({ project, url }: { project: Project; url: string }) {
 
 export function ProjectDetails({
   project,
-  back,
   explore,
 }: {
   project: Project;
-  back: () => void;
   explore: (project: Project, pointer: boolean) => void;
 }) {
   const study = studies[project.repo];
@@ -201,7 +199,7 @@ export function ProjectDetails({
   ];
   return (
     <div className="mx-auto max-w-4xl @min-[44rem]:pl-7">
-      <StudyNavigation project={project} back={back} />
+      <StudyNavigation project={project} />
       <Overview project={project} url={url} />
       {content.map((body, index) => (
         <section
