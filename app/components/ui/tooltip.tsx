@@ -258,7 +258,7 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
             <span
               ref={arrowRef}
               aria-hidden="true"
-              className="absolute size-1.5 -translate-x-1/2 rotate-45 border-ink/20 bg-paper data-[placement=bottom]:-top-[3.5px] data-[placement=bottom]:border-t data-[placement=bottom]:border-l data-[placement=top]:-bottom-[3.5px] data-[placement=top]:border-r data-[placement=top]:border-b"
+              className="absolute size-1.5 -translate-x-1/2 rotate-45 border-ink/20 bg-paper data-[placement=bottom]:top-[-3.5px] data-[placement=bottom]:border-t data-[placement=bottom]:border-l data-[placement=top]:bottom-[-3.5px] data-[placement=top]:border-r data-[placement=top]:border-b"
             />
           </div>,
           document.body,
