@@ -3,7 +3,6 @@ import Image from "next/image";
 import { type MouseEvent, useLayoutEffect, useRef, useState } from "react";
 import { useWindowHistory } from "@/app/context/window-history";
 import {
-  levels,
   matchesSearch,
   resources,
   topics,
@@ -14,7 +13,6 @@ import fox from "@/app/icon.svg";
 import { IllustrationPlayback } from "./illustration-motion";
 import { ResourceGuide } from "./resource-guide";
 import {
-  completedSteps,
   PathProgress,
   ResourcePath,
   UpNext,
@@ -22,13 +20,10 @@ import {
 
 const chip =
   "min-h-8 rounded-md border border-ink/15 bg-white px-2 text-xs font-medium text-ink/75 transition-colors hover:border-ink/35 focus-visible:transition-none aria-pressed:border-violet-300 aria-pressed:bg-violet-100 aria-pressed:text-violet-950 @min-[30rem]:px-3 @min-[30rem]:text-sm";
-const stages = ["In progress", "Completed"] as const;
 
 export function Resources() {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState(0);
-  const [level, setLevel] = useState<Resource["level"]>();
-  const [stage, setStage] = useState<(typeof stages)[number]>();
   const { marks, toggle, warning } = useResourceProgress();
   const {
     value: current,
@@ -55,18 +50,10 @@ export function Resources() {
   }, [current]);
 
   const terms = query.toLowerCase().trim().split(/\s+/);
-  const matches = resources.filter((item) => {
-    const count = completedSteps(item, marks);
-    return (
-      (!topic || item.category === topics[topic]) &&
-      (!level || item.level === level) &&
-      (!stage ||
-        (stage === "Completed"
-          ? count === item.steps.length
-          : count > 0 && count < item.steps.length)) &&
-      matchesSearch(item, terms)
-    );
-  });
+  const matches = resources.filter(
+    (item) =>
+      (!topic || item.category === topics[topic]) && matchesSearch(item, terms),
+  );
   function open(item: Resource, event: MouseEvent<HTMLButtonElement>) {
     last.current = event.currentTarget;
     scroll.current =
@@ -77,8 +64,6 @@ export function Resources() {
   function clear() {
     setTopic(0);
     setQuery("");
-    setLevel(undefined);
-    setStage(undefined);
   }
   return (
     <IllustrationPlayback>
@@ -143,62 +128,6 @@ export function Resources() {
               {matches.length > 0 && (
                 <UpNext items={matches} marks={marks} />
               )}
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <div
-                  role="group"
-                  aria-label="Skill level"
-                  className="flex gap-1.5"
-                >
-                  {levels.map((name) => (
-                    <button
-                      key={name}
-                      aria-pressed={level === name}
-                      className={chip}
-                      onClick={() =>
-                        setLevel(level === name ? undefined : name)
-                      }
-                    >
-                      {name}
-                    </button>
-                  ))}
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="mx-1 hidden h-5 w-px bg-ink/15 @min-[31rem]:block"
-                />
-                <div
-                  role="group"
-                  aria-label="Progress"
-                  className="flex gap-1.5"
-                >
-                  {stages.map((name) => (
-                    <button
-                      key={name}
-                      aria-pressed={stage === name}
-                      className={chip}
-                      onClick={() =>
-                        setStage(stage === name ? undefined : name)
-                      }
-                    >
-                      {name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="my-4 flex min-h-6 items-center justify-between text-sm">
-                <p role="status" className="font-medium tabular-nums">
-                  {matches.length}{" "}
-                  {matches.length === 1 ? "resource" : "resources"}
-                </p>
-                {Boolean(query || topic || level || stage) && (
-                  <button
-                    className="font-medium text-violet-800 hover:underline"
-                    onClick={clear}
-                  >
-                    Reset filters
-                  </button>
-                )}
-              </div>
               {matches.length ? (
                 <ResourcePath
                   matches={matches}
