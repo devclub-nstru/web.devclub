@@ -26,7 +26,11 @@ export type Project = {
     | "chart"
     | "ticket"
     | "monitor"
-    | "branch";
+    | "branch"
+    | "vault"
+    | "cluster"
+    | "mesh"
+    | "canvas";
   tint: string;
   demo?: number;
 };
