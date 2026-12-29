@@ -155,14 +155,12 @@ test("Project artwork animates only in view and preserves playback across naviga
         .evaluate((el) => getComputedStyle(el).transform),
     )
     .not.toBe("none");
-  await frame.getByRole("button", { name: "Pause illustrations" }).click();
-  await expect.poll(running).toBe(0);
+  await expect(frame.getByRole("button", { name: /Pause|Play/ })).toHaveCount(
+    0,
+  );
   await frame.getByRole("button", { name: "Trace", exact: true }).click();
-  await expect(
-    frame.getByRole("button", { name: "Play illustrations" }),
-  ).toBeVisible();
   await frame.getByRole("button", { name: "All projects" }).click();
-  await frame.getByRole("button", { name: "Play illustrations" }).click();
+  await layers.scrollIntoViewIfNeeded();
   await expect.poll(running).toBeGreaterThan(0);
   await frame
     .getByRole("button", { name: "Open Source Dojo" })
@@ -176,7 +174,4 @@ test("Project artwork animates only in view and preserves playback across naviga
   await expect.poll(running).toBeGreaterThan(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(running).toBe(0);
-  await expect(
-    frame.getByRole("button", { name: "Play illustrations" }),
-  ).toBeVisible();
 });

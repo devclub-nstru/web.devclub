@@ -31,13 +31,12 @@ test("About keeps the project, demo and repository in sync across window changes
       .evaluate((image: HTMLImageElement) => image.naturalWidth),
   ).toBeGreaterThan(0);
   await panel.scrollIntoViewIfNeeded();
+  await expect(panel.getByRole("button", { name: /Pause|Play/ })).toHaveCount(
+    0,
+  );
   await expect
     .poll(() => panel.getByRole("button", { pressed: true }).count())
     .toBeGreaterThan(0);
-  await panel.getByRole("button", { name: "Pause preview" }).click();
-  await expect(
-    panel.getByRole("button", { name: "Play preview" }),
-  ).toBeVisible();
   await tab("Async Node").click();
   await expect(panel).toHaveAccessibleName("Async Node");
   await panel.getByRole("button", { name: "Trigger issue" }).click();
@@ -80,9 +79,9 @@ test("Narrow About fits its window and respects reduced motion", async ({
     .click();
   const frame = page.getByRole("dialog", { name: "About" });
   await expect(frame.getByText("Interactive example")).toHaveCount(0);
-  await expect(
-    frame.getByRole("button", { name: "Play preview" }),
-  ).toBeVisible();
+  await expect(frame.getByRole("button", { name: /Pause|Play/ })).toHaveCount(
+    0,
+  );
   for (const name of ["Async Node", "YASML", "DevClub UI"]) {
     await frame.getByRole("tab", { name }).click();
     await expect(frame.getByRole("tabpanel")).toHaveAccessibleName(name);
