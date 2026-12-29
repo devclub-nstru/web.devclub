@@ -128,6 +128,10 @@ test("Community search, profile history and reduced motion work at phone width",
   await fits();
   await frame.getByRole("button", { name: "Search the team" }).click();
   const query = frame.getByRole("searchbox");
+  await query.fill("mavens");
+  await expect(frame.getByRole("status")).toHaveText("9 people");
+  await query.fill("associates");
+  await expect(frame.getByRole("status")).toHaveText("11 people");
   await query.fill("x".repeat(250));
   await expect(
     frame.getByText("No matching people or projects."),
@@ -155,9 +159,10 @@ test("Visible portraits follow the pointer and settle when motion is reduced", a
   await page.goto("/");
   await page.getByLabel("Desktop shortcuts").getByText("Community").click();
   const frame = page.getByRole("dialog", { name: "Community" });
-  await expect(frame.getByRole("status")).toHaveText("9 people");
+  await expect(frame.getByRole("status")).toHaveText("24 people");
   await expect(frame.getByText("Ask to join DevClub")).toHaveCount(0);
   const member = frame.getByRole("button", { name: /Abhimanyu/ });
+  await member.scrollIntoViewIfNeeded();
   const position = () =>
     member
       .locator("[data-avatar-head],[data-avatar-gaze]")
@@ -174,4 +179,71 @@ test("Visible portraits follow the pointer and settle when motion is reduced", a
   await expect.poll(position).toEqual([0, 0, 0]);
   await frame.getByText("Sarthak Gupta").hover();
   expect(await position()).toEqual([0, 0, 0]);
+});
+
+test("A scrolled portrait expands in place and reverses without a jump", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.getByLabel("Open menu").click();
+  await page
+    .getByRole("dialog", { name: "Menu" })
+    .getByRole("button", { name: "Community" })
+    .click();
+  const frame = page.getByRole("dialog", { name: "Community" });
+  const member = frame.getByRole("button", { name: /Yatharth/ });
+  await member.scrollIntoViewIfNeeded();
+  await member.hover();
+  const portrait = await member.locator("[data-portrait]").elementHandle();
+  if (!portrait) throw new Error("Missing portrait");
+  await portrait.evaluate((node) => {
+    const observer = new MutationObserver(() => {
+      for (const motion of node.getAnimations()) {
+        motion.pause();
+        motion.currentTime = 0;
+      }
+    });
+    const button = node.closest("button");
+    if (button)
+      observer.observe(button, {
+        attributes: true,
+        attributeFilter: ["aria-pressed"],
+      });
+  });
+  const box = () =>
+    portrait.evaluate((node) => {
+      const { left, top, width } = node.getBoundingClientRect();
+      return [left, top, width].map(Math.round);
+    });
+  const start = await box();
+  await member.click();
+  expect(await box()).toEqual(start);
+  await portrait.evaluate((node) => {
+    node.getAnimations()[0].currentTime = 90;
+  });
+  const middle = await box();
+  expect(middle[2]).toBeGreaterThan(start[2]);
+  await frame.locator("h2").hover();
+  const back = frame.getByRole("button", { name: "Back", exact: true });
+  await back.click();
+  expect(await box()).toEqual(middle);
+  const finish = () =>
+    portrait.evaluate((node) => node.getAnimations()[0].finish());
+  await finish();
+  expect(await box()).toEqual(start);
+  await member.click();
+  await finish();
+  const expanded = await box();
+  expect(expanded[2]).toBeGreaterThan(middle[2]);
+  await frame.getByRole("button", { name: "Everyone" }).click();
+  expect(await box()).toEqual(expanded);
+  await finish();
+  expect(await box()).toEqual(start);
+  await member.press("Enter");
+  await expect(frame.getByRole("button", { name: "Star eyes" })).toBeVisible();
+  expect(await portrait.evaluate((node) => node.getAnimations().length)).toBe(
+    0,
+  );
 });
