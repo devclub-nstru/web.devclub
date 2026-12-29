@@ -701,7 +701,24 @@ const illustrations = {
       </Part>
     </>
   ),
+  canvas: (
+    <>
+      <Block x={-34} y={-28} w={68} d={56} h={8} color="cream">
+        <rect x="7" y="7" width="24" height="16" rx="3" fill="#c7b0ff" />
+        <rect x="37" y="7" width="24" height="16" rx="3" fill="#74e5c4" />
+        <rect x="7" y="29" width="54" height="19" rx="3" fill="#ffcf70" />
+      </Block>
+      <Part duration={3600} frames={lift(8, 0.76)} linear>
+        <Block x={-18} y={-12} z={12} w={40} d={26} h={8} color="violet">
+          <rect x="6" y="7" width="28" height="12" rx="2.5" fill="#fff8ef" />
+        </Block>
+      </Part>
+      <Block x={20} y={14} w={14} d={14} h={12} color="coral" />
+      <Block x={2} y={24} w={14} d={14} h={10} color="mint" />
+    </>
+  ),
 };
+
 export function ProjectArt({
   project,
   compact = false,
