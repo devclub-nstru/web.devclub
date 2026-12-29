@@ -343,7 +343,18 @@ function MemberButton({
           <span className="mt-0.5 text-xs text-ink/70 @sm:text-sm">
             {member.focus}
           </span>
-
+          {member.role && (
+            <span
+              className={
+                "mt-0.5 text-xs font-light tracking-wide italic " +
+                (member.role === "Mavens"
+                  ? "text-violet-700/85"
+                  : "text-ink/55")
+              }
+            >
+              {member.role}
+            </span>
+          )}
         </>
       )}
     </button>
