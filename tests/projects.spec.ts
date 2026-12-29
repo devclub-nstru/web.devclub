@@ -39,6 +39,7 @@ test("Projects combines filters, keeps the result through restore and resets emp
   await expect(control("List view")).toHaveAttribute("aria-pressed", "true");
   await expect(cards).toHaveCount(1);
   await search.fill("z".repeat(160));
+  await expect(frame.getByText(/0 repos found/)).toBeVisible();
   await control("Reset filters").click();
   await expect(cards).toHaveCount(12);
   await expect(search).toHaveValue("");
@@ -104,6 +105,7 @@ test("Project filters follow keyboard and pointer changes without closing the wi
   await expect(category("Libraries")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(frame.getByRole("listitem")).toHaveCount(0);
+  await expect(frame.getByText(/0 repos found/)).toBeVisible();
   await categories.press("Enter");
   await expect(category("Libraries")).toBeFocused();
   await page.keyboard.press("End");
