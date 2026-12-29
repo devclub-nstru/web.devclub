@@ -1,17 +1,13 @@
 import { useWindowHistory } from "@/app/context/window-history";
-import { Search, ArrowUpRight, ChevronRight } from "lucide-react";
+import { Search, ChevronRight } from "lucide-react";
 import {
   ProjectFilters,
   projectSource,
   type Category,
   type Source,
 } from "./project-filters";
-import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
-import fox from "@/app/icon.svg";
-import { organization } from "@/app/data/club";
 import { catalog, type Project } from "@/app/data/projects";
-import { Glyph } from "@/app/components/ui/icons";
 import { ProjectDetails } from "./project-details";
 import { IllustrationPlayback } from "./illustration-motion";
 import { ProjectArt } from "./project-art";
@@ -129,6 +125,10 @@ export function Projects() {
       (category === "All" || category === project.category) &&
       (owner === "All sources" || owner === projectSource(project)),
   );
+  useLayoutEffect(() => {
+    const viewport = area.current?.closest("[data-window-scroll]");
+    if (viewport) viewport.scrollTop = 0;
+  }, [query, category, owner, compact]);
   function reset() {
     setQuery("");
     setCategory("All");
@@ -157,40 +157,20 @@ export function Projects() {
           </div>
         )}
         <div hidden={!!selected}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xl font-semibold tracking-tight @min-[24rem]:text-2xl">
-              <Image src={fox} width={37} height={35} alt="" />
-              DevClub
-              <span className="ml-1 hidden border-l border-ink/20 pl-3 text-sm font-medium tracking-normal text-ink/65 @min-[27rem]:inline">
-                NST × RU
-              </span>
-            </div>
-            <a href={organization + "?tab=repositories"} className={button}>
-              <Glyph name="github" />
-              GitHub
-              <ArrowUpRight />
-            </a>
-          </div>
-          <div className="my-4 @min-[36rem]:my-5">
-            <h3 className="text-3xl leading-tight font-semibold tracking-tight @min-[52rem]:text-[2.4rem]">
-              Student <span className="text-[#7553bb]">projects.</span>
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink/80 @min-[34rem]:text-base">
-              Explore open-source work from DevClub and the wider NST community.
-            </p>
-          </div>
-          <ProjectFilters
-            query={query}
-            setQuery={setQuery}
-            owner={owner}
-            setOwner={setOwner}
-            category={category}
-            setCategory={setCategory}
-            compact={compact}
-            setCompact={setCompact}
-            matches={matches}
-            count={results.length}
-          />
+          {!selected && (
+            <ProjectFilters
+              query={query}
+              setQuery={setQuery}
+              owner={owner}
+              setOwner={setOwner}
+              category={category}
+              setCategory={setCategory}
+              compact={compact}
+              setCompact={setCompact}
+              matches={matches}
+              count={results.length}
+            />
+          )}
           <ul
             className={
               compact
