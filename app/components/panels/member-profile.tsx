@@ -95,82 +95,96 @@ function PersonalWork({
   );
 }
 
-export function MemberProfile({ member }: { member: Member }) {
-  const [stars, setStars] = useState(false);
+export function MemberOverview({ member }: { member: Member }) {
   return (
-    <>
-      <div className="grid items-center gap-4 border-b border-ink/15 pb-6 @xl:grid-cols-[32%_1fr] @xl:gap-7 @3xl:py-6">
-        <button
-          aria-label="Star eyes"
-          title="Star eyes"
-          aria-pressed={stars}
-          onClick={() => setStars(!stars)}
-          className="mx-auto w-36 rounded-full motion-safe:active:not-focus-visible:scale-97 @xl:w-full @xl:max-w-60"
-        >
-          <MemberAvatar
-            stars={stars}
-            portrait={member.portrait}
-            seed={members.indexOf(member)}
-          />
-        </button>
-        <div className="min-w-0">
-          <p className="font-medium text-violet-800">{member.focus}</p>
-          <h3
-            tabIndex={-1}
-            className="mt-1 text-3xl leading-tight font-semibold tracking-tight text-balance outline-none @3xl:text-4xl"
-          >
-            {member.name}{" "}
-            <span className="inline-block -rotate-3 rounded-md border border-amber-300 bg-amber-100 px-2 py-0.5 align-middle text-base font-medium tracking-normal text-amber-950">
-              “{member.nickname}”
+    <div className="min-w-0">
+      <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-medium text-violet-800">
+        <span>{member.focus}</span>
+        <span aria-hidden="true" className="text-ink/35">
+          ·
+        </span>
+        <span className="text-xs font-normal text-ink/65 tabular-nums">
+          Batch {member.batch}
+        </span>
+        {member.role && (
+          <>
+            <span aria-hidden="true" className="text-ink/35">
+              ·
             </span>
-          </h3>
-          <div className="my-3 flex flex-wrap gap-x-5 gap-y-1">
-            {member.github && (
-              <a
-                className={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                href={"https://github.com/" + member.github}
-              >
-                <IconBrandGithub />
-                GitHub
-              </a>
-            )}
-            {member.linkedin && (
-              <a
-                className={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                href={"https://www.linkedin.com/in/" + member.linkedin}
-              >
-                <IconBrandLinkedin />
-                LinkedIn
-              </a>
-            )}
-            <a
-              className={link}
-              href={
-                "mailto:" +
-                (member.email ?? contact) +
-                "?subject=" +
-                encodeURIComponent("Hello " + member.name)
+            <span
+              className={
+                "text-xs font-light tracking-wide italic " +
+                (member.role === "Mavens"
+                  ? "text-violet-700/85"
+                  : "text-ink/60")
               }
             >
-              <Mail />
-              {member.email ? "Email" : "Email via DevClub"}
-            </a>
-          </div>
-          <h4 className="sr-only">Overview</h4>
-          {member.overview.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="mt-2 text-sm leading-relaxed text-pretty text-ink/80 @3xl:text-base"
-            >
-              {paragraph}
-            </p>
-          ))}
-        </div>
+              {member.role}
+            </span>
+          </>
+        )}
+      </p>
+      <h3
+        tabIndex={-1}
+        className="mt-1 text-3xl leading-tight font-semibold tracking-tight text-balance outline-none @3xl:text-4xl"
+      >
+        {member.name}{" "}
+        <span className="inline-block -rotate-3 rounded-md border border-amber-300 bg-amber-100 px-2 py-0.5 align-middle text-base font-medium tracking-normal text-amber-950">
+          “{member.nickname}”
+        </span>
+      </h3>
+      <div className="my-3 flex flex-wrap gap-x-5 gap-y-1">
+        {member.github && (
+          <a
+            className={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            href={"https://github.com/" + member.github}
+          >
+            <IconBrandGithub />
+            GitHub
+          </a>
+        )}
+        {member.linkedin && (
+          <a
+            className={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            href={"https://www.linkedin.com/in/" + member.linkedin}
+          >
+            <IconBrandLinkedin />
+            LinkedIn
+          </a>
+        )}
+        <a
+          className={link}
+          href={
+            "mailto:" +
+            (member.email ?? contact) +
+            "?subject=" +
+            encodeURIComponent("Hello " + member.name)
+          }
+        >
+          <Mail />
+          {member.email ? "Email" : "Email via DevClub"}
+        </a>
       </div>
+      <h4 className="sr-only">Overview</h4>
+      {member.overview.map((paragraph) => (
+        <p
+          key={paragraph}
+          className="mt-2 text-sm leading-relaxed text-pretty text-ink/80 @3xl:text-base"
+        >
+          {paragraph}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+export function MemberProjects({ member }: { member: Member }) {
+  return (
+    <>
       <h4 className="my-5 flex items-center gap-2 text-xl font-semibold tracking-tight">
         Personal projects{" "}
         <span className="text-sm font-normal text-ink/65">
