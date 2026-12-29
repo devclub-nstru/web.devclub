@@ -235,4 +235,86 @@ export const fallbackIssues: readonly NewsletterIssue[] = [
       "At that scale, operating Git looked less like distributed version control and more like an elaborate caching problem—prompting a custom server-coordinated virtualized source system.",
     ],
   },
+  {
+    id: "why-netflix-kills-its-own-servers",
+    issue: 4,
+    title: "Why Netflix Deliberately Kills Its Own Production Servers",
+    subtitle:
+      "Chaos Monkey, cascading failures, and the engineering idea behind systems that survive when things go wrong",
+    category: "Infrastructure",
+    author: "4BHI",
+    publishedAt: "2026-11-03",
+    readingTime: "16 min read",
+    coverImage:
+      "https://substackcdn.com/image/fetch/$s_!18ec!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe12f0be9-76f8-486a-86c9-6ca01fb78697_2048x1109.png",
+    url: "https://devclubnstru.substack.com/p/why-netflix-kills-its-own-servers",
+    paragraphs: [
+      "Imagine you’re watching Netflix on a Friday night. Millions of other people are doing the same thing. Everything seems normal.",
+      "But somewhere inside the infrastructure supporting that experience, a program selects a perfectly healthy production server and terminates it.",
+      "The server wasn’t malfunctioning. Netflix wasn’t under attack. The failure was deliberate.",
+      "Instead of hoping failover code works during an unexpected outage at 3 a.m., Chaos Monkey exercises failure recovery during business hours when engineers are awake to harden weak assumptions.",
+    ],
+  },
+  {
+    id: "stripe-minions-ai-coding-agents",
+    issue: 3,
+    title:
+      "How do you get AI agents to write code at scale, and actually trust the result?",
+    subtitle: "The Engineering Behind Unattended AI Coding at Scale",
+    category: "AI & Data",
+    author: "DevClub NSTXRU",
+    publishedAt: "2026-10-27",
+    readingTime: "7 min read",
+    coverImage:
+      "https://substackcdn.com/image/fetch/$s_!xOOe!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe6eab6aa-06a8-4476-b79a-96567179f44e_1657x798.png",
+    url: "https://devclubnstru.substack.com/p/stripe-minions-ai-coding-agents",
+    paragraphs: [
+      "Generating a new application from scratch and changing a mature codebase are two very different problems. In a large repository, a function rarely exists in isolation; it depends on shared abstractions, database queries, service contracts, and tests accumulated over years.",
+      "That is a particularly serious constraint at Stripe, where plausible looking code is never enough—every change must fit the existing system and pass deterministic validation.",
+      "The real engineering challenge is letting unattended agents execute inside sandboxed, hermetic development environments with fast lint, typecheck, and targeted test feedback loops.",
+      "With strict CI guardrails and scoped permissions, parallel agent runs turn idle review queues into reviewable, verifiable pull requests.",
+    ],
+  },
+  {
+    id: "canvas-flow",
+    issue: 2,
+    title:
+      "Under the Hood of CanvasFlow: How We Built a Dual-Engine Platform for Forms and Live Sessions",
+    subtitle:
+      "A unified dual-engine platform for asynchronous structured forms and low-latency live classroom sessions.",
+    category: "Product",
+    author: "DevClub NSTXRU",
+    publishedAt: "2026-10-24",
+    readingTime: "11 min read",
+    coverImage:
+      "https://substackcdn.com/image/fetch/$s_!1WdG!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F922f004c-ded7-4902-b05f-0dcc1222d82b_1448x1086.png",
+    url: "https://devclubnstru.substack.com/p/canvas-flow",
+    paragraphs: [
+      "For us, the recurring pain point was the constant friction of juggling different interactive tools during workshops and training sessions. We found ourselves endlessly bouncing between Google Forms for collecting structured response data and Mentimeter for real-time engagement and quizzes.",
+      "Managing limits, manually hacking data workflows together, and context-switching between separate interfaces got exhausting, fast.",
+      "That friction sparked the idea for CanvasFlow, a unified, single-interface application designed to build forms, capture asynchronous responses, and run highly interactive live sessions.",
+      "Separating the durable form-submission pipeline from the ephemeral WebSocket live-poll fanout keeps both modes fast and predictable.",
+    ],
+  },
+  {
+    id: "the-geographically-distributed-database",
+    issue: 1,
+    title:
+      "The Geographically Distributed Database That Solved Distributed Transactions",
+    subtitle:
+      "How do you make a database work across continents without losing a single transaction?",
+    category: "Architecture",
+    author: "DevClub NSTXRU",
+    publishedAt: "2026-10-20",
+    readingTime: "29 min read",
+    coverImage:
+      "https://substackcdn.com/image/fetch/$s_!n8bE!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6e959f8f-ec2f-45b7-9931-2394181d9872_1774x887.png",
+    url: "https://devclubnstru.substack.com/p/the-geographically-distributed-database",
+    paragraphs: [
+      "Before we get into CockroachDB, we need to talk about something that sounds a lot less exciting than it actually is: database transactions.",
+      "Think about what a database does. At its simplest, it stores facts and lets applications read or change them. Your bank uses one to keep track of your money; an online store uses them to track orders and payments.",
+      "The moment multiple machines across continents attempt concurrent reads and writes, single-node locking breaks down unless consensus protocols and hybrid logical clocks coordinate ordering.",
+      "Combining Raft consensus ranges with serializable isolation gives multi-region services transactional correctness even when an entire data center drops offline.",
+    ],
+  },
 ];
