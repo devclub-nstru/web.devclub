@@ -15,6 +15,7 @@ export type Portrait = {
   tone: keyof typeof colors;
   accent: string;
   accessory: "glasses" | "beard" | "freckles" | "headphones" | "hoops";
+  long?: boolean;
 };
 
 const blink = [
@@ -40,9 +41,10 @@ export function MemberAvatar({
   const locks = "url(#" + id + "hair)";
   const ref = useRef<SVGSVGElement>(null);
   const pose = usePortraitMotion(seed, ref);
-  const long = hair === "bob" || seed === 5;
+  const variant = seed % 9;
+  const long = portrait.long ?? (hair === "bob" || seed === 5);
   const beard = accessory === "beard";
-  const jaw = [101, 94, 100, 108, 104, 93, 110, 91, 99][seed];
+  const jaw = [101, 94, 100, 108, 104, 93, 110, 91, 99][variant];
   const iris = [
     "#9b562c",
     "#5d3523",
@@ -53,8 +55,8 @@ export function MemberAvatar({
     "#587576",
     "#955629",
     "#6d4127",
-  ][seed];
-  const lens = seed === 4 ? 7 : seed === 5 ? 17 : 11;
+  ][variant];
+  const lens = variant === 4 ? 7 : variant === 5 ? 17 : 11;
   return (
     <svg
       ref={ref}
@@ -73,7 +75,7 @@ export function MemberAvatar({
           <stop offset="1" stopColor={shade} />
         </radialGradient>
         <radialGradient id={id + "hair"} cx=".36" cy=".18" r=".8">
-          <stop stopColor={seed === 2 ? "#965c37" : "#5c4140"} />
+          <stop stopColor={variant === 2 ? "#965c37" : "#5c4140"} />
           <stop offset=".55" stopColor="#322024" />
           <stop offset="1" stopColor="#19121b" />
         </radialGradient>
@@ -164,7 +166,7 @@ export function MemberAvatar({
           {beard && (
             <path
               d={
-                seed === 3
+                variant === 3
                   ? "M33 85Q45 116 80 120Q117 115 127 85L125 108Q112 146 80 145Q47 144 35 108Z"
                   : "M33 79Q44 108 59 105Q80 98 101 105Q118 110 127 79L125 108Q115 144 80 147Q46 144 35 108Z"
               }
@@ -194,7 +196,7 @@ export function MemberAvatar({
                     strokeWidth="2"
                   />
                 )}
-                <motion.g style={{ y: i || seed === 1 ? pose.brow : 0 }}>
+                <motion.g style={{ y: i || variant === 1 ? pose.brow : 0 }}>
                   <path
                     transform={i ? "scale(-1 1)" : undefined}
                     d={
@@ -218,7 +220,7 @@ export function MemberAvatar({
                 >
                   <motion.g
                     className="origin-center transform-fill"
-                    style={{ scaleY: !i || seed === 1 ? pose.squint : 1 }}
+                    style={{ scaleY: !i || variant === 1 ? pose.squint : 1 }}
                   >
                     {stars ? (
                       <path
@@ -310,9 +312,9 @@ export function MemberAvatar({
               )}
               <g
                 transform={
-                  seed === 0 || seed === 4
+                  variant === 0 || variant === 4
                     ? "translate(12 27) scale(.85 .75)"
-                    : seed === 2
+                    : variant === 2
                       ? "rotate(-6 80 113)"
                       : undefined
                 }
@@ -331,8 +333,8 @@ export function MemberAvatar({
             </motion.g>
             {accessory === "glasses" && (
               <g
-                stroke={seed === 5 ? "#86364b" : "#29212c"}
-                strokeWidth={seed === 0 ? 2.5 : 3.5}
+                stroke={variant === 5 ? "#86364b" : "#29212c"}
+                strokeWidth={variant === 0 ? 2.5 : 3.5}
               >
                 <path d="M74 81Q80 77 86 81M39 78L31 75M121 78L129 75" />
                 {[39, 86].map((x) => (
@@ -374,7 +376,7 @@ export function MemberAvatar({
                   y="68"
                   width="19"
                   height="39"
-                  rx={seed === 1 ? 10 : 6}
+                  rx={variant === 1 ? 10 : 6}
                   fill={"url(#" + id + "metal)"}
                   strokeWidth="5"
                 />
