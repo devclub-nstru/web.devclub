@@ -114,7 +114,8 @@ export function StudyNavigation({ project }: { project: Project }) {
   }
 
   return (
-    <div ref={bar} className="sticky top-0 z-20 h-0">
+    <>
+      <div ref={bar} className="sticky top-0 z-20 h-0">
         <Menu.Root modal={false}>
           <Menu.Trigger
             aria-label="Case study sections"
@@ -152,10 +153,12 @@ export function StudyNavigation({ project }: { project: Project }) {
             </Menu.Positioner>
           </Menu.Portal>
         </Menu.Root>
+      </div>
       {showRail && (
-        <nav
-          aria-label="Case study progress"
-          className="absolute top-4 left-[calc(50%-50cqw+0.25rem)] hidden @min-[44rem]:block"
+        <div className="pointer-events-none absolute inset-y-0 left-[calc(50%-50cqw+0.25rem)] z-10 hidden @min-[44rem]:block">
+          <nav
+            aria-label="Case study progress"
+            className="pointer-events-auto sticky top-[max(6.75rem,calc(50cqh-5.25rem))]"
             onPointerLeave={() => setVisible(false)}
             onBlur={() => setVisible(false)}
           >
@@ -200,8 +203,9 @@ export function StudyNavigation({ project }: { project: Project }) {
                 {excerpts[chapters[preview][1]]}
               </span>
             </div>
-        </nav>
+          </nav>
+        </div>
       )}
-    </div>
+    </>
   );
 }

@@ -198,7 +198,7 @@ export function ProjectDetails({
     <Credits key="credits" project={project} url={url} />,
   ];
   return (
-    <div className="mx-auto max-w-4xl @min-[44rem]:pl-7">
+    <div className="relative mx-auto max-w-4xl @min-[44rem]:pl-7">
       <StudyNavigation project={project} />
       <Overview project={project} url={url} />
       {content.map((body, index) => (
