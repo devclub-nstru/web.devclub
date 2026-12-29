@@ -21,14 +21,10 @@ test("About keeps the project, demo and repository in sync across window changes
   );
   await expect(panel.getByText("Interactive example")).toHaveCount(0);
   await expect(about.getByRole("tablist")).toBeInViewport();
-  await expect(about.locator('img[src="/club-fox.svg"]')).toHaveJSProperty(
-    "complete",
-    true,
-  );
+  const logo = about.locator("header img").first();
+  await expect(logo).toHaveJSProperty("complete", true);
   expect(
-    await about
-      .locator('img[src="/club-fox.svg"]')
-      .evaluate((image: HTMLImageElement) => image.naturalWidth),
+    await logo.evaluate((image: HTMLImageElement) => image.naturalWidth),
   ).toBeGreaterThan(0);
   await panel.scrollIntoViewIfNeeded();
   await expect(panel.getByRole("button", { name: /Pause|Play/ })).toHaveCount(
@@ -135,7 +131,7 @@ test("The sprint example stays aligned and FAQ answers open independently", asyn
   await expect(about.getByText(/Try a React component/)).toBeVisible();
 });
 
-test("About navigation and the contribution planner share the selected project", async ({
+test("About navigation jumps across sections cleanly without Find your way in", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -146,30 +142,17 @@ test("About navigation and the contribution planner share the selected project",
     .click();
   const about = page.getByRole("dialog", { name: "About" });
   const nav = about.getByRole("navigation", { name: "About sections" });
-  const planner = about.getByRole("region", { name: "Contribution planner" });
-  await about.getByRole("tab", { name: "Async Node" }).click();
+  await expect(
+    about.getByRole("heading", { name: /Find your way in/ }),
+  ).toHaveCount(0);
+  await expect(
+    about.getByRole("region", { name: "Contribution planner" }),
+  ).toHaveCount(0);
+  await about.getByRole("tab", { name: "YASML" }).click();
   await nav.getByRole("button", { name: "Contribute" }).click();
-  await expect(planner).toBeInViewport();
   await expect(
-    planner.getByRole("button", { name: "Async Node" }),
-  ).toHaveAttribute("aria-pressed", "true");
-  await planner.getByRole("button", { name: "Design" }).click();
-  await planner.getByRole("button", { name: "YASML" }).click();
-  await expect(
-    planner.getByText(/interested in YASML.*design fix/),
-  ).toBeVisible();
-  await expect(
-    planner.getByRole("link", { name: "Explore issues" }),
-  ).toHaveAttribute(
-    "href",
-    "https://github.com/devclub-nstru/YASML_experimental/issues",
-  );
-  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
-  await planner.getByRole("button", { name: "Copy message" }).click();
-  await expect(planner.getByText("Copied")).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-    "interested in YASML",
-  );
+    about.getByRole("heading", { name: /Your first contribution/ }),
+  ).toBeInViewport();
   await nav.getByRole("button", { name: "Projects" }).press("Enter");
   await expect(about.getByRole("tablist")).toBeInViewport();
   await expect(about.getByRole("tabpanel")).toHaveAccessibleName("YASML");
