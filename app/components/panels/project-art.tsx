@@ -583,8 +583,33 @@ const illustrations = {
     </>
   ),
   branch: <Network branch />,
+  vault: (
+    <>
+      <Block x={-28} y={-28} w={56} d={56} h={10} color="ink" />
+      <Block
+        x={-22}
+        y={-22}
+        z={10}
+        w={44}
+        d={44}
+        h={32}
+        color="violet"
+        front={
+          <>
+            <rect x="10" y="7" width="24" height="18" rx="3" fill="#fff8ef" />
+            <circle cx="22" cy="15" r="3" fill="#353149" />
+            <path d="M22 17v4" strokeWidth="2.5" />
+          </>
+        }
+      />
+      <Part duration={3400} frames={lift(7, 0.8)} linear>
+        <Block x={-16} y={-16} z={44} w={32} d={32} h={8} color="gold">
+          <path d="M8 16l5 5 11-11" stroke="#29968a" strokeWidth="3.2" />
+        </Block>
+      </Part>
+    </>
+  ),
 };
-
 export function ProjectArt({
   project,
   compact = false,
