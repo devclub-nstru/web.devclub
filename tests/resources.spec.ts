@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { resources } from "../app/data/resources";
 
-test("Resources combines topic, level, task search and persistent activity filters", async ({
+test("Resources navigates topics, searches, tracks checklist progress and hides removed controls", async ({
   page,
 }) => {
   await page.goto("/");
@@ -12,17 +12,33 @@ test("Resources combines topic, level, task search and persistent activity filte
   const button = (name: string) =>
     frame.getByRole("button", { name, exact: true });
   const search = frame.getByRole("searchbox");
-  const count = frame.getByRole("status");
-  await expect(count).toHaveText(resources.length + " resources");
-  await button("Saved resources").click();
-  await expect(frame.getByText("No saved resources yet")).toBeVisible();
-  await button("Browse all resources").click();
+  await expect(frame.getByRole("button", { name: /Save/ })).toHaveCount(0);
+  await expect(
+    frame.getByRole("button", { name: /Start guide|Resume guide/ }),
+  ).toHaveCount(0);
+  await expect(
+    frame.getByRole("group", { name: /Skill level|Progress/ }),
+  ).toHaveCount(0);
+  await expect(button("Reset filters")).toHaveCount(0);
+  const categories = frame.getByRole("group", { name: "Resource category" });
+  const slider = categories.locator("[data-slider]");
+  await expect(slider).toBeVisible();
+  const clip = () => slider.evaluate((el) => getComputedStyle(el).clipPath);
+  const initialClip = await clip();
+  await button("Frontend").click();
+  await expect.poll(clip).not.toBe(initialClip);
+  await button("All").click();
+  await expect.poll(clip).toBe(initialClip);
   await button("Git").press("ArrowRight");
-  await button("Intermediate").click();
   await search.fill("   DEVCLUB   motion  ");
-  await expect(count).toHaveText("1 resource");
-  await button("Save DevClub UI").click();
+  await expect(button("DevClub UI")).toBeVisible();
+  await expect(button("Open Source Dojo")).toHaveCount(0);
   await button("DevClub UI").click();
+  await expect(frame.getByText("Quick check")).toHaveCount(0);
+  await expect(frame.getByText("Frontend · Intermediate · Guide")).toHaveCount(
+    0,
+  );
+  await expect(frame.getByRole("button", { name: /Save/ })).toHaveCount(0);
   await expect(
     frame.getByRole("link", { name: "Open on DevClub" }),
   ).toHaveAttribute(
@@ -30,28 +46,22 @@ test("Resources combines topic, level, task search and persistent activity filte
     "https://github.com/devclub-nstru/component_library#readme",
   );
   await frame.getByRole("checkbox").first().check();
-  await expect(count).toHaveText("1 of 3 done");
+  await expect(frame.getByRole("status")).toHaveText("1 of 3 done");
   await frame.getByRole("heading", { name: "Resources", exact: true }).hover();
   await button("Back").click();
   await expect(button("DevClub UI")).toBeFocused();
   await expect(search).toHaveValue("   DEVCLUB   motion  ");
-  await button("In progress").click();
-  await expect(count).toHaveText("1 resource");
   await page.reload();
   await open();
-  await button("Saved resources").click();
-  await expect(count).toHaveText("1 resource");
   await button("DevClub UI").click();
   await expect(frame.getByRole("checkbox").first()).toBeChecked();
   await frame.getByRole("checkbox").nth(1).check();
   await frame.getByRole("checkbox").last().check();
+  await expect(frame.getByRole("status")).toHaveText("3 of 3 done");
   await button("Return to library").click();
-  await button("Completed").click();
-  await expect(count).toHaveText("1 resource");
-  await button("Save DevClub UI").click();
-  await expect(count).toHaveText("0 resources");
-  await button("Reset filters").click();
-  await expect(count).toHaveText(resources.length + " resources");
+  await expect(
+    frame.getByText("1 of " + resources.length + " guides"),
+  ).toBeVisible();
 });
 
 test("Narrow Resources handles empty searches, failed storage and reduced motion", async ({
@@ -77,9 +87,25 @@ test("Narrow Resources handles empty searches, failed storage and reduced motion
         .evaluate((el) => el.scrollWidth <= el.clientWidth),
     ).toBe(true);
   await fits();
+  const category = frame.getByRole("button", { name: "Frontend", exact: true });
+  expect(
+    await category
+      .locator(":scope > span")
+      .first()
+      .evaluate(
+        (el) =>
+          el.clientHeight <= parseFloat(getComputedStyle(el).lineHeight) + 1,
+      ),
+  ).toBe(true);
+  await frame
+    .getByRole("button", { name: "Search resources", exact: true })
+    .click();
   await frame.getByRole("searchbox").fill("z".repeat(300));
   await expect(frame.getByText("No matching resources")).toBeVisible();
-  await frame.getByRole("button", { name: "Reset filters" }).click();
+  await frame.getByRole("button", { name: "Browse all resources" }).click();
+  await expect(
+    frame.getByRole("button", { name: "Open Source Dojo", exact: true }),
+  ).toBeVisible();
   await frame
     .getByRole("button", { name: "Open Source Dojo", exact: true })
     .click();
@@ -100,7 +126,7 @@ test("Narrow Resources handles empty searches, failed storage and reduced motion
   ).toBe(false);
 });
 
-test("Learning paths resume practice, keep quiz feedback separate and advance to the next guide", async ({
+test("Learning paths track practice progress across reloads and advance to the next guide", async ({
   page,
 }) => {
   await page.goto("/");
@@ -110,22 +136,20 @@ test("Learning paths resume practice, keep quiz feedback separate and advance to
   const button = (name: string) =>
     frame.getByRole("button", { name, exact: true });
   await open();
-  await button("Start guide").click();
-  await button("The repository description").click();
-  await expect(frame.getByText("Try again.", { exact: true })).toBeVisible();
-  await button("The Files changed tab").click();
-  await expect(frame.getByText("Correct.", { exact: true })).toBeVisible();
+  await button("Introduction to GitHub").click();
+  await expect(frame.getByText("Quick check")).toHaveCount(0);
   await expect(frame.getByRole("status")).toHaveText("0 of 3 done");
   await frame.getByRole("checkbox").first().check();
   await page.reload();
   await open();
   await expect(frame.getByText("1 of 51 steps")).toBeVisible();
   await expect(frame.getByText("2%", { exact: true })).toBeVisible();
-  await button("Frontend").click();
+  await expect(frame.getByText("Continue learning · Git")).toBeVisible();
   await expect(button("Resume guide")).toHaveCount(0);
+  await button("Frontend").click();
   await expect(frame.getByText("1 of 51 steps")).toBeVisible();
   await button("Git").click();
-  await button("Resume guide").click();
+  await button("Introduction to GitHub").click();
   await frame.getByRole("checkbox").nth(1).check();
   await frame.getByRole("checkbox").last().check();
   await button("Next guide · DCODE contributor guide").click();
