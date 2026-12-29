@@ -665,6 +665,42 @@ const illustrations = {
       />
     </>
   ),
+  mesh: (
+    <>
+      <g transform="matrix(.866 .5 -.866 .5 0 -1)">
+        <path d="M-24 0H24M0 -24V24M-20 -20L20 20" strokeWidth="4.2" />
+        <path
+          d="M-24 0H24M0 -24V24M-20 -20L20 20"
+          stroke="white"
+          strokeWidth="1.6"
+        />
+      </g>
+      {(
+        [
+          [-30, 6, "coral", 0],
+          [6, -30, "mint", 380],
+          [12, 12, "blue", 760],
+        ] as const
+      ).map(([x, y, color, delay]) => (
+        <Part
+          key={color}
+          duration={3400}
+          delay={delay}
+          frames={lift(6, 0.5)}
+          linear
+        >
+          <Block x={x} y={y} w={18} d={18} h={18} color={color}>
+            <circle cx="9" cy="9" r="4" fill="white" />
+          </Block>
+        </Part>
+      ))}
+      <Part duration={3400} delay={190} frames={lift(8, 0.6)} linear>
+        <Block x={-11} y={-11} w={22} d={22} h={36} color="gold">
+          <circle cx="11" cy="11" r="5" fill="#fff8ef" />
+        </Block>
+      </Part>
+    </>
+  ),
 };
 export function ProjectArt({
   project,
