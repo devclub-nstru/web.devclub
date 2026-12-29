@@ -1,5 +1,5 @@
 import { useWindowHistory } from "@/app/context/window-history";
-import { Search, ChevronRight } from "lucide-react";
+import { ChevronRight, RotateCcw } from "lucide-react";
 import {
   ProjectFilters,
   projectSource,
@@ -11,9 +11,6 @@ import { catalog, type Project } from "@/app/data/projects";
 import { ProjectDetails } from "./project-details";
 import { IllustrationPlayback } from "./illustration-motion";
 import { ProjectArt } from "./project-art";
-
-const button =
-  "inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-ink/15 bg-white px-3 text-sm font-medium shadow-sm transition-colors duration-150 hover:border-ink/35 hover:bg-paper focus-visible:transition-none [&>svg]:size-4";
 
 function ProjectCard({
   project,
@@ -191,7 +188,6 @@ export function Projects() {
           </ul>
           {!results.length && (
             <div className="grid justify-items-center gap-4 rounded-xl border border-dashed border-ink/20 bg-white px-5 py-10 text-center shadow-sm">
-              <Search className="size-7 text-ink/50" />
               <div className="space-y-1">
                 <h4 className="text-xl font-semibold tracking-tight">
                   0 repos found. Not even inside{" "}
@@ -205,7 +201,24 @@ export function Projects() {
                   campus.
                 </p>
               </div>
-              <button className={button} onClick={reset}>
+              <div className="w-full max-w-md rounded-lg border border-ink/15 bg-paper px-4 py-3 text-left font-mono text-xs leading-relaxed wrap-anywhere text-ink/80">
+                <p className="font-medium text-[#75469b]">
+                  $ git grep{" "}
+                  {query.trim()
+                    ? `"${query.trim().length > 28 ? query.trim().slice(0, 28) + "…" : query.trim()}"`
+                    : "--all"}
+                </p>
+                <p>fatal: zero student repos survived that query.</p>
+                <p className="text-ink/55">
+                  hint: blame a typo, bribe the compiler, or hit reset below.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-ink/20 bg-tangerine px-3.5 text-sm font-medium text-ink shadow-sm transition-colors duration-150 hover:border-ink/35 hover:bg-orange-300 focus-visible:transition-none [&>svg]:size-4"
+                onClick={reset}
+              >
+                <RotateCcw />
                 Reset filters
               </button>
             </div>
