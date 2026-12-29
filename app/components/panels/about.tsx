@@ -89,9 +89,9 @@ function ProjectTabs({
             <Tabs.Tab
               key={name}
               value={index}
-              className="flex min-h-11 items-center justify-center gap-2 rounded-t-md px-1 text-xs font-medium text-ink/75 transition-colors duration-150 hover:bg-ink/5 focus-visible:-outline-offset-4 data-active:text-white @min-[32rem]:text-base"
+              className="flex min-h-11 items-center justify-center gap-2 rounded-t-md px-1 text-xs font-medium text-ink/75 transition-colors duration-150 hover:bg-ink/5 focus-visible:-outline-offset-4 data-active:text-white @lg:text-base"
             >
-              <Symbol className="hidden size-4 @min-[32rem]:block" />
+              <Symbol className="hidden size-4 @lg:block" />
               {name}
             </Tabs.Tab>
           );
@@ -119,10 +119,10 @@ function ProjectTabs({
           >
             <ProjectPreview index={index} />
             <div className="flex min-w-0 flex-col items-start justify-center gap-3">
-              <h4 className="text-xl leading-tight font-medium tracking-tight @min-[48rem]:text-2xl">
+              <h4 className="text-xl leading-tight font-medium tracking-tight @3xl:text-2xl">
                 {project.title}
               </h4>
-              <p className="text-sm leading-relaxed text-ink/80 @min-[48rem]:text-base">
+              <p className="text-sm leading-relaxed text-ink/80 @3xl:text-base">
                 {project.description}
               </p>
               <div className="flex flex-wrap gap-3">
@@ -188,7 +188,7 @@ export function About() {
     <article
       id="about-top"
       tabIndex={-1}
-      className="mx-auto max-w-6xl space-y-9 p-4 @min-[36rem]:p-7 @min-[52rem]:space-y-12 @min-[52rem]:px-[6.5%] @min-[52rem]:py-9"
+      className="mx-auto max-w-6xl space-y-9 p-4 @xl:p-7 @min-[52rem]:space-y-12 @min-[52rem]:px-[6.5%] @min-[52rem]:py-9"
     >
       <div>
         <WindowTools>
@@ -198,22 +198,22 @@ export function About() {
               width={21}
               height={20}
               alt=""
-              className="hidden @min-[24rem]:block"
+              className="hidden @sm:block"
             />
             <AboutNavigation />
           </header>
         </WindowTools>
-        <div className="grid items-start gap-6 @min-[42rem]:grid-cols-[1.15fr_1fr] @min-[42rem]:gap-9 @min-[56rem]:gap-14">
+        <div className="grid items-start gap-6 @2xl:grid-cols-[1.15fr_1fr] @2xl:gap-9 @4xl:gap-14">
           <div className="space-y-3">
             <h3 className="text-3xl leading-[1.1] font-semibold tracking-tight text-balance @min-[52rem]:text-[2.4rem]">
               We build <span className="text-[#7553bb]">in the open.</span>
             </h3>
-            <p className="leading-relaxed text-ink/85 @min-[56rem]:text-lg">
+            <p className="leading-relaxed text-ink/85 @4xl:text-lg">
               {sections.About.description}
             </p>
           </div>
           <div className="relative rounded-md border border-ink/15 bg-white p-4 shadow-menu">
-            <h3 className="pr-16 text-lg font-medium @min-[42rem]:pr-20">
+            <h3 className="pr-16 text-lg font-medium @2xl:pr-20">
               Join DevClub
             </h3>
             <ul className="mt-2 mb-4 space-y-1.5 text-sm">
@@ -261,7 +261,7 @@ export function About() {
             developer libraries.
           </p>
         </div>
-        <ol className="grid gap-7 @min-[42rem]:grid-cols-2 @min-[42rem]:gap-x-10">
+        <ol className="grid gap-7 @2xl:grid-cols-2 @2xl:gap-x-10">
           {productPillars.map(({ title, description, icon }) => (
             <li key={title} className="flex items-start gap-4">
               <Icon name={icon} />
