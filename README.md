@@ -10,6 +10,8 @@ Right-click a shortcut or focus it and press Shift + F10 to open, rename or move
 
 Hover over a desktop navigation button or focus it and press Arrow Down to browse related pages and links. Click the button to open its main window. Press Escape to close a menu.
 
+Events uses the campus date in India. Filter by schedule or format, search by topic or venue, then select a calendar day to narrow the list. Select it again to clear the date. Browsing months changes the calendar view. Opening an event shows its details and brings its month into view. Add confirmed announcements to `app/data/events.ts` with ISO dates and an optional inclusive end date. The schedule is curated manually.
+
 Projects shows a curated snapshot of public repositories, grouped by DevClub and campus source. Search by project or technology, combine a source with a category, or switch between grid and list views. Category counts reflect the search and selected source. Source counts reflect the search and selected category. Navigate the segmented controls with the arrow keys, Home or End. Select a project for feature highlights, its README, issue tracker, pull requests, commit history, clone command and related projects. All projects returns to the filtered results. Update the catalog in `app/data/projects.ts` and the shared About demo entries in `app/data/club.ts`.
 
 Use the play or pause control in Projects to control all isometric illustrations. The illustrations pause when out of view, minimized or in a hidden tab. They start paused with reduced motion. Interactive demos have their own controls.
