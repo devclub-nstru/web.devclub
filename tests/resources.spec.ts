@@ -30,6 +30,9 @@ test("Resources navigates topics, searches, tracks checklist progress and hides 
   await button("All").click();
   await expect.poll(clip).toBe(initialClip);
   await button("Git").press("ArrowRight");
+  await frame
+    .getByRole("button", { name: "Search resources", exact: true })
+    .click();
   await search.fill("   DEVCLUB   motion  ");
   await expect(button("DevClub UI")).toBeVisible();
   await expect(button("Open Source Dojo")).toHaveCount(0);
