@@ -182,7 +182,8 @@ export function WindowFrame({
         <div
           data-window-scroll=""
           className={
-            "@container min-h-0 flex-1 overflow-auto overscroll-contain wrap-anywhere " +
+            (name === "Projects" ? "@container-size " : "@container ") +
+            "min-h-0 flex-1 overflow-auto overscroll-contain wrap-anywhere " +
             (wide ? "bg-paper" : "p-5 sm:p-6")
           }
         >
