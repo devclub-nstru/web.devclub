@@ -1,6 +1,6 @@
 import { Select } from "@base-ui/react/select";
 import { ChevronDown, type LucideIcon } from "lucide-react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 export function ToolFilter<T extends string>({
   label,
@@ -58,22 +58,30 @@ export function ToolFilter<T extends string>({
                 : "transition-[opacity,scale] duration-150 ease-out motion-safe:data-ending-style:scale-95 motion-safe:data-starting-style:scale-95")
             }
           >
-            <Select.List className="max-h-(--available-height) overflow-y-auto overscroll-contain">
-              {options.map(({ name, icon: Icon, count }) => (
-                <Select.Item
-                  key={name}
-                  value={name}
-                  className="flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2 text-sm font-medium text-ink outline-none select-none first:mb-1 first:border-b first:border-ink/10 data-highlighted:bg-violet-50 data-selected:text-violet-900"
-                >
-                  <Icon className="size-4 text-[#8050a3]" />
-                  <Select.ItemText>{name}</Select.ItemText>
-                  <span
-                    aria-hidden="true"
-                    className="ml-auto text-xs text-ink/60 tabular-nums"
+            <Select.List className="grid max-h-(--available-height) gap-0.5 overflow-y-auto overscroll-contain">
+              {options.map(({ name, icon: Icon, count }, index) => (
+                <Fragment key={name}>
+                  <Select.Item
+                    value={name}
+                    className="flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2 text-sm font-medium text-ink outline-none select-none data-highlighted:bg-violet-50 data-selected:text-violet-900"
                   >
-                    {count}
-                  </span>
-                </Select.Item>
+                    <Icon className="size-4 shrink-0 text-[#8050a3]" />
+                    <Select.ItemText className="min-w-0 truncate">
+                      {name}
+                    </Select.ItemText>
+                    {count !== undefined && (
+                      <span
+                        aria-hidden="true"
+                        className="ml-auto shrink-0 text-xs text-ink/60 tabular-nums"
+                      >
+                        {count}
+                      </span>
+                    )}
+                  </Select.Item>
+                  {index === 0 && options.length > 1 && (
+                    <Select.Separator className="my-0.5 h-px bg-ink/10" />
+                  )}
+                </Fragment>
               ))}
             </Select.List>
           </Select.Popup>
