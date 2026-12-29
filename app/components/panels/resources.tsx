@@ -68,7 +68,7 @@ export function Resources() {
     <IllustrationPlayback>
       <article
         ref={area}
-        className="mx-auto max-w-6xl px-3 py-4 @min-[21rem]:px-4 @min-[36rem]:p-7 @min-[52rem]:px-[6.5%] @min-[52rem]:py-9"
+        className="mx-auto max-w-6xl px-3 py-4 @min-[21rem]:px-4 @xl:p-7 @min-[52rem]:px-[6.5%] @min-[52rem]:py-9"
       >
         {warning && (
           <p role="alert" className="mb-3 rounded-md bg-amber-100 p-2 text-sm">
@@ -111,7 +111,7 @@ export function Resources() {
               </span>
             </WindowTools>
           )}
-          <div className="grid min-w-0 items-start gap-5 @min-[48rem]:grid-cols-[13.5rem_minmax(0,1fr)] @min-[48rem]:gap-7">
+          <div className="grid min-w-0 items-start gap-5 @3xl:grid-cols-[13.5rem_minmax(0,1fr)] @3xl:gap-7">
             <PathProgress marks={marks} topic={topic} choose={setTopic} />
             <div className="min-w-0">
               {matches.length > 0 && <UpNext items={matches} marks={marks} />}
