@@ -3,7 +3,6 @@ import { lessons } from "@/app/data/resource-lessons";
 import type { Resource } from "@/app/data/resources";
 import { ProjectArt } from "./project-art";
 import {
-  SaveButton,
   completedSteps,
   ProgressLine,
   type ResourceProps,
@@ -24,13 +23,7 @@ export function ResourceGuide({
   const count = completedSteps(item, marks);
   return (
     <div className="mx-auto max-w-4xl">
-      <div className="flex items-center justify-between gap-3 text-sm font-medium text-[#75469b]">
-        <span>
-          {item.category} · {item.level} · {item.format}
-        </span>
-        <SaveButton {...props} />
-      </div>
-      <div className="mt-2 grid items-center gap-4 border-b border-ink/15 pb-6 @min-[37rem]:grid-cols-[1.6fr_1fr]">
+      <div className="grid items-center gap-4 border-b border-ink/15 pb-6 @min-[37rem]:grid-cols-[1.6fr_1fr]">
         <div className="grid justify-items-start gap-4">
           <h3
             tabIndex={-1}
@@ -70,7 +63,7 @@ export function ResourceGuide({
             </section>
           ))}
         </div>
-        <aside className="@min-[44rem]:sticky @min-[44rem]:top-5 @min-[44rem]:border-l @min-[44rem]:border-ink/15 @min-[44rem]:pl-6">
+        <aside className="group/checklist @min-[44rem]:sticky @min-[44rem]:top-5 @min-[44rem]:border-l @min-[44rem]:border-ink/15 @min-[44rem]:pl-6">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <h4 className="text-xl font-semibold tracking-tight">
               Practice checklist
