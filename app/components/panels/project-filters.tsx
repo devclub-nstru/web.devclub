@@ -1,4 +1,3 @@
-import { IllustrationControl } from "./illustration-motion";
 import { Select } from "@base-ui/react/select";
 import {
   Boxes,
@@ -207,7 +206,6 @@ export function ProjectFilters({
           index={Number(compact)}
           onChange={(i) => setCompact(i === 1)}
         />
-        <IllustrationControl />
       </div>
       <div className="my-4 flex flex-wrap items-center justify-between gap-2">
         <Slider

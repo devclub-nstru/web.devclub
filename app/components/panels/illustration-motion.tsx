@@ -1,4 +1,3 @@
-import { Pause, Play } from "lucide-react";
 import { motion, useInView, useSpring } from "motion/react";
 import {
   createContext,
@@ -8,19 +7,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { TooltipButton } from "@/app/components/ui/tooltip";
 
-const Playback = createContext<{ playing: boolean; toggle: () => void } | null>(
-  null,
-);
-function usePlayback() {
-  const playback = useContext(Playback);
-  if (!playback)
-    throw new Error(
-      "Project illustrations need an IllustrationPlayback provider",
-    );
-  return playback;
-}
+const Playback = createContext(false);
 const Running = createContext(false);
 
 export function IllustrationPlayback({ children }: { children: ReactNode }) {
@@ -40,29 +28,7 @@ export function IllustrationPlayback({ children }: { children: ReactNode }) {
     };
   }, []);
   return (
-    <Playback.Provider
-      value={{
-        playing: playing && visible,
-        toggle: () => setPlaying((current) => !current),
-      }}
-    >
-      {children}
-    </Playback.Provider>
-  );
-}
-
-export function IllustrationControl() {
-  const { playing, toggle } = usePlayback();
-  const label = playing ? "Pause illustrations" : "Play illustrations";
-  return (
-    <TooltipButton
-      aria-label={label}
-      tooltip={label}
-      onClick={toggle}
-      className="grid size-10 shrink-0 place-items-center rounded-lg border border-ink/15 bg-white text-ink/75 shadow-sm transition-colors hover:bg-violet-50 hover:text-violet-900 [&>svg]:size-4"
-    >
-      {playing ? <Pause /> : <Play />}
-    </TooltipButton>
+    <Playback.Provider value={playing && visible}>{children}</Playback.Provider>
   );
 }
 
@@ -70,7 +36,7 @@ const follow = { stiffness: 440, damping: 35, mass: 0.65 };
 
 export function Scene({ children }: { children: ReactNode }) {
   const ref = useRef<SVGGElement>(null);
-  const { playing } = usePlayback();
+  const playing = useContext(Playback);
   const inView = useInView(ref, { amount: 0.1 });
   const x = useSpring(0, follow);
   const y = useSpring(0, follow);

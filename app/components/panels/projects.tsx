@@ -19,10 +19,7 @@ import { organization } from "@/app/data/club";
 import { catalog, type Project } from "@/app/data/projects";
 import { Glyph } from "@/app/components/ui/icons";
 import { CopyButton } from "./about-actions";
-import {
-  IllustrationControl,
-  IllustrationPlayback,
-} from "./illustration-motion";
+import { IllustrationPlayback } from "./illustration-motion";
 import { ProjectArt } from "./project-art";
 import { ProjectPreview } from "./project-preview";
 
@@ -54,7 +51,6 @@ function ProjectDetails({
           <ArrowLeft />
           All projects
         </button>
-        <IllustrationControl />
       </div>
       <div className="mt-6 grid items-start gap-6 @min-[44rem]:grid-cols-2 @min-[52rem]:gap-9">
         <div className="grid gap-4">
