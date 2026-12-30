@@ -24,7 +24,7 @@ function ProjectCard({
   return (
     <li
       className={
-        "group relative flex min-w-0 overflow-hidden rounded-lg border border-ink/15 bg-white shadow-sm transition-colors duration-150 focus-within:border-violet-500 hover:border-violet-400 " +
+        "group relative flex min-w-0 overflow-hidden rounded-lg border border-ink/15 bg-(--color-surface) shadow-sm transition-colors duration-150 focus-within:border-violet-500 hover:border-violet-400 dark:border-black/35 " +
         (compact ? "items-center gap-3 p-3" : "flex-col")
       }
     >
@@ -55,12 +55,12 @@ function ProjectCard({
                 {tag}
               </span>
             ))}
-            <ChevronRight className="ml-auto size-4 text-ink/60 group-hover:text-violet-800 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5" />
+            <ChevronRight className="ml-auto size-4 text-ink/60 group-hover:text-violet-800 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 dark:group-hover:text-violet-300" />
           </div>
         )}
       </div>
       {compact && (
-        <ChevronRight className="size-4 shrink-0 text-ink/60 group-hover:text-violet-800 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5" />
+        <ChevronRight className="size-4 shrink-0 text-ink/60 group-hover:text-violet-800 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 dark:group-hover:text-violet-300" />
       )}
     </li>
   );
@@ -185,11 +185,11 @@ export function Projects() {
             ))}
           </ul>
           {!results.length && (
-            <div className="grid justify-items-center gap-4 rounded-xl border border-dashed border-ink/20 bg-white px-5 py-10 text-center shadow-sm">
+            <div className="grid justify-items-center gap-4 rounded-xl border border-dashed border-ink/20 bg-(--color-surface) px-5 py-10 text-center shadow-sm dark:border-black/35">
               <div className="space-y-1">
                 <h4 className="text-xl font-semibold tracking-tight">
                   0 repos found. Not even inside{" "}
-                  <code className="rounded bg-paper px-1.5 py-0.5 text-[#75469b]">
+                  <code className="rounded bg-paper px-1.5 py-0.5 text-[#75469b] dark:text-violet-300">
                     node_modules
                   </code>
                   .
@@ -199,8 +199,8 @@ export function Projects() {
                   campus.
                 </p>
               </div>
-              <div className="w-full max-w-md rounded-lg border border-ink/15 bg-paper px-4 py-3 text-left font-mono text-xs/relaxed wrap-anywhere text-ink/80">
-                <p className="font-medium text-[#75469b]">
+              <div className="w-full max-w-md rounded-lg border border-ink/15 bg-paper px-4 py-3 text-left font-mono text-xs/relaxed wrap-anywhere text-ink/80 dark:border-black/35">
+                <p className="font-medium text-[#75469b] dark:text-violet-300">
                   $ git grep{" "}
                   {query.trim()
                     ? `"${query.trim().length > 28 ? query.trim().slice(0, 28) + "…" : query.trim()}"`
@@ -213,7 +213,7 @@ export function Projects() {
               </div>
               <button
                 type="button"
-                className="inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-ink/20 bg-tangerine px-3.5 text-sm font-medium text-ink shadow-sm transition-colors duration-150 hover:border-ink/35 hover:bg-orange-300 focus-visible:transition-none [&>svg]:size-4"
+                className="inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-ink/20 bg-tangerine px-3.5 text-sm font-medium text-ink shadow-sm transition-colors duration-150 hover:border-ink/35 hover:bg-orange-300 focus-visible:transition-none dark:border-black/40 dark:text-paper [&>svg]:size-4"
                 onClick={reset}
               >
                 <RotateCcw />
