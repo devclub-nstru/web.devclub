@@ -1,5 +1,5 @@
 import { WindowTools } from "../window/window-tools";
-import { Search } from "lucide-react";
+import { Search } from "@/app/components/ui/doodles";
 import { type MouseEvent, useLayoutEffect, useRef, useState } from "react";
 import { useWindowHistory } from "@/app/context/window-history";
 import {

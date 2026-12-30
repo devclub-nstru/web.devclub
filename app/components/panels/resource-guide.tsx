@@ -1,4 +1,4 @@
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "@/app/components/ui/doodles";
 import { lessons } from "@/app/data/resource-lessons";
 import type { Resource } from "@/app/data/resources";
 import { ProjectArt } from "./project-art";

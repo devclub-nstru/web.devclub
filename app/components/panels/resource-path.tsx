@@ -1,4 +1,9 @@
-import { Check, ChevronRight, CircleCheck, Flag } from "lucide-react";
+import {
+  Check,
+  ChevronRight,
+  CircleCheck,
+  Flag,
+} from "@/app/components/ui/doodles";
 import {
   motion,
   useReducedMotion,
