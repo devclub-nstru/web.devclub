@@ -129,7 +129,7 @@ export function StudyNavigation({ project }: { project: Project }) {
             aria-label="Case study sections"
             title={chapters[active][0]}
             className={
-              "absolute top-1 right-0 grid size-8 place-items-center rounded-full border border-ink/15 bg-paper text-ink/75 shadow-sm hover:text-violet-800 " +
+              "absolute top-1 right-0 grid size-8 place-items-center rounded-full border border-ink/15 bg-paper text-ink/75 shadow-sm hover:text-violet-800 dark:hover:text-violet-300 " +
               (showRail ? "@min-[44rem]:hidden" : "")
             }
           >
@@ -137,20 +137,25 @@ export function StudyNavigation({ project }: { project: Project }) {
           </Menu.Trigger>
           <Menu.Portal>
             <Menu.Positioner sideOffset={6} align="end" className="z-200">
-              <Menu.Popup className="max-h-(--available-height) w-72 max-w-(--available-width) overflow-y-auto overscroll-contain rounded-lg border border-ink/15 bg-white p-1 shadow-menu">
+              <Menu.Popup
+                data-chrome=""
+                className="max-h-(--available-height) w-72 max-w-(--available-width) overflow-y-auto overscroll-contain rounded-lg border border-ink/15 bg-(--color-surface) p-1 text-ink shadow-menu dark:border-black/45"
+              >
                 {chapters.map(([title], i) => (
                   <Menu.Item
                     key={title}
                     onClick={(e) => jump(i, e.detail > 0)}
-                    className="flex min-h-9 cursor-pointer items-center gap-3 rounded-md px-2 text-sm outline-none data-highlighted:bg-violet-100"
+                    className="flex min-h-9 cursor-pointer items-center gap-3 rounded-md px-2 text-sm outline-none data-highlighted:bg-violet-100 dark:data-highlighted:bg-violet-500/20"
                     aria-current={i === active ? "location" : undefined}
                   >
-                    <span className="text-xs text-[#75469b] tabular-nums">
+                    <span className="text-xs text-[#75469b] tabular-nums dark:text-violet-300">
                       {chapterNumber(i)}
                     </span>
                     <span
                       className={
-                        i === active ? "font-semibold text-violet-900" : ""
+                        i === active
+                          ? "font-semibold text-violet-900 dark:text-violet-200"
+                          : ""
                       }
                     >
                       {title}
@@ -196,14 +201,14 @@ export function StudyNavigation({ project }: { project: Project }) {
               aria-hidden="true"
               style={{ transform: "translateY(" + preview * 0.875 + "rem)" }}
               className={
-                "pointer-events-none absolute -top-9 left-full z-10 grid w-64 gap-1 rounded-lg border border-ink/10 bg-white p-3 text-left text-sm shadow-menu " +
+                "pointer-events-none absolute -top-9 left-full z-10 grid w-64 gap-1 rounded-lg border border-ink/10 bg-(--color-surface) p-3 text-left text-sm shadow-menu " +
                 (visible ? "opacity-100 " : "opacity-0 ") +
                 (keyboard
                   ? ""
                   : "transition-opacity duration-150 ease-settle motion-safe:transition-[transform,opacity]")
               }
             >
-              <span className="text-xs font-medium text-[#75469b] tabular-nums">
+              <span className="text-xs font-medium text-[#75469b] tabular-nums dark:text-violet-300">
                 {chapterNumber(preview)} / {chapters.length}
               </span>
               <strong className="font-semibold">{chapters[preview][0]}</strong>

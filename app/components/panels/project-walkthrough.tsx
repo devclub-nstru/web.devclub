@@ -16,7 +16,7 @@ export function ProjectWalkthrough({ project }: { project: Project }) {
         {steps.map(([art, label], i) => (
           <label
             key={label}
-            className="relative grid min-w-0 cursor-pointer gap-1 rounded-lg border border-ink/10 bg-white px-1 pt-2 pb-2.5 text-center text-xs font-medium text-ink/75 select-none hover:border-violet-400 has-checked:border-[#855bc7] has-checked:text-[#6842a8] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-700 @min-[27rem]:text-sm"
+            className="relative grid min-w-0 cursor-pointer gap-1 rounded-lg border border-ink/10 bg-(--color-surface) px-1 pt-2 pb-2.5 text-center text-xs font-medium text-ink/75 select-none hover:border-violet-400 has-checked:border-[#855bc7] has-checked:text-[#6842a8] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-700 @min-[27rem]:text-sm dark:has-checked:text-violet-300"
           >
             <input
               type="radio"

@@ -13,7 +13,7 @@ import { brandLogos } from "./brand-logos";
 import { useReducedMotion } from "motion/react";
 
 const control =
-  "inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-ink/15 bg-white shadow-sm transition-[background-color,scale] duration-150 ease-out hover:bg-stone-100 motion-safe:active:not-focus-visible:scale-95 [&>svg]:size-4";
+  "inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-ink/15 bg-(--color-surface) shadow-sm transition-[background-color,scale] duration-150 ease-out hover:bg-ink/8 motion-safe:active:not-focus-visible:scale-95 [&>svg]:size-4";
 const tasks = [
   "Review the design",
   "Test the interaction",
@@ -57,23 +57,23 @@ export function ProjectPreview({ index }: { index: number }) {
   return (
     <div
       ref={ref}
-      className="relative grid min-h-64 min-w-0 place-items-center rounded-md border border-ink/15 bg-paper bg-[radial-gradient(#20211918_1px,transparent_1px)] bg-size-[14px_14px] px-3 pt-14 pb-5 @2xl:px-5"
+      className="relative grid min-h-64 min-w-0 place-items-center rounded-md border border-ink/15 bg-paper bg-[radial-gradient(#20211918_1px,transparent_1px)] bg-size-[14px_14px] px-3 pt-14 pb-5 @2xl:px-5 dark:bg-[radial-gradient(#f7f6f218_1px,transparent_1px)]"
     >
-      <div className="absolute inset-x-0 top-0 flex h-11 items-center gap-2 border-b border-ink/10 bg-white/85 px-2.5 text-sm font-medium">
+      <div className="absolute inset-x-0 top-0 flex h-11 items-center gap-2 border-b border-ink/10 bg-(--color-surface)/85 px-2.5 text-sm font-medium">
         <span className="flex items-center gap-2">
           {brandLogos[projects[index].name]}
           {projects[index].name}
         </span>
       </div>
       {index === 0 ? (
-        <div className="w-full max-w-72 rounded-lg border border-ink/15 bg-white p-3 shadow-menu">
+        <div className="w-full max-w-72 rounded-lg border border-ink/15 bg-(--color-surface) p-3 shadow-menu">
           <div className="mb-2 flex items-center justify-between text-sm font-medium">
             Component review
             <span className="text-xs text-ink/65 tabular-nums">
               {checked.length} / 3
             </span>
           </div>
-          <div className="mb-2 h-1 overflow-hidden rounded-full bg-stone-100">
+          <div className="mb-2 h-1 overflow-hidden rounded-full bg-ink/10">
             <div
               className="h-full origin-left rounded-full bg-[#8652ac] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-settle"
               style={{ transform: `scaleX(${checked.length / tasks.length})` }}
@@ -84,7 +84,7 @@ export function ProjectPreview({ index }: { index: number }) {
               key={task}
               type="button"
               aria-pressed={checked.includes(i)}
-              className="group flex min-h-8 w-full items-center gap-2 rounded px-1 text-start text-sm hover:bg-violet-50 aria-pressed:text-ink/60 aria-pressed:line-through"
+              className="group flex min-h-8 w-full items-center gap-2 rounded px-1 text-start text-sm hover:bg-violet-50 aria-pressed:text-ink/60 aria-pressed:line-through dark:hover:bg-violet-500/18"
               onClick={() => {
                 setManual(true);
                 setChecked((previous) =>
@@ -111,7 +111,7 @@ export function ProjectPreview({ index }: { index: number }) {
               >
                 <span
                   data-done={tick > i}
-                  className="grid size-10 place-items-center rounded-lg border border-ink/15 bg-white shadow-sm transition-colors data-[done=true]:bg-teal-700 data-[done=true]:text-white"
+                  className="grid size-10 place-items-center rounded-lg border border-ink/15 bg-(--color-surface) shadow-sm transition-colors data-[done=true]:bg-teal-700 data-[done=true]:text-white"
                 >
                   <Symbol className="size-5" />
                 </span>
@@ -123,7 +123,7 @@ export function ProjectPreview({ index }: { index: number }) {
             ))}
           </div>
           <button
-            className="mt-5 rounded-md border border-ink/20 bg-white px-3 py-1.5 text-sm shadow-sm hover:bg-teal-50"
+            className="mt-5 rounded-md border border-ink/20 bg-(--color-surface) px-3 py-1.5 text-sm shadow-sm hover:bg-teal-50 dark:hover:bg-teal-500/18"
             onClick={() => {
               setManual(true);
               setTick((previous) => (previous + 1) % 4);
@@ -137,7 +137,7 @@ export function ProjectPreview({ index }: { index: number }) {
           </button>
         </div>
       ) : (
-        <div className="grid w-full max-w-64 gap-4 rounded-lg border border-ink/15 bg-white p-4 shadow-menu">
+        <div className="grid w-full max-w-64 gap-4 rounded-lg border border-ink/15 bg-(--color-surface) p-4 shadow-menu">
           <div className="flex items-center justify-between">
             <button
               aria-label="Decrease count"
