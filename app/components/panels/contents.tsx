@@ -1,3 +1,4 @@
+import { Settings } from "./settings";
 import { HelpDesk } from "./help/help-desk";
 import { Trash } from "./trash";
 import { Newsletter } from "./newsletter";
@@ -11,9 +12,9 @@ import { Terminal } from "./terminal";
 import { Projects } from "./projects";
 import { JoinClub } from "./join-club";
 import { useDesktop } from "@/app/context/desktop-state";
-import { Icon, type Shortcut } from "@/app/components/ui/icons";
+import { Glyph, Icon, type Shortcut } from "@/app/components/ui/icons";
 
-export type Panel = Shortcut | "Search" | "Menu" | "Join DevClub";
+export type Panel = Shortcut | "Settings" | "Search" | "Menu" | "Join DevClub";
 const row =
   "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start font-medium transition-[background-color,scale,opacity] duration-150 ease-out hover:bg-ink/6 active:opacity-80 motion-safe:active:not-focus-visible:scale-[0.99]";
 export function Contents({
@@ -25,6 +26,7 @@ export function Contents({
 }) {
   const [query, setQuery] = useState("");
   const { items } = useDesktop();
+  if (panel === "Settings") return <Settings />;
   if (panel === "FAQ") return <HelpDesk open={open} />;
   if (panel === "Newsletter") return <Newsletter />;
   if (panel === "Cloud") return <Cloud />;
@@ -41,6 +43,7 @@ export function Contents({
         !item.trashed &&
         item.name.toLowerCase().includes(query.trim().toLowerCase()),
     );
+    const showSettings = "settings".includes(query.trim().toLowerCase());
     return (
       <>
         {panel === "Search" && (
@@ -52,7 +55,10 @@ export function Contents({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && matches.length) open(matches[0].id);
+              if (e.key === "Enter") {
+                if (matches.length) open(matches[0].id);
+                else if (showSettings) open("Settings");
+              }
             }}
           />
         )}
@@ -63,8 +69,19 @@ export function Contents({
               <span className="min-w-0 wrap-anywhere">{name}</span>
             </button>
           ))}
+          {showSettings && (
+            <button
+              className={row + " [&>svg]:size-9"}
+              onClick={() => open("Settings")}
+            >
+              <Glyph name="settings" />
+              Settings
+            </button>
+          )}
         </div>
-        {!matches.length && <p role="status">No matching shortcuts.</p>}
+        {!matches.length && !showSettings && (
+          <p role="status">No matching shortcuts.</p>
+        )}
       </>
     );
   }
