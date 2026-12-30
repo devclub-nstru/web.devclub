@@ -1,6 +1,11 @@
 import { useState } from "react";
-import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
-import { ArrowUpRight, ChevronDown, Mail, MonitorPlay } from "lucide-react";
+import { Github, Linkedin } from "../ui/doodles";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Mail,
+  MonitorPlay,
+} from "@/app/components/ui/doodles";
 import { Collapsible } from "@base-ui/react/collapsible";
 import { contact } from "@/app/data/club";
 import { type Member, type PersonalProject } from "@/app/data/community";
@@ -33,7 +38,7 @@ function PersonalWork({
               rel="noopener noreferrer"
               href={`https://github.com/${member.github}/${project.repo}`}
             >
-              <IconBrandGithub />
+              <Github />
               GitHub
             </a>
           )}
@@ -141,7 +146,7 @@ export function MemberOverview({ member }: { member: Member }) {
             rel="noopener noreferrer"
             href={"https://github.com/" + member.github}
           >
-            <IconBrandGithub />
+            <Github />
             GitHub
           </a>
         )}
@@ -152,7 +157,7 @@ export function MemberOverview({ member }: { member: Member }) {
             rel="noopener noreferrer"
             href={"https://www.linkedin.com/in/" + member.linkedin}
           >
-            <IconBrandLinkedin />
+            <Linkedin />
             LinkedIn
           </a>
         )}

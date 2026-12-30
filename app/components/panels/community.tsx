@@ -13,7 +13,7 @@ import {
   Users,
   ChevronRight,
   ChevronLeft,
-} from "lucide-react";
+} from "@/app/components/ui/doodles";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useWindowHistory } from "@/app/context/window-history";
 import { batches, members, type Member } from "@/app/data/community";
