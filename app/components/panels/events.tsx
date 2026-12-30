@@ -8,11 +8,17 @@ import {
   Presentation,
   Users,
   RotateCcw,
-} from "lucide-react";
+} from "@/app/components/ui/doodles";
 import { WindowTools, toolLink } from "../window/window-tools";
 import { useWindowHistory } from "@/app/context/window-history";
 import { Collapsible } from "@base-ui/react/collapsible";
-import { ArrowUpRight, ChevronDown, Mail, MapPin, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Mail,
+  MapPin,
+  X,
+} from "@/app/components/ui/doodles";
 import { useEffect, useState } from "react";
 import { discord } from "@/app/data/club";
 import { sections } from "@/app/data/content";

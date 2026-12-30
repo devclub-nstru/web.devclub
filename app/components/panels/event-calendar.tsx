@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "@/app/components/ui/doodles";
 import { formatDate, onDay, type ClubEvent } from "@/app/data/events";
 
 const style =
