@@ -51,7 +51,7 @@ export function MenuSurface({ children }: { children: ReactNode }) {
       <div
         ref={surface}
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px -z-10 origin-top rounded-md border border-ink/10 bg-paper shadow-menu"
+        className="pointer-events-none absolute -inset-px -z-10 origin-top rounded-md border border-ink/10 bg-paper shadow-menu dark:border-black/45"
       />
       <div ref={content} className="relative overflow-clip rounded-md">
         {children}

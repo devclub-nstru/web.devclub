@@ -232,9 +232,10 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
           <div
             ref={tipRef}
             id={id}
+            data-chrome=""
             role="tooltip"
             className={
-              "pointer-events-none fixed z-50 rounded-lg border border-ink/20 bg-paper px-2 text-ink shadow-[0_4px_14px_-4px_rgba(27,33,25,0.18),0_1px_4px_-1px_rgba(27,33,25,0.08)] " +
+              "pointer-events-none fixed z-50 rounded-lg border border-ink/20 bg-paper px-2 text-ink shadow-[0_4px_14px_-4px_rgba(27,33,25,0.18),0_1px_4px_-1px_rgba(27,33,25,0.08)] dark:border-black/45 " +
               (keys && keys.length > 0 ? "py-1" : "py-0.5")
             }
           >
@@ -247,7 +248,7 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
                   {keys.map((key) => (
                     <kbd
                       key={key}
-                      className="rounded border border-ink/22 bg-white/90 px-1 py-0.5 text-[10px] leading-none font-medium text-ink/85 shadow-[0_1px_0_rgba(27,33,25,0.12)]"
+                      className="rounded border border-ink/22 bg-(--color-surface)/90 px-1 py-0.5 text-[10px] leading-none font-medium text-ink/85 shadow-[0_1px_0_rgba(27,33,25,0.12)] dark:border-black/35"
                     >
                       {key}
                     </kbd>
@@ -258,7 +259,7 @@ export function useTooltip<T extends HTMLElement = HTMLButtonElement>({
             <span
               ref={arrowRef}
               aria-hidden="true"
-              className="absolute size-1.5 -translate-x-1/2 rotate-45 border-ink/20 bg-paper data-[placement=bottom]:top-[-3.5px] data-[placement=bottom]:border-t data-[placement=bottom]:border-l data-[placement=top]:bottom-[-3.5px] data-[placement=top]:border-r data-[placement=top]:border-b"
+              className="absolute size-1.5 -translate-x-1/2 rotate-45 border-ink/20 bg-paper data-[placement=bottom]:top-[-3.5px] data-[placement=bottom]:border-t data-[placement=bottom]:border-l data-[placement=top]:bottom-[-3.5px] data-[placement=top]:border-r data-[placement=top]:border-b dark:border-black/45"
             />
           </div>,
           document.body,
