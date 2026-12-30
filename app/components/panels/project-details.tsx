@@ -2,13 +2,12 @@ import {
   ArrowUpRight,
   CheckCircle2,
   ChevronRight,
-  GitBranch,
   GitCommitHorizontal,
+  Github,
 } from "@/app/components/ui/doodles";
 import { studies } from "@/app/data/case-studies";
 import { catalog, type Project } from "@/app/data/projects";
 import { Glyph } from "@/app/components/ui/icons";
-import { CopyButton } from "./about-actions";
 import { ProjectArt } from "./project-art";
 import { projectSource } from "./project-filters";
 import { ProjectWalkthrough } from "./project-walkthrough";
@@ -20,6 +19,16 @@ const link =
 const inline =
   "inline-flex items-center gap-1 text-sm font-medium text-[#75469b] underline-offset-4 hover:underline [&>svg]:size-4 [&>svg]:shrink-0";
 
+function Prose({ paragraphs }: { paragraphs: readonly string[] }) {
+  return (
+    <div className="space-y-3">
+      {paragraphs.map((text) => (
+        <p key={text}>{text}</p>
+      ))}
+    </div>
+  );
+}
+
 function Overview({ project, url }: { project: Project; url: string }) {
   return (
     <section
@@ -30,7 +39,7 @@ function Overview({ project, url }: { project: Project; url: string }) {
         <div>
           <h3
             tabIndex={-1}
-            className="text-3xl leading-tight font-semibold tracking-tight outline-none @min-[44rem]:text-[2.6rem]"
+            className="text-3xl/tight font-semibold tracking-tight outline-none @min-[44rem]:text-[2.6rem]"
           >
             {project.name}
           </h3>
@@ -49,7 +58,7 @@ function Overview({ project, url }: { project: Project; url: string }) {
             className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-ink/20 bg-tangerine px-3 text-sm font-medium shadow-sm transition-colors hover:bg-orange-300"
             href={url}
           >
-            View repository <ArrowUpRight size={16} />
+            View repository <Github size={16} />
           </a>
           <a className={link} href={url + "/issues"}>
             Issues <ArrowUpRight />
@@ -66,8 +75,7 @@ function Overview({ project, url }: { project: Project; url: string }) {
   );
 }
 
-function Credits({ project, url }: { project: Project; url: string }) {
-  const command = "git clone " + url + ".git";
+function Credits({ project }: { project: Project }) {
   return (
     <>
       <p>
@@ -81,23 +89,6 @@ function Credits({ project, url }: { project: Project; url: string }) {
             <span>@{name}</span>
           </a>
         ))}
-      </div>
-      <div className="flex flex-wrap gap-x-5 gap-y-2">
-        <a className={inline} href={url + "/graphs/contributors"}>
-          All contributors <ArrowUpRight />
-        </a>
-        <a className={inline} href={url + "/commits/main/"}>
-          <GitBranch /> Commit history
-        </a>
-        <a className={inline} href={url + "#readme"}>
-          Read the README <ArrowUpRight />
-        </a>
-      </div>
-      <div className="flex items-center justify-between gap-2 rounded-md border border-ink/15 bg-white p-3 shadow-sm">
-        <code className="min-w-0 text-xs leading-relaxed wrap-anywhere select-text">
-          {command}
-        </code>
-        <CopyButton label="Copy command" value={command} />
       </div>
     </>
   );
@@ -119,49 +110,73 @@ export function ProjectDetails({
     )
     .slice(0, 2);
   const content = [
-    <dl key="scope" className="grid gap-2 @min-[31rem]:grid-cols-3">
+    <Credits key="credits" project={project} />,
+    <dl
+      key="scope"
+      className="grid gap-2.5 @min-[31rem]:grid-cols-2 @min-[45rem]:grid-cols-3"
+    >
       {study.metrics.map(([value, label]) => (
         <div
           key={label}
-          className="flex items-center justify-between gap-2 rounded-lg border border-ink/10 bg-white p-3 shadow-sm @min-[31rem]:flex-col-reverse @min-[31rem]:items-start @min-[31rem]:justify-end @min-[45rem]:p-5"
+          className="flex items-center justify-between gap-2 rounded-lg border border-ink/10 bg-white p-3 shadow-sm @min-[31rem]:flex-col-reverse @min-[31rem]:items-start @min-[31rem]:justify-end @min-[45rem]:p-4"
         >
-          <dt className="text-sm text-ink/70">{label}</dt>
-          <dd className="text-xl font-semibold tracking-tight text-[#75469b] tabular-nums @min-[45rem]:text-2xl">
+          <dt className="text-xs font-medium text-ink/65 @min-[45rem]:text-sm">
+            {label}
+          </dt>
+          <dd className="text-lg font-semibold tracking-tight text-[#75469b] tabular-nums @min-[45rem]:text-xl">
             {value}
           </dd>
         </div>
       ))}
     </dl>,
-    <p key="context">{study.context}</p>,
+    <Prose key="context" paragraphs={study.context} />,
     <div key="research" className="grid justify-items-start gap-3">
-      <p>{study.research}</p>
+      <Prose paragraphs={study.research} />
       <a href={url + "#readme"} className={inline}>
         Project documentation <ArrowUpRight />
       </a>
     </div>,
-    <p key="objectives">{study.objectives}</p>,
+    <div key="objectives" className="grid gap-4">
+      <Prose paragraphs={study.objectives.summary} />
+      <ul className="grid gap-2 border-t border-ink/10 pt-3">
+        {study.objectives.goals.map((goal) => (
+          <li key={goal} className="flex items-start gap-2 text-sm/relaxed">
+            <CheckCircle2 className="mt-1 size-4 shrink-0 text-[#75469b]" />
+            <span>{goal}</span>
+          </li>
+        ))}
+      </ul>
+    </div>,
     <div key="solution" className="grid gap-4">
-      <p>{study.solution}</p>
+      <Prose paragraphs={study.solution} />
       <ProjectWalkthrough project={project} />
       <ul className="grid gap-2 border-t border-ink/10 pt-3">
         {project.highlights.map((text) => (
-          <li
-            key={text}
-            className="flex items-start gap-2 text-sm leading-relaxed"
-          >
+          <li key={text} className="flex items-start gap-2 text-sm/relaxed">
             <CheckCircle2 className="mt-1 size-4 shrink-0 text-teal-700" />
-            {text}
+            <span>{text}</span>
           </li>
         ))}
       </ul>
     </div>,
     <div key="engineering" className="grid gap-4">
-      <p>{study.engineering}</p>
+      <Prose paragraphs={study.engineering.summary} />
+      <dl className="grid gap-2.5 @min-[31rem]:grid-cols-3">
+        {study.engineering.specs.map(([layer, tech]) => (
+          <div
+            key={layer}
+            className="rounded-lg border border-ink/10 bg-white p-3 shadow-xs"
+          >
+            <dt className="text-xs font-medium text-ink/60">{layer}</dt>
+            <dd className="mt-0.5 text-sm font-semibold text-ink">{tech}</dd>
+          </div>
+        ))}
+      </dl>
       <div className="flex flex-wrap gap-2">
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-md border border-ink/10 bg-white px-2 py-1 text-sm"
+            className="rounded-md border border-ink/10 bg-white px-2.5 py-1 text-xs font-medium text-ink/80"
           >
             {tag}
           </span>
@@ -169,7 +184,7 @@ export function ProjectDetails({
       </div>
     </div>,
     <div key="decisions" className="grid justify-items-start gap-3">
-      <p>{study.decisions}</p>
+      <Prose paragraphs={study.decisions} />
       <a className={inline} href={url + "/commit/" + study.commit}>
         <GitCommitHorizontal />
         <span>{study.change}</span>
@@ -177,7 +192,7 @@ export function ProjectDetails({
       </a>
     </div>,
     <div key="product" className="grid gap-4">
-      <p>{study.product}</p>
+      <Prose paragraphs={study.product} />
       {project.demo !== undefined && (
         <div className="mx-auto grid w-full max-w-lg gap-2">
           <ProjectPreview index={project.demo} />
@@ -186,16 +201,15 @@ export function ProjectDetails({
           </p>
         </div>
       )}
-      <div className="rounded-lg border border-ink/10 bg-white p-4 text-sm leading-relaxed">
+      <div className="rounded-lg border border-ink/10 bg-white p-4 text-sm/relaxed">
         <strong className="mb-1 block font-semibold text-ink">
           Try it yourself
         </strong>
         {project.exercise}
       </div>
     </div>,
-    <p key="results">{study.results}</p>,
-    <p key="future">{study.future}</p>,
-    <Credits key="credits" project={project} url={url} />,
+    <Prose key="results" paragraphs={study.results} />,
+    <Prose key="future" paragraphs={study.future} />,
   ];
   return (
     <div className="relative mx-auto max-w-4xl @min-[44rem]:pl-7">
@@ -207,7 +221,7 @@ export function ProjectDetails({
           data-chapter={index + 1}
           className="grid items-start gap-4 border-t border-ink/15 py-5 @3xl:grid-cols-[29%_1fr] @3xl:gap-6 @3xl:py-6"
         >
-          <h4 className="flex items-baseline gap-3 text-xl leading-tight font-semibold tracking-tight text-balance @3xl:grid @3xl:gap-2">
+          <h4 className="flex items-baseline gap-3 text-xl/tight font-semibold tracking-tight text-balance @3xl:grid @3xl:gap-2">
             <span className="text-sm font-medium tracking-normal text-[#75469b] tabular-nums">
               {chapterNumber(index + 1)}
             </span>
