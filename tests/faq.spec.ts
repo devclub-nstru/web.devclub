@@ -191,3 +191,84 @@ test("Help stays usable if browser storage is unavailable", async ({
   ).toBeVisible();
 });
 
+test("The icon rail stays centered during interrupted topic changes and answer reversals", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const frame = await launch(page);
+  const nav = frame.getByRole("navigation");
+  const topicIcons = nav.locator("button");
+  await expect(topicIcons.locator("svg")).toHaveCount(await topicIcons.count());
+  const clipped = await topicIcons.locator("svg").evaluateAll((icons) =>
+    icons
+      .filter((icon) => {
+        if (!(icon instanceof SVGSVGElement)) return true;
+        const { x, y, width, height } = icon.getBBox();
+        const box = icon.viewBox.baseVal;
+        return (
+          width === 0 ||
+          height === 0 ||
+          x < 0 ||
+          y < 0 ||
+          x + width > box.width ||
+          y + height > box.height
+        );
+      })
+      .map((icon) => icon.parentElement?.getAttribute("aria-label")),
+  );
+  expect(clipped).toEqual([]);
+  await nav.getByRole("button", { name: "Collapse sidebar" }).click();
+  const marker = nav.locator('span[aria-hidden="true"]');
+  const alignment = () =>
+    nav.evaluate((n) => {
+      const center = (node: Element) => {
+        const box = node.getBoundingClientRect();
+        return box.x + box.width / 2;
+      };
+      const rail = center(n);
+      return Math.max(
+        ...Array.from(n.querySelectorAll("button svg"), (svg) =>
+          Math.abs(center(svg) - rail),
+        ),
+      );
+    });
+  await expect.poll(alignment).toBeLessThan(1);
+  const indicator = await marker.elementHandle();
+  if (!indicator) throw new Error("Missing sidebar highlight");
+  for (const name of ["DevClub OS", "Membership", "Events", "Open source"]) {
+    await nav.getByRole("button", { name, exact: true }).click();
+  }
+  await expect(frame.getByRole("article")).toHaveCount(1);
+  await expect(
+    frame.getByRole("heading", { name: "Open source.", exact: true }),
+  ).toBeVisible();
+  await expect
+    .poll(() =>
+      indicator.evaluate((el) => {
+        const active = el
+          .closest("nav")
+          ?.querySelector('[aria-current="page"]');
+        return active
+          ? Math.abs(
+              active.getBoundingClientRect().top -
+                el.getBoundingClientRect().top,
+            )
+          : Infinity;
+      }),
+    )
+    .toBeLessThan(1);
+  await expect(frame.locator("article[inert]")).toHaveCount(0);
+  const first = frame.getByRole("button", {
+    name: "How do I make my first contribution?",
+    exact: true,
+  });
+  await first.click();
+  await first.click();
+  await first.click();
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(frame.getByRole("button", { name: "Copy code" })).toBeVisible();
+  await first.click();
+  await expect(frame.getByRole("button", { name: "Copy code" })).toHaveCount(0);
+  await nav.getByRole("button", { name: "Expand sidebar" }).click();
+  await expect(nav.getByText("Open source", { exact: false })).toBeVisible();
+});
