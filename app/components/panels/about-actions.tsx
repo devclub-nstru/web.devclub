@@ -1,4 +1,4 @@
-import { ArrowUp, Check, Copy } from "lucide-react";
+import { ArrowUp, Check, Copy } from "@/app/components/ui/doodles";
 import { useEffect, useState } from "react";
 
 const destinations = [

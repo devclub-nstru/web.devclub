@@ -9,7 +9,7 @@ import {
   GitPullRequest,
   Rocket,
   Target,
-} from "lucide-react";
+} from "@/app/components/ui/doodles";
 import { useState } from "react";
 import { Icon } from "@/app/components/ui/icons";
 import {

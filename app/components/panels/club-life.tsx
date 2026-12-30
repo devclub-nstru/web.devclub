@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/app/components/ui/doodles";
 import Image from "next/image";
 import { Icon } from "@/app/components/ui/icons";
 import { sections } from "@/app/data/content";

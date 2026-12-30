@@ -9,7 +9,7 @@ import {
   Workflow,
   Braces,
   Mail,
-} from "lucide-react";
+} from "@/app/components/ui/doodles";
 import Image from "next/image";
 import fox from "@/app/icon.svg";
 import { brandLogos } from "./brand-logos";
