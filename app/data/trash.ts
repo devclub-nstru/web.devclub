@@ -55,4 +55,46 @@ export const trashFiles: readonly TrashFile[] = [
     section: "recent",
     icon: "doc",
   },
+  {
+    id: "synergy-framework",
+    name: "Synergy Framework.canvas",
+    section: "archive",
+    icon: "canvas",
+  },
+  {
+    id: "sync-meeting-invite",
+    name: "Sync Meeting Invite.ics",
+    section: "archive",
+    icon: "calendar",
+  },
+  {
+    id: "spud-ops-mascot",
+    name: "spud_ops_v3",
+    section: "archive",
+    icon: "mascot",
+  },
+  {
+    id: "todo-before-demo",
+    name: "todo_before_demo.txt",
+    section: "archive",
+    icon: "doc",
+  },
+  {
+    id: "website-easter-eggs",
+    name: "website easter eggs.md",
+    section: "archive",
+    icon: "doc",
+  },
+  {
+    id: "gatekeep-industry-report",
+    name: "[GATEKEEP] state of prod report.pdf",
+    section: "archive",
+    icon: "locked",
+  },
+  {
+    id: "ai-slop-tsx",
+    name: "ai slop.tsx",
+    section: "archive",
+    icon: "doc",
+  },
 ];
