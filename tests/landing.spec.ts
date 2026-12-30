@@ -178,7 +178,7 @@ test("Light desktop and aligned window controls override a dark system preferenc
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   await expect(page.locator("html")).toHaveCSS("color-scheme", /light/);
-  await expect(page.locator("main > img")).toHaveCSS("filter", "blur(1.5px)");
+  await expect(page.locator("main > img")).toHaveCSS("filter", "none");
   const desktop = page.getByLabel("Desktop shortcuts");
   const icons = await desktop
     .locator("svg")
