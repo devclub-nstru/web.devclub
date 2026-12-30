@@ -89,7 +89,7 @@ export function Scrapbook() {
   return (
     <figure
       aria-label="Club snapshots"
-      className="relative isolate mx-auto w-full max-w-md min-w-0 before:absolute before:inset-1 before:-z-10 before:rotate-3 before:rounded-md before:border before:border-ink/15 before:bg-orange-100 before:shadow-sm"
+      className="relative isolate mx-auto w-full max-w-md min-w-0 before:absolute before:inset-1 before:-z-10 before:rotate-3 before:rounded-md before:border before:border-ink/15 before:bg-orange-100 before:shadow-sm dark:before:bg-orange-500/20"
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
@@ -97,14 +97,14 @@ export function Scrapbook() {
         }
       }}
     >
-      <div className="rounded-md border border-ink/15 bg-white px-2 pt-2 shadow-md">
-        <div className="relative aspect-video overflow-hidden rounded-sm bg-stone-100">
+      <div className="rounded-md border border-ink/15 bg-(--color-surface) px-2 pt-2 shadow-md">
+        <div className="relative aspect-video overflow-hidden rounded-sm bg-ink/8">
           {album.map(([file, , alt], i) => (
             <div
               key={file}
               aria-hidden={i !== current}
               className={
-                "absolute inset-0 bg-stone-100 aria-hidden:pointer-events-none aria-hidden:opacity-0 " +
+                "absolute inset-0 bg-ink/8 aria-hidden:pointer-events-none aria-hidden:opacity-0 " +
                 (instant
                   ? ""
                   : "transition-opacity duration-200 ease-out motion-safe:transition-[opacity,scale] motion-safe:aria-hidden:scale-105")
@@ -184,13 +184,13 @@ export function ClubLife() {
             key={start}
             className="grid items-center gap-4 @lg:grid-cols-[32%_1fr] @lg:gap-6"
           >
-            <div className="relative aspect-video overflow-hidden rounded-tool bg-stone-100">
+            <div className="relative aspect-video overflow-hidden rounded-tool bg-ink/8">
               <Photograph file={file} alt={alt} />
             </div>
             <div>
               <time
                 dateTime={start}
-                className="text-xs font-medium text-teal-800"
+                className="text-xs font-medium text-teal-800 dark:text-teal-300"
               >
                 {date.format(new Date(start))} · {item.venue}
               </time>
@@ -199,7 +199,7 @@ export function ClubLife() {
               {item.link && (
                 <a
                   href={item.link[1]}
-                  className="mt-2 inline-flex items-center gap-1 text-sm underline underline-offset-4 hover:text-violet-800"
+                  className="mt-2 inline-flex items-center gap-1 text-sm underline underline-offset-4 hover:text-violet-800 dark:hover:text-violet-300"
                 >
                   {item.link[0]}
                   <ArrowUpRight className="size-4" />
