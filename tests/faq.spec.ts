@@ -71,3 +71,123 @@ test("Help Desk preserves saved answers, votes and the selected topic without re
   expect(stored).not.toMatch(/"read"|"searches"/);
   await expect(button(first)).toBeVisible();
 });
+test("Pixel appears outside topics and illustrations animate without pointer input", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const frame = await launch(page);
+  const pixel = frame.getByRole("button", { name: "Ask Pixel for a tip" });
+  const nav = frame.getByRole("navigation");
+  await expect(pixel).toBeVisible();
+  const header = frame.locator("article:not([inert]) header");
+  for (const topic of Object.keys(topics)) {
+    await nav.getByRole("button", { name: topic, exact: true }).click();
+    await expect(pixel).toHaveCount(0);
+    await expect(header.getByRole("button")).toHaveCount(0);
+    await expect
+      .poll(() =>
+        header.evaluate((node) =>
+          node
+            .getAnimations({ subtree: true })
+            .some(
+              (a) =>
+                a.playState === "running" &&
+                a.effect?.getTiming().iterations === Infinity,
+            ),
+        ),
+      )
+      .toBe(true);
+  }
+  await frame.getByRole("button", { name: "Search help" }).click();
+  await frame.getByRole("searchbox").fill("join");
+  await expect(pixel).toBeVisible();
+  for (const name of ["Saved", "Find my answer", "Overview"]) {
+    await nav.getByRole("button", { name, exact: true }).click();
+    await expect(pixel).toBeVisible();
+  }
+});
+test("Pixel guides, searches, links and shortcuts work in a narrow window", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#faq/trash");
+  const frame = page.getByRole("dialog", { name: "FAQ" });
+  const button = (name: string) =>
+    frame.getByRole("button", { name, exact: true });
+  await expect(button("How do I restore a deleted icon?")).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await button("Copy answer link").click();
+  await expect(frame.getByText("Copied", { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    page.url(),
+  );
+  await frame.getByLabel("Browse help topics").click();
+  await page.getByRole("option", { name: "Find my answer" }).click();
+  await button("Contribute").click();
+  await button("Write code").click();
+  await button("How do I make my first contribution?").click();
+  await button("Copy code").click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "git diff",
+  );
+  await page.keyboard.press("Control+f");
+  const search = frame.getByRole("searchbox");
+  await search.fill("zzzzzzz");
+  await expect(frame.getByText(/No match yet/)).toBeVisible();
+  await search.fill("I don't know coding");
+  await search.press("Enter");
+  await expect(button("Do I need coding experience?")).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await search.fill("404");
+  await expect(frame.getByText(/Pixel looked/)).toBeVisible();
+  await search.fill("hello world");
+  await expect(frame.getByText(/echo/)).toBeVisible();
+  await search.fill("42");
+  await button("Open developer dictionary").click();
+  await expect(frame.getByText("Diff", { exact: true })).toBeVisible();
+  expect(
+    await frame.evaluate(
+      (el) =>
+        Array.from(el.querySelectorAll("article,[data-window-scroll]")).every(
+          (n) => n.scrollWidth <= n.clientWidth,
+        ) &&
+        !el
+          .getAnimations({ subtree: true })
+          .some(
+            (a) =>
+              a.playState === "running" &&
+              a.effect?.getTiming().iterations === Infinity,
+          ),
+    ),
+  ).toBe(true);
+});
+test("Help stays usable if browser storage is unavailable", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === "devclub.faq.v1")
+        throw new DOMException("Quota exceeded", "QuotaExceededError");
+      original.call(this, key, value);
+    };
+  });
+  const frame = await launch(page);
+  await frame.getByRole("button", { name: "Ask Pixel for a tip" }).click();
+  await frame
+    .getByRole("button", { name: "Save How do I join DevClub?" })
+    .click();
+  await expect(frame.getByText(/Browser storage unavailable/)).toBeVisible();
+  await frame.getByRole("button", { name: "Saved answers" }).click();
+  await expect(
+    frame.getByRole("button", { name: "How do I join DevClub?", exact: true }),
+  ).toBeVisible();
+});
+
