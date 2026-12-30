@@ -29,7 +29,7 @@ export function WindowTools({
   const slot = useContext(ToolSlot);
   if (!slot) return null;
   return createPortal(
-    <div className="order-2 flex min-w-0 basis-full items-center justify-end gap-1.5 px-2 pb-2 @min-[46rem]:order-none @min-[46rem]:basis-auto @min-[46rem]:gap-2 @min-[46rem]:border-r @min-[46rem]:border-ink/15 @min-[46rem]:pr-3 @min-[46rem]:pb-0">
+    <div className="order-2 flex min-w-0 basis-full items-center justify-end gap-1.5 px-2 pb-2 @min-[46rem]:order-0 @min-[46rem]:basis-auto @min-[46rem]:gap-2 @min-[46rem]:border-r @min-[46rem]:border-ink/15 @min-[46rem]:pr-3 @min-[46rem]:pb-0">
       {search.label ? (
         <SearchTools {...search}>{children}</SearchTools>
       ) : (
@@ -97,7 +97,7 @@ function SearchTools({
     ? " motion-safe:duration-250 motion-safe:ease-settle motion-safe:transition-[translate,opacity,clip-path,visibility]"
     : "";
   const travel = expanded
-    ? " @min-[32rem]:-translate-x-36 @min-[54rem]:-translate-x-56"
+    ? " @lg:-translate-x-36 @min-[54rem]:-translate-x-56"
     : "";
 
   return (
@@ -108,7 +108,7 @@ function SearchTools({
           motion +
           travel +
           (expanded
-            ? " @max-[32rem]:invisible @max-[32rem]:-translate-x-4 @max-[32rem]:opacity-0"
+            ? " @max-lg:invisible @max-lg:-translate-x-4 @max-lg:opacity-0"
             : "")
         }
       >
@@ -142,7 +142,7 @@ function SearchTools({
           aria-hidden={!expanded}
           inert={!expanded}
           className={
-            "absolute inset-y-0 right-0 flex w-[calc(100cqw-1rem)] items-center rounded-tool border border-ink/20 bg-white pr-0.5 pl-8 shadow-sm focus-within:border-violet-400 focus-within:ring-2 focus-within:ring-violet-100 focus-within:ring-inset @min-[32rem]:w-44 @min-[54rem]:w-64" +
+            "absolute inset-y-0 right-0 flex w-[calc(100cqw-1rem)] items-center rounded-tool border border-ink/20 bg-white pr-0.5 pl-8 shadow-sm focus-within:border-violet-400 focus-within:ring-2 focus-within:ring-violet-100 focus-within:ring-inset @lg:w-44 @min-[54rem]:w-64" +
             motion +
             (expanded
               ? " [clip-path:inset(-3px_round_var(--radius-tool))]"
@@ -157,7 +157,7 @@ function SearchTools({
             aria-label={label}
             placeholder={label}
             onChange={(e) => change(e.target.value)}
-            className="min-w-0 flex-1 text-base outline-none @min-[32rem]:text-sm [&::-webkit-search-cancel-button]:hidden"
+            className="min-w-0 flex-1 text-base outline-none @lg:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
           <button
             aria-label={value ? "Clear search" : "Collapse search"}
@@ -187,7 +187,7 @@ function SearchTools({
             motion +
             travel +
             (expanded
-              ? " border-transparent text-violet-800 @max-[32rem]:translate-x-[calc(3rem-100cqw)]"
+              ? " border-transparent text-violet-800 @max-lg:translate-x-[calc(3rem-100cqw)]"
               : " border-ink/15 bg-white shadow-sm hover:bg-violet-50 hover:text-violet-900")
           }
         >
