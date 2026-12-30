@@ -102,3 +102,66 @@ export const Whale = draw(
     <path stroke={ink} d="M15 15h.1" />
   </>,
 );
+export const Instagram = draw(
+  <>
+    <path fill={coral} d={tile} />
+    <circle fill={cream} cx="12" cy="12" r="4.3" />
+    <circle fill={ink} stroke="none" cx="17.2" cy="6.8" r="1.2" />
+  </>,
+);
+export const Rust = draw(
+  <>
+    <circle fill={gold} cx="12" cy="12" r="8.2" />
+    <circle fill={cream} cx="12" cy="12" r="5" />
+    <path d="M12 2.4V5m0 14v2.6M2.4 12H5m14 0h2.6M5.2 5.2 7 7m10 10 1.8 1.8M18.8 5.2 17 7M7 17l-1.8 1.8" />
+    <path d="M9.5 15V9h3.2a1.8 1.8 0 0 1 0 3.6H9.5m2.7 0 2 2.4" />
+  </>,
+);
+export const Graphql = draw(
+  <>
+    <path fill={cream} d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z" />
+    <path stroke={iris} d="M12 3 4 16.5h16Z" />
+    <circle fill={iris} cx="12" cy="3" r="1.6" />
+    <circle fill={iris} cx="4" cy="16.5" r="1.6" />
+    <circle fill={iris} cx="20" cy="16.5" r="1.6" />
+  </>,
+);
+export const Turborepo = draw(
+  <>
+    <circle fill={sky} cx="12" cy="12" r="9.2" />
+    <circle fill={cream} cx="12" cy="12" r="3.4" />
+    <path d="M12 2.8A9.2 9.2 0 0 1 21.2 12M12 21.2A9.2 9.2 0 0 1 2.8 12" />
+  </>,
+);
+export const Kubernetes = draw(
+  <>
+    <path fill={sky} d="m12 2.5 7.4 3.6 1.8 8-5.1 6.4H7.9L2.8 14.1l1.8-8Z" />
+    <circle fill={cream} cx="12" cy="12" r="3.2" />
+    <path d="M12 3v5.8m0 6.4V21M4 13l5-1m6 0 5 1M6.4 6.6l3.4 3.2m4.4 0 3.4-3.2" />
+  </>,
+);
+export const Redis = draw(
+  <>
+    <path fill={coral} d="m3 15 9-4 9 4-9 4Z" />
+    <path fill={gold} d="m3 12 9-4 9 4-9 4Z" />
+    <path fill={cream} d="m3 9 9-4 9 4-9 4Z" />
+  </>,
+);
+export const Terraform = draw(
+  <>
+    <path
+      fill={iris}
+      d="m3 3 5.5 3.2v6.2L3 9.2Zm6.5 3.8 5.5 3.2v6.2l-5.5-3.2Zm0 7.4 5.5 3.2v6.2l-5.5-3.2Z"
+    />
+    <path fill={sky} d="M16 10l5-3v6.2l-5 3Z" />
+  </>,
+);
+export const Cloudflare = draw(
+  <>
+    <path
+      fill={gold}
+      d="M7 18C1.2 18 1.2 10 6.6 10 8.2 3.2 17.6 3.8 18.4 10.2c4.4.4 4.4 7.8-1.4 7.8Z"
+    />
+    <path stroke={coral} d="M7.5 14h9.5" />
+  </>,
+);
