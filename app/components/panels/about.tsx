@@ -27,7 +27,7 @@ import { AboutShowcase } from "./about-showcase";
 import { ProjectPreview } from "./project-preview";
 
 const action =
-  "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-ink/20 px-3 py-2 text-sm font-medium shadow-[0_3px_0_#37270830] transition-[background-color,scale] duration-150 ease-out motion-safe:active:not-focus-visible:scale-97 [&>svg]:size-4";
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-ink/20 px-3 py-2 text-sm font-medium shadow-[0_3px_0_#37270830] transition-[background-color,scale] duration-150 ease-out dark:border-black/40 motion-safe:active:not-focus-visible:scale-97 [&>svg]:size-4";
 const jumpLink =
   "inline-flex min-h-10 items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline motion-safe:active:not-focus-visible:scale-97 [&>svg]:size-4";
 const icons = [Layers, Workflow, Braces];
@@ -67,7 +67,7 @@ function ProjectTabs({
       <Tabs.List
         activateOnFocus
         aria-label="DevClub projects"
-        className="relative isolate grid grid-cols-3 rounded-t-tool border border-ink/15 bg-white"
+        className="relative isolate grid grid-cols-3 rounded-t-tool border border-ink/15 bg-(--color-surface) dark:border-black/35"
       >
         <Tabs.Indicator
           className={
@@ -93,7 +93,7 @@ function ProjectTabs({
           );
         })}
       </Tabs.List>
-      <div className="rounded-b-tool border-x border-b border-ink/15 bg-white shadow-sm">
+      <div className="rounded-b-tool border-x border-b border-ink/15 bg-(--color-surface) shadow-sm dark:border-black/35">
         {projects.map((project, index) => (
           <Tabs.Panel
             key={project.repo}
@@ -128,14 +128,17 @@ function ProjectTabs({
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <a
-                  className={action + " bg-tangerine hover:bg-orange-300"}
+                  className={
+                    action +
+                    " bg-tangerine text-ink hover:bg-orange-300 dark:text-paper"
+                  }
                   href={project.url}
                 >
                   {project.action}
                   <ArrowUpRight />
                 </a>
                 <a
-                  className="inline-flex items-center gap-1.5 py-2 text-sm underline underline-offset-4 hover:text-violet-800 [&>svg]:size-4"
+                  className="inline-flex items-center gap-1.5 py-2 text-sm underline underline-offset-4 hover:text-violet-800 dark:hover:text-violet-300 [&>svg]:size-4"
                   href={organization + "/" + project.repo}
                 >
                   <Glyph name="github" />
@@ -182,7 +185,7 @@ export function About({ open }: { open: (name: Shortcut) => void }) {
     >
       <div>
         <WindowTools>
-          <header className="flex w-full items-center justify-between gap-1 rounded-tool border border-ink/15 bg-white px-2 shadow-sm">
+          <header className="flex w-full items-center justify-between gap-1 rounded-tool border border-ink/15 bg-(--color-surface) px-2 shadow-sm dark:border-black/35">
             <Image
               src={fox}
               width={21}
@@ -195,7 +198,7 @@ export function About({ open }: { open: (name: Shortcut) => void }) {
         </WindowTools>
         <div className="grid items-center gap-7 pt-2 @2xl:grid-cols-[1.1fr_1fr] @4xl:gap-12">
           <div>
-            <p className="mb-2 text-sm font-medium text-teal-800">
+            <p className="mb-2 text-sm font-medium text-teal-800 dark:text-teal-300">
               NST ×{" "}
               <a
                 href="https://rishihood.edu.in/"
@@ -233,7 +236,10 @@ export function About({ open }: { open: (name: Shortcut) => void }) {
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
               <a
                 href={discord}
-                className={action + " bg-tangerine hover:bg-orange-300"}
+                className={
+                  action +
+                  " bg-tangerine text-ink hover:bg-orange-300 dark:text-paper"
+                }
               >
                 Join Discord
                 <ArrowUpRight />
@@ -263,7 +269,7 @@ export function About({ open }: { open: (name: Shortcut) => void }) {
       <ContributorGuide />
       <ClubLife />
       <Questions open={open} />
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/15 pt-5">
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/15 pt-5 dark:border-black/30">
         <Contact />
         <div className="flex items-center gap-2">
           <a
