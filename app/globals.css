@@ -10,6 +10,7 @@
   --color-paper: #f9faf4;
   --color-ink: #1b2119;
   --color-tangerine: #ffb34d;
+  --color-citrus: #ffb34d;
   --ease-settle: linear(
     0,
     0.0211,
@@ -56,6 +57,8 @@
   }
 }
 
+@custom-variant dark (&:where([data-dark], [data-dark] *));
+
 @layer base {
   html {
     color-scheme: only light;
@@ -68,8 +71,37 @@
     -webkit-tap-highlight-color: transparent;
   }
   :focus-visible {
-    outline: 3px solid #2353ca;
+    outline: 3px solid var(--focus-color, #2353ca);
     outline-offset: 2px;
   }
 }
 @custom-variant desktop (@media (min-height: 34rem) and (min-width: 62rem) and (min-aspect-ratio: 6/5));
+
+:root[data-theme="Mint"] {
+  --color-paper: #e6f7ee;
+  --color-ink: #123c34;
+  --color-tangerine: #78dfbd;
+}
+:root[data-theme="Lilac"] {
+  --color-paper: #f1edff;
+  --color-ink: #302349;
+  --color-tangerine: #c5afff;
+}
+:root[data-theme="Rose"] {
+  --color-paper: #fff0ed;
+  --color-ink: #482231;
+  --color-tangerine: #ffacac;
+}
+
+:root[data-dark] [data-chrome] {
+  color-scheme: dark;
+  --color-paper: #24252b;
+  --color-ink: #f7f6f2;
+  --color-surface: #303137;
+  --focus-color: #99bfff;
+  --color-muted: #2c2d32;
+}
+:root {
+  --color-surface: #fff;
+  --color-muted: #fafaf9;
+}
