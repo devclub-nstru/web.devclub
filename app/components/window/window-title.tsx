@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "@/app/components/ui/doodles";
 import type { HistoryControls } from "@/app/context/window-history";
 import { Glyph, Icon } from "@/app/components/ui/icons";
 import type { Panel } from "@/app/components/panels/contents";
