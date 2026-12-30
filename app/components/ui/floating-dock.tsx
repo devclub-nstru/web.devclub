@@ -1,5 +1,6 @@
 "use client";
 
+import { useDesktop } from "@/app/context/desktop-state";
 import { cn } from "@/app/lib/utils";
 import {
   AnimatePresence,
@@ -38,6 +39,7 @@ export function FloatingDock({
   ariaLabel?: string;
   className?: string;
 }) {
+  const { preferences } = useDesktop();
   const mouseX = useMotionValue(Infinity);
   const reduced = useReducedMotion();
 
@@ -57,6 +59,7 @@ export function FloatingDock({
       transition={{ ...transition, opacity: { duration: 0.12 } }}
       onMouseMove={(event) => {
         if (
+          preferences.magnify &&
           !reduced &&
           matchMedia("(hover: hover) and (pointer: fine)").matches
         )
@@ -70,9 +73,10 @@ export function FloatingDock({
     >
       <motion.div
         aria-hidden="true"
+        data-solid={preferences.solid || undefined}
         layout={!reduced}
         transition={transition}
-        className="pointer-events-none absolute inset-0 -z-10 rounded-2xl border border-white/55 bg-paper/95 shadow-menu"
+        className="pointer-events-none absolute inset-0 -z-10 rounded-2xl border border-white/55 bg-paper/95 shadow-menu data-solid:bg-paper dark:border-black/45"
       />
       <AnimatePresence initial={false} mode="popLayout">
         {items.map((item) => (
@@ -124,8 +128,9 @@ function DockItem({
   const scale = useSpring(magnification, hoverSpring);
   const x = useSpring(push, hoverSpring);
   const tipY = useTransform(scale, (value) => -(value - 1) * 44);
-  const style = reduced ? undefined : { scale, x };
-  const tipStyle = reduced ? undefined : { x, y: tipY };
+  const { preferences } = useDesktop();
+  const style = reduced || !preferences.magnify ? undefined : { scale, x };
+  const tipStyle = reduced || !preferences.magnify ? undefined : { x, y: tipY };
   const icon = (
     <span className="flex size-3/5 items-center justify-center [&>svg]:size-full">
       {item.icon}
@@ -142,12 +147,12 @@ function DockItem({
           animate={{ opacity: 1, scale: 1 }}
           exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.14, ease: [0.23, 1, 0.32, 1] }}
-          className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-36 -translate-x-1/2 rounded-lg border border-ink/20 bg-paper px-2 py-0.5 text-[11px] leading-tight font-medium wrap-anywhere text-ink shadow-[0_4px_14px_-4px_rgba(27,33,25,0.18),0_1px_4px_-1px_rgba(27,33,25,0.08)]"
+          className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-36 -translate-x-1/2 rounded-lg border border-ink/20 bg-paper px-2 py-0.5 text-[11px] leading-tight font-medium wrap-anywhere text-ink shadow-[0_4px_14px_-4px_rgba(27,33,25,0.18),0_1px_4px_-1px_rgba(27,33,25,0.08)] dark:border-black/45"
         >
           {item.title}
           <span
             aria-hidden="true"
-            className="absolute bottom-[-3.5px] left-1/2 size-1.5 -translate-x-1/2 rotate-45 border-r border-b border-ink/20 bg-paper"
+            className="absolute bottom-[-3.5px] left-1/2 size-1.5 -translate-x-1/2 rotate-45 border-r border-b border-ink/20 bg-paper dark:border-black/45"
           />
         </motion.span>
       )}
@@ -155,7 +160,7 @@ function DockItem({
   );
 
   const sharedClassName =
-    "relative flex size-full origin-bottom items-center justify-center rounded-xl border border-ink/10 bg-white/95 text-ink shadow-[0_1px_2px_rgba(27,33,25,0.06)] transition-[background-color,border-color,box-shadow] duration-150 ease-out hover:border-ink/18 hover:bg-white hover:shadow-sm focus-visible:outline-offset-2 active:bg-stone-100";
+    "relative flex size-full origin-bottom items-center justify-center rounded-xl border border-ink/10 bg-(--color-surface)/95 text-ink shadow-[0_1px_2px_rgba(27,33,25,0.06)] transition-[background-color,border-color,box-shadow] duration-150 ease-out hover:border-ink/18 hover:bg-(--color-surface) hover:shadow-sm focus-visible:outline-offset-2 active:bg-(--color-muted) dark:border-black/35 dark:hover:border-black/50";
 
   if (item.href) {
     return (
