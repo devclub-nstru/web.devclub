@@ -167,6 +167,52 @@ test("About navigation jumps across sections cleanly without Find your way in", 
   await expect(
     about.getByRole("heading", { name: "Good to know" }),
   ).toBeInViewport();
-  await about.getByRole("button", { name: "Back to top" }).click();
-  await expect(nav).toBeInViewport();
+  await expect(
+    about.getByRole("button", { name: "Copy email address" }),
+  ).toHaveCount(0);
+  await expect(about.getByRole("button", { name: "Back to top" })).toHaveCount(
+    0,
+  );
+  await expect(
+    about
+      .getByRole("region", { name: "Campus life" })
+      .getByRole("button", { name: "Photo archive" }),
+  ).toHaveCount(0);
+  const footer = about.locator("footer");
+  await expect(footer.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+    "href",
+    "https://github.com/devclub-nstru",
+  );
+  await expect(footer.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/company/dev-club-nstru/",
+  );
+  await expect(footer.getByRole("link", { name: "Instagram" })).toHaveAttribute(
+    "href",
+    "https://www.instagram.com/devclub.nstru/",
+  );
+});
+
+test("About snapshots wrap, support the keyboard and link to the team", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByLabel("Desktop shortcuts")
+    .getByRole("button", { name: "About" })
+    .click();
+  const about = page.getByRole("dialog", { name: "About" });
+  const album = about.getByRole("figure", { name: "Club snapshots" });
+  await expect(
+    album.getByText("Hack Day crew", { exact: false }),
+  ).toBeVisible();
+  const previous = album.getByRole("button", { name: "Previous snapshot" });
+  await previous.click();
+  await expect(album.getByText(/Prize time/)).toBeVisible();
+  await previous.press("ArrowRight");
+  await expect(album.getByText(/Hack Day crew/)).toBeVisible();
+  await album.getByRole("button", { name: "Next snapshot" }).click();
+  await expect(album.getByText(/Pair programming/)).toBeVisible();
+  await about.getByRole("button", { name: "Meet the team" }).click();
+  await expect(page.getByRole("dialog", { name: "Community" })).toBeVisible();
 });
