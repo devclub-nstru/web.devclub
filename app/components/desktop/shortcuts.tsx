@@ -159,7 +159,9 @@ function DesktopIcon({
         className="group pointer-events-auto absolute flex h-20 w-24 touch-none flex-col items-center justify-center gap-1 rounded-xl text-[13px]/5 font-medium text-white transition-[background-color,scale,opacity,translate] duration-200 ease-settle text-shadow-[0_1px_3px_#203318,0_0_4px_#203318] hover:bg-white/15 active:bg-black/10 data-dragging:z-10 data-dragging:cursor-grabbing data-dragging:bg-white/20 group-has-data-receiving/desktop:data-dragging:opacity-60 data-editing:bg-black/20 data-receiving:z-20 data-receiving:bg-white/35 data-receiving:ring-2 data-receiving:ring-white data-selected:bg-blue-500/30 data-selected:ring-1 data-selected:ring-blue-100/85 data-selected:ring-inset motion-safe:active:not-data-dragging:not-focus-visible:scale-97 motion-safe:group-has-data-receiving/desktop:data-dragging:-translate-x-8 motion-safe:data-receiving:scale-110 group-has-data-receiving/desktop:data-dragging:[&>span]:invisible data-editing:[&>span]:invisible"
       >
         <Icon name={item} />
-        <span className="max-w-full truncate px-1">{label(item)}</span>
+        <span className="max-w-full truncate rounded px-1 group-data-labels/workspace:bg-black/65">
+          {label(item)}
+        </span>
         {count > 0 && (
           <span
             aria-hidden="true"
@@ -186,10 +188,14 @@ function DesktopIcon({
   );
 }
 
-export function Shortcuts({ open }: { open: (item: Shortcut) => void }) {
+export function Shortcuts({
+  open,
+}: {
+  open: (item: Shortcut | "Settings") => void;
+}) {
   const [editing, setEditing] = useState<Shortcut>();
   const [selection, setSelection] = useState<Shortcut[]>([]);
-  const { items, commit, saveFailed } = useDesktop();
+  const { items, commit, saveFailed, preferences } = useDesktop();
   const [lastVisibleRow, setLastVisibleRow] = useState(4);
   const visible = fitLayout(
     items.filter((item) => !item.trashed),
@@ -266,7 +272,9 @@ export function Shortcuts({ open }: { open: (item: Shortcut) => void }) {
         <nav
           ref={area}
           aria-label="Desktop shortcuts"
-          className="group/desktop pointer-events-none absolute inset-x-2 top-2 bottom-16 hidden desktop:block"
+          inert={!preferences.shortcuts}
+          data-hidden={!preferences.shortcuts || undefined}
+          className="group/desktop pointer-events-none absolute inset-x-2 top-2 bottom-16 hidden data-hidden:invisible desktop:block group-data-[size=Large]/workspace:[&_button>svg]:size-11 group-data-[size=Small]/workspace:[&_button>svg]:size-7"
         >
           <span className="sr-only" id="shortcut-help">
             Drag on the desktop or press Space to select shortcuts. Drag or use

@@ -62,7 +62,8 @@ export function ShortcutName({
         <span
           id="name-error"
           role="status"
-          className="absolute bottom-full w-28 rounded-md bg-white p-1 text-center text-xs text-red-800 shadow-md"
+          data-chrome=""
+          className="absolute bottom-full w-28 rounded-md bg-paper p-1 text-center text-xs text-red-800 shadow-md dark:text-red-300"
         >
           {error}
         </span>
