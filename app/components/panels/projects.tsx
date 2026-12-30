@@ -39,14 +39,12 @@ function ProjectCard({
           <button
             type="button"
             onClick={(event) => onOpen(event.currentTarget, event.detail > 0)}
-            className="text-left text-lg leading-tight font-medium tracking-tight after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-blue-700"
+            className="text-left text-lg/tight font-medium tracking-tight after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-blue-700"
           >
             {project.name}
           </button>
         </h4>
-        <p className="mt-1 text-sm leading-relaxed text-ink/75">
-          {project.summary}
-        </p>
+        <p className="mt-1 text-sm/relaxed text-ink/75">{project.summary}</p>
         {!compact && (
           <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
             {project.tags.slice(0, 2).map((tag) => (
@@ -201,7 +199,7 @@ export function Projects() {
                   campus.
                 </p>
               </div>
-              <div className="w-full max-w-md rounded-lg border border-ink/15 bg-paper px-4 py-3 text-left font-mono text-xs leading-relaxed wrap-anywhere text-ink/80">
+              <div className="w-full max-w-md rounded-lg border border-ink/15 bg-paper px-4 py-3 text-left font-mono text-xs/relaxed wrap-anywhere text-ink/80">
                 <p className="font-medium text-[#75469b]">
                   $ git grep{" "}
                   {query.trim()

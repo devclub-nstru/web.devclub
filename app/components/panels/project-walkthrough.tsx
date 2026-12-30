@@ -38,7 +38,7 @@ export function ProjectWalkthrough({ project }: { project: Project }) {
         ))}
       </div>
       <div
-        className="mt-3 grid text-sm leading-relaxed text-ink/80"
+        className="mt-3 grid text-sm/relaxed text-ink/80"
         aria-live="polite"
         aria-atomic="true"
       >
