@@ -3,80 +3,27 @@ export const contact = "softwaredevg.club@rishihood.edu.in";
 export const discord = "https://discord.com/invite/F2a9ceq7ss";
 export const communityGuide = organization + "#-join-devclub-community";
 
-export const productPillars = [
-  {
-    icon: "About",
-    title: "Build for campus",
-    description:
-      "Start with a problem students can show you, like a slow check-in queue at a festival. Try a small fix and ask the people using it what changed.",
-  },
-  {
-    icon: "Community",
-    title: "Review code together",
-    description:
-      "Share a draft with a teammate. Ask them to try an unexpected input or trace how data moves through the feature.",
-  },
-  {
-    icon: "Resources",
-    title: "Design for more people",
-    description:
-      "Test a component in a narrow window, navigate it with a keyboard and check that it works with reduced motion.",
-  },
-  {
-    icon: "Projects",
-    title: "Work in public",
-    description:
-      "Link the issue to your pull request. Include a short example so the next contributor can understand and test your change.",
-  },
-] as const;
-
 export const showcaseSets = [
   {
-    leftTitle: "Tools we build with",
-    leftItems: [
-      "TypeScript",
-      "Next.js",
-      "React",
-      "Tailwind CSS",
-      "Motion",
-      "Supabase",
-      "Playwright",
-      "GitHub",
-    ],
-    rightTitle: "Club and campus projects",
-    rightItems: [
-      "DevClub UI",
-      "Async Node",
-      "YASML",
-      "Open Source Tracker",
-      "Tekron Check-in",
-      "Cluster Watch",
-      "Open Source Dojo",
-      "Campus Tools",
+    title: "Tools we build with",
+    tools: [
+      ["TypeScript", "https://www.typescriptlang.org/docs/"],
+      ["Next.js", "https://nextjs.org/docs"],
+      ["Rust", "https://doc.rust-lang.org/"],
+      ["GraphQL", "https://graphql.org/learn/"],
+      ["Turborepo", "https://turborepo.com/docs"],
+      ["Playwright", "https://playwright.dev/docs/intro"],
     ],
   },
   {
-    leftTitle: "Stack & infrastructure",
-    leftItems: [
-      "Vercel",
-      "Docker",
-      "Node.js",
-      "PostgreSQL",
-      "TypeScript",
-      "Next.js",
-      "Playwright",
-      "GitHub",
-    ],
-    rightTitle: "Campus projects and libraries",
-    rightItems: [
-      "DevClub UI",
-      "Open Source Dojo",
-      "Async Node",
-      "Open Source Tracker",
-      "Cluster Watch",
-      "YASML",
-      "Tekron Check-in",
-      "Campus Tools",
+    title: "Stack & infrastructure",
+    tools: [
+      ["Kubernetes", "https://kubernetes.io/docs/"],
+      ["Docker", "https://docs.docker.com/"],
+      ["PostgreSQL", "https://www.postgresql.org/docs/"],
+      ["Redis", "https://redis.io/docs/"],
+      ["Terraform", "https://developer.hashicorp.com/terraform/docs"],
+      ["Cloudflare", "https://developers.cloudflare.com/"],
     ],
   },
 ] as const;
@@ -157,7 +104,6 @@ export const projects = [
     action: "Open the studio",
     url: "https://ui.devclubxnst.com/",
     color: "bg-[#8652ac]",
-    border: "border-[#8652ac]",
   },
   {
     name: "Async Node",
@@ -171,7 +117,6 @@ export const projects = [
     action: "Read the README",
     url: organization + "/Async_node#readme",
     color: "bg-teal-700",
-    border: "border-teal-700",
   },
   {
     name: "YASML",
@@ -185,6 +130,5 @@ export const projects = [
     action: "Browse issues",
     url: organization + "/YASML_experimental/issues",
     color: "bg-blue-700",
-    border: "border-blue-700",
   },
 ] as const;
