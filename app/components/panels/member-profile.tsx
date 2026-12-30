@@ -54,12 +54,10 @@ function PersonalWork({
           {project.name}
           <ChevronDown className="size-4 shrink-0 group-data-panel-open/work:rotate-180 focus-visible:transition-none motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-settle" />
         </Collapsible.Trigger>
-        <p className="mt-1 text-sm leading-relaxed text-ink/75">
-          {project.summary}
-        </p>
+        <p className="mt-1 text-sm/relaxed text-ink/75">{project.summary}</p>
         <Collapsible.Panel
           className={
-            "h-(--collapsible-panel-height) overflow-hidden text-sm leading-relaxed data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0" +
+            "h-(--collapsible-panel-height) overflow-hidden text-sm/relaxed data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0" +
             (keyboard
               ? ""
               : " motion-safe:transition-[height,opacity] motion-safe:duration-200 motion-safe:ease-out")
@@ -131,7 +129,7 @@ export function MemberOverview({ member }: { member: Member }) {
       </p>
       <h3
         tabIndex={-1}
-        className="mt-1 text-3xl leading-tight font-semibold tracking-tight text-balance outline-none @3xl:text-4xl"
+        className="mt-1 text-3xl/tight font-semibold tracking-tight text-balance outline-none @3xl:text-4xl"
       >
         {member.name}{" "}
         <span className="inline-block -rotate-3 rounded-md border border-amber-300 bg-amber-100 px-2 py-0.5 align-middle text-base font-medium tracking-normal text-amber-950">
@@ -178,7 +176,7 @@ export function MemberOverview({ member }: { member: Member }) {
       {member.overview.map((paragraph) => (
         <p
           key={paragraph}
-          className="mt-2 text-sm leading-relaxed text-pretty text-ink/80 @3xl:text-base"
+          className="mt-2 text-sm/relaxed text-pretty text-ink/80 @3xl:text-base"
         >
           {paragraph}
         </p>

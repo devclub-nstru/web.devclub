@@ -340,10 +340,10 @@ export function UpNext({
           <Flag size={14} />
           {count ? "Continue learning" : "Up next"} · {next.category}
         </span>
-        <h4 className="text-xl leading-tight font-semibold tracking-tight text-balance @xl:text-2xl">
+        <h4 className="text-xl/tight font-semibold tracking-tight text-balance @xl:text-2xl">
           {next.title}
         </h4>
-        <p className="max-w-lg text-sm leading-relaxed text-pretty text-ink/75">
+        <p className="max-w-lg text-sm/relaxed text-pretty text-ink/75">
           {task}
         </p>
       </div>
@@ -419,7 +419,7 @@ export function ResourcePath({
                         <strong className="leading-tight font-semibold group-hover/lesson:text-violet-800">
                           {item.title}
                         </strong>
-                        <span className="text-sm leading-relaxed text-pretty text-ink/75">
+                        <span className="text-sm/relaxed text-pretty text-ink/75">
                           {item.summary}
                         </span>
                         <span className="flex items-center gap-2 text-xs text-ink/70 tabular-nums @min-[34rem]:hidden">

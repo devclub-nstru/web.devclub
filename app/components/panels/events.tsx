@@ -93,7 +93,7 @@ function EventCard({
                 </span>
                 {onDay(entry, today) && <span>Today</span>}
               </span>
-              <span className="my-1 block text-base leading-tight font-semibold tracking-tight @lg:text-lg">
+              <span className="my-1 block text-base/tight font-semibold tracking-tight @lg:text-lg">
                 {entry.title}
               </span>
               <span className="flex items-center gap-1 text-xs text-ink/70 @lg:text-sm">
@@ -119,7 +119,7 @@ function EventCard({
               : "transition-opacity duration-150 ease-out motion-safe:transition-[height,opacity] motion-safe:duration-250 motion-safe:ease-settle motion-safe:data-ending-style:duration-200")
           }
         >
-          <div className="mx-3 border-t border-ink/10 py-3 text-sm leading-relaxed text-ink/80 @min-[25rem]:mx-4">
+          <div className="mx-3 border-t border-ink/10 py-3 text-sm/relaxed text-ink/80 @min-[25rem]:mx-4">
             {entry.time && (
               <p className="mb-1 font-medium text-ink">{entry.time} IST</p>
             )}

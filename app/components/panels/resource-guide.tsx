@@ -86,7 +86,7 @@ export function ResourceGuide({
               return (
                 <label
                   key={key}
-                  className="flex min-h-14 cursor-pointer items-start gap-3 border-b border-ink/10 py-3 text-sm leading-relaxed hover:text-violet-900 has-checked:text-teal-800"
+                  className="flex min-h-14 cursor-pointer items-start gap-3 border-b border-ink/10 py-3 text-sm/relaxed hover:text-violet-900 has-checked:text-teal-800"
                 >
                   <input
                     type="checkbox"

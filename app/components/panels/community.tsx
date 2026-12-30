@@ -337,7 +337,7 @@ function MemberButton({
       </span>
       {!selected && (
         <>
-          <strong className="mt-1 text-sm leading-tight font-semibold tracking-tight text-balance group-hover/person:text-violet-800 @sm:text-base @3xl:text-lg">
+          <strong className="mt-1 text-sm/tight font-semibold tracking-tight text-balance group-hover/person:text-violet-800 @sm:text-base @3xl:text-lg">
             {member.name}
           </strong>
           <span className="mt-0.5 text-xs text-ink/70 @sm:text-sm">
