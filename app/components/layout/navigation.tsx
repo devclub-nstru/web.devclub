@@ -70,7 +70,7 @@ const heading =
 const button =
   "h-10 rounded-sm px-2 py-2 text-sm font-normal transition-transform duration-150 ease-out motion-safe:active:not-focus-visible:scale-97 lg:px-3 lg:text-[15px]";
 const join =
-  "ml-auto inline-flex h-10 shrink-0 items-center gap-2 rounded-md border border-orange-800/25 bg-tangerine px-3 py-1.5 text-sm font-medium shadow-sm transition-transform duration-150 ease-out motion-safe:active:not-focus-visible:scale-97";
+  "ml-auto inline-flex h-10 shrink-0 items-center gap-2 rounded-md border border-orange-800/25 bg-tangerine text-ink dark:text-paper px-3 py-1.5 text-sm font-medium shadow-sm transition-transform duration-150 ease-out motion-safe:active:not-focus-visible:scale-97";
 
 function horizontalPosition(style: CSSProperties | undefined) {
   if (typeof style?.left !== "number") return style;
@@ -241,6 +241,7 @@ export function Navigation({
                 className="group/nav z-50 motion-safe:data-sliding:transition-[translate] motion-safe:data-sliding:duration-225 motion-safe:data-sliding:ease-settle"
               >
                 <Menu.Popup
+                  data-chrome=""
                   aria-label={payload?.title}
                   className="relative isolate w-72 origin-(--transform-origin) rounded-md border border-transparent text-ink transition-[opacity,scale] duration-200 ease-settle outline-none data-ending-style:pointer-events-none data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-96 motion-safe:data-starting-style:scale-96"
                 >
