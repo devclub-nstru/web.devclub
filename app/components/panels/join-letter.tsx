@@ -12,7 +12,7 @@ import { FoxStamp, type StampOffset } from "./fox-stamp";
 import { contact } from "@/app/data/club";
 
 const field =
-  "mt-1.5 block w-full rounded-tool border border-ink/20 bg-paper/60 px-3 py-2 text-base font-normal shadow-xs placeholder:text-ink/50 transition-[border-color,background-color,box-shadow] duration-150 ease-out hover:border-ink/35 focus:border-violet-600 focus:bg-white focus:outline-2 focus:outline-violet-200";
+  "mt-1.5 block w-full rounded-tool border border-ink/20 bg-paper/60 px-3 py-2 text-base font-normal shadow-xs placeholder:text-ink/50 transition-[border-color,background-color,box-shadow] duration-150 ease-out hover:border-ink/35 focus:border-violet-600 focus:bg-(--color-surface) focus:outline-2 focus:outline-violet-200 dark:border-black/40 dark:hover:border-black/55 dark:focus:border-violet-400 dark:focus:outline-violet-500/35";
 const subject = "Joining DevClub NST × RU";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
@@ -42,8 +42,8 @@ function measureOffset(
     let y = 0;
     let node: HTMLElement | null = target;
     while (node && node !== root) {
-      x += node.offsetLeft;
-      y += node.offsetTop;
+      x += node.offsetLeft + node.clientLeft;
+      y += node.offsetTop + node.clientTop;
       node =
         node.offsetParent instanceof HTMLElement ? node.offsetParent : null;
     }
@@ -145,7 +145,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24, ease: easeOut }}
-        className="relative min-w-0 scroll-mt-4 self-start overflow-hidden rounded-xl border border-ink/20 bg-white shadow-menu"
+        className="relative min-w-0 scroll-mt-4 self-start overflow-hidden rounded-xl border border-ink/20 bg-(--color-surface) shadow-menu dark:border-black/40"
       >
         <div className="h-1.5 bg-[repeating-linear-gradient(-50deg,#d97558_0_10px,transparent_10px_20px,#638fb9_20px_30px,transparent_30px_40px)]" />
         <div ref={cardRef} className="relative space-y-4 p-4 @xl:p-6">
@@ -199,7 +199,10 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
               <div className="grid items-end gap-3 @sm:grid-cols-[1.35fr_0.65fr]">
                 <label className="min-w-0">
                   Your name{" "}
-                  <span aria-hidden="true" className="text-red-600">
+                  <span
+                    aria-hidden="true"
+                    className="text-red-600 dark:text-red-400"
+                  >
                     *
                   </span>
                   <input
@@ -208,7 +211,9 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                     aria-invalid={submitted && !nameValid}
                     className={
                       field +
-                      (submitted && !nameValid ? " border-red-600/65" : "")
+                      (submitted && !nameValid
+                        ? " border-red-600/65 dark:border-red-400/70"
+                        : "")
                     }
                     autoComplete="given-name"
                     placeholder="First name"
@@ -219,7 +224,10 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                 </label>
                 <label className="min-w-0">
                   Year{" "}
-                  <span aria-hidden="true" className="text-red-600">
+                  <span
+                    aria-hidden="true"
+                    className="text-red-600 dark:text-red-400"
+                  >
                     *
                   </span>
                   <input
@@ -228,7 +236,9 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                     aria-invalid={submitted && !yearValid}
                     className={
                       field +
-                      (submitted && !yearValid ? " border-red-600/65" : "")
+                      (submitted && !yearValid
+                        ? " border-red-600/65 dark:border-red-400/70"
+                        : "")
                     }
                     placeholder="Year 1"
                     value={year}
@@ -239,15 +249,18 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
               </div>
               <label className="min-w-0">
                 GitHub ID{" "}
-                <span aria-hidden="true" className="text-red-600">
+                <span
+                  aria-hidden="true"
+                  className="text-red-600 dark:text-red-400"
+                >
                   *
                 </span>
                 <div
                   className={
-                    "relative mt-1.5 flex items-center rounded-tool border bg-paper/60 shadow-xs transition-[border-color,background-color,box-shadow] duration-150 ease-out focus-within:border-violet-600 focus-within:bg-white focus-within:outline-2 focus-within:outline-violet-200 hover:border-ink/35 " +
+                    "relative mt-1.5 flex items-center rounded-tool border bg-paper/60 shadow-xs transition-[border-color,background-color,box-shadow] duration-150 ease-out focus-within:border-violet-600 focus-within:bg-(--color-surface) focus-within:outline-2 focus-within:outline-violet-200 hover:border-ink/35 dark:focus-within:border-violet-400 dark:focus-within:outline-violet-500/35 dark:hover:border-black/55 " +
                     (submitted && !githubValid
-                      ? "border-red-600/65"
-                      : "border-ink/20")
+                      ? "border-red-600/65 dark:border-red-400/70"
+                      : "border-ink/20 dark:border-black/40")
                   }
                 >
                   <span
@@ -274,7 +287,10 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
               </label>
               <label className="min-w-0">
                 What are you learning?{" "}
-                <span aria-hidden="true" className="text-red-600">
+                <span
+                  aria-hidden="true"
+                  className="text-red-600 dark:text-red-400"
+                >
                   *
                 </span>
                 <textarea
@@ -285,7 +301,9 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                   className={
                     field +
                     " resize-none" +
-                    (submitted && !noteValid ? " border-red-600/65" : "")
+                    (submitted && !noteValid
+                      ? " border-red-600/65 dark:border-red-400/70"
+                      : "")
                   }
                   rows={4}
                   placeholder="I’m learning Git and would love help with my first pull request."
@@ -325,7 +343,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                       },
                     }
               }
-              className="relative col-start-1 row-start-1 flex h-0 min-h-full flex-col overflow-hidden rounded-tool border border-ink/18 bg-[#fcf9ee] shadow-sm select-text"
+              className="relative col-start-1 row-start-1 flex h-0 min-h-full flex-col overflow-hidden rounded-tool border border-ink/18 bg-[#fcf9ee] shadow-sm select-text dark:border-black/40 dark:bg-[#2a292f]"
             >
               <motion.div
                 aria-hidden="true"
@@ -360,6 +378,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                     fill="#f4efe0"
                     stroke="#d7cfbb"
                     strokeWidth="1.5"
+                    className="dark:fill-[#333238] dark:stroke-ink/15"
                   />
                 </svg>
               </motion.div>
@@ -372,6 +391,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                 </div>
                 <div
                   ref={envelopeSlotRef}
+                  data-stamp-slot=""
                   aria-hidden="true"
                   className="h-20 w-18 shrink-0 rounded border border-dashed border-ink/15 bg-paper/45 @xl:h-24 @xl:w-21"
                 />
@@ -400,7 +420,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                       : noteRef.current;
                 firstMissing?.focus({ preventScroll: true });
               }}
-              className="inline-flex min-h-11 grow items-center justify-center gap-2 rounded-tool border border-ink/20 bg-tangerine px-3 text-sm font-semibold shadow-[0_3px_0_#37270830] transition-[background-color,scale] duration-150 ease-out hover:bg-orange-300 motion-safe:active:not-focus-visible:scale-97"
+              className="inline-flex min-h-11 grow items-center justify-center gap-2 rounded-tool border border-ink/20 bg-tangerine px-3 text-sm font-semibold text-ink shadow-[0_3px_0_#37270830] transition-[background-color,scale] duration-150 ease-out hover:bg-orange-300 motion-safe:active:not-focus-visible:scale-97 dark:border-black/40 dark:text-paper"
             >
               Ask to join DevClub
               <ArrowUpRight className="size-4" />
@@ -423,7 +443,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                 setKeyboard(!e.detail);
                 setPreview(next);
               }}
-              className="inline-grid min-h-11 min-w-28 place-items-center rounded-tool border border-ink/20 bg-paper px-3.5 text-sm font-medium text-ink shadow-xs transition-[background-color,border-color,scale] duration-150 ease-out hover:border-ink/30 hover:bg-ink/5 motion-safe:active:not-focus-visible:scale-97"
+              className="inline-grid min-h-11 min-w-28 place-items-center rounded-tool border border-ink/20 bg-paper px-3.5 text-sm font-medium text-ink shadow-xs transition-[background-color,border-color,scale] duration-150 ease-out hover:border-ink/30 hover:bg-ink/5 motion-safe:active:not-focus-visible:scale-97 dark:border-black/40 dark:hover:border-black/55"
             >
               <motion.span
                 aria-hidden={preview}

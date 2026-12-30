@@ -67,7 +67,7 @@ function Membership() {
         </p>
         <a
           href={communityGuide}
-          className="mt-2 inline-flex min-h-10 items-center gap-1 text-sm font-medium underline underline-offset-4 hover:text-violet-800"
+          className="mt-2 inline-flex min-h-10 items-center gap-1 text-sm font-medium underline underline-offset-4 hover:text-violet-800 dark:hover:text-violet-300"
         >
           Community guide
           <ArrowUpRight className="size-4" />
@@ -82,7 +82,7 @@ function Membership() {
         {membership.map((q) => (
           <Accordion.Item key={q.id}>
             <Accordion.Header>
-              <Accordion.Trigger className="group flex min-h-12 w-full items-center justify-between gap-3 py-3 text-left font-medium hover:text-violet-800 aria-expanded:text-violet-800">
+              <Accordion.Trigger className="group flex min-h-12 w-full items-center justify-between gap-3 py-3 text-left font-medium hover:text-violet-800 aria-expanded:text-violet-800 dark:hover:text-violet-300 dark:aria-expanded:text-violet-300">
                 {q.title}
                 <ChevronDown
                   className={
@@ -136,14 +136,17 @@ export function JoinClub({ open }: { open: (item: Shortcut) => void }) {
             className="min-w-0 space-y-5"
           >
             <h3 className="text-3xl leading-[1.06] font-semibold tracking-tight text-balance @sm:text-4xl @4xl:text-5xl">
-              Come build <span className="text-[#7553bb]">with us.</span>
+              Come build{" "}
+              <span className="text-[#7553bb] dark:text-violet-300">
+                with us.
+              </span>
             </h3>
             <p className="leading-relaxed text-ink/80">
               Tell us what you’re learning and open a pull request on your first
               campus sprint. We’ll help you draft a clean intro.{" "}
               <button
                 type="button"
-                className="font-medium text-teal-800 underline underline-offset-4 hover:text-teal-950 @3xl:hidden"
+                className="font-medium text-teal-800 underline underline-offset-4 hover:text-teal-950 @3xl:hidden dark:text-teal-300 dark:hover:text-teal-200"
                 onClick={(event) => {
                   letter.current?.focus({ preventScroll: true });
                   letter.current?.scrollIntoView({
@@ -177,7 +180,7 @@ export function JoinClub({ open }: { open: (item: Shortcut) => void }) {
                       delay: idx * 0.04,
                       ease: easeOut,
                     }}
-                    className="group flex items-center gap-3 rounded-tool border border-ink/10 bg-white/70 px-3 py-2.5 transition-[border-color,background-color] duration-150 ease-out hover:border-ink/20 hover:bg-white"
+                    className="group flex items-center gap-3 rounded-tool border border-ink/10 bg-(--color-surface)/70 px-3 py-2.5 transition-[border-color,background-color] duration-150 ease-out hover:border-ink/20 hover:bg-(--color-surface)"
                   >
                     <span
                       aria-hidden="true"
