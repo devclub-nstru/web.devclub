@@ -91,9 +91,31 @@ function Desktop() {
     );
   }
   const openLinkedHelp = useEffectEvent(() => open("FAQ"));
+  const openLinkedPanel = useEffectEvent((panel: Panel) => open(panel));
   useEffect(() => {
+    const hashPanels: Record<string, Panel> = {
+      about: "About",
+      "join-devclub": "Join DevClub",
+      projects: "Projects",
+      events: "Events",
+      resources: "Resources",
+      terminal: "Terminal",
+      community: "Community",
+      newsletter: "Newsletter",
+      cloud: "Cloud",
+      faq: "FAQ",
+      trash: "Trash",
+    };
     function follow() {
-      if (/^#faq\/[a-z-]+$/.test(window.location.hash)) openLinkedHelp();
+      const hash = window.location.hash;
+      if (/^#faq\/[a-z-]+$/.test(hash)) {
+        openLinkedHelp();
+        return;
+      }
+      const match = /^#panel\/([a-z-]+)$/.exec(hash);
+      if (match && hashPanels[match[1]]) {
+        openLinkedPanel(hashPanels[match[1]]);
+      }
     }
     follow();
     window.addEventListener("hashchange", follow);

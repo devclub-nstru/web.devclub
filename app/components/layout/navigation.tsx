@@ -49,6 +49,7 @@ const labels: Record<Topic, string> = {
   Projects: "Browse projects",
   Events: "Workshops & hackathons",
   Resources: "Learning resources",
+  Terminal: "DevClub terminal",
   Community: "Meet the team",
   Newsletter: "Club newsletter",
   Cloud: "Cloud storage & tools",

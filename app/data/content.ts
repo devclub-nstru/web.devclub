@@ -8,7 +8,13 @@ const newsletter = "https://devclubnstru.substack.com/";
 const dojo = campusProjects + "/open-source-dojo";
 const email = "mailto:" + contact + "?subject=Joining%20DevClub%20NST%20RU";
 
-export const left: Shortcut[] = ["About", "Projects", "Events", "Resources"];
+export const left: Shortcut[] = [
+  "About",
+  "Projects",
+  "Events",
+  "Resources",
+  "Terminal",
+];
 export const right: Shortcut[] = [
   "Community",
   "Newsletter",
@@ -58,6 +64,11 @@ export const sections: Record<
       ["GitHub Skills", "https://skills.github.com/"],
       ["Club repositories", github],
     ],
+  },
+  Terminal: {
+    description:
+      "Query DevClub projects, members, events, resources, newsletter issues and FAQs from an interactive terminal.",
+    links: [["CLI documentation", github]],
   },
   Community: {
     description:

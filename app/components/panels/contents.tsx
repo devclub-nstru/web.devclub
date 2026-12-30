@@ -7,10 +7,11 @@ import { About } from "./about";
 import { useState } from "react";
 import { Events } from "./events";
 import { Resources } from "./resources";
+import { Terminal } from "./terminal";
 import { Projects } from "./projects";
-import { sections } from "@/app/data/content";
+import { JoinClub } from "./join-club";
 import { useDesktop } from "@/app/context/desktop-state";
-import { Glyph, Icon, type Shortcut } from "@/app/components/ui/icons";
+import { Icon, type Shortcut } from "@/app/components/ui/icons";
 
 export type Panel = Shortcut | "Search" | "Menu" | "Join DevClub";
 const row =
@@ -29,9 +30,10 @@ export function Contents({
   if (panel === "Cloud") return <Cloud />;
   if (panel === "Community") return <Community />;
   if (panel === "Resources") return <Resources />;
+  if (panel === "Terminal") return <Terminal open={open} />;
   if (panel === "Events") return <Events />;
   if (panel === "Projects") return <Projects />;
-  if (panel === "About") return <About />;
+  if (panel === "About") return <About open={open} />;
   if (panel === "Trash") return <Trash />;
   if (panel === "Search" || panel === "Menu") {
     const matches = items.filter(
@@ -66,20 +68,5 @@ export function Contents({
       </>
     );
   }
-  const section = sections[panel === "Join DevClub" ? "Community" : panel];
-  return (
-    <>
-      <p className="mb-3 leading-relaxed">{section.description}</p>
-      {section.links?.map(([title, url]) => (
-        <a
-          key={url}
-          className={row + " justify-between border-t border-current/15"}
-          href={url}
-        >
-          {title}
-          <Glyph name="external" />
-        </a>
-      ))}
-    </>
-  );
+  return <JoinClub open={open} />;
 }
