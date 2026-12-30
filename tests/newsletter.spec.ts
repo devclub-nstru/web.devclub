@@ -14,6 +14,14 @@ test("Newsletter displays DevClub Dispatch issues, filters, sidebar preview, boo
   const frame = page.getByRole("dialog", { name: "Newsletter" });
   const sheet = frame.getByRole("region", { name: "Issue 12" });
   await expect(sheet.getByText("ISSUE 12")).toBeVisible();
+  const topGap = await sheet.evaluate((el) => {
+    const scroller = el.closest("[data-window-scroll]");
+    if (!scroller) throw Error("Missing viewport");
+    return (
+      el.getBoundingClientRect().top - scroller.getBoundingClientRect().top
+    );
+  });
+  expect(topGap).toBeLessThanOrEqual(24);
   await expect(frame.getByRole("button", { name: "Read" })).toHaveCount(0);
   await expect(frame.getByRole("button", { name: "Unread" })).toHaveCount(0);
   await expect(frame.getByText("Reading history:")).toHaveCount(0);

@@ -98,6 +98,7 @@ export function Newsletter() {
 
   const articleRef = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const latestId = useRef(initialId);
 
   const monthOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -154,6 +155,7 @@ export function Newsletter() {
     : -1;
 
   useLayoutEffect(() => {
+    latestId.current = activeIssue?.id ?? "";
     const viewport = articleRef.current?.closest("[data-window-scroll]");
     if (viewport) viewport.scrollTop = 0;
     if (focusHeading.current) heading.current?.focus({ preventScroll: true });
@@ -163,8 +165,13 @@ export function Newsletter() {
   function selectIssue(id: string, fromPointer: boolean, explicitDir?: number) {
     const nextIdx = filtered.findIndex((item) => item.id === id);
     if (nextIdx < 0) return;
-    const dir = explicitDir ?? Math.sign(nextIdx - activeIndex);
-    if (id === activeIssue?.id) {
+    const prevId = latestId.current;
+    latestId.current = id;
+    const prevIdx = filtered.findIndex((item) => item.id === prevId);
+    const dir =
+      explicitDir ??
+      Math.sign(nextIdx - (prevIdx >= 0 ? prevIdx : activeIndex));
+    if (id === prevId) {
       const viewport = articleRef.current?.closest("[data-window-scroll]");
       viewport?.scrollTo({
         top: 0,
@@ -180,9 +187,13 @@ export function Newsletter() {
   }
 
   function stepIssue(delta: number, fromPointer: boolean) {
-    if (filtered.length <= 1 || activeIndex < 0) return;
-    const next =
-      filtered[(activeIndex + delta + filtered.length) % filtered.length];
+    if (filtered.length <= 1) return;
+    const currentIdx = filtered.findIndex(
+      (item) => item.id === latestId.current,
+    );
+    const base = currentIdx >= 0 ? currentIdx : activeIndex;
+    if (base < 0) return;
+    const next = filtered[(base + delta + filtered.length) % filtered.length];
     selectIssue(next.id, fromPointer, delta > 0 ? 1 : -1);
   }
 
@@ -226,7 +237,7 @@ export function Newsletter() {
             }
           >
             <Bookmark saved={savedOnly} />
-            <span className="hidden @min-[42rem]:inline">Bookmarks</span>
+            <span className="hidden @2xl:inline">Bookmarks</span>
             {bookmarks.size > 0 && (
               <span className="rounded-full bg-[#c2410c]/12 px-1.5 py-0.5 text-xs font-semibold text-[#c2410c] tabular-nums">
                 {bookmarks.size}
@@ -289,7 +300,7 @@ export function Newsletter() {
                     aria-pressed={bookmarks.has(activeIssue.id)}
                     onClick={() => toggleBookmark(activeIssue.id)}
                     className={
-                      "inline-flex h-8 w-8 items-center justify-center gap-1.5 rounded-tool border px-1 text-xs font-medium transition-colors motion-safe:active:not-focus-visible:scale-97 @sm:w-20 " +
+                      "inline-flex size-8 items-center justify-center gap-1.5 rounded-tool border px-1 text-xs font-medium transition-colors motion-safe:active:not-focus-visible:scale-97 @sm:w-20 " +
                       (bookmarks.has(activeIssue.id)
                         ? "border-[#c2410c]/40 bg-orange-50 text-[#9a3412]"
                         : "border-ink/15 bg-white text-ink/75 hover:border-ink/30")
@@ -356,7 +367,7 @@ export function Newsletter() {
                       {activeIssue.title}
                     </h3>
                     {activeIssue.subtitle && (
-                      <p className="text-sm leading-relaxed text-pretty text-ink/75 @lg:text-base">
+                      <p className="text-sm/relaxed text-pretty text-ink/75 @lg:text-base">
                         {activeIssue.subtitle}
                       </p>
                     )}
@@ -375,7 +386,7 @@ export function Newsletter() {
                   </div>
                   <NewsletterCover variant="reader" issue={activeIssue} />
                 </div>
-                <div className="mt-5 space-y-4 border-t border-ink/10 pt-5 text-sm leading-relaxed text-pretty text-ink/85 @sm:text-base @3xl:columns-2 @3xl:gap-7 @3xl:[&>p]:break-inside-avoid-column">
+                <div className="mt-5 space-y-4 border-t border-ink/10 pt-5 text-sm/relaxed text-pretty text-ink/85 @sm:text-base @3xl:columns-2 @3xl:gap-7 @3xl:[&>p]:break-inside-avoid-column">
                   {activeIssue.paragraphs.map((paragraph, index) => (
                     <p
                       key={index}

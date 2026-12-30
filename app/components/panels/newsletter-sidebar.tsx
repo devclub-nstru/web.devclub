@@ -1,6 +1,6 @@
 import { Menu } from "@base-ui/react/menu";
 import { NewsletterCover } from "./newsletter-cover";
-import { Bookmark, List, Mail } from "@/app/components/ui/doodles";
+import { Bookmark, List } from "@/app/components/ui/doodles";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
   formatIssueDate,
@@ -64,20 +64,7 @@ export function NewsletterSidebar({
 
   return (
     <>
-      <div className="mb-3 flex min-h-9 items-center justify-between gap-2 @max-[44rem]:sticky @max-[44rem]:top-0 @max-[44rem]:z-20 @max-[44rem]:bg-paper @max-[44rem]:py-1.5 @sm:mb-4">
-        <div className="flex items-center gap-2 font-semibold tracking-tight @sm:text-lg">
-          <Mail size={22} />
-          DevClub Dispatch
-        </div>
-        <span className="hidden items-center gap-2 text-xs font-medium text-ink/65 tabular-nums @min-[44rem]:flex">
-          <span className="h-1.5 w-20 overflow-hidden rounded-full bg-ink/10">
-            <span
-              className="block h-full origin-left bg-orange-500 motion-safe:transition-transform motion-safe:duration-200"
-              style={{ transform: "scaleX(" + read.size / totalCount + ")" }}
-            />
-          </span>
-          {read.size} of {totalCount} read
-        </span>
+      <div className="sticky top-0 z-20 mb-3 flex min-h-9 items-center justify-between gap-2 bg-paper py-2 @min-[44rem]:hidden">
         <Menu.Root modal={false}>
           <Menu.Trigger
             aria-label="Dispatch issues"
@@ -86,7 +73,7 @@ export function NewsletterSidebar({
                 ? `ISSUE ${formatIssueNumber(issues[activeIndex].issue)} · ${issues[activeIndex].title}`
                 : "Dispatch issues"
             }
-            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-tool border border-ink/15 bg-white px-2 text-xs font-medium shadow-sm hover:bg-orange-50 @min-[44rem]:hidden"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-tool border border-ink/15 bg-white px-2 text-xs font-medium shadow-sm hover:bg-orange-50"
           >
             <List size={16} /> Issues{" "}
             <span className="text-ink/65 tabular-nums">{issues.length}</span>
@@ -203,7 +190,7 @@ export function NewsletterSidebar({
                 </span>
               </div>
               <NewsletterCover issue={previewIssue} variant="preview" />
-              <strong className="line-clamp-2 text-sm leading-snug font-semibold text-ink">
+              <strong className="line-clamp-2 text-sm/snug font-semibold text-ink">
                 {previewIssue.title}
               </strong>
               <span className="flex items-center justify-between gap-2 text-xs text-ink/65">
