@@ -15,9 +15,9 @@ import { ProjectPreview } from "./project-preview";
 import { chapters, chapterNumber, StudyNavigation } from "./study-navigation";
 
 const link =
-  "inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-md border border-ink/15 bg-white px-3 text-sm font-medium text-ink shadow-sm transition-colors hover:border-violet-400 hover:text-violet-900 focus-visible:transition-none [&>svg]:size-4 [&>svg]:shrink-0";
+  "inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-md border border-ink/15 bg-(--color-surface) px-3 text-sm font-medium text-ink shadow-sm transition-colors hover:border-violet-400 hover:text-violet-900 focus-visible:transition-none dark:border-black/35 dark:hover:text-violet-200 [&>svg]:size-4 [&>svg]:shrink-0";
 const inline =
-  "inline-flex items-center gap-1 text-sm font-medium text-[#75469b] underline-offset-4 hover:underline [&>svg]:size-4 [&>svg]:shrink-0";
+  "inline-flex items-center gap-1 text-sm font-medium text-[#75469b] underline-offset-4 hover:underline dark:text-violet-300 [&>svg]:size-4 [&>svg]:shrink-0";
 
 function Prose({ paragraphs }: { paragraphs: readonly string[] }) {
   return (
@@ -55,7 +55,7 @@ function Overview({ project, url }: { project: Project; url: string }) {
         </p>
         <div className="flex flex-wrap gap-2">
           <a
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-ink/20 bg-tangerine px-3 text-sm font-medium shadow-sm transition-colors hover:bg-orange-300"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-ink/20 bg-tangerine px-3 text-sm font-medium text-ink shadow-sm transition-colors hover:bg-orange-300 dark:border-black/40 dark:text-paper"
             href={url}
           >
             View repository <Github size={16} />
@@ -118,12 +118,12 @@ export function ProjectDetails({
       {study.metrics.map(([value, label]) => (
         <div
           key={label}
-          className="flex items-center justify-between gap-2 rounded-lg border border-ink/10 bg-white p-3 shadow-sm @min-[31rem]:flex-col-reverse @min-[31rem]:items-start @min-[31rem]:justify-end @min-[45rem]:p-4"
+          className="flex items-center justify-between gap-2 rounded-lg border border-ink/10 bg-(--color-surface) p-3 shadow-sm @min-[31rem]:flex-col-reverse @min-[31rem]:items-start @min-[31rem]:justify-end @min-[45rem]:p-4"
         >
           <dt className="text-xs font-medium text-ink/65 @min-[45rem]:text-sm">
             {label}
           </dt>
-          <dd className="text-lg font-semibold tracking-tight text-[#75469b] tabular-nums @min-[45rem]:text-xl">
+          <dd className="text-lg font-semibold tracking-tight text-[#75469b] tabular-nums @min-[45rem]:text-xl dark:text-violet-300">
             {value}
           </dd>
         </div>
@@ -141,7 +141,7 @@ export function ProjectDetails({
       <ul className="grid gap-2 border-t border-ink/10 pt-3">
         {study.objectives.goals.map((goal) => (
           <li key={goal} className="flex items-start gap-2 text-sm/relaxed">
-            <CheckCircle2 className="mt-1 size-4 shrink-0 text-[#75469b]" />
+            <CheckCircle2 className="mt-1 size-4 shrink-0 text-[#75469b] dark:text-violet-300" />
             <span>{goal}</span>
           </li>
         ))}
@@ -153,7 +153,7 @@ export function ProjectDetails({
       <ul className="grid gap-2 border-t border-ink/10 pt-3">
         {project.highlights.map((text) => (
           <li key={text} className="flex items-start gap-2 text-sm/relaxed">
-            <CheckCircle2 className="mt-1 size-4 shrink-0 text-teal-700" />
+            <CheckCircle2 className="mt-1 size-4 shrink-0 text-teal-700 dark:text-teal-300" />
             <span>{text}</span>
           </li>
         ))}
@@ -165,7 +165,7 @@ export function ProjectDetails({
         {study.engineering.specs.map(([layer, tech]) => (
           <div
             key={layer}
-            className="rounded-lg border border-ink/10 bg-white p-3 shadow-xs"
+            className="rounded-lg border border-ink/10 bg-(--color-surface) p-3 shadow-xs"
           >
             <dt className="text-xs font-medium text-ink/60">{layer}</dt>
             <dd className="mt-0.5 text-sm font-semibold text-ink">{tech}</dd>
@@ -176,7 +176,7 @@ export function ProjectDetails({
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-md border border-ink/10 bg-white px-2.5 py-1 text-xs font-medium text-ink/80"
+            className="rounded-md border border-ink/10 bg-(--color-surface) px-2.5 py-1 text-xs font-medium text-ink/80"
           >
             {tag}
           </span>
@@ -201,7 +201,7 @@ export function ProjectDetails({
           </p>
         </div>
       )}
-      <div className="rounded-lg border border-ink/10 bg-white p-4 text-sm/relaxed">
+      <div className="rounded-lg border border-ink/10 bg-(--color-surface) p-4 text-sm/relaxed">
         <strong className="mb-1 block font-semibold text-ink">
           Try it yourself
         </strong>
@@ -222,7 +222,7 @@ export function ProjectDetails({
           className="grid items-start gap-4 border-t border-ink/15 py-5 @3xl:grid-cols-[29%_1fr] @3xl:gap-6 @3xl:py-6"
         >
           <h4 className="flex items-baseline gap-3 text-xl/tight font-semibold tracking-tight text-balance @3xl:grid @3xl:gap-2">
-            <span className="text-sm font-medium tracking-normal text-[#75469b] tabular-nums">
+            <span className="text-sm font-medium tracking-normal text-[#75469b] tabular-nums dark:text-violet-300">
               {chapterNumber(index + 1)}
             </span>
             {chapters[index + 1][0]}
@@ -241,7 +241,7 @@ export function ProjectDetails({
             <button
               type="button"
               key={item.repo}
-              className="group flex items-center gap-3 rounded-md border border-ink/15 bg-white p-3 text-left transition-colors hover:border-violet-400"
+              className="group flex items-center gap-3 rounded-md border border-ink/15 bg-(--color-surface) p-3 text-left transition-colors hover:border-violet-400"
               onClick={(event) => explore(item, event.detail > 0)}
             >
               <ProjectArt project={item} compact />
