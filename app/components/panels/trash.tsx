@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { RotateCcw, Search, Undo2 } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { Ban, RotateCcw, Search, Undo2 } from "lucide-react";
 import { Icon } from "@/app/components/ui/icons";
+import { useTooltip } from "@/app/components/ui/tooltip";
 import { WindowTools, toolLink } from "@/app/components/window/window-tools";
 import { useDesktop } from "@/app/context/desktop-state";
 import { trashFiles, type TrashFile } from "@/app/data/trash";
@@ -24,18 +25,35 @@ function SectionRule({ title, count }: { title: string; count: number }) {
 }
 
 function RestrictedFileTile({ file }: { file: TrashFile }) {
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const { triggerProps, portal } = useTooltip<HTMLDivElement>({
+    anchorRef,
+    label: "Not accessible",
+  });
+
   return (
-    <div
-      aria-disabled="true"
-      className="flex h-full w-full cursor-not-allowed flex-col items-center rounded-xl px-2 py-2.5 text-center transition-colors duration-150 ease-out hover:bg-ink/4"
-    >
-      <span className="grid size-12 place-items-center">
-        <TrashFileIcon kind={file.icon} />
-      </span>
-      <span className="mt-2 w-full text-xs leading-snug font-medium text-balance wrap-break-word text-ink/90">
-        {file.name}
-      </span>
-    </div>
+    <>
+      <div
+        ref={anchorRef}
+        aria-disabled="true"
+        {...triggerProps}
+        className="group flex h-full w-full cursor-not-allowed flex-col items-center rounded-xl px-2 py-2.5 text-center transition-colors duration-150 ease-out hover:bg-ink/4"
+      >
+        <span className="relative grid size-12 place-items-center transition-opacity duration-150 ease-out group-hover:opacity-65">
+          <TrashFileIcon kind={file.icon} />
+          <span
+            aria-hidden="true"
+            className="absolute -right-0.5 -bottom-0.5 grid size-4.5 place-items-center rounded-full border border-ink/20 bg-paper text-ink/80 opacity-0 shadow-xs transition-opacity duration-150 ease-out pointer-fine:group-hover:opacity-100"
+          >
+            <Ban className="size-2.5" />
+          </span>
+        </span>
+        <span className="mt-2 w-full text-xs leading-snug font-medium text-balance wrap-break-word text-ink/90 transition-opacity duration-150 ease-out group-hover:opacity-70">
+          {file.name}
+        </span>
+      </div>
+      {portal}
+    </>
   );
 }
 
