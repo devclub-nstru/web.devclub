@@ -56,7 +56,7 @@ export function ShortcutName({
           if (event.key === "Escape") end(false, true);
           else if (!error) end(true, true);
         }}
-        className="pointer-events-auto field-sizing-content max-h-12 w-fit max-w-29 min-w-12 resize-none rounded-sm border border-white/70 bg-slate-800/95 px-1 py-px text-center text-xs leading-3.5 font-medium break-all text-white ring-3 ring-sky-500/80 transition-opacity duration-100 ease-out outline-none selection:bg-blue-500 selection:text-white focus-visible:outline-none aria-invalid:ring-red-400 motion-safe:starting:opacity-70"
+        className="pointer-events-auto field-sizing-content max-h-12 w-fit max-w-29 min-w-12 resize-none rounded-sm border border-white/70 bg-slate-800/95 px-1 py-px text-center text-xs/3.5 font-medium break-all text-white ring-3 ring-sky-500/80 transition-opacity duration-100 ease-out outline-none selection:bg-blue-500 selection:text-white focus-visible:outline-none aria-invalid:ring-red-400 motion-safe:starting:opacity-70"
       />
       {error && (
         <span
