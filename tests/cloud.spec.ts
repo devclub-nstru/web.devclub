@@ -126,3 +126,100 @@ test("Cloud fits mobile width and respects reduced motion", async ({
   await expect(preview).toBeHidden();
   await expect(frame).toBeVisible();
 });
+
+test("Cloud combines grid, orientation and saved photos across reloads", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const open = () =>
+    page.getByLabel("Desktop shortcuts").getByText("Cloud").click();
+  await open();
+  const frame = page.getByRole("dialog", { name: "Cloud" });
+  const button = (name: string) =>
+    frame.getByRole("button", { name, exact: true });
+  await button("Square grid").click();
+  await expect(button("Square grid")).toHaveAttribute("aria-pressed", "true");
+  await frame.getByRole("combobox", { name: "Photo orientation" }).click();
+  await page.getByRole("option", { name: "Landscape" }).click();
+  const landscape = cloudPhotos.filter((p) => p.width >= p.height);
+  await expect(frame.getByRole("status")).toHaveText(
+    landscape.length + " photos",
+  );
+  const first = button("Preview " + landscape[0].title);
+  const box = await first.boundingBox();
+  expect(box?.width).toBeCloseTo(box?.height ?? 0, 0);
+  await first.click();
+  const preview = page.getByRole("dialog", { name: /^Preview:/ });
+  await preview.getByRole("button", { name: "Save photo" }).click();
+  await preview.getByRole("button", { name: "Next photo" }).click();
+  await expect(preview.locator("h2")).toHaveText(landscape[1].title);
+  await page.keyboard.press("Escape");
+  await expect(button("Preview " + landscape[1].title)).toBeFocused();
+  await page.reload();
+  await open();
+  await button("Show saved photos").click();
+  await expect(frame.getByRole("status")).toHaveText("1 photo");
+  await first.click();
+  await expect(preview.getByRole("button", { name: "Next photo" })).toHaveCount(
+    0,
+  );
+  await preview.getByRole("button", { name: "Unsave photo" }).click();
+  await expect(preview).toBeHidden();
+  await expect(button("Show all photos")).toBeFocused();
+  await button("Show all photos").click();
+  await expect(frame.getByRole("status")).toHaveText("36 photos");
+});
+
+test("Cloud fits rotated photos, supports dragging and keeps browser zoom shortcuts free", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Desktop shortcuts").getByText("Cloud").click();
+  await page
+    .getByRole("button", { name: "Preview " + cloudPhotos[0].title })
+    .click();
+  const preview = page.getByRole("dialog", { name: /^Preview:/ });
+  const image = preview.getByRole("img", { name: cloudPhotos[0].title });
+  await page.keyboard.press("r");
+  await expect
+    .poll(async () => {
+      const box = await image.boundingBox();
+      return box && box.width > box.height;
+    })
+    .toBeTruthy();
+  const bounds = await image.boundingBox();
+  const stage = await preview.locator("[data-photo-stage]").boundingBox();
+  if (!bounds || !stage) throw new Error("Missing image measurements");
+  expect(bounds.width).toBeLessThanOrEqual(stage.width + 1);
+  await page.keyboard.press("Control+=");
+  await expect(preview.getByRole("button", { name: "Reset zoom" })).toHaveText(
+    "100%",
+  );
+  const x = bounds.x + bounds.width / 2,
+    y = bounds.y + bounds.height / 2;
+  await preview.getByRole("button", { name: "Zoom in" }).click();
+  await expect
+    .poll(async () => (await image.boundingBox())?.width ?? 0)
+    .toBeGreaterThan(bounds.width * 1.2);
+  const before = await image.boundingBox();
+  if (!before) throw new Error("Missing zoomed image");
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 60, y, { steps: 10 });
+  await page.mouse.up();
+  await expect(preview.getByRole("button", { name: "Reset zoom" })).toHaveText(
+    "125%",
+  );
+  await expect
+    .poll(async () => (await image.boundingBox())?.x ?? 0)
+    .toBeGreaterThan(before.x + 20);
+  await preview.getByRole("button", { name: "Reset zoom" }).click();
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 160, y, { steps: 10 });
+  await page.mouse.up();
+  await expect(preview.locator("h2")).toHaveText(cloudPhotos[1].title);
+  await expect(preview.getByRole("button", { name: "Reset zoom" })).toHaveText(
+    "100%",
+  );
+});
