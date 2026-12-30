@@ -1,3 +1,4 @@
+import { Settings } from "lucide-react";
 import { useDesktop } from "@/app/context/desktop-state";
 import { useNewsletterIssues } from "@/app/context/newsletter-state";
 import type { ReactNode } from "react";
@@ -120,6 +121,7 @@ export function Icon({ name }: { name: Shortcut }) {
   );
 }
 const glyphs = {
+  settings: Settings,
   chart: Chart,
   ticket: Ticket,
   pulse: Pulse,
