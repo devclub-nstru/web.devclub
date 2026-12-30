@@ -722,9 +722,11 @@ const illustrations = {
 export function ProjectArt({
   project,
   compact = false,
+  followPointer = true,
 }: {
   project: Pick<Project, "art"> & Partial<Pick<Project, "tint">>;
   compact?: boolean;
+  followPointer?: boolean;
 }) {
   const Container = compact ? "span" : "div";
   return (
@@ -755,7 +757,7 @@ export function ProjectArt({
           stroke="none"
           d="M-73 9 3-35 82 9 6 54Z"
         />
-        <Scene>
+        <Scene followPointer={followPointer}>
           <Block x={-43} y={-43} z={-7} w={86} d={86} h={7} color="cream" />
           {illustrations[project.art]}
         </Scene>

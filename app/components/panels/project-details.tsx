@@ -4,7 +4,7 @@ import {
   ChevronRight,
   GitBranch,
   GitCommitHorizontal,
-} from "lucide-react";
+} from "@/app/components/ui/doodles";
 import { studies } from "@/app/data/case-studies";
 import { catalog, type Project } from "@/app/data/projects";
 import { Glyph } from "@/app/components/ui/icons";

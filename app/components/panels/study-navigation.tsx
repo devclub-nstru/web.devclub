@@ -1,5 +1,5 @@
 import { Menu } from "@base-ui/react/menu";
-import { List } from "lucide-react";
+import { List } from "@/app/components/ui/doodles";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { Project } from "@/app/data/projects";
 import { studies } from "@/app/data/case-studies";

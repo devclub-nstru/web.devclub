@@ -1,5 +1,5 @@
 import { useWindowHistory } from "@/app/context/window-history";
-import { ChevronRight, RotateCcw } from "lucide-react";
+import { ChevronRight, RotateCcw } from "@/app/components/ui/doodles";
 import {
   ProjectFilters,
   projectSource,

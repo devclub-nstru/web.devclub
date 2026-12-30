@@ -7,7 +7,7 @@ import {
   Bell,
   Tag,
   ArrowRight,
-} from "lucide-react";
+} from "@/app/components/ui/doodles";
 import { projects } from "@/app/data/club";
 import { brandLogos } from "./brand-logos";
 import { useReducedMotion } from "motion/react";

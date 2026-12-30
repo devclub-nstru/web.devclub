@@ -12,7 +12,7 @@ import {
   PanelsTopLeft,
   GraduationCap,
   ListFilter,
-} from "lucide-react";
+} from "@/app/components/ui/doodles";
 import { Slider } from "./slider";
 
 import { organization } from "@/app/data/club";
