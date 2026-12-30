@@ -1,4 +1,4 @@
-import { ArrowUp, Check, Copy } from "@/app/components/ui/doodles";
+import { Check, Copy } from "@/app/components/ui/doodles";
 import { useEffect, useState } from "react";
 
 const destinations = [
@@ -8,7 +8,7 @@ const destinations = [
   ["FAQ", "questions"],
 ] as const;
 
-export function AboutNavigation({ back = false }: { back?: boolean }) {
+export function AboutNavigation() {
   function jump(id: string, keyboard: boolean) {
     const target = document.getElementById("about-" + id);
     if (!target) return;
@@ -24,16 +24,6 @@ export function AboutNavigation({ back = false }: { back?: boolean }) {
   }
   const button =
     "inline-flex min-h-8 items-center justify-center gap-1 rounded-tool px-1 text-xs @sm:text-sm font-medium text-ink/75 transition-colors duration-150 hover:bg-ink/5 hover:text-ink focus-visible:transition-none @min-[34rem]:px-3";
-  if (back)
-    return (
-      <button
-        className={button}
-        onClick={(event) => jump("top", event.detail === 0)}
-      >
-        Back to top
-        <ArrowUp className="size-4" />
-      </button>
-    );
   return (
     <nav
       aria-label="About sections"
