@@ -28,9 +28,21 @@ test("Projects combines filters, keeps the result through restore and resets emp
   await expect(
     frame.getByRole("link", { name: "View repository" }),
   ).toHaveAttribute("href", "https://github.com/devclub-nstru/Trace");
-  await expect(frame.locator("code")).toHaveText(
-    "git clone https://github.com/devclub-nstru/Trace.git",
+  await expect(frame.locator('[data-chapter="1"]')).toContainText(
+    "Team & Credits",
   );
+  await expect(frame.getByRole("button", { name: "Copy command" })).toHaveCount(
+    0,
+  );
+  await expect(
+    frame.getByRole("link", { name: "All contributors" }),
+  ).toHaveCount(0);
+  await expect(frame.getByRole("link", { name: "Commit history" })).toHaveCount(
+    0,
+  );
+  await expect(
+    frame.getByRole("link", { name: "Read the README" }),
+  ).toHaveCount(0);
   await frame.getByLabel("Minimize").click();
   await page.getByLabel("Restore Projects").click();
   await frame.getByRole("heading", { name: "Projects", exact: true }).hover();
@@ -138,11 +150,8 @@ test("Project filters follow keyboard and pointer changes without closing the wi
   await expect(categories).toBeFocused();
   await frame.getByRole("button", { name: "Cluster Watch" }).click();
   await expect(
-    frame.getByRole("link", { name: "Commit history" }),
-  ).toHaveAttribute(
-    "href",
-    "https://github.com/nst-sdc/cluster-watch/commits/main/",
-  );
+    frame.getByRole("link", { name: "View repository" }),
+  ).toHaveAttribute("href", "https://github.com/nst-sdc/cluster-watch");
   await frame.getByRole("button", { name: /Trace/ }).click();
   await expect(frame.getByRole("heading", { name: "Trace" })).toBeVisible();
   await frame.getByRole("heading", { name: "Projects", exact: true }).hover();

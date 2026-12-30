@@ -25,10 +25,16 @@ test("Every project has an illustrated study with traceable credits and decision
     await expect(walkthrough.getByRole("radio").nth(1)).toBeChecked();
     await expect(walkthrough.locator('p[aria-hidden="false"]')).toHaveCount(1);
     const url = project.owner + "/" + project.repo;
-    await expect(
-      frame.getByRole("link", { name: "All contributors" }),
-    ).toHaveAttribute("href", url + "/graphs/contributors");
-    const commit = frame.locator('[data-chapter="7"] a');
+    await expect(frame.locator('[data-chapter="1"]')).toContainText(
+      "Team & Credits",
+    );
+    await expect(frame.locator('[data-chapter="1"] a').first()).toHaveAttribute(
+      "href",
+      /https:\/\/github\.com\//,
+    );
+    await expect(frame.locator('[data-chapter="2"] dt')).toHaveCount(6);
+    await expect(frame.locator('[data-chapter="7"] dt')).toHaveCount(3);
+    const commit = frame.locator('[data-chapter="8"] a');
     expect(await commit.getAttribute("href")).toContain(url + "/commit/");
     await frame.getByRole("heading", { name: "Projects", exact: true }).hover();
     await frame.getByRole("button", { name: "Back", exact: true }).click();
@@ -44,7 +50,7 @@ test("Study rail and compact menu follow the chapter inside the Projects window"
   const frame = page.getByRole("dialog", { name: "Projects" });
   await frame.getByRole("button", { name: "Async Node", exact: true }).click();
   const rail = frame.getByRole("navigation", { name: "Case study progress" });
-  const final = rail.getByRole("button", { name: "09 Final Product" });
+  const final = rail.getByRole("button", { name: "10 Final Product" });
   const bounds = await rail.boundingBox();
   const windowBounds = await frame.boundingBox();
   if (!bounds || !windowBounds) throw Error("Missing study rail");
@@ -69,10 +75,10 @@ test("Study rail and compact menu follow the chapter inside the Projects window"
   await expect(
     frame.getByRole("button", { name: "Trigger issue" }),
   ).toBeInViewport();
-  await rail.getByRole("button", { name: "12 Team & Credits" }).press("Enter");
-  await expect(
-    frame.getByRole("link", { name: "All contributors" }),
-  ).toBeInViewport();
+  await rail.getByRole("button", { name: "02 Team & Credits" }).press("Enter");
+  await expect(frame.locator('[data-chapter="1"]')).toContainText(
+    "Selected contributors to",
+  );
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(rail).toBeHidden();
   const index = frame.getByRole("button", { name: "Case study sections" });
