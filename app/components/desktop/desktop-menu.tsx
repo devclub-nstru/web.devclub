@@ -6,7 +6,7 @@ import type { Shortcut } from "@/app/components/ui/icons";
 import { arrangeLayout, type DesktopItem } from "@/app/lib/icon-layout";
 
 const popup =
-  "min-w-52 origin-(--transform-origin) rounded-md border border-ink/15 bg-white p-1 text-sm text-ink shadow-menu outline-none transition-[opacity,scale,translate] duration-200 ease-settle data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-100 motion-safe:data-starting-style:scale-97 motion-safe:data-starting-style:-translate-y-1 motion-safe:data-ending-style:scale-98 motion-safe:data-ending-style:-translate-y-0.5 data-ending-style:ease-out";
+  "min-w-52 origin-(--transform-origin) rounded-md border border-ink/15 bg-paper p-1 text-sm text-ink shadow-menu outline-none transition-[opacity,scale,translate] duration-200 ease-settle data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-100 motion-safe:data-starting-style:scale-97 motion-safe:data-starting-style:-translate-y-1 motion-safe:data-ending-style:scale-98 motion-safe:data-ending-style:-translate-y-0.5 data-ending-style:ease-out dark:border-black/45";
 const item =
   "flex min-h-10 cursor-pointer items-center gap-2.5 rounded-sm px-3 outline-none select-none data-highlighted:bg-ink/6 data-popup-open:bg-ink/6 active:bg-ink/10 [&>svg]:size-4";
 
@@ -18,7 +18,7 @@ export function DesktopMenu({
   editing,
 }: {
   children: ReactNode;
-  open: (id: Shortcut) => void;
+  open: (id: Shortcut | "Settings") => void;
   clear: () => void;
   rename: (id: Shortcut) => void;
   editing: boolean;
@@ -73,6 +73,7 @@ export function DesktopMenu({
       <ContextMenu.Portal>
         <ContextMenu.Positioner className="z-60" collisionPadding={8}>
           <ContextMenu.Popup
+            data-chrome=""
             finalFocus={editing ? false : undefined}
             aria-label="Desktop options"
             className={popup}
@@ -112,7 +113,9 @@ export function DesktopMenu({
                     </ContextMenu.Item>
                     <ContextMenu.Separator className="mx-2 my-1 h-px bg-ink/10" />
                     <ContextMenu.Item
-                      className={item + " text-red-700"}
+                      className={
+                        item + " text-red-700 [html[data-dark]_&]:text-red-300"
+                      }
                       onClick={() => {
                         clear();
                         change(target.id, { trashed: true });
@@ -151,6 +154,7 @@ export function DesktopMenu({
                       collisionPadding={8}
                     >
                       <ContextMenu.Popup
+                        data-chrome=""
                         aria-label="Sort icons"
                         className={popup}
                       >
@@ -176,6 +180,17 @@ export function DesktopMenu({
                 >
                   <Glyph name="grid" />
                   Reset positions
+                </ContextMenu.Item>
+                <ContextMenu.Separator className="mx-2 my-1 h-px bg-ink/10" />
+                <ContextMenu.Item
+                  className={item}
+                  onClick={() => {
+                    clear();
+                    open("Settings");
+                  }}
+                >
+                  <Glyph name="settings" />
+                  Settings
                 </ContextMenu.Item>
               </>
             )}
