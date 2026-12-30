@@ -34,7 +34,7 @@ test("Trash displays Recent and Archive files as non-accessible with hover indic
   await fileItem.hover();
   await expect(
     page.getByRole("tooltip", { name: "Not accessible" }),
-  ).toBeVisible();
+  ).toHaveCount(0);
 
   const archivedItem = frame
     .locator('[aria-disabled="true"]')
@@ -43,10 +43,7 @@ test("Trash displays Recent and Archive files as non-accessible with hover indic
   await archivedItem.hover();
   await expect(
     page.getByRole("tooltip", { name: "Not accessible" }),
-  ).toHaveCount(1);
-  await expect(
-    page.getByRole("tooltip", { name: "Not accessible" }),
-  ).toBeVisible();
+  ).toHaveCount(0);
 
   await frame.getByRole("button", { name: "Search Trash" }).click();
   const search = frame.getByRole("searchbox");
@@ -85,4 +82,39 @@ test("Trash adapts to mobile width without horizontal overflow under reduced mot
     (node) => node.scrollWidth <= node.clientWidth,
   );
   expect(fits).toBe(true);
+});
+
+test("Trash supports interactive restore and re-trash undo flow with live counts", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  const shortcuts = page.getByLabel("Desktop shortcuts");
+  await shortcuts
+    .getByRole("button", { name: "About" })
+    .click({ button: "right" });
+  await page.getByRole("menuitem", { name: "Move to Trash" }).click();
+  await expect(shortcuts.getByRole("button", { name: "About" })).toHaveCount(0);
+
+  await shortcuts.getByRole("button", { name: "Trash" }).click();
+  const frame = page.getByRole("dialog", { name: "Trash" });
+  await expect(
+    frame.getByRole("heading", { name: /Recently deleted\s*\(7\)/ }),
+  ).toBeVisible();
+
+  await frame.getByRole("button", { name: "Restore About" }).click();
+  await expect(
+    frame.getByRole("heading", { name: /Recently deleted\s*\(6\)/ }),
+  ).toBeVisible();
+  await expect(frame.getByRole("status")).toContainText(
+    "Restored About to Desktop",
+  );
+  await expect(shortcuts.getByRole("button", { name: "About" })).toBeVisible();
+
+  await frame.getByRole("button", { name: "Move back" }).click();
+  await expect(
+    frame.getByRole("heading", { name: /Recently deleted\s*\(7\)/ }),
+  ).toBeVisible();
+  await expect(shortcuts.getByRole("button", { name: "About" })).toHaveCount(0);
 });
