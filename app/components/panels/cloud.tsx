@@ -1,77 +1,128 @@
 import Image from "next/image";
-import { ImageOff, Maximize2, Search } from "@/app/components/ui/doodles";
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useInView } from "motion/react";
+import {
+  ImageOff,
+  Maximize2,
+  Search,
+  Bookmark,
+} from "@/app/components/ui/doodles";
+import { Camera } from "./cloud-icons";
+import { useCallback, useLayoutEffect, useRef, useState, useMemo } from "react";
 import { cloudPhotoUrl, cloudPhotos, type CloudPhoto } from "@/app/data/cloud";
-import { WindowTools, toolLink } from "../window/window-tools";
+import { toolLink } from "../window/window-tools";
+import { CloudTools, fitsFormat, type PhotoFormat } from "./cloud-tools";
+import { useCloudBookmarks } from "@/app/hooks/cloud-bookmarks";
 import { CloudPreview } from "./cloud-preview";
 
 function PhotoTile({
   photo,
+  grid,
+  saved,
+  toggle,
   onOpen,
   registerRef,
 }: {
   photo: CloudPhoto;
-  onOpen: (photo: CloudPhoto, trigger: HTMLButtonElement) => void;
+  grid: boolean;
+  saved: boolean;
+  toggle: () => void;
+  onOpen: (photo: CloudPhoto, keyboard: boolean) => void;
   registerRef: (id: string, node: HTMLButtonElement | null) => void;
 }) {
+  const tile = useRef<HTMLDivElement>(null);
+  const nearby = useInView(tile, { once: true, margin: "180px 0px" });
   const [loaded, setLoaded] = useState(false);
   const [errored, setErrored] = useState(false);
 
   return (
-    <div className="mb-3.5 break-inside-avoid @sm:mb-4">
+    <div
+      ref={tile}
+      style={
+        {
+          "--tilt": (grid ? 0 : photo.tilt * 0.45) + "deg",
+        } as React.CSSProperties
+      }
+      className={
+        "group/tile relative min-w-0 break-inside-avoid focus-within:z-10 focus-within:rotate-0 motion-safe:rotate-(--tilt) motion-safe:transition-[rotate,scale] motion-safe:duration-200 motion-safe:ease-settle motion-safe:pointer-fine:hover:z-10 motion-safe:pointer-fine:hover:scale-[1.015] motion-safe:pointer-fine:hover:rotate-0 " +
+        (grid ? "" : "mb-3 @sm:mb-4")
+      }
+    >
       <button
         ref={(node) => registerRef(photo.id, node)}
         type="button"
         aria-label={"Preview " + photo.title}
-        onClick={(e) => onOpen(photo, e.currentTarget)}
-        style={{ "--tilt": `${photo.tilt}deg` } as React.CSSProperties}
-        className={
-          "group/tile relative block overflow-hidden rounded-xl border border-ink/15 bg-white p-1.5 shadow-sm transition-[transform,rotate,scale,box-shadow,border-color] duration-250 ease-settle focus-visible:border-violet-600 focus-visible:outline-offset-2 motion-safe:rotate-(--tilt) motion-safe:hover:z-10 motion-safe:hover:scale-[1.03] motion-safe:hover:rotate-0 motion-safe:hover:border-violet-400 motion-safe:hover:shadow-md motion-safe:active:not-focus-visible:scale-97 motion-reduce:rotate-0 " +
-          photo.widthClass +
-          " " +
-          photo.alignClass
-        }
+        onClick={(e) => onOpen(photo, e.detail === 0)}
+        className="block w-full overflow-hidden rounded-xl border border-ink/15 bg-white p-1 shadow-sm transition-colors hover:border-violet-400 focus-visible:border-violet-600 focus-visible:outline-offset-2 motion-safe:active:not-focus-visible:scale-97 @sm:p-1.5"
       >
         <div
-          style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
-          className="relative w-full overflow-hidden rounded-lg bg-stone-200/70"
+          style={{
+            aspectRatio: grid ? "1" : `${photo.width} / ${photo.height}`,
+          }}
+          className="relative grid w-full place-items-center overflow-hidden rounded-lg bg-ink/5"
         >
+          {!loaded && !errored && (
+            <Camera className="absolute size-7 opacity-30" />
+          )}
           {errored ? (
             <div className="flex size-full flex-col items-center justify-center gap-1 p-3 text-center text-xs text-ink/60">
               <ImageOff className="size-4" />
               <span className="max-w-full truncate">{photo.title}</span>
             </div>
           ) : (
-            <Image
-              src={cloudPhotoUrl(photo.id, 900)}
-              alt={photo.title}
-              width={photo.width}
-              height={photo.height}
-              loading="lazy"
-              decoding="async"
-              unoptimized
-              referrerPolicy="no-referrer"
-              onLoad={() => setLoaded(true)}
-              onError={() => setErrored(true)}
-              className={
-                "size-full object-cover transition-[opacity,transform] duration-300 ease-out group-hover/tile:scale-[1.02] " +
-                (loaded ? "opacity-100" : "opacity-0")
-              }
-            />
+            nearby && (
+              <picture
+                className="absolute inset-0"
+                style={{ aspectRatio: "inherit" }}
+              >
+                <source
+                  srcSet={`${cloudPhotoUrl(photo.id, 420)} 420w, ${cloudPhotoUrl(photo.id, 900)} 900w`}
+                  sizes="auto, 260px"
+                />
+                <Image
+                  src={cloudPhotoUrl(photo.id, 900)}
+                  alt={photo.title}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  decoding="async"
+                  unoptimized
+                  referrerPolicy="no-referrer"
+                  onLoad={() => setLoaded(true)}
+                  onError={() => setErrored(true)}
+                  className={
+                    "absolute inset-0 size-full object-cover transition-[opacity,scale] duration-200 ease-settle motion-safe:pointer-fine:group-hover/tile:scale-[1.025] " +
+                    (loaded ? "opacity-100" : "opacity-0")
+                  }
+                />
+              </picture>
+            )
           )}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-2 bottom-2 grid size-7 place-items-center rounded-full border border-white/25 bg-black/45 text-white opacity-0 backdrop-blur-xs transition-opacity duration-150 group-focus-visible/tile:opacity-100 pointer-fine:group-hover/tile:opacity-100"
+            className="pointer-events-none absolute right-2 bottom-2 grid size-7 place-items-center rounded-tool border border-ink/15 bg-white/95 opacity-0 shadow-sm transition-opacity duration-150 group-focus-within/tile:opacity-100 pointer-fine:group-hover/tile:opacity-100"
           >
             <Maximize2 className="size-3.5" />
           </span>
         </div>
+      </button>
+      <button
+        type="button"
+        aria-label={(saved ? "Unsave " : "Save ") + photo.title}
+        aria-pressed={saved}
+        onClick={toggle}
+        className="absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-tool border border-ink/15 bg-white/95 shadow-sm transition-[opacity,scale] duration-150 hover:bg-violet-50 motion-safe:active:not-focus-visible:scale-95 pointer-fine:opacity-0 pointer-fine:group-focus-within/tile:opacity-100 pointer-fine:group-hover/tile:opacity-100 pointer-fine:aria-pressed:opacity-100"
+      >
+        <Bookmark size={17} saved={saved} />
       </button>
     </div>
   );
 }
 
 export function Cloud() {
+  const { saved, toggle, warning } = useCloudBookmarks();
+  const [grid, setGrid] = useState(false);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [format, setFormat] = useState<PhotoFormat>("All photos");
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<{
     photo: CloudPhoto;
@@ -80,16 +131,30 @@ export function Cloud() {
 
   const article = useRef<HTMLElement>(null);
   const tileRefs = useRef(new Map<string, HTMLButtonElement>());
-  const lastTrigger = useRef<HTMLButtonElement | null>(null);
+  const returnId = useRef<string | null>(null);
 
-  const visible = cloudPhotos.filter((photo) =>
-    photo.title.toLowerCase().includes(query.trim().toLowerCase()),
-  );
+  const { results, photos: visible } = useMemo(() => {
+    const terms = query.trim().toLowerCase().split(/\s+/);
+    const results = cloudPhotos.filter(
+      (photo) =>
+        (!savedOnly || saved.has(photo.id)) &&
+        terms.every((word) => photo.title.toLowerCase().includes(word)),
+    );
+    return {
+      results,
+      photos: results.filter((photo) => fitsFormat(photo, format)),
+    };
+  }, [query, format, savedOnly, saved]);
+  function reset() {
+    setQuery("");
+    setSavedOnly(false);
+    setFormat("All photos");
+  }
 
   useLayoutEffect(() => {
     const viewport = article.current?.closest("[data-window-scroll]");
     if (viewport) viewport.scrollTop = 0;
-  }, [query]);
+  }, [query, format, savedOnly, grid]);
 
   const registerRef = useCallback(
     (id: string, node: HTMLButtonElement | null) => {
@@ -111,48 +176,79 @@ export function Cloud() {
     return rect;
   }, []);
 
-  const handleOpen = useCallback(
-    (photo: CloudPhoto, trigger: HTMLButtonElement) => {
-      lastTrigger.current = trigger;
-      const img = trigger.querySelector("img");
-      const originRect = (img ?? trigger).getBoundingClientRect();
-      setActive({ photo, originRect });
-    },
-    [],
-  );
-
-  const handleClose = useCallback(() => {
-    const activeId = active?.photo.id;
+  function handleOpen(photo: CloudPhoto, keyboard: boolean) {
+    setActive({ photo, originRect: keyboard ? null : getThumbRect(photo.id) });
+  }
+  function handleClose() {
+    returnId.current = active?.photo.id ?? null;
     setActive(null);
-    requestAnimationFrame(() => {
-      const target =
-        (activeId ? tileRefs.current.get(activeId) : null) ??
-        lastTrigger.current;
-      if (target?.isConnected) target.focus({ preventScroll: true });
-    });
+  }
+  useLayoutEffect(() => {
+    if (active || !returnId.current) return;
+    const target =
+      tileRefs.current.get(returnId.current) ??
+      article.current?.querySelector("button");
+    returnId.current = null;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [active]);
-
+  function toggleActive(photo: CloudPhoto) {
+    if (savedOnly && saved.has(photo.id)) {
+      const next = visible[(visible.indexOf(photo) + 1) % visible.length];
+      if (visible.length === 1) handleClose();
+      else setActive({ photo: next, originRect: null });
+    }
+    toggle(photo.id);
+  }
   return (
     <article
       ref={article}
       className="mx-auto max-w-5xl px-3 py-4 @sm:px-6 @3xl:px-10"
     >
-      <WindowTools
-        label="Search Drive photos"
-        value={query}
+      <CloudTools
+        query={query}
         change={setQuery}
+        photos={results}
+        grid={grid}
+        layout={setGrid}
+        format={format}
+        filter={setFormat}
+        savedOnly={savedOnly}
+        savedCount={saved.size}
+        toggleSaved={() => setSavedOnly((value) => !value)}
       />
-
-      <h3 className="sr-only">Cloud photo archive</h3>
-      <p role="status" className="sr-only">
-        {visible.length + (visible.length === 1 ? " photo" : " photos")}
-      </p>
-
+      {warning && (
+        <p className="mb-3 rounded-md bg-amber-100 p-2 text-sm" role="alert">
+          Browser storage is unavailable. Saved photos may be lost when you
+          close Cloud.
+        </p>
+      )}
+      <div className="mb-4 flex items-center justify-between gap-2 border-b border-ink/10 pb-3">
+        <h3 className="flex items-center gap-2 font-semibold tracking-tight @sm:text-lg">
+          <Camera size={22} />
+          {savedOnly ? "Saved photos" : "Photo archive"}
+        </h3>
+        <p
+          role="status"
+          className="text-xs font-medium text-ink/65 tabular-nums"
+        >
+          {visible.length + (visible.length === 1 ? " photo" : " photos")}
+        </p>
+      </div>
       {visible.length ? (
-        <div className="columns-2 gap-3.5 pt-1 @sm:gap-4 @min-[34rem]:columns-3 @min-[54rem]:columns-4">
+        <div
+          className={
+            grid
+              ? "grid grid-cols-2 gap-2 @sm:gap-3 @md:grid-cols-3 @3xl:grid-cols-4 @5xl:grid-cols-5"
+              : "columns-2 gap-3 @sm:gap-4 @min-[34rem]:columns-3 @min-[54rem]:columns-4"
+          }
+        >
           {visible.map((photo) => (
             <PhotoTile
               key={photo.id}
+              grid={grid}
+              saved={saved.has(photo.id)}
+              toggle={() => toggle(photo.id)}
               photo={photo}
               onOpen={handleOpen}
               registerRef={registerRef}
@@ -162,12 +258,12 @@ export function Cloud() {
       ) : (
         <div className="grid justify-items-center gap-3 py-16">
           <Search />
-          <p>No matching photos in this folder.</p>
-          <button
-            type="button"
-            className={toolLink}
-            onClick={() => setQuery("")}
-          >
+          <p>
+            {savedOnly && !saved.size
+              ? "No saved photos yet."
+              : "No matching photos in this folder."}
+          </p>
+          <button type="button" className={toolLink} onClick={reset}>
             Show all photos
           </button>
         </div>
@@ -175,12 +271,12 @@ export function Cloud() {
 
       {active && (
         <CloudPreview
-          photos={visible.length ? visible : cloudPhotos}
+          photos={visible}
+          saved={saved.has(active.photo.id)}
+          toggleSaved={() => toggleActive(active.photo)}
           photo={active.photo}
           onSelect={(photo) =>
-            setActive((prev) =>
-              prev ? { ...prev, photo } : { photo, originRect: null },
-            )
+            setActive((prev) => (prev ? { ...prev, photo } : null))
           }
           onClose={handleClose}
           originRect={active.originRect}
