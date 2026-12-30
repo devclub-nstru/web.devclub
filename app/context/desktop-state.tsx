@@ -13,6 +13,7 @@ import {
   type DesktopItem,
 } from "@/app/lib/icon-layout";
 import type { Shortcut } from "@/app/components/ui/icons";
+import { usePreferences } from "@/app/hooks/preferences";
 
 const subscribe = () => () => undefined;
 function useItems() {
@@ -44,6 +45,7 @@ function useItems() {
     return items.find((item) => item.id === id)?.name ?? id;
   }
   return {
+    ...usePreferences(hydrated),
     items,
     commit,
     change,
