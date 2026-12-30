@@ -2,7 +2,6 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   Bookmark,
   CheckCheck,
-  Dices,
   ListFilter,
   Mail,
 } from "@/app/components/ui/doodles";
@@ -210,10 +209,6 @@ function Reader({
           : old.negative.filter((x) => x !== id),
     }));
   }
-  function random() {
-    const pool = questions.filter((q) => !expanded.includes(q.id));
-    jump(pool[Math.floor(Math.random() * pool.length)]?.id ?? questions[0].id);
-  }
   return (
     <>
       {present && (
@@ -223,15 +218,6 @@ function Reader({
             choose={choose}
             unlocked={unlocked}
           />
-          <button
-            className={toolLink}
-            title="Surprise me"
-            aria-label="Surprise me"
-            onClick={random}
-          >
-            <Dices />
-            <span className="hidden @5xl:inline">Surprise me</span>
-          </button>
           <button
             className={toolLink}
             title="Saved answers"
