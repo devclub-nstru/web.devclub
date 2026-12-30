@@ -52,11 +52,11 @@ export function NewsletterArchive({
                   <span>ISSUE {formatIssueNumber(entry.issue)}</span>
                   <span
                     aria-hidden="true"
-                    className="hidden text-ink/30 @min-[24rem]:inline"
+                    className="hidden text-ink/30 @sm:inline"
                   >
                     ·
                   </span>
-                  <span className="hidden font-medium text-ink/65 @min-[24rem]:inline">
+                  <span className="hidden font-medium text-ink/65 @sm:inline">
                     {entry.category}
                   </span>
                   {isUnread && (
@@ -72,14 +72,14 @@ export function NewsletterArchive({
                     type="button"
                     onClick={(e) => selectIssue(entry.id, e.detail > 0)}
                     aria-current={isSelected ? "location" : undefined}
-                    className="line-clamp-2 text-left text-sm leading-snug font-semibold tracking-tight text-ink after:absolute after:inset-0 hover:text-[#9a3412] focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-blue-700"
+                    className="line-clamp-2 text-left text-sm/snug font-semibold tracking-tight text-ink after:absolute after:inset-0 hover:text-[#9a3412] focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-blue-700"
                   >
                     {entry.title}
                   </button>
                 </h5>
                 <p className="mt-1 text-xs text-ink/65">
                   {formatIssueDate(entry.publishedAt)}
-                  <span className="hidden @min-[24rem]:inline">
+                  <span className="hidden @sm:inline">
                     {" "}
                     · {entry.readingTime}
                   </span>
