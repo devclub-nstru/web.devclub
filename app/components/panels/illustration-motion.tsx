@@ -34,7 +34,13 @@ export function IllustrationPlayback({ children }: { children: ReactNode }) {
 
 const follow = { stiffness: 440, damping: 35, mass: 0.65 };
 
-export function Scene({ children }: { children: ReactNode }) {
+export function Scene({
+  children,
+  followPointer = true,
+}: {
+  children: ReactNode;
+  followPointer?: boolean;
+}) {
   const ref = useRef<SVGGElement>(null);
   const playing = useContext(Playback);
   const inView = useInView(ref, { amount: 0.1 });
@@ -45,6 +51,7 @@ export function Scene({ children }: { children: ReactNode }) {
   useEffect(() => {
     const svg = ref.current?.ownerSVGElement;
     if (
+      !followPointer ||
       !running ||
       !svg ||
       !window.matchMedia(
@@ -75,7 +82,7 @@ export function Scene({ children }: { children: ReactNode }) {
       x.jump(0);
       y.jump(0);
     };
-  }, [running, x, y]);
+  }, [running, followPointer, x, y]);
   return (
     <Running.Provider value={running}>
       <motion.g ref={ref} style={{ x, y }}>
