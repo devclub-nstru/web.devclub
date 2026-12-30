@@ -10,7 +10,7 @@ import {
   X,
   ZoomIn,
   ZoomOut,
-} from "lucide-react";
+} from "@/app/components/ui/doodles";
 import {
   useCallback,
   useEffect,

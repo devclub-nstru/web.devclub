@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ImageOff, Maximize2, Search } from "lucide-react";
+import { ImageOff, Maximize2, Search } from "@/app/components/ui/doodles";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { cloudPhotoUrl, cloudPhotos, type CloudPhoto } from "@/app/data/cloud";
 import { WindowTools, toolLink } from "../window/window-tools";
