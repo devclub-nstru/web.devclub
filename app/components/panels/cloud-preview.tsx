@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
-  ArrowUpRight,
+  Bookmark,
   ChevronLeft,
   ChevronRight,
   Maximize2,
@@ -19,7 +19,8 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { cloudFileUrl, cloudPhotoUrl, type CloudPhoto } from "@/app/data/cloud";
+import { PreviewImage } from "./cloud-image";
+import { cloudPhotoUrl, type CloudPhoto } from "@/app/data/cloud";
 import { springCurve } from "@/app/hooks/window-motion";
 
 const openSpring = springCurve(520, 0.88, 260);
@@ -53,67 +54,10 @@ function flipFrames(from: DOMRect, to: DOMRect): Keyframe[] {
   ];
 }
 
-function PreviewImage({
-  photo,
-  zoom,
-  rotation,
-  onToggleZoom,
-  imgRef,
-}: {
-  photo: CloudPhoto;
-  zoom: number;
-  rotation: number;
-  onToggleZoom: () => void;
-  imgRef: (node: HTMLImageElement | null) => void;
-}) {
-  const [failed, setFailed] = useState(false);
-
-  if (failed) {
-    return (
-      <div className="rounded-xl border border-white/15 bg-white/8 px-6 py-8 text-center text-sm text-white/80">
-        <p className="font-medium text-white">{photo.title}</p>
-        <p className="mt-1 text-xs text-white/65">
-          Preview image could not be loaded right now.
-        </p>
-        <a
-          href={cloudFileUrl(photo.id)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-violet-300 underline"
-        >
-          Open in Google Drive
-          <ArrowUpRight className="size-3.5" />
-        </a>
-      </div>
-    );
-  }
-
-  return (
-    <Image
-      ref={imgRef}
-      src={cloudPhotoUrl(photo.id, 900)}
-      alt={photo.title}
-      width={photo.width}
-      height={photo.height}
-      priority
-      unoptimized
-      referrerPolicy="no-referrer"
-      onClick={onToggleZoom}
-      onError={() => setFailed(true)}
-      style={{
-        aspectRatio: `${photo.width} / ${photo.height}`,
-        transform: `rotate(${rotation}deg) scale(${zoom})`,
-      }}
-      className={
-        "h-auto max-h-full w-auto max-w-full origin-center rounded-lg object-contain shadow-2xl select-none motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-settle " +
-        (zoom > 1 ? "cursor-zoom-out" : "cursor-zoom-in")
-      }
-    />
-  );
-}
-
 export function CloudPreview({
   photos,
+  saved,
+  toggleSaved,
   photo,
   onSelect,
   onClose,
@@ -121,6 +65,8 @@ export function CloudPreview({
   getThumbRect,
 }: {
   photos: readonly CloudPhoto[];
+  saved: boolean;
+  toggleSaved: () => void;
   photo: CloudPhoto;
   onSelect: (photo: CloudPhoto) => void;
   onClose: () => void;
@@ -135,7 +81,13 @@ export function CloudPreview({
 
   const backdropRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const mediaRef = useRef<HTMLImageElement | null>(null);
+  const modal = useRef<HTMLDialogElement>(null);
+  const [keyboard, setKeyboard] = useState(!originRect);
+  useLayoutEffect(() => {
+    const node = modal.current;
+    node?.showModal();
+    return () => node?.close();
+  }, []);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const maximizeSnapshot = useRef<DOMRect | null>(null);
@@ -168,87 +120,99 @@ export function CloudPreview({
     [index, photos, selectAt],
   );
 
-  const handleClose = useCallback(() => {
-    if (isClosing.current) return;
-    isClosing.current = true;
-    activeAnimation.current?.cancel();
+  const handleClose = useCallback(
+    (instant = false) => {
+      if (isClosing.current) return;
+      isClosing.current = true;
+      activeAnimation.current?.cancel();
 
-    const backdrop = backdropRef.current;
-    const dialog = dialogRef.current;
-    const media = mediaRef.current;
-    const targetRect = getThumbRect(photo.id);
-    const fromRect = media?.getBoundingClientRect();
+      const backdrop = backdropRef.current;
+      const dialog = dialogRef.current;
+      const media = dialog?.querySelector<HTMLImageElement>(
+        `[data-photo-stage] img[data-id="${photo.id}"]`,
+      );
+      const targetRect = getThumbRect(photo.id);
+      const fromRect = media?.getBoundingClientRect();
 
-    if (
-      reducedMotion() ||
-      !backdrop ||
-      !dialog ||
-      !media ||
-      !fromRect?.width ||
-      !targetRect?.width
-    ) {
-      onClose();
-      return;
-    }
+      if (
+        reducedMotion() ||
+        instant ||
+        !backdrop ||
+        !dialog ||
+        !media ||
+        !fromRect?.width ||
+        !targetRect?.width
+      ) {
+        onClose();
+        return;
+      }
 
-    backdrop.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: closeSpring.duration,
-      easing: "ease-out",
-      fill: "forwards",
-    });
-
-    dialog.animate(
-      [
-        { opacity: 1, backgroundColor: "var(--color-paper)" },
-        { opacity: 0, backgroundColor: "transparent" },
-      ],
-      {
-        duration: 150,
+      backdrop.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: closeSpring.duration,
         easing: "ease-out",
         fill: "forwards",
-      },
-    );
+      });
 
-    const dx =
-      targetRect.left - fromRect.left + (targetRect.width - fromRect.width) / 2;
-    const dy =
-      targetRect.top - fromRect.top + (targetRect.height - fromRect.height) / 2;
-    const sx = targetRect.width / fromRect.width;
-    const sy = targetRect.height / fromRect.height;
+      dialog.animate(
+        [
+          { opacity: 1, backgroundColor: "var(--color-paper)" },
+          { opacity: 0, backgroundColor: "transparent" },
+        ],
+        {
+          duration: 150,
+          easing: "ease-out",
+          fill: "forwards",
+        },
+      );
 
-    const anim = media.animate(
-      [
-        { transform: "none" },
-        { transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` },
-      ],
-      {
-        duration: closeSpring.duration,
-        easing: CSS.supports("animation-timing-function", closeSpring.easing)
-          ? closeSpring.easing
-          : "ease-out",
-        fill: "forwards",
-      },
-    );
-    activeAnimation.current = anim;
-    anim.finished.then(onClose, onClose);
-  }, [getThumbRect, onClose, photo.id]);
+      const dx =
+        targetRect.left -
+        fromRect.left +
+        (targetRect.width - fromRect.width) / 2;
+      const dy =
+        targetRect.top -
+        fromRect.top +
+        (targetRect.height - fromRect.height) / 2;
+      const sx = targetRect.width / media.offsetWidth;
+      const sy = targetRect.height / media.offsetHeight;
+
+      const anim = media.animate(
+        [
+          { transform: getComputedStyle(media).transform },
+          { transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` },
+        ],
+        {
+          duration: closeSpring.duration,
+          easing: CSS.supports("animation-timing-function", closeSpring.easing)
+            ? closeSpring.easing
+            : "ease-out",
+          fill: "forwards",
+        },
+      );
+      activeAnimation.current = anim;
+      anim.finished.then(onClose, onClose);
+    },
+    [getThumbRect, onClose, photo.id],
+  );
 
   useLayoutEffect(() => {
     if (mountedRef.current) return;
     mountedRef.current = true;
     closeButtonRef.current?.focus({ preventScroll: true });
 
-    if (reducedMotion()) return;
+    if (reducedMotion() || !originRect) return;
     const backdrop = backdropRef.current;
     const dialog = dialogRef.current;
-    const media = mediaRef.current;
+    const media = dialog?.querySelector<HTMLImageElement>(
+      "[data-photo-stage] img",
+    );
 
     backdrop?.animate([{ opacity: 0 }, { opacity: 1 }], {
       duration: 170,
       easing: "ease-out",
     });
 
-    if (dialog && originRect?.width && media) {
+    if (dialog && media) {
       const toRect = media.getBoundingClientRect();
       if (toRect.width) {
         const anim = media.animate(flipFrames(originRect, toRect), {
@@ -259,39 +223,26 @@ export function CloudPreview({
         });
         activeAnimation.current = anim;
       }
-      dialog.animate(
-        [
-          { opacity: 0, transform: "scale(0.965)" },
-          { opacity: 1, transform: "scale(1)" },
-        ],
-        {
-          duration: openSpring.duration,
-          easing: CSS.supports("animation-timing-function", openSpring.easing)
-            ? openSpring.easing
-            : "ease-out",
-        },
-      );
-    } else if (dialog) {
-      dialog.animate(
-        [
-          { opacity: 0, transform: "scale(0.95)" },
-          { opacity: 1, transform: "scale(1)" },
-        ],
-        {
-          duration: openSpring.duration,
-          easing: CSS.supports("animation-timing-function", openSpring.easing)
-            ? openSpring.easing
-            : "ease-out",
-        },
-      );
     }
+    dialog?.animate(
+      [
+        { opacity: 0, transform: "scale(.965)" },
+        { opacity: 1, transform: "scale(1)" },
+      ],
+      {
+        duration: openSpring.duration,
+        easing: CSS.supports("animation-timing-function", openSpring.easing)
+          ? openSpring.easing
+          : "ease-out",
+      },
+    );
   }, [originRect]);
 
   useLayoutEffect(() => {
     const before = maximizeSnapshot.current;
     maximizeSnapshot.current = null;
     const dialog = dialogRef.current;
-    if (!before || !dialog || reducedMotion()) return;
+    if (!before || !dialog || keyboard || reducedMotion()) return;
     const after = dialog.getBoundingClientRect();
     if (!after.width) return;
     dialog.animate(flipFrames(before, after), {
@@ -300,7 +251,7 @@ export function CloudPreview({
         ? zoomSpring.easing
         : "ease-out",
     });
-  }, [maximized]);
+  }, [maximized, keyboard]);
 
   useEffect(() => {
     if (!photos.length) return;
@@ -318,15 +269,21 @@ export function CloudPreview({
     const item = stripRef.current?.querySelector<HTMLElement>(
       `[data-preview-thumb="${photo.id}"]`,
     );
-    item?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [photo.id]);
+    item?.scrollIntoView({
+      block: "nearest",
+      inline: "center",
+      behavior: keyboard || reduceMotion ? "instant" : "smooth",
+    });
+  }, [photo.id, keyboard, reduceMotion]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      setKeyboard(true);
       if (event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();
-        handleClose();
+        handleClose(true);
         return;
       }
       if (event.key === "ArrowRight") {
@@ -349,9 +306,9 @@ export function CloudPreview({
         setZoom((z) => Math.max(0.75, Number((z - 0.25).toFixed(2))));
         return;
       }
-      if (event.key.toLowerCase() === "r" && !event.metaKey && !event.ctrlKey) {
+      if (event.key.toLowerCase() === "r") {
         event.preventDefault();
-        setRotation((r) => (r + 90) % 360);
+        setRotation((r) => r + 90);
       }
     }
     window.addEventListener("keydown", onKeyDown, { capture: true });
@@ -366,20 +323,24 @@ export function CloudPreview({
   }
 
   return createPortal(
-    <div
+    <dialog
+      ref={modal}
+      aria-label={"Preview: " + photo.title}
+      onCancel={(e) => {
+        e.preventDefault();
+        handleClose();
+      }}
+      onPointerDownCapture={() => setKeyboard(false)}
       data-preview-open=""
-      className="fixed inset-0 z-250 flex items-center justify-center p-2 sm:p-5"
+      className="fixed inset-0 m-0 size-full max-h-none max-w-none items-center justify-center overflow-hidden bg-transparent p-2 text-ink backdrop:bg-transparent open:flex sm:p-5"
     >
       <div
         ref={backdropRef}
-        onClick={handleClose}
-        className="absolute inset-0 bg-ink/45 backdrop-blur-xs"
+        onClick={(e) => handleClose(e.detail === 0)}
+        className="absolute inset-0 bg-ink/35 backdrop-blur-xs"
       />
       <div
         ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={"Preview: " + photo.title}
         className={
           "flex flex-col overflow-hidden border border-ink/25 bg-paper shadow-2xl outline-none " +
           (maximized
@@ -387,15 +348,15 @@ export function CloudPreview({
             : "relative h-[min(46rem,calc(100dvh-1.5rem))] w-[min(64rem,calc(100vw-1rem))] rounded-2xl")
         }
       >
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/15 bg-paper px-3 py-2 select-none">
-          <div className="flex min-w-0 items-center gap-1.5">
+        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-ink/15 bg-paper px-2.5 py-2 select-none sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:px-3">
+          <div className="col-start-2 row-start-1 flex items-center gap-1 sm:col-start-3 sm:border-l sm:border-ink/15 sm:pl-2">
             <button
               ref={closeButtonRef}
               type="button"
               aria-label="Close preview"
               title="Close (Esc)"
-              onClick={handleClose}
-              className="grid size-8 shrink-0 place-items-center rounded-tool border border-transparent text-ink/80 transition-colors hover:border-red-600/35 hover:bg-red-500/12 hover:text-red-700 motion-safe:active:scale-92"
+              onClick={(e) => handleClose(e.detail === 0)}
+              className="order-last grid size-8 shrink-0 place-items-center rounded-tool border border-transparent text-ink/80 transition-colors hover:border-red-600/35 hover:bg-red-500/12 hover:text-red-700 motion-safe:active:not-focus-visible:scale-97"
             >
               <X className="size-4" />
             </button>
@@ -407,7 +368,7 @@ export function CloudPreview({
               aria-pressed={maximized}
               title={maximized ? "Restore window" : "Maximize window"}
               onClick={toggleMaximize}
-              className="grid size-8 shrink-0 place-items-center rounded-tool border border-transparent text-ink/80 transition-colors hover:border-ink/15 hover:bg-ink/6 hover:text-ink motion-safe:active:scale-92"
+              className="grid size-8 shrink-0 place-items-center rounded-tool border border-transparent text-ink/80 transition-colors hover:border-ink/15 hover:bg-ink/6 hover:text-ink motion-safe:active:not-focus-visible:scale-97"
             >
               {maximized ? (
                 <Minimize2 className="size-4" />
@@ -415,65 +376,79 @@ export function CloudPreview({
                 <Maximize2 className="size-4" />
               )}
             </button>
-            <div className="ml-1 min-w-0">
-              <h2 className="truncate text-sm font-semibold tracking-tight text-ink">
-                {photo.title}
-              </h2>
-              <p className="text-xs text-ink/60 tabular-nums">
-                {photo.width} × {photo.height} · {index + 1} / {photos.length}
-              </p>
-            </div>
           </div>
-
-          <div className="flex flex-wrap items-center gap-1">
+          <div className="col-start-1 row-start-1 min-w-0 pl-1">
+            <h2 className="truncate text-sm font-semibold tracking-tight text-ink">
+              {photo.title}
+            </h2>
+            <p className="text-xs text-ink/60 tabular-nums">
+              {photo.width} × {photo.height} · {index + 1} / {photos.length}
+            </p>
+          </div>
+          <div className="col-span-2 flex items-center justify-center gap-1.5 sm:col-span-1 sm:col-start-2 sm:row-start-1">
             <button
-              type="button"
-              aria-label="Zoom out"
-              disabled={zoom <= 0.75}
-              onClick={() =>
-                setZoom((z) => Math.max(0.75, Number((z - 0.25).toFixed(2))))
-              }
-              className="grid size-8 place-items-center rounded-tool border border-ink/12 bg-white text-ink/80 transition-colors hover:border-ink/30 disabled:opacity-40 motion-safe:active:scale-95"
+              aria-label={saved ? "Unsave photo" : "Save photo"}
+              aria-pressed={saved}
+              onClick={toggleSaved}
+              title={saved ? "Unsave photo" : "Save photo"}
+              className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-white shadow-sm transition-colors hover:bg-violet-50 aria-pressed:bg-violet-50 motion-safe:active:not-focus-visible:scale-95"
             >
-              <ZoomOut className="size-4" />
+              <Bookmark saved={saved} size={17} />
             </button>
-            <button
-              type="button"
-              aria-label="Reset zoom"
-              onClick={() => setZoom(1)}
-              className="min-w-12 rounded-tool px-1.5 py-1 text-center text-xs font-medium text-ink/75 tabular-nums hover:bg-ink/6"
-            >
-              {Math.round(zoom * 100)}%
-            </button>
-            <button
-              type="button"
-              aria-label="Zoom in"
-              disabled={zoom >= 2.5}
-              onClick={() =>
-                setZoom((z) => Math.min(2.5, Number((z + 0.25).toFixed(2))))
-              }
-              className="grid size-8 place-items-center rounded-tool border border-ink/12 bg-white text-ink/80 transition-colors hover:border-ink/30 disabled:opacity-40 motion-safe:active:scale-95"
-            >
-              <ZoomIn className="size-4" />
-            </button>
+            <div className="flex items-center rounded-tool border border-ink/15 bg-white shadow-sm">
+              <button
+                type="button"
+                aria-label="Zoom out"
+                disabled={zoom <= 0.75}
+                onClick={() =>
+                  setZoom((z) => Math.max(0.75, Number((z - 0.25).toFixed(2))))
+                }
+                className="grid size-8 place-items-center rounded-tool transition-colors hover:bg-violet-50 disabled:opacity-40 motion-safe:active:not-focus-visible:scale-97"
+              >
+                <ZoomOut className="size-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Reset zoom"
+                onClick={() => setZoom(1)}
+                className="min-w-12 rounded-tool px-1.5 py-1 text-center text-xs font-medium text-ink/75 tabular-nums hover:bg-ink/6"
+              >
+                {Math.round(zoom * 100)}%
+              </button>
+              <button
+                type="button"
+                aria-label="Zoom in"
+                disabled={zoom >= 2.5}
+                onClick={() =>
+                  setZoom((z) => Math.min(2.5, Number((z + 0.25).toFixed(2))))
+                }
+                className="grid size-8 place-items-center rounded-tool transition-colors hover:bg-violet-50 disabled:opacity-40 motion-safe:active:not-focus-visible:scale-97"
+              >
+                <ZoomIn className="size-4" />
+              </button>
+            </div>{" "}
             <button
               type="button"
               aria-label="Rotate clockwise"
               title="Rotate 90° (R)"
-              onClick={() => setRotation((r) => (r + 90) % 360)}
-              className="grid size-8 place-items-center rounded-tool border border-ink/12 bg-white text-ink/80 transition-colors hover:border-ink/30 motion-safe:active:scale-95"
+              onClick={() => setRotation((r) => r + 90)}
+              className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-white shadow-sm transition-colors hover:bg-violet-50 motion-safe:active:not-focus-visible:scale-97"
             >
               <RotateCw className="size-4" />
             </button>
           </div>
         </header>
 
-        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#1e1d24]">
+        <div
+          className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-ink/5"
+          data-photo-stage=""
+        >
           <button
             type="button"
             aria-label="Previous photo"
+            disabled={photos.length < 2}
             onClick={() => step(-1)}
-            className="absolute top-1/2 left-3 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-black/50 text-white shadow-md transition-colors hover:bg-black/75 motion-safe:active:scale-92"
+            className="absolute top-1/2 left-3 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-tool border border-ink/15 bg-white/90 shadow-sm transition-colors hover:bg-white disabled:hidden motion-safe:active:not-focus-visible:scale-97"
           >
             <ChevronLeft className="size-5" />
           </button>
@@ -481,17 +456,17 @@ export function CloudPreview({
           <AnimatePresence
             mode="popLayout"
             initial={false}
-            custom={{ dir: direction, reduced: reduceMotion }}
+            custom={{ dir: direction, reduced: reduceMotion || keyboard }}
           >
             <motion.div
               key={photo.id}
-              custom={{ dir: direction, reduced: reduceMotion }}
+              custom={{ dir: direction, reduced: reduceMotion || keyboard }}
               variants={slideVariants}
               initial="enter"
               animate="center"
               exit="exit"
               transition={
-                reduceMotion
+                reduceMotion || keyboard
                   ? { duration: 0 }
                   : {
                       x: {
@@ -504,19 +479,16 @@ export function CloudPreview({
                       scale: { duration: 0.2, ease: "easeOut" },
                     }
               }
-              className={
-                "flex size-full [scrollbar-width:none] items-center justify-center overscroll-contain p-4 sm:p-8 [&::-webkit-scrollbar]:hidden " +
-                (zoom > 1 ? "overflow-auto" : "overflow-hidden")
-              }
+              className="size-full p-3 sm:px-16 sm:py-6"
             >
               <PreviewImage
                 photo={photo}
                 zoom={zoom}
                 rotation={rotation}
+                keyboard={keyboard}
+                canStep={photos.length > 1}
+                step={step}
                 onToggleZoom={() => setZoom((z) => (z === 1 ? 1.6 : 1))}
-                imgRef={(node) => {
-                  mediaRef.current = node;
-                }}
               />
             </motion.div>
           </AnimatePresence>
@@ -524,8 +496,9 @@ export function CloudPreview({
           <button
             type="button"
             aria-label="Next photo"
+            disabled={photos.length < 2}
             onClick={() => step(1)}
-            className="absolute top-1/2 right-3 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-black/50 text-white shadow-md transition-colors hover:bg-black/75 motion-safe:active:scale-92"
+            className="absolute top-1/2 right-3 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-tool border border-ink/15 bg-white/90 shadow-sm transition-colors hover:bg-white disabled:hidden motion-safe:active:not-focus-visible:scale-97"
           >
             <ChevronRight className="size-5" />
           </button>
@@ -534,7 +507,7 @@ export function CloudPreview({
         <nav
           ref={stripRef}
           aria-label="Preview thumbnails"
-          className="flex shrink-0 [scrollbar-width:none] items-center gap-1.5 overflow-x-auto border-t border-ink/15 bg-paper px-3 py-2 [&::-webkit-scrollbar]:hidden"
+          className="flex shrink-0 scrollbar-none items-center justify-center-safe gap-2 overflow-x-auto border-t border-ink/15 bg-paper px-3 py-2 [&::-webkit-scrollbar]:hidden"
         >
           {photos.map((item) => {
             const active = item.id === photo.id;
@@ -547,10 +520,10 @@ export function CloudPreview({
                 aria-current={active ? "true" : undefined}
                 onClick={() => selectAt(item)}
                 className={
-                  "relative h-11 w-11 shrink-0 overflow-hidden rounded-md border transition-[transform,border-color,opacity] duration-150 " +
+                  "relative size-11 shrink-0 overflow-hidden rounded-md border transition-[scale,border-color,opacity] duration-150 ease-settle motion-reduce:transition-none " +
                   (active
-                    ? "scale-105 border-violet-600 ring-2 ring-violet-300"
-                    : "border-ink/15 opacity-65 hover:opacity-100")
+                    ? "border-violet-600 ring-2 ring-violet-300 motion-safe:scale-105"
+                    : "border-ink/15 opacity-75 hover:opacity-100")
                 }
               >
                 <Image
@@ -561,14 +534,14 @@ export function CloudPreview({
                   loading="lazy"
                   unoptimized
                   referrerPolicy="no-referrer"
-                  className="size-full object-cover"
+                  className="size-full bg-ink/5 object-cover"
                 />
               </button>
             );
           })}
         </nav>
       </div>
-    </div>,
+    </dialog>,
     document.body,
   );
 }
