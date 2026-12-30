@@ -7,8 +7,6 @@ export type CloudPhoto = {
   width: number;
   height: number;
   tilt: number;
-  widthClass: string;
-  alignClass: string;
 };
 
 export function cloudPhotoUrl(id: string, width = 900) {
@@ -26,8 +24,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1422,
     tilt: -2.1,
-    widthClass: "w-[94%]",
-    alignClass: "mx-auto",
   },
   {
     id: "1DDhRGhd_5pZrlK2EM6AJn_-uloA4em-F",
@@ -35,8 +31,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: 1.8,
-    widthClass: "w-full",
-    alignClass: "",
   },
   {
     id: "1DFOZ4cE3ag5vlVXAOEdU6tkKzlBF4k1V",
@@ -44,8 +38,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: -1.4,
-    widthClass: "w-[92%]",
-    alignClass: "ml-auto",
   },
   {
     id: "1SatTmyLl5a8uR42BqYsvmmScnuiPJuAv",
@@ -53,8 +45,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: 2.3,
-    widthClass: "w-[96%]",
-    alignClass: "",
   },
   {
     id: "1zx_UB6NB2iTktfe8DJByZi9f2fhsh7xc",
@@ -62,8 +52,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1063,
     tilt: 1.1,
-    widthClass: "w-full",
-    alignClass: "",
   },
   {
     id: "1alSR_GwhVzuN3GkKFhULYgUVCvH65E1D",
@@ -71,8 +59,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: -2.4,
-    widthClass: "w-[91%]",
-    alignClass: "mx-auto",
   },
   {
     id: "1HaY8xaxwoxTytfydKl7pFuCIxdtYULxH",
@@ -80,8 +66,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: -0.9,
-    widthClass: "w-full",
-    alignClass: "",
   },
   {
     id: "1P28acNQd08X0-rephGTNg4RbrLY6KAGh",
@@ -89,8 +73,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: 1.6,
-    widthClass: "w-[95%]",
-    alignClass: "ml-auto",
   },
   {
     id: "15WN4lSGS1MswxNForP0HtwWtgq_wE0JZ",
@@ -98,8 +80,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: -1.8,
-    widthClass: "w-[93%]",
-    alignClass: "",
   },
   {
     id: "17qUWxQaxWK_upK7_5ySTjJHTe7gEMwWD",
@@ -107,8 +87,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: 2.0,
-    widthClass: "w-full",
-    alignClass: "",
   },
   {
     id: "1mshzlOzFjxFJYJ7GwU5t-J4VgcU0l5Vq",
@@ -116,8 +94,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 602,
     tilt: -1.2,
-    widthClass: "w-[92%]",
-    alignClass: "mx-auto",
   },
   {
     id: "1aSl0KTgMBylFaiPHKO-rkxpXTr5byE35",
@@ -125,8 +101,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: 1.4,
-    widthClass: "w-[97%]",
-    alignClass: "ml-auto",
   },
   {
     id: "18m7nHmbg4C6Dcoi8QxwUYD1fCMGtB-1s",
@@ -134,8 +108,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: -2.0,
-    widthClass: "w-full",
-    alignClass: "",
   },
   {
     id: "17gMqbd8is_NOgSADGLZr70wFQYstvX_Q",
@@ -143,8 +115,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: 0.9,
-    widthClass: "w-[94%]",
-    alignClass: "",
   },
   {
     id: "1LnT6ciS94p7zQ6Web4GMSkVqh0lVUzss",
@@ -152,8 +122,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: -1.5,
-    widthClass: "w-[95%]",
-    alignClass: "mx-auto",
   },
   {
     id: "1ZJPJC4ICMDd2D_udEPbhkWQSoB-hcBV8",
@@ -161,8 +129,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: 2.2,
-    widthClass: "w-[90%]",
-    alignClass: "ml-auto",
   },
   {
     id: "1Zn9BtJp-mDlw-dEhs8gzDPRxAFeCNZ0U",
@@ -170,8 +136,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: -1.3,
-    widthClass: "w-full",
-    alignClass: "",
   },
   {
     id: "1iEU69tyWJCq7lnV-E9JrYnsduPaUqLDb",
@@ -179,8 +143,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: 1.7,
-    widthClass: "w-[93%]",
-    alignClass: "",
   },
   {
     id: "1YJLO-bA0Bz_WaC5XYOgHEQio1_0toM5V",
@@ -188,8 +150,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: -2.2,
-    widthClass: "w-[96%]",
-    alignClass: "mx-auto",
   },
   {
     id: "1Bv0HpsWgKscooGZ66GBbiHAUZ0ZAVJ-v",
@@ -197,8 +157,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: 1.2,
-    widthClass: "w-full",
-    alignClass: "",
   },
   {
     id: "1MGfvWDFWkEt7c-_PwrAV8hWTjfXufDWt",
@@ -206,8 +164,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: -1.0,
-    widthClass: "w-[92%]",
-    alignClass: "ml-auto",
   },
   {
     id: "1SCOXMCBZN41EbSXKLhBQ-NvzP-oo-6Pm",
@@ -215,8 +171,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: 2.1,
-    widthClass: "w-[95%]",
-    alignClass: "",
   },
   {
     id: "1oqvPjFsiAyzxsy58l_wGwikuvocC1AG5",
@@ -224,8 +178,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: -1.9,
-    widthClass: "w-full",
-    alignClass: "",
   },
   {
     id: "1uvMYrAs9anKAJgRjMQ-VIMT71WR6yYFL",
@@ -233,8 +185,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: 1.5,
-    widthClass: "w-[91%]",
-    alignClass: "mx-auto",
   },
   {
     id: "19eBb3-nLj27Lg_JEZKJDVJ3mA5r6yFX4",
@@ -242,8 +192,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: -0.8,
-    widthClass: "w-[97%]",
-    alignClass: "ml-auto",
   },
   {
     id: "1q2p8iRDbo3f35fAprmU510O9oW_21rtt",
@@ -251,8 +199,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: 1.9,
-    widthClass: "w-full",
-    alignClass: "",
   },
   {
     id: "1MCI6D2I4HE-Qghq7HG6xefLhRvirSYdq",
@@ -260,8 +206,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: -2.3,
-    widthClass: "w-[94%]",
-    alignClass: "",
   },
   {
     id: "1UlTeTMP-uTat48aIJMtYMChL5ILIZhZO",
@@ -269,8 +213,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 600,
     tilt: 1.0,
-    widthClass: "w-[92%]",
-    alignClass: "mx-auto",
   },
   {
     id: "1YSY42DAuWBjO5W_ZQf-y5RROC5qGRCSI",
@@ -278,8 +220,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: -1.6,
-    widthClass: "w-full",
-    alignClass: "",
   },
   {
     id: "1JPuNhxKs_RlC89YXjAh2dx3slAJz5OPO",
@@ -287,8 +227,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: 2.0,
-    widthClass: "w-[95%]",
-    alignClass: "ml-auto",
   },
   {
     id: "1zLick2KEngZzLdhnufFZsrQNvQB7RbFi",
@@ -296,8 +234,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: -1.1,
-    widthClass: "w-[93%]",
-    alignClass: "",
   },
   {
     id: "1aqQXZTGvBIQwxqmur7dRbk4_MD6c1IjO",
@@ -305,8 +241,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: 1.3,
-    widthClass: "w-full",
-    alignClass: "",
   },
   {
     id: "1Uf9uFCHppCaNyvjQOgo-PsUdwWk3WciO",
@@ -314,8 +248,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1422,
     tilt: -1.8,
-    widthClass: "w-[92%]",
-    alignClass: "mx-auto",
   },
   {
     id: "15gYfJzWCrsDjXmqNJAB3zPkMXj0u2Mc9",
@@ -323,8 +255,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1422,
     tilt: 1.6,
-    widthClass: "w-full",
-    alignClass: "",
   },
   {
     id: "1ACS-mHgxlTwviJaQCPPMWVU2TUR6Ncrt",
@@ -332,8 +262,6 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: -1.4,
-    widthClass: "w-[96%]",
-    alignClass: "ml-auto",
   },
   {
     id: "1GG8fHBVxe_9TLTTK1Bt1GeNIoF7x4Dh_",
@@ -341,7 +269,5 @@ export const cloudPhotos: readonly CloudPhoto[] = [
     width: 800,
     height: 1067,
     tilt: 1.1,
-    widthClass: "w-[94%]",
-    alignClass: "",
   },
 ];
