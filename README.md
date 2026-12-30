@@ -34,12 +34,16 @@ Each project has a 12-section case study. Use the progress rail or the section m
 
 Isometric illustrations pause when out of view, minimized or in a hidden tab. They start paused with reduced motion. Interactive demos have their own controls.
 
-In About, click a project tab or use the arrow keys to switch projects. Each example runs locally and keeps its state while you switch tabs or minimize the window. Use the play and pause buttons to control the checklist or issue workflow. Both pause out of view and start paused with reduced motion. Use the switch between the two showcase lists to explore more tools and projects.
+Join DevClub (also available at `/#panel/join-devclub`) helps visitors draft a membership enquiry. Add an introduction, then preview or open the message in a mail app. The fox stamp follows the pointer and pauses its animations when offscreen or when reduced motion is enabled. The draft stays in memory while minimized and clears when closed. The site does not submit an application.
 
-Use the About shortcuts to jump to projects, contributions, campus life or questions. The active demo, clone command and contribution planner share one project selection. Choose a contribution type to draft an introduction. Copying text never posts to Discord.
+About features photos from the Cloud archive and highlights from the Events calendar. Use the snapshot arrows or focus either button and press Left or Right. The header shortcuts jump to projects, contributions, campus life and questions.
 
-Select a sprint step to follow an illustrative check-in bug from issue to release. The contribution cards link to the community guide, Discord and GitHub. Expand multiple questions in Good to know to compare answers.
+Click a project tab or use the arrow keys to switch examples. Each demo runs locally and keeps its state when you switch tabs or minimize the window. The clone command follows the selected project. Switch between the toolkit and infrastructure lists to open documentation for each tool.
+
+Select a sprint step to follow an illustrative check-in bug from issue to release. The contribution steps link to the community guide, Discord and GitHub. Expand multiple questions in Good to know to compare answers.
 
 Update the curated [DevClub GitHub](https://github.com/devclub-nstru) project details and contact links in `app/data/club.ts`. About and Projects share these entries. Other desktop links live in `app/data/content.ts`. Membership and event inquiries open the visitor’s mail app. The page does not store submissions.
+
+Terminal opens an interactive browser CLI backed by `GET /api/v1/catalog` (`projects`, non-PII `members`, `events`, `resources`, `newsletter`, and `faq`). Run `help`, `ls`, `open <panel>`, `trash list`, `trash restore <name|--all>`, `doctor`, or collection queries (`<collection> list [--query <term>] [--category <name>] [--json]` and `<collection> show <id> [--json]`). Deep links also support `/#panel/<slug>`. For terminal workflows in a local shell (`bash` 3.2+, `curl`, `jq`), see [`cli/README.md`](cli/README.md).
 
 Run `npm run lint`, `npm run format:check`, `npm run typecheck`, then `npm run build` and `npm test`. Playwright launches the production build on port 3170 and uses locally installed Google Chrome.
