@@ -51,6 +51,7 @@ export function WindowFrame({
     name === "Resources" ||
     name === "Community" ||
     name === "Cloud" ||
+    name === "FAQ" ||
     name === "Newsletter";
   const width = wide ? "min(72rem,max(79cqw,min(100cqw,45rem)))" : "34rem";
   const height =
@@ -217,7 +218,11 @@ export function WindowFrame({
             (wide ? "bg-paper" : "p-5 sm:p-6")
           }
         >
-          <div className={wide ? undefined : "mx-auto max-w-3xl"}>
+          <div
+            className={
+              name === "FAQ" ? "h-full" : wide ? undefined : "mx-auto max-w-3xl"
+            }
+          >
             <WindowHistory.Provider value={setHistory}>
               <ToolSlot.Provider value={slot}>
                 <Contents panel={name} open={open} />

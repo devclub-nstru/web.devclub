@@ -1,3 +1,4 @@
+import { HelpDesk } from "./help/help-desk";
 import { Newsletter } from "./newsletter";
 import { Cloud } from "./cloud";
 import { Community } from "./community";
@@ -22,6 +23,7 @@ export function Contents({
 }) {
   const [query, setQuery] = useState("");
   const { items } = useDesktop();
+  if (panel === "FAQ") return <HelpDesk open={open} />;
   if (panel === "Newsletter") return <Newsletter />;
   if (panel === "Cloud") return <Cloud />;
   if (panel === "Community") return <Community />;
@@ -67,16 +69,6 @@ export function Contents({
   return (
     <>
       <p className="mb-3 leading-relaxed">{section.description}</p>
-      {panel === "FAQ" && (
-        <>
-          <h3 className="font-medium">Can I start as a beginner?</h3>
-          <p className="mb-3">
-            Yes. Open Resources and try the Open Source Dojo.
-          </p>
-          <h3 className="font-medium">How do I join?</h3>
-          <p className="mb-3">Contact the team to ask about the next intake.</p>
-        </>
-      )}
       {section.links?.map(([title, url]) => (
         <a
           key={url}
