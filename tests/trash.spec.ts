@@ -66,3 +66,23 @@ test("Trash displays Recent and Archive files as non-accessible with hover indic
   ).toBeVisible();
 });
 
+test("Trash adapts to mobile width without horizontal overflow under reduced motion", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  await page.getByLabel("Open menu").click();
+  await page
+    .getByRole("dialog", { name: "Menu" })
+    .getByRole("button", { name: "Trash" })
+    .click();
+
+  const frame = page.getByRole("dialog", { name: "Trash" });
+  const scrollArea = frame.locator("[data-window-scroll]");
+  const fits = await scrollArea.evaluate(
+    (node) => node.scrollWidth <= node.clientWidth,
+  );
+  expect(fits).toBe(true);
+});
