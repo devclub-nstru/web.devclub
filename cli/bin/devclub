@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+set -u
+set -o pipefail
+
+devclub_resolve_script_dir() {
+  local source_path="$1"
+  local dir_path=""
+  while [ -L "${source_path}" ]; do
+    dir_path="$(cd -P "$(dirname "${source_path}")" && pwd)"
+    source_path="$(readlink "${source_path}")"
+    case "${source_path}" in
+      /*) ;;
+      *) source_path="${dir_path}/${source_path}" ;;
+    esac
+  done
+  cd -P "$(dirname "${source_path}")" && pwd
+}
+
+SCRIPT_DIR="$(devclub_resolve_script_dir "$0")"
+CLI_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+REPO_ROOT="$(cd "${CLI_ROOT}/.." && pwd)"
+
+. "${CLI_ROOT}/lib/common.sh"
+. "${CLI_ROOT}/lib/http.sh"
+. "${CLI_ROOT}/lib/output.sh"
+. "${CLI_ROOT}/lib/commands.sh"
+
+DEVCLUB_NO_COLOR="${DEVCLUB_NO_COLOR:-0}"
+DEVCLUB_VERBOSE="${DEVCLUB_VERBOSE:-0}"
+GLOBAL_JSON="0"
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --base-url)
+      if [ $# -lt 2 ]; then
+        devclub_err "Option --base-url requires an argument."
+        exit "${EX_USAGE}"
+      fi
+      DEVCLUB_BASE_URL="$2"
+      shift 2
+      ;;
+    --base-url=*)
+      DEVCLUB_BASE_URL="${1#--base-url=}"
+      shift
+      ;;
+    --timeout)
+      if [ $# -lt 2 ]; then
+        devclub_err "Option --timeout requires an argument."
+        exit "${EX_USAGE}"
+      fi
+      DEVCLUB_TIMEOUT="$2"
+      shift 2
+      ;;
+    --timeout=*)
+      DEVCLUB_TIMEOUT="${1#--timeout=}"
+      shift
+      ;;
+    --json)
+      GLOBAL_JSON="1"
+      shift
+      ;;
+    --no-color)
+      DEVCLUB_NO_COLOR="1"
+      shift
+      ;;
+    --verbose)
+      DEVCLUB_VERBOSE="1"
+      shift
+      ;;
+    -h|--help)
+      devclub_print_help
+      exit "${EX_OK}"
+      ;;
+    -v|--version)
+      printf 'devclub %s\n' "${DEVCLUB_VERSION}"
+      exit "${EX_OK}"
+      ;;
+    --)
+      shift
+      break
+      ;;
+    -*)
+      devclub_err "Unknown global flag '$1'. Run 'devclub help' for usage."
+      exit "${EX_USAGE}"
+      ;;
+    *)
+      break
+      ;;
+  esac
+done
+
+if [ $# -eq 0 ]; then
+  devclub_print_help
+  exit "${EX_OK}"
+fi
+
+CMD="$1"
+shift
+
+case "${CMD}" in
+  help)
+    devclub_print_help
+    exit "${EX_OK}"
+    ;;
+  version)
+    printf 'devclub %s\n' "${DEVCLUB_VERSION}"
+    exit "${EX_OK}"
+    ;;
+  doctor)
+    devclub_cmd_doctor "${GLOBAL_JSON}" "$@"
+    exit $?
+    ;;
+  web)
+    devclub_cmd_web "$@"
+    exit $?
+    ;;
+  repo)
+    devclub_cmd_repo "${REPO_ROOT}" "$@"
+    exit $?
+    ;;
+  completion)
+    devclub_cmd_completion "${CLI_ROOT}" "$@"
+    exit $?
+    ;;
+  *)
+    if devclub_is_collection "${CMD}"; then
+      devclub_cmd_collection "${CMD}" "${GLOBAL_JSON}" "$@"
+      exit $?
+    fi
+    devclub_err "Unknown command '${CMD}'. Run 'devclub help' for usage."
+    exit "${EX_USAGE}"
+    ;;
+esac
