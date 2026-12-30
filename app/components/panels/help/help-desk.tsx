@@ -294,19 +294,6 @@ function Reader({
                     {results.length}
                   </span>
                 </span>
-                {results.length > 0 && (
-                  <button
-                    className={textAction}
-                    onClick={() =>
-                      toggleQuestions(
-                        results.map((q) => q.id),
-                        !all,
-                      )
-                    }
-                  >
-                    {all ? "Collapse all" : "Expand all"}
-                  </button>
-                )}
               </div>
               {results.length ? (
                 <ul>
