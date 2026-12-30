@@ -179,3 +179,15 @@ export const Saved = draw(
     <path stroke={ink} d="m9 10 2 2 4-4" />
   </>,
 );
+export const terminalArt = (
+  <>
+    <path
+      fill="#2c2829"
+      d="M2.5 6.5q0-2.8 2.8-2.8h13.4q2.8 0 2.8 2.8v11q0 2.8-2.8 2.8H5.3q-2.8 0-2.8-2.8Z"
+    />
+    <path fill="#3c3738" stroke="none" d="M3 6.5q0-2 2-2h14q2 0 2 2V8H3Z" />
+    <path stroke={mint} strokeWidth="1.8" d="m6.5 11.2 3 2.5-3 2.5" />
+    <path stroke={gold} strokeWidth="1.8" d="M11.5 16.2h5.2" />
+  </>
+);
+export const TerminalDoodle = draw(terminalArt);
