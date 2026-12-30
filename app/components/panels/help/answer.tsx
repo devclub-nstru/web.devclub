@@ -56,7 +56,7 @@ const steps: Record<string, string[]> = {
   ],
 };
 const small =
-  "inline-grid size-8 shrink-0 place-items-center rounded-md text-ink/65 hover:bg-sky-100 hover:text-sky-900 aria-pressed:bg-sky-100 aria-pressed:text-sky-800 motion-safe:transition-[color,background-color,scale] motion-safe:duration-150 motion-safe:active:not-focus-visible:scale-95 [&>svg]:size-4";
+  "inline-grid size-8 shrink-0 place-items-center rounded-md text-ink/65 hover:bg-sky-100 hover:text-sky-900 aria-pressed:bg-sky-100 aria-pressed:text-sky-800 dark:hover:bg-sky-500/20 dark:hover:text-sky-200 dark:aria-pressed:bg-sky-500/25 dark:aria-pressed:text-sky-200 motion-safe:transition-[color,background-color,scale] motion-safe:duration-150 motion-safe:active:not-focus-visible:scale-95 [&>svg]:size-4";
 const diagram = [
   ["Fork", "branch"],
   ["Code", "code"],
@@ -125,7 +125,7 @@ function CopyButton({ snippet, id }: { snippet?: string; id: string }) {
       {status === "failed" && (
         <input
           aria-label="Text to copy"
-          className="min-w-0 rounded border bg-white p-1 text-base"
+          className="min-w-0 rounded border bg-(--color-surface) p-1 text-base text-ink"
           readOnly
           value={text}
           onFocus={(e) => e.target.select()}
@@ -141,7 +141,10 @@ function Highlight({ text, query }: { text: string; query: string }) {
     .split(new RegExp("(" + matches.join("|") + ")", "ig"))
     .map((part, i) =>
       i % 2 ? (
-        <mark key={i} className="rounded-sm bg-amber-200">
+        <mark
+          key={i}
+          className="rounded-sm bg-amber-200 dark:bg-amber-500/35 dark:text-amber-100"
+        >
           {part}
         </mark>
       ) : (
@@ -195,7 +198,7 @@ export function Answer({
             <Collapsible.Trigger
               ref={ref}
               aria-label={q.title}
-              className="group flex w-full items-center gap-2 rounded-md py-3.5 text-left text-sm font-medium hover:text-sky-800 aria-expanded:text-sky-800 @sm:gap-4 @sm:py-4 @sm:text-base"
+              className="group flex w-full items-center gap-2 rounded-md py-3.5 text-left text-sm font-medium hover:text-sky-800 aria-expanded:text-sky-800 @sm:gap-4 @sm:py-4 @sm:text-base dark:hover:text-sky-300 dark:aria-expanded:text-sky-300"
               onKeyDown={(e) => {
                 if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key))
                   return;
@@ -225,7 +228,7 @@ export function Answer({
               <span className="min-w-0 flex-1">
                 <Highlight text={q.title} query={query} />
               </span>
-              <span className="relative grid size-6 shrink-0 place-items-center rounded-md group-hover:bg-sky-100">
+              <span className="relative grid size-6 shrink-0 place-items-center rounded-md group-hover:bg-sky-100 dark:group-hover:bg-sky-500/20">
                 <AnswerToggle keyboard={keyboard} />
               </span>
             </Collapsible.Trigger>
@@ -262,14 +265,14 @@ export function Answer({
             </p>
             {q.id === "first" && <ContributionFlow />}
             {steps[q.id] && (
-              <ol className="list-decimal space-y-1 pl-5 marker:text-sky-700">
+              <ol className="list-decimal space-y-1 pl-5 marker:text-sky-700 dark:marker:text-sky-400">
                 {steps[q.id].map((step) => (
                   <li key={step}>{step}</li>
                 ))}
               </ol>
             )}
             {snippet && (
-              <div className="flex items-start justify-between gap-2 rounded-lg border border-ink/15 bg-white p-2">
+              <div className="flex items-start justify-between gap-2 rounded-lg border border-ink/15 bg-(--color-surface) p-2">
                 <pre className="min-w-0 p-1 text-xs/5 wrap-anywhere whitespace-pre-wrap">
                   <code>{snippet}</code>
                 </pre>
@@ -297,7 +300,7 @@ export function Answer({
             </div>
             {related && (
               <button
-                className="flex items-center gap-1 text-left text-sm font-medium text-sky-800 hover:underline"
+                className="flex items-center gap-1 text-left text-sm font-medium text-sky-800 hover:underline dark:text-sky-300"
                 onClick={() => jump(related.id)}
               >
                 Related · {related.title}
@@ -332,7 +335,7 @@ export function Answer({
                   "?subject=" +
                   encodeURIComponent("FAQ feedback · " + q.title)
                 }
-                className="text-sky-800 underline"
+                className="text-sky-800 underline dark:text-sky-300"
               >
                 Tell the team what’s missing
               </a>

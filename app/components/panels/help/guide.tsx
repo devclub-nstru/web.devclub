@@ -6,7 +6,7 @@ import { toolLink } from "../../window/window-tools";
 import type { Panel } from "../contents";
 
 const row =
-  "group flex min-h-12 w-full items-center justify-between gap-2 border-b border-ink/10 px-1 py-3 text-left text-sm font-medium hover:text-sky-800 @sm:text-base";
+  "group flex min-h-12 w-full items-center justify-between gap-2 border-b border-ink/10 px-1 py-3 text-left text-sm font-medium hover:text-sky-800 dark:hover:text-sky-300 @sm:text-base";
 const arrow =
   "size-4 shrink-0 motion-safe:transition-transform motion-safe:duration-150 motion-safe:pointer-fine:group-hover:translate-x-1";
 
@@ -26,7 +26,7 @@ export function Guide({
         aria-live="polite"
         className="border-b border-ink/15 py-3 text-lg font-semibold"
       >
-        <span className="mr-3 text-sm text-sky-800">
+        <span className="mr-3 text-sm text-sky-800 dark:text-sky-300">
           {result ? "03" : route ? "02" : "01"}
         </span>
         {result
@@ -66,7 +66,7 @@ export function Guide({
       )}
       {route && (
         <button
-          className="mt-5 flex items-center gap-1 text-sm text-sky-800 hover:underline"
+          className="mt-5 flex items-center gap-1 text-sm text-sky-800 hover:underline dark:text-sky-300"
           onClick={() => {
             setId("");
             setRoute(undefined);
@@ -88,7 +88,7 @@ export function Dictionary({ jump }: { jump: (id: string) => void }) {
           <dd className="text-sm/relaxed text-ink/80">
             {text}
             <button
-              className="ml-2 text-sky-800 underline"
+              className="ml-2 text-sky-800 underline dark:text-sky-300"
               onClick={() => jump(id)}
             >
               See example

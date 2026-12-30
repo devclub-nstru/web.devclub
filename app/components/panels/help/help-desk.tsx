@@ -39,7 +39,7 @@ const filters = [
   { name: "Helpful", icon: CheckCheck },
 ] as const;
 const textAction =
-  "inline-flex min-h-8 items-center gap-1.5 rounded-md text-sm font-medium text-sky-800 hover:underline motion-safe:active:not-focus-visible:scale-97";
+  "inline-flex min-h-8 items-center gap-1.5 rounded-md text-sm font-medium text-sky-800 hover:underline dark:text-sky-300 motion-safe:active:not-focus-visible:scale-97";
 
 function sectionQuestions(section: Section, saved: string[]) {
   if (section === "Overview") return lookup(highlights);
@@ -260,7 +260,10 @@ function Reader({
       >
         <div className="mx-auto max-w-4xl px-4 pt-4 pb-6 @sm:px-7 @3xl:px-10 @3xl:pt-6">
           {warning && (
-            <p role="status" className="text-sm text-orange-900">
+            <p
+              role="status"
+              className="text-sm text-orange-900 dark:text-orange-200"
+            >
               Browser storage unavailable or unreadable. Changes may only last
               in this window.
             </p>

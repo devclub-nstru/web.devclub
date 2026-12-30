@@ -166,7 +166,7 @@ export function Sidebar({
         <motion.span
           aria-hidden="true"
           style={{ y: indicator }}
-          className="pointer-events-none absolute inset-x-0 top-0 h-9 rounded-lg border border-sky-800/10 bg-sky-100"
+          className="pointer-events-none absolute inset-x-0 top-0 h-9 rounded-lg border border-sky-800/10 bg-sky-100 dark:border-sky-400/20 dark:bg-sky-500/20"
         />
         {options.map(({ name, icon: Icon }) => {
           if (name === "Dictionary" && !unlocked) return null;
@@ -187,7 +187,7 @@ export function Sidebar({
                 aria-label={name}
                 aria-current={active ? "page" : undefined}
                 onClick={(e) => choose(name, e.detail > 0)}
-                className="relative flex h-9 w-full items-center gap-2.5 overflow-hidden rounded-lg pr-2.5 pl-[10.5px] text-left text-sm font-medium text-ink/80 transition-colors duration-150 hover:bg-ink/5 aria-current:text-sky-900 aria-current:hover:bg-transparent motion-safe:active:not-focus-visible:scale-[0.98]"
+                className="relative flex h-9 w-full items-center gap-2.5 overflow-hidden rounded-lg pr-2.5 pl-[10.5px] text-left text-sm font-medium text-ink/80 transition-colors duration-150 hover:bg-ink/5 aria-current:text-sky-900 aria-current:hover:bg-transparent motion-safe:active:not-focus-visible:scale-[0.98] dark:aria-current:text-sky-200"
               >
                 <Icon size={22} className="shrink-0" />
                 <motion.span

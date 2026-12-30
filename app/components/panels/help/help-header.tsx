@@ -69,7 +69,7 @@ export function HelpHeader({
           <div className="min-w-0 flex-1">
             <h3 className="text-2xl/tight font-semibold tracking-tight @sm:text-3xl @3xl:text-4xl">
               {title}
-              <span className="text-sky-700">.</span>
+              <span className="text-sky-700 dark:text-sky-400">.</span>
             </h3>
             <p
               role="status"
@@ -81,7 +81,7 @@ export function HelpHeader({
         </div>
         {section === "Overview" && !search && (
           <button
-            className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-tool border border-sky-900/20 bg-sky-700 px-3 text-sm font-medium text-white shadow-sm hover:bg-sky-800 motion-safe:active:not-focus-visible:scale-97"
+            className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-tool border border-sky-900/20 bg-sky-700 px-3 text-sm font-medium text-white shadow-sm hover:bg-sky-800 motion-safe:active:not-focus-visible:scale-97 dark:bg-sky-600 dark:hover:bg-sky-500"
             onClick={() => choose("Find my answer")}
           >
             <Compass size={16} />
