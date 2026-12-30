@@ -55,41 +55,12 @@ const labels: Record<Topic, string> = {
   FAQ: "Frequently asked questions",
 };
 function LinkIcon({ href }: { href: string }) {
-  if (href.endsWith("/Open-Source-Tracker-NST"))
-    return (
-      <span className="text-blue-600">
-        <Glyph name="chart" />
-      </span>
-    );
-  if (href.endsWith("/tekron-2.0-APK"))
-    return (
-      <span className="text-orange-600">
-        <Glyph name="ticket" />
-      </span>
-    );
-  if (href.endsWith("/cluster-watch"))
-    return (
-      <span className="text-teal-600">
-        <Glyph name="pulse" />
-      </span>
-    );
-  if (href.startsWith("mailto:"))
-    return (
-      <span className="text-orange-700">
-        <Glyph name="mail" />
-      </span>
-    );
-  if (href.startsWith("https://github.com"))
-    return (
-      <span className="text-violet-600">
-        <Glyph name="github" />
-      </span>
-    );
-  return (
-    <span className="text-blue-600">
-      <Glyph name="external" />
-    </span>
-  );
+  if (href.endsWith("/Open-Source-Tracker-NST")) return <Glyph name="chart" />;
+  if (href.endsWith("/tekron-2.0-APK")) return <Glyph name="ticket" />;
+  if (href.endsWith("/cluster-watch")) return <Glyph name="pulse" />;
+  if (href.startsWith("mailto:")) return <Glyph name="mail" />;
+  if (href.startsWith("https://github.com")) return <Glyph name="github" />;
+  return <Glyph name="external" />;
 }
 const row =
   "flex min-h-10 cursor-pointer items-center gap-2.5 rounded-sm px-2.5 text-sm outline-none transition-colors duration-100 select-none data-highlighted:bg-ink/6 active:bg-ink/10 [&>svg]:size-5 [&>svg]:drop-shadow-none";
