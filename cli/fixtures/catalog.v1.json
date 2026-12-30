@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "data": {
+    "projects": [
+      {
+        "id": "nst-sdc/Open-Source-Tracker-NST",
+        "title": "Open Source Tracker",
+        "summary": "Tracks student pull requests, issues, and open-source contributions across NST x RU cohorts.",
+        "category": "Campus",
+        "tags": ["TypeScript", "Next.js", "GitHub API"],
+        "url": "https://github.com/nst-sdc/Open-Source-Tracker-NST"
+      },
+      {
+        "id": "nst-sdc/tekron-2.0-APK",
+        "title": "Tekron Check-In",
+        "summary": "Mobile check-in companion and QR ticket verification workflow built for the Tekron tech fest.",
+        "category": "Campus",
+        "tags": ["Mobile", "QR", "Events"],
+        "url": "https://github.com/nst-sdc/tekron-2.0-APK"
+      },
+      {
+        "id": "devclub-nstru/cluster-watch",
+        "title": "Cluster Watch",
+        "summary": "Lightweight node telemetry and CPU usage inspector for student lab machines.",
+        "category": "Tool",
+        "tags": ["Monitoring", "CLI", "Systems"],
+        "url": "https://github.com/devclub-nstru/cluster-watch"
+      }
+    ],
+    "members": [
+      {
+        "id": "yatharth-khandelwal",
+        "title": "Yatharth Khandelwal",
+        "summary": "Full-stack systems, desktop web interfaces, and DevClub tooling.",
+        "category": "2025-2029",
+        "tags": ["Maven"],
+        "url": "https://github.com/Yatharth"
+      },
+      {
+        "id": "aryan-vibhuti",
+        "title": "Aryan Vibhuti",
+        "summary": "Backend architecture, automation pipelines, and mentorship.",
+        "category": "2024-2028",
+        "url": "https://github.com/nst-sdc"
+      }
+    ],
+    "events": [
+      {
+        "id": "2026-09-10-open-source-kickoff",
+        "title": "Open Source Kickoff",
+        "summary": "Hands-on Git workflow workshop and first pull-request clinic for new contributors.",
+        "category": "Workshop",
+        "start": "2026-09-10T16:00:00+05:30",
+        "end": "2026-09-10T18:00:00+05:30"
+      }
+    ],
+    "resources": [
+      {
+        "id": "git-essentials",
+        "title": "Git & GitHub Essentials",
+        "summary": "Branching, rebasing, clean commits, and reviewing pull requests step by step.",
+        "category": "Git",
+        "url": "https://skills.github.com/"
+      }
+    ],
+    "newsletter": [
+      {
+        "id": "issue-01-building-in-public",
+        "title": "Building Campus Infrastructure in Public",
+        "summary": "Architectural trade-offs, postmortems, and lessons from shipping campus tools.",
+        "category": "Engineering",
+        "url": "https://devclubnstru.substack.com/"
+      }
+    ],
+    "faq": [
+      {
+        "id": "join-devclub",
+        "title": "How do I join DevClub?",
+        "summary": "Pick an open issue in our starter repositories or attend the weekly build session.",
+        "category": "Club"
+      }
+    ]
+  }
+}
