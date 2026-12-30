@@ -41,7 +41,7 @@ export function ClubLife() {
             Find us at Newton School of Technology, Rishihood University in
             Sonipat, Haryana.
           </p>
-          <p className="text-sm leading-relaxed text-ink/75">
+          <p className="text-sm/relaxed text-ink/75">
             Studying at NST × RU? Introduce yourself with your year, a skill
             you’re learning and a project you’d like to try.
           </p>
@@ -81,9 +81,7 @@ export function ClubLife() {
               <Icon name={name} />
               <div>
                 <h4 className="font-medium">{title}</h4>
-                <p className="mt-1 text-sm leading-relaxed text-ink/75">
-                  {detail}
-                </p>
+                <p className="mt-1 text-sm/relaxed text-ink/75">{detail}</p>
               </div>
             </div>
             <div className="grid justify-items-start pl-12 @min-[44rem]:justify-items-end @min-[44rem]:pl-0">

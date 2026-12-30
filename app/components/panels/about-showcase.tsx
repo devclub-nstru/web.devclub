@@ -33,7 +33,7 @@ function ShowcaseCard({
           transition={transition}
           className="col-start-1 row-start-1"
         >
-          <h4 className="mb-4 px-4 text-center text-xs leading-4 font-semibold tracking-wider text-ink/65 uppercase">
+          <h4 className="mb-4 px-4 text-center text-xs/4 font-semibold tracking-wider text-ink/65 uppercase">
             {title}
           </h4>
           <div className="mx-auto grid w-full max-w-sm grid-cols-2 items-center gap-x-4 gap-y-2.5 sm:gap-x-6">
@@ -65,7 +65,7 @@ export function AboutShowcase() {
         <h3 className="text-2xl font-medium tracking-tight">
           Tools &amp; <span className="text-[#7553bb]">projects</span>
         </h3>
-        <p className="mt-1 text-sm leading-relaxed text-ink/75">
+        <p className="mt-1 text-sm/relaxed text-ink/75">
           Explore the stack behind our projects and other work from campus.
         </p>
       </div>

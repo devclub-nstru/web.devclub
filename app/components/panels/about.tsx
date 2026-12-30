@@ -119,10 +119,10 @@ function ProjectTabs({
           >
             <ProjectPreview index={index} />
             <div className="flex min-w-0 flex-col items-start justify-center gap-3">
-              <h4 className="text-xl leading-tight font-medium tracking-tight @3xl:text-2xl">
+              <h4 className="text-xl/tight font-medium tracking-tight @3xl:text-2xl">
                 {project.title}
               </h4>
-              <p className="text-sm leading-relaxed text-ink/80 @3xl:text-base">
+              <p className="text-sm/relaxed text-ink/80 @3xl:text-base">
                 {project.description}
               </p>
               <div className="flex flex-wrap gap-3">
@@ -164,7 +164,7 @@ function ProjectTabs({
                 </p>
               </div>
               <div className="flex min-w-0 flex-wrap items-center justify-between gap-1 rounded-md border border-ink/10 bg-paper px-3 py-1">
-                <samp className="min-w-0 font-mono text-xs leading-relaxed wrap-anywhere select-text">
+                <samp className="min-w-0 font-mono text-xs/relaxed wrap-anywhere select-text">
                   git clone {organization}/{project.repo}.git
                 </samp>
                 <CopyButton
@@ -267,9 +267,7 @@ export function About() {
               <Icon name={icon} />
               <div>
                 <h4 className="mb-1 text-lg font-medium">{title}</h4>
-                <p className="text-sm leading-relaxed text-ink/75">
-                  {description}
-                </p>
+                <p className="text-sm/relaxed text-ink/75">{description}</p>
               </div>
             </li>
           ))}

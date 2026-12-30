@@ -101,7 +101,7 @@ function Sprint() {
                 </span>
                 <span className="flex-1">
                   <strong className="font-medium">{title}</strong>
-                  <span className="mt-1 hidden text-sm leading-snug text-ink/75 @2xl:block">
+                  <span className="mt-1 hidden text-sm/snug text-ink/75 @2xl:block">
                     {description}
                   </span>
                 </span>
@@ -110,7 +110,7 @@ function Sprint() {
             </li>
           ))}
         </ol>
-        <div className="grid text-sm leading-snug text-ink/75 @2xl:hidden">
+        <div className="grid text-sm/snug text-ink/75 @2xl:hidden">
           {sprintSteps.map(({ description }, index) => (
             <p
               key={description}
@@ -156,10 +156,10 @@ function Sprint() {
                       <Symbol className="size-3.5" />
                       {stage}
                     </span>
-                    <h4 className="mt-3 text-lg leading-tight font-medium">
+                    <h4 className="mt-3 text-lg/tight font-medium">
                       {example}
                     </h4>
-                    <p className="mt-1.5 mb-4 text-sm leading-relaxed text-ink/75">
+                    <p className="mt-1.5 mb-4 text-sm/relaxed text-ink/75">
                       {detail}
                     </p>
                     <span className="mt-auto flex w-full items-center gap-2 border-t border-ink/10 pt-3 text-sm font-medium">
@@ -222,7 +222,7 @@ export function Questions() {
                     : "transition-opacity duration-200 ease-out motion-safe:transition-[height,opacity]")
                 }
               >
-                <p className="px-4 pb-4 text-sm leading-relaxed text-ink/75">
+                <p className="px-4 pb-4 text-sm/relaxed text-ink/75">
                   {answer}
                 </p>
               </Accordion.Panel>
@@ -253,10 +253,8 @@ export function ContributorGuide() {
                   <Icon name={icon} />
                   <ArrowUpRight className="size-5 text-ink/50 group-hover:text-teal-700 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
                 </div>
-                <h4 className="mt-3 text-lg leading-tight font-medium">
-                  {title}
-                </h4>
-                <p className="mt-2 mb-4 text-sm leading-relaxed text-ink/75">
+                <h4 className="mt-3 text-lg/tight font-medium">{title}</h4>
+                <p className="mt-2 mb-4 text-sm/relaxed text-ink/75">
                   {detail}
                 </p>
                 <span className="mt-auto text-sm font-medium text-teal-800 underline-offset-4 group-hover:underline">
