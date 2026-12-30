@@ -1,5 +1,5 @@
 import { Select } from "@base-ui/react/select";
-import { ChevronDown, type LucideIcon } from "lucide-react";
+import { ChevronDown, type DoodleIcon } from "@/app/components/ui/doodles";
 import { Fragment, useState } from "react";
 
 export function ToolFilter<T extends string>({
@@ -10,7 +10,7 @@ export function ToolFilter<T extends string>({
 }: {
   label: string;
   value: T;
-  options: readonly { name: T; icon: LucideIcon; count?: number }[];
+  options: readonly { name: T; icon: DoodleIcon; count?: number }[];
   onChange: (value: T) => void;
 }) {
   const [keyboard, setKeyboard] = useState(false);
@@ -32,11 +32,11 @@ export function ToolFilter<T extends string>({
         onKeyDownCapture={() => setKeyboard(true)}
         className="group flex h-8 shrink-0 items-center gap-1.5 rounded-tool border border-ink/15 bg-white px-2 text-sm font-medium shadow-sm transition-colors hover:border-ink/35 focus-visible:transition-none data-popup-open:border-violet-500 data-popup-open:ring-2 data-popup-open:ring-violet-100 data-[filtered=true]:border-violet-300 data-[filtered=true]:bg-violet-50"
       >
-        <Symbol className="size-4 text-[#8050a3]" />
+        <Symbol className="size-4.5 shrink-0" />
         <Select.Value className="sr-only">{value}</Select.Value>
         <ChevronDown
           className={
-            "ml-auto hidden size-3.5 text-ink/60 group-data-popup-open:rotate-180 @min-[25rem]:block " +
+            "ml-auto hidden size-3.5 group-data-popup-open:rotate-180 @min-[25rem]:block " +
             (keyboard
               ? ""
               : "motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-settle")
@@ -65,7 +65,7 @@ export function ToolFilter<T extends string>({
                     value={name}
                     className="group/item flex min-h-8 cursor-pointer items-center gap-2 rounded-md px-2.5 text-sm font-medium text-ink transition-colors duration-150 ease-out outline-none select-none data-highlighted:bg-violet-50 data-selected:bg-violet-100/80 data-selected:text-violet-950"
                   >
-                    <Icon className="size-4 shrink-0 text-[#8050a3]" />
+                    <Icon className="size-4.5 shrink-0" />
                     <Select.ItemText className="min-w-0 truncate">
                       {name}
                     </Select.ItemText>
