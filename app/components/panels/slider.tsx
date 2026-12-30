@@ -41,7 +41,7 @@ export function Slider({
     <div
       role="group"
       aria-label={label}
-      className="shrink-0 rounded-tool border border-ink/15 bg-white p-px shadow-sm"
+      className="shrink-0 rounded-tool border border-ink/15 bg-(--color-surface) p-px shadow-sm dark:border-black/35"
     >
       <div className={"relative " + row}>
         {items.map(({ name, content }, i) => (
@@ -52,7 +52,7 @@ export function Slider({
             aria-pressed={i === index}
             className={
               item +
-              " rounded-tool-inset text-ink/75 hover:bg-violet-50 focus-visible:outline-offset-1"
+              " rounded-tool-inset text-ink/75 hover:bg-violet-50 focus-visible:outline-offset-1 dark:hover:bg-violet-500/18"
             }
             onClick={(event) => {
               pointer.current = i !== index && event.detail > 0;
@@ -91,7 +91,7 @@ export function Slider({
           className={
             "pointer-events-none absolute inset-0 " +
             row +
-            " bg-violet-100 text-violet-900"
+            " bg-violet-100 text-violet-900 dark:bg-violet-500/25 dark:text-violet-100"
           }
         >
           {items.map(({ name, content }) => (
