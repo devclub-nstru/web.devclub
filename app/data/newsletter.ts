@@ -27,6 +27,17 @@ export type NewsletterIssue = {
   paragraphs: readonly string[];
 };
 
+export function formatIssueDate(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+
 export function formatIssueNumber(issue: number) {
   return String(issue).padStart(2, "0");
 }
