@@ -1,5 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   Bookmark,
@@ -15,11 +14,12 @@ import {
   Server,
   Sparkles,
   Tag,
-} from "lucide-react";
+} from "@/app/components/ui/doodles";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNewsletterIssues } from "@/app/context/newsletter-state";
 import { useWindowHistory } from "@/app/context/window-history";
 import {
+  formatIssueDate,
   formatIssueNumber,
   newsletterCategories,
   newsletterSubscribeUrl,
@@ -30,6 +30,8 @@ import { useNewsletterStorage } from "@/app/hooks/newsletter-storage";
 import { ToolFilter } from "../window/tool-filter";
 import { WindowTools, toolLink } from "../window/window-tools";
 import { IllustrationPlayback } from "./illustration-motion";
+import { NewsletterCover } from "./newsletter-cover";
+import { NewsletterArchive } from "./newsletter-archive";
 import { NewsletterMailbox } from "./newsletter-mailbox";
 import { NewsletterSidebar } from "./newsletter-sidebar";
 
@@ -43,29 +45,6 @@ const topicIcons = {
   "AI & Data": Sparkles,
   Product: Layers,
 } as const;
-
-const issueSlide = {
-  enter: ({ dir, reduced }: { dir: number; reduced: boolean }) =>
-    reduced || dir === 0
-      ? { x: 0, opacity: 1, scale: 1 }
-      : { x: dir > 0 ? 40 : -40, opacity: 0, scale: 0.99 },
-  center: { x: 0, opacity: 1, scale: 1 },
-  exit: ({ dir, reduced }: { dir: number; reduced: boolean }) =>
-    reduced || dir === 0
-      ? { x: 0, opacity: 0, scale: 1 }
-      : { x: dir > 0 ? -40 : 40, opacity: 0, scale: 0.99 },
-};
-
-function formatIssueDate(iso: string) {
-  const [y, m, d] = iso.split("-").map(Number);
-  if (!y || !m || !d) return iso;
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(y, m - 1, d)));
-}
 
 function monthLabel(ym: string) {
   const [y, m] = ym.split("-").map(Number);
@@ -99,7 +78,7 @@ function matchesQuery(issue: NewsletterIssue, q: string) {
 export function Newsletter() {
   const issues = useNewsletterIssues();
   const validIds = useMemo(() => issues.map((item) => item.id), [issues]);
-  const { bookmarks, read, toggleBookmark, markRead } =
+  const { bookmarks, read, toggleBookmark, markRead, warning } =
     useNewsletterStorage(validIds);
 
   const [topic, setTopic] = useState<TopicFilter>("All topics");
@@ -107,14 +86,18 @@ export function Newsletter() {
   const [savedOnly, setSavedOnly] = useState(false);
   const [query, setQuery] = useState("");
   const [direction, setDirection] = useState(0);
-  const [coverErrored, setCoverErrored] = useState<Record<string, boolean>>({});
+  const focusHeading = useRef(false);
   const reduceMotion = !!useReducedMotion();
 
   const initialId = issues[0]?.id ?? "";
-  const { value: selectedId, visit } = useWindowHistory<string>(initialId);
+  const {
+    value: selectedId,
+    visit,
+    pointer,
+  } = useWindowHistory<string>(initialId);
 
   const articleRef = useRef<HTMLElement>(null);
-  const sheetRef = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
 
   const monthOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -164,7 +147,7 @@ export function Newsletter() {
   );
 
   const activeIssue =
-    filtered.find((item) => item.id === selectedId) ?? filtered[0] ?? issues[0];
+    filtered.find((item) => item.id === selectedId) ?? filtered[0];
 
   const activeIndex = activeIssue
     ? filtered.findIndex((item) => item.id === activeIssue.id)
@@ -173,37 +156,27 @@ export function Newsletter() {
   useLayoutEffect(() => {
     const viewport = articleRef.current?.closest("[data-window-scroll]");
     if (viewport) viewport.scrollTop = 0;
-  }, [topic, month, savedOnly, query]);
+    if (focusHeading.current) heading.current?.focus({ preventScroll: true });
+    focusHeading.current = false;
+  }, [topic, month, savedOnly, query, activeIssue?.id]);
 
   function selectIssue(id: string, fromPointer: boolean, explicitDir?: number) {
     const nextIdx = filtered.findIndex((item) => item.id === id);
-    const dir =
-      explicitDir ??
-      (nextIdx >= 0 && activeIndex >= 0
-        ? nextIdx > activeIndex
-          ? 1
-          : nextIdx < activeIndex
-            ? -1
-            : 0
-        : 0);
-    setDirection(dir);
-    visit(id, fromPointer);
-    markRead(id);
-
-    const viewport = articleRef.current?.closest<HTMLElement>(
-      "[data-window-scroll]",
-    );
-    if (viewport) {
-      viewport.scrollTo({
+    if (nextIdx < 0) return;
+    const dir = explicitDir ?? Math.sign(nextIdx - activeIndex);
+    if (id === activeIssue?.id) {
+      const viewport = articleRef.current?.closest("[data-window-scroll]");
+      viewport?.scrollTo({
         top: 0,
         behavior: fromPointer && !reduceMotion ? "smooth" : "instant",
       });
+      if (!fromPointer) heading.current?.focus({ preventScroll: true });
+    } else {
+      focusHeading.current = !fromPointer;
+      setDirection(dir);
+      visit(id, fromPointer);
     }
-    if (!fromPointer) {
-      sheetRef.current
-        ?.querySelector<HTMLElement>("h3[tabindex]")
-        ?.focus({ preventScroll: true });
-    }
+    markRead(id);
   }
 
   function stepIssue(delta: number, fromPointer: boolean) {
@@ -224,7 +197,7 @@ export function Newsletter() {
     <IllustrationPlayback>
       <article
         ref={articleRef}
-        className="relative mx-auto max-w-5xl px-3 py-4 @sm:px-6 @min-[44rem]:pl-10 @3xl:px-10 @3xl:pl-12"
+        className="relative mx-auto max-w-5xl px-3 py-3 @sm:px-5 @sm:py-4 @min-[44rem]:px-11"
       >
         <WindowTools label="Search Dispatch" value={query} change={setQuery}>
           <ToolFilter
@@ -252,11 +225,7 @@ export function Newsletter() {
                 : "")
             }
           >
-            <Bookmark
-              className={
-                savedOnly ? "fill-[#c2410c] text-[#c2410c]" : "text-[#c2410c]"
-              }
-            />
+            <Bookmark saved={savedOnly} />
             <span className="hidden @min-[42rem]:inline">Bookmarks</span>
             {bookmarks.size > 0 && (
               <span className="rounded-full bg-[#c2410c]/12 px-1.5 py-0.5 text-xs font-semibold text-[#c2410c] tabular-nums">
@@ -266,323 +235,194 @@ export function Newsletter() {
           </button>
         </WindowTools>
 
-        <NewsletterSidebar
-          issues={filtered.length ? filtered : issues}
-          activeId={activeIssue?.id ?? ""}
-          bookmarks={bookmarks}
-          read={read}
-          totalCount={issues.length}
-          onSelect={(id, fromPointer) => selectIssue(id, fromPointer)}
-        />
+        {warning && (
+          <p role="alert" className="mb-3 rounded-md bg-amber-100 p-2 text-sm">
+            Browser storage unavailable. Bookmarks and reading progress may be
+            lost when you close Newsletter.
+          </p>
+        )}
+        {activeIssue && (
+          <NewsletterSidebar
+            issues={filtered}
+            activeId={activeIssue.id}
+            bookmarks={bookmarks}
+            read={read}
+            totalCount={issues.length}
+            onSelect={selectIssue}
+          />
+        )}
 
         <p role="status" className="sr-only">
           {filtered.length +
             (filtered.length === 1 ? " issue matching" : " issues matching")}
         </p>
 
-        {filtered.length && activeIssue ? (
+        {activeIssue ? (
           <>
-            <div
-              ref={sheetRef}
-              className="relative overflow-hidden rounded-2xl border border-ink/15 bg-white shadow-sm"
+            <section
+              aria-label={`Issue ${formatIssueNumber(activeIssue.issue)}`}
+              className="overflow-hidden rounded-xl border border-ink/15 bg-white shadow-sm"
             >
-              <AnimatePresence
-                mode="popLayout"
-                initial={false}
-                custom={{ dir: direction, reduced: reduceMotion }}
-              >
-                <motion.section
-                  key={activeIssue.id}
-                  aria-label={`Issue ${formatIssueNumber(activeIssue.issue)}`}
-                  custom={{ dir: direction, reduced: reduceMotion }}
-                  variants={issueSlide}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={
-                    reduceMotion
-                      ? { duration: 0 }
-                      : {
-                          x: {
-                            type: "spring",
-                            stiffness: 420,
-                            damping: 32,
-                            mass: 0.78,
-                          },
-                          opacity: { duration: 0.18, ease: "easeOut" },
-                          scale: { duration: 0.22, ease: "easeOut" },
-                        }
-                  }
-                  className="p-4 @sm:p-6 @2xl:p-8"
-                >
-                  {activeIssue.coverImage && !coverErrored[activeIssue.id] && (
-                    <motion.div
-                      initial={
-                        reduceMotion ? false : { opacity: 0.85, scale: 1.015 }
-                      }
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.32, ease: "easeOut" }}
-                      className="relative mb-5 aspect-video w-full overflow-hidden rounded-xl border border-ink/12 bg-stone-100"
-                    >
-                      <Image
-                        src={activeIssue.coverImage}
-                        alt={activeIssue.title}
-                        fill
-                        unoptimized
-                        sizes="(max-width: 768px) 100vw, 900px"
-                        onError={() =>
-                          setCoverErrored((prev) => ({
-                            ...prev,
-                            [activeIssue.id]: true,
-                          }))
-                        }
-                        className="object-cover"
-                      />
-                    </motion.div>
+              <div className="flex items-center justify-between gap-2 border-b border-ink/10 px-3 py-2 @sm:px-5 @3xl:px-7">
+                <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold tabular-nums">
+                  <span className="tracking-wider text-[#c2410c]">
+                    ISSUE {formatIssueNumber(activeIssue.issue)}
+                  </span>
+                  <span
+                    className="hidden text-ink/30 @sm:inline"
+                    aria-hidden="true"
+                  >
+                    ·
+                  </span>
+                  <span className="font-medium text-ink/70">
+                    {activeIssue.category}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    aria-label={
+                      bookmarks.has(activeIssue.id)
+                        ? "Remove bookmark"
+                        : "Bookmark issue"
+                    }
+                    aria-pressed={bookmarks.has(activeIssue.id)}
+                    onClick={() => toggleBookmark(activeIssue.id)}
+                    className={
+                      "inline-flex h-8 w-8 items-center justify-center gap-1.5 rounded-tool border px-1 text-xs font-medium transition-colors motion-safe:active:not-focus-visible:scale-97 @sm:w-20 " +
+                      (bookmarks.has(activeIssue.id)
+                        ? "border-[#c2410c]/40 bg-orange-50 text-[#9a3412]"
+                        : "border-ink/15 bg-white text-ink/75 hover:border-ink/30")
+                    }
+                  >
+                    <Bookmark
+                      className="size-4"
+                      saved={bookmarks.has(activeIssue.id)}
+                    />
+                    <span className="hidden @sm:inline">
+                      {bookmarks.has(activeIssue.id) ? "Saved" : "Save"}
+                    </span>
+                  </button>
+
+                  {filtered.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        aria-label="Previous issue"
+                        onClick={(e) => stepIssue(-1, e.detail > 0)}
+                        className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-white text-ink/80 transition-colors hover:border-ink/30 motion-safe:active:not-focus-visible:scale-97"
+                      >
+                        <ChevronLeft className="size-4" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next issue"
+                        onClick={(e) => stepIssue(1, e.detail > 0)}
+                        className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-white text-ink/80 transition-colors hover:border-ink/30 motion-safe:active:not-focus-visible:scale-97"
+                      >
+                        <ChevronRight className="size-4" />
+                      </button>
+                    </>
                   )}
+                </div>
+              </div>
 
-                  <div className="mx-auto max-w-2xl">
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wider text-[#c2410c] uppercase tabular-nums">
-                        <span>
-                          ISSUE {formatIssueNumber(activeIssue.issue)}
-                        </span>
-                        <span aria-hidden="true" className="text-ink/30">
-                          ·
-                        </span>
-                        <span className="font-medium text-ink/70 normal-case">
-                          {activeIssue.category}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-1.5">
-                        <motion.button
-                          type="button"
-                          aria-label={
-                            bookmarks.has(activeIssue.id)
-                              ? "Remove bookmark"
-                              : "Bookmark issue"
-                          }
-                          aria-pressed={bookmarks.has(activeIssue.id)}
-                          whileTap={reduceMotion ? undefined : { scale: 0.9 }}
-                          onClick={() => toggleBookmark(activeIssue.id)}
-                          className={
-                            "inline-flex h-8 items-center gap-1.5 rounded-tool border px-2.5 text-xs font-medium transition-colors " +
-                            (bookmarks.has(activeIssue.id)
-                              ? "border-[#c2410c]/40 bg-orange-50 text-[#9a3412]"
-                              : "border-ink/15 bg-white text-ink/75 hover:border-ink/30")
-                          }
-                        >
-                          <motion.span
-                            key={String(bookmarks.has(activeIssue.id))}
-                            initial={reduceMotion ? false : { scale: 0.85 }}
-                            animate={{ scale: 1 }}
-                            transition={{
-                              type: "spring",
-                              stiffness: 550,
-                              damping: 22,
-                            }}
-                            className="inline-flex"
-                          >
-                            <Bookmark
-                              className={
-                                "size-3.5 " +
-                                (bookmarks.has(activeIssue.id)
-                                  ? "fill-[#c2410c] text-[#c2410c]"
-                                  : "text-ink/70")
-                              }
-                            />
-                          </motion.span>
-                          {bookmarks.has(activeIssue.id) ? "Saved" : "Save"}
-                        </motion.button>
-
-                        {filtered.length > 1 && (
-                          <>
-                            <button
-                              type="button"
-                              aria-label="Previous issue"
-                              onClick={(e) => stepIssue(-1, e.detail > 0)}
-                              className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-white text-ink/80 transition-colors hover:border-ink/30 motion-safe:active:scale-95"
-                            >
-                              <ChevronLeft className="size-4" />
-                            </button>
-                            <button
-                              type="button"
-                              aria-label="Next issue"
-                              onClick={(e) => stepIssue(1, e.detail > 0)}
-                              className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-white text-ink/80 transition-colors hover:border-ink/30 motion-safe:active:scale-95"
-                            >
-                              <ChevronRight className="size-4" />
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    </div>
-
+              <motion.div
+                key={activeIssue.id}
+                initial={
+                  reduceMotion || !pointer || !direction
+                    ? false
+                    : { x: direction * 12, opacity: 0.78 }
+                }
+                animate={{ x: 0, opacity: 1 }}
+                transition={{
+                  x: {
+                    type: "spring",
+                    stiffness: 580,
+                    damping: 42,
+                    mass: 0.76,
+                  },
+                  opacity: { duration: 0.14, ease: "easeOut" },
+                }}
+                className="p-3.5 @sm:p-5 @3xl:p-7"
+              >
+                <div className="grid items-center gap-4 @3xl:grid-cols-2 @3xl:gap-7">
+                  <div className="grid min-w-0 gap-2.5">
                     <h3
+                      ref={heading}
                       tabIndex={-1}
-                      className="text-2xl leading-tight font-semibold tracking-tight text-balance outline-none @sm:text-3xl @3xl:text-4xl"
+                      className="text-[1.35rem] leading-tight font-semibold tracking-tight text-balance outline-none @sm:text-3xl @3xl:text-[1.7rem] @5xl:text-[2rem]"
                     >
                       {activeIssue.title}
                     </h3>
                     {activeIssue.subtitle && (
-                      <p className="mt-2.5 text-base leading-relaxed text-ink/75 @sm:text-lg">
+                      <p className="text-sm leading-relaxed text-pretty text-ink/75 @lg:text-base">
                         {activeIssue.subtitle}
                       </p>
                     )}
-                    <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-ink/12 pb-4 text-xs font-medium text-ink/65 @sm:text-sm">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink/65">
                       <span className="font-semibold text-ink">
                         {activeIssue.author}
                       </span>
-                      <span aria-hidden="true">·</span>
-                      <time dateTime={activeIssue.publishedAt}>
-                        {formatIssueDate(activeIssue.publishedAt)}
-                      </time>
-                      <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">
+                      <span className="inline-flex items-center gap-1.5 tabular-nums">
+                        <time dateTime={activeIssue.publishedAt}>
+                          {formatIssueDate(activeIssue.publishedAt)}
+                        </time>
+                        <span aria-hidden="true">·</span>
                         {activeIssue.readingTime}
                       </span>
-                    </p>
-
-                    <div className="mt-5 space-y-4 text-sm leading-relaxed text-pretty text-ink/85 @sm:text-base">
-                      {activeIssue.paragraphs.map((paragraph, index) => (
-                        <p
-                          key={index}
-                          className={
-                            index === 0
-                              ? "first-letter:float-left first-letter:mr-2.5 first-letter:text-4xl first-letter:leading-none first-letter:font-bold first-letter:text-[#c2410c]"
-                              : undefined
-                          }
-                        >
-                          {paragraph}
-                        </p>
-                      ))}
-                    </div>
-
-                    <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-ink/12 pt-5">
-                      <a
-                        href={activeIssue.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => markRead(activeIssue.id)}
-                        className="group/cta inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#c2410c] px-4 text-sm font-medium text-white shadow-sm transition-[background-color,transform] duration-150 ease-out hover:bg-[#9a3412] motion-safe:active:not-focus-visible:scale-97"
-                      >
-                        Continue reading on Substack
-                        <ArrowUpRight className="size-4 transition-transform duration-150 motion-safe:group-hover/cta:translate-x-0.5 motion-safe:group-hover/cta:-translate-y-0.5" />
-                      </a>
-                      <a
-                        href={newsletterSubscribeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/sub inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-ink/15 bg-paper px-3.5 text-sm font-medium text-ink transition-colors hover:border-[#c2410c]/40 hover:text-[#9a3412]"
-                      >
-                        <Mail className="size-4 text-[#c2410c] transition-transform duration-200 ease-settle motion-safe:group-hover/sub:scale-105 motion-safe:group-hover/sub:-rotate-6" />
-                        Subscribe free
-                      </a>
                     </div>
                   </div>
-                </motion.section>
-              </AnimatePresence>
-            </div>
-
-            <section aria-label="All issues" className="mt-8">
-              <div className="mb-3 flex items-baseline justify-between gap-2 border-b border-ink/15 pb-2">
-                <h4 className="text-base font-semibold tracking-tight text-ink">
-                  Issue Archive
-                </h4>
-                <span className="text-xs font-medium text-ink/60 tabular-nums">
-                  {filtered.length} {filtered.length === 1 ? "issue" : "issues"}
-                </span>
-              </div>
-              <ul className="grid gap-3 @xl:grid-cols-2">
-                {filtered.map((entry) => {
-                  const isSelected = entry.id === activeIssue.id;
-                  const isSaved = bookmarks.has(entry.id);
-                  const isUnread = !read.has(entry.id);
-                  return (
-                    <li
-                      key={entry.id}
+                  <NewsletterCover variant="reader" issue={activeIssue} />
+                </div>
+                <div className="mt-5 space-y-4 border-t border-ink/10 pt-5 text-sm leading-relaxed text-pretty text-ink/85 @sm:text-base @3xl:columns-2 @3xl:gap-7 @3xl:[&>p]:break-inside-avoid-column">
+                  {activeIssue.paragraphs.map((paragraph, index) => (
+                    <p
+                      key={index}
                       className={
-                        "group relative flex items-start gap-3 rounded-xl border p-3 shadow-sm transition-colors duration-150 " +
-                        (isSelected
-                          ? "border-[#c2410c]/55 bg-orange-50/45"
-                          : "border-ink/15 bg-white hover:border-[#c2410c]/35")
+                        index === 0
+                          ? "first-letter:float-left first-letter:mr-2.5 first-letter:text-4xl first-letter:leading-none first-letter:font-bold first-letter:text-[#c2410c]"
+                          : undefined
                       }
                     >
-                      {entry.coverImage && !coverErrored[entry.id] && (
-                        <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border border-ink/10 bg-stone-100">
-                          <Image
-                            src={entry.coverImage}
-                            alt=""
-                            fill
-                            unoptimized
-                            sizes="120px"
-                            onError={() =>
-                              setCoverErrored((prev) => ({
-                                ...prev,
-                                [entry.id]: true,
-                              }))
-                            }
-                            className="object-cover transition-transform duration-200 group-hover:scale-105"
-                          />
-                        </div>
-                      )}
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#c2410c] tabular-nums">
-                          <span>ISSUE {formatIssueNumber(entry.issue)}</span>
-                          <span aria-hidden="true" className="text-ink/30">
-                            ·
-                          </span>
-                          <span className="font-medium text-ink/65">
-                            {entry.category}
-                          </span>
-                          {isUnread && (
-                            <span
-                              title="Unread"
-                              aria-label="Unread"
-                              className="ml-0.5 size-1.5 rounded-full bg-[#c2410c]"
-                            />
-                          )}
-                        </div>
-                        <h5 className="mt-0.5">
-                          <button
-                            type="button"
-                            onClick={(e) => selectIssue(entry.id, e.detail > 0)}
-                            className="line-clamp-2 text-left text-sm leading-snug font-semibold tracking-tight text-ink after:absolute after:inset-0 hover:text-[#9a3412] focus-visible:outline-none focus-visible:after:rounded-xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-blue-700"
-                          >
-                            {entry.title}
-                          </button>
-                        </h5>
-                        <p className="mt-1 text-xs text-ink/65">
-                          {formatIssueDate(entry.publishedAt)} ·{" "}
-                          {entry.readingTime}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        aria-label={
-                          isSaved
-                            ? `Remove ${entry.title} from bookmarks`
-                            : `Save ${entry.title} to bookmarks`
-                        }
-                        aria-pressed={isSaved}
-                        onClick={() => toggleBookmark(entry.id)}
-                        className="relative z-10 grid size-8 shrink-0 place-items-center rounded-tool text-ink/60 transition-colors hover:bg-orange-50 hover:text-[#c2410c] motion-safe:active:scale-92"
-                      >
-                        <Bookmark
-                          className={
-                            "size-4 " +
-                            (isSaved ? "fill-[#c2410c] text-[#c2410c]" : "")
-                          }
-                        />
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-ink/12 pt-4 [&>a]:justify-center @max-sm:[&>a]:w-full">
+                  <a
+                    href={activeIssue.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => markRead(activeIssue.id)}
+                    className="group/cta inline-flex min-h-10 items-center gap-2 rounded-tool border border-ink/20 bg-tangerine px-2.5 text-sm font-medium text-ink shadow-sm transition-colors duration-150 hover:bg-orange-300 motion-safe:active:not-focus-visible:scale-97"
+                  >
+                    Continue reading on Substack
+                    <ArrowUpRight className="size-4 transition-transform duration-150 motion-safe:pointer-fine:group-hover/cta:translate-x-0.5 motion-safe:pointer-fine:group-hover/cta:-translate-y-0.5" />
+                  </a>
+                  <a
+                    href={newsletterSubscribeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/sub inline-flex min-h-10 items-center gap-1.5 rounded-tool border border-ink/15 bg-paper px-3.5 text-sm font-medium text-ink transition-colors hover:border-[#c2410c]/40 hover:text-[#9a3412]"
+                  >
+                    <Mail className="size-4 text-[#c2410c] transition-transform duration-200 ease-settle motion-safe:pointer-fine:group-hover/sub:scale-105 motion-safe:pointer-fine:group-hover/sub:-rotate-6" />
+                    Subscribe free
+                  </a>
+                </div>
+              </motion.div>
             </section>
 
-            <footer className="mt-8 flex items-center justify-between gap-4 border-t border-ink/15 pt-5">
+            <NewsletterArchive
+              issues={filtered}
+              activeId={activeIssue.id}
+              bookmarks={bookmarks}
+              read={read}
+              selectIssue={selectIssue}
+              toggleBookmark={toggleBookmark}
+            />
+            <footer className="mt-5 flex items-center justify-between gap-3 border-t border-ink/15 pt-3">
               <div className="min-w-0">
                 <p className="text-xs font-semibold tracking-wider text-[#c2410c] uppercase">
                   DevClub Dispatch
