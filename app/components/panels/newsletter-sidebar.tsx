@@ -1,19 +1,12 @@
 import { Menu } from "@base-ui/react/menu";
-import Image from "next/image";
-import { Bookmark, List } from "lucide-react";
-import { useState } from "react";
-import { formatIssueNumber, type NewsletterIssue } from "@/app/data/newsletter";
-
-function formatShortDate(iso: string) {
-  const [y, m, d] = iso.split("-").map(Number);
-  if (!y || !m || !d) return iso;
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(y, m - 1, d)));
-}
+import { NewsletterCover } from "./newsletter-cover";
+import { Bookmark, List, Mail } from "@/app/components/ui/doodles";
+import { useLayoutEffect, useRef, useState } from "react";
+import {
+  formatIssueDate,
+  formatIssueNumber,
+  type NewsletterIssue,
+} from "@/app/data/newsletter";
 
 export function NewsletterSidebar({
   issues,
@@ -39,6 +32,29 @@ export function NewsletterSidebar({
     issues.findIndex((item) => item.id === activeId),
   );
   const previewIssue = issues[previewIndex] ?? issues[0];
+  const rail = useRef<HTMLElement>(null);
+  const [viewportHeight, setViewportHeight] = useState(0);
+  useLayoutEffect(() => {
+    const viewport = rail.current?.closest("[data-window-scroll]");
+    if (!viewport) return;
+    const resize = () => setViewportHeight(viewport.clientHeight);
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, []);
+  const tickHeight = Math.min(
+    18,
+    Math.max(10, (viewportHeight - 32) / issues.length),
+  );
+  const railTop = Math.max(
+    8,
+    (viewportHeight - issues.length * tickHeight) / 2,
+  );
+  const previewTop = Math.max(
+    8 - railTop,
+    Math.min(previewIndex * tickHeight - 64, viewportHeight - railTop - 280),
+  );
 
   function show(index: number, fromKeyboard: boolean) {
     setKeyboard(fromKeyboard);
@@ -48,7 +64,20 @@ export function NewsletterSidebar({
 
   return (
     <>
-      <div className="sticky top-0 z-20 h-0">
+      <div className="mb-3 flex min-h-9 items-center justify-between gap-2 @max-[44rem]:sticky @max-[44rem]:top-0 @max-[44rem]:z-20 @max-[44rem]:bg-paper @max-[44rem]:py-1.5 @sm:mb-4">
+        <div className="flex items-center gap-2 font-semibold tracking-tight @sm:text-lg">
+          <Mail size={22} />
+          DevClub Dispatch
+        </div>
+        <span className="hidden items-center gap-2 text-xs font-medium text-ink/65 tabular-nums @min-[44rem]:flex">
+          <span className="h-1.5 w-20 overflow-hidden rounded-full bg-ink/10">
+            <span
+              className="block h-full origin-left bg-orange-500 motion-safe:transition-transform motion-safe:duration-200"
+              style={{ transform: "scaleX(" + read.size / totalCount + ")" }}
+            />
+          </span>
+          {read.size} of {totalCount} read
+        </span>
         <Menu.Root modal={false}>
           <Menu.Trigger
             aria-label="Dispatch issues"
@@ -57,9 +86,10 @@ export function NewsletterSidebar({
                 ? `ISSUE ${formatIssueNumber(issues[activeIndex].issue)} · ${issues[activeIndex].title}`
                 : "Dispatch issues"
             }
-            className="absolute top-1 right-0 grid size-8 place-items-center rounded-full border border-ink/15 bg-paper text-ink/75 shadow-sm hover:text-[#c2410c] @min-[44rem]:hidden"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-tool border border-ink/15 bg-white px-2 text-xs font-medium shadow-sm hover:bg-orange-50 @min-[44rem]:hidden"
           >
-            <List size={16} />
+            <List size={16} /> Issues{" "}
+            <span className="text-ink/65 tabular-nums">{issues.length}</span>
           </Menu.Trigger>
           <Menu.Portal>
             <Menu.Positioner sideOffset={6} align="end" className="z-200">
@@ -92,7 +122,7 @@ export function NewsletterSidebar({
                         {entry.title}
                       </span>
                       {bookmarks.has(entry.id) && (
-                        <Bookmark className="size-3.5 shrink-0 fill-[#c2410c] text-[#c2410c]" />
+                        <Bookmark saved className="size-3.5 shrink-0" />
                       )}
                       {isUnread && (
                         <span
@@ -109,10 +139,12 @@ export function NewsletterSidebar({
         </Menu.Root>
       </div>
 
-      <div className="pointer-events-none absolute inset-y-0 left-[calc(50%-50cqw+0.25rem)] z-10 hidden @min-[44rem]:block">
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden @min-[44rem]:block">
         <nav
+          ref={rail}
           aria-label="Issue navigation"
-          className="pointer-events-auto sticky top-[max(6.25rem,calc(50cqh-6rem))]"
+          style={{ top: railTop }}
+          className="pointer-events-auto sticky"
           onPointerLeave={() => setVisible(false)}
           onBlur={() => setVisible(false)}
         >
@@ -139,9 +171,10 @@ export function NewsletterSidebar({
                   setVisible(false);
                   onSelect(entry.id, e.detail > 0);
                 }}
-                className="group flex h-3.5 w-8 items-center rounded-sm pl-2"
+                style={{ height: tickHeight }}
+                className="group flex w-9 items-center rounded-sm pl-2"
               >
-                <span className="h-px w-4 origin-left scale-x-35 rounded-full bg-ink/35 transition-[scale,background-color] duration-150 ease-settle group-hover:scale-x-75 group-hover:bg-ink/70 group-focus-visible:scale-x-75 group-focus-visible:transition-none group-aria-[current=location]:scale-x-100 group-aria-[current=location]:bg-[#c2410c] motion-reduce:transition-none" />
+                <span className="h-0.5 w-5 origin-left scale-x-35 rounded-full bg-ink/35 transition-[scale,background-color] duration-150 ease-settle group-hover:scale-x-75 group-hover:bg-ink/70 group-focus-visible:scale-x-75 group-focus-visible:transition-none group-aria-[current=location]:scale-x-100 group-aria-[current=location]:bg-[#c2410c] motion-reduce:transition-none" />
               </button>
             );
           })}
@@ -150,10 +183,10 @@ export function NewsletterSidebar({
             <div
               aria-hidden="true"
               style={{
-                transform: "translateY(" + previewIndex * 0.875 + "rem)",
+                transform: "translateY(" + previewTop + "px)",
               }}
               className={
-                "pointer-events-none absolute -top-12 left-full z-20 grid w-72 gap-2 rounded-xl border border-ink/15 bg-white p-3 text-left text-sm shadow-menu " +
+                "pointer-events-none absolute top-0 left-full z-20 grid w-72 gap-2 rounded-xl border border-ink/15 bg-white p-3 text-left text-sm shadow-menu " +
                 (visible ? "opacity-100 " : "opacity-0 ") +
                 (keyboard
                   ? ""
@@ -169,23 +202,12 @@ export function NewsletterSidebar({
                   {read.size}/{totalCount} read
                 </span>
               </div>
-              {previewIssue.coverImage && (
-                <div className="relative h-24 w-full overflow-hidden rounded-lg border border-ink/10 bg-stone-100">
-                  <Image
-                    src={previewIssue.coverImage}
-                    alt=""
-                    fill
-                    unoptimized
-                    sizes="260px"
-                    className="object-cover"
-                  />
-                </div>
-              )}
+              <NewsletterCover issue={previewIssue} variant="preview" />
               <strong className="line-clamp-2 text-sm leading-snug font-semibold text-ink">
                 {previewIssue.title}
               </strong>
               <span className="flex items-center justify-between gap-2 text-xs text-ink/65">
-                <span>{formatShortDate(previewIssue.publishedAt)}</span>
+                <span>{formatIssueDate(previewIssue.publishedAt)}</span>
                 <span>{previewIssue.readingTime}</span>
               </span>
             </div>

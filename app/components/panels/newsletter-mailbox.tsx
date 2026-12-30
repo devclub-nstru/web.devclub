@@ -5,7 +5,7 @@ export function NewsletterMailbox() {
   return (
     <div
       aria-hidden="true"
-      className="grid size-28 shrink-0 place-items-center overflow-hidden @lg:size-32"
+      className="grid size-20 shrink-0 place-items-center overflow-hidden @sm:size-28 @lg:size-32"
     >
       <svg
         viewBox="-96 -95 192 154"
@@ -14,7 +14,7 @@ export function NewsletterMailbox() {
         strokeLinejoin="round"
         strokeLinecap="round"
         fill="none"
-        className="w-32 @lg:w-36"
+        className="w-20 @sm:w-32 @lg:w-36"
       >
         <path
           fill="#38284a"
