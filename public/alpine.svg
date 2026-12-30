@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5283b4"/><stop offset=".6" stop-color="#bbe5db"/></linearGradient>
+    <path id="pine" d="M0 0l-42 118 19-7-40 90 30-10-54 101H87L33 191l30 10-40-90 19 7Z"/>
+    <g id="grove"><use href="#pine"/><use href="#pine" transform="translate(82 60) scale(.8)"/><use href="#pine" transform="translate(146 120) scale(.6)"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+  <circle fill="#fff6ce" cx="630" cy="317" r="118"/>
+  <path fill="#789eae" d="M0 232 335 478 483 335 693 535 936 238 1180 477 1360 309 1600 501V1000H0Z"/>
+  <path fill="#e4f7ee" d="m785 423 151-185 167 164-120-65 11 55-64-74-55 86 4-48ZM396 420l87-85 102 98-100-51Z"/>
+  <path fill="#407b80" d="M0 396Q200 380 855 712Q1270 551 1600 300V1000H0Z"/>
+  <path fill="#246060" d="M0 491Q642 607 919 872Q1420 507 1600 500V1000H0Z"/>
+  <g fill="#123f46">
+    <path d="M0 665Q422 740 880 1000H0ZM1600 620Q1290 740 750 1000H1600Z"/>
+    <use href="#grove" transform="translate(60 445)"/><use href="#grove" transform="translate(317 608) scale(.7)"/><use href="#grove" transform="translate(520 744) scale(.46)"/>
+    <use href="#grove" transform="translate(1520 375) scale(-1.2 1.2)"/><use href="#grove" transform="translate(1250 595) scale(-.8 .8)"/><use href="#grove" transform="translate(1060 744) scale(-.48 .48)"/>
+  </g>
+</svg>

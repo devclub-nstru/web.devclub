@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#72598f"/><stop offset=".39" stop-color="#ff9976"/><stop offset=".65" stop-color="#ffdc94"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#ed897b"/><stop offset="1" stop-color="#643d72"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+  <circle cx="938" cy="470" r="164" fill="#ffebad"/>
+  <path fill="#ffebad" opacity=".48" d="M100 310q260-30 570 0zm430 52q160-16 320 0zm480 36q230-25 520 0z"/>
+  <path fill="#b06079" d="M0 370Q300 360 800 625Q1200 625 1600 370V700H0Z"/>
+  <path fill="url(#sea)" d="M0 604h1600v396H0z"/>
+  <path fill="#ffd696" d="M780 604h320l-158 13zm-23 33 360-6-160 16zm94 32 204-5-118 12zm-70 40 311-11-159 20zm112 29h104l-49 10zm-60 48 209-11-109 18zm47 52h131l-80 10z"/>
+  <path fill="#613d65" d="M0 403Q180 400 450 581L705 670H0ZM1600 426Q1470 447 1290 615L1130 678H1600Z"/>
+  <path fill="#352f50" d="M0 572Q240 610 460 820L770 1000H0ZM1600 653Q1320 720 1190 898L988 1000H1600Z"/>
+  <path fill="none" stroke="#492b4b" stroke-width="6" stroke-linecap="round" d="M575 255q25 2 36 20 10-26 32-32m45-32q15 0 24 13 8-20 25-21m-40 111q14 0 21 10 6-15 20-17"/>
+</svg>
