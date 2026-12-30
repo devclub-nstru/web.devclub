@@ -27,17 +27,19 @@ const stages = [
   {
     symbol: CircleDot,
     resultIcon: Target,
-    color: "bg-orange-100 text-orange-800",
+    color:
+      "bg-orange-100 text-orange-800 dark:bg-orange-500/18 dark:text-orange-200",
   },
   {
     symbol: GitPullRequest,
     resultIcon: FlaskConical,
-    color: "bg-violet-100 text-violet-800",
+    color:
+      "bg-violet-100 text-violet-800 dark:bg-violet-500/18 dark:text-violet-200",
   },
   {
     symbol: Rocket,
     resultIcon: CheckCheck,
-    color: "bg-teal-100 text-teal-800",
+    color: "bg-teal-100 text-teal-800 dark:bg-teal-500/18 dark:text-teal-200",
   },
 ] as const;
 const links = [
@@ -125,7 +127,7 @@ function Sprint() {
                         <motion.span
                           layoutId="sprint-step-highlight"
                           transition={keyboard ? { duration: 0 } : sprintSpring}
-                          className="absolute inset-0 rounded-lg border border-orange-200 bg-orange-50 shadow-xs"
+                          className="absolute inset-0 rounded-lg border border-orange-200 bg-orange-50 shadow-xs dark:border-orange-400/35 dark:bg-orange-500/15"
                         />
                       )}
                       <span className="relative z-10 flex w-full items-center gap-3">
@@ -135,8 +137,8 @@ function Sprint() {
                           className={
                             "grid size-7 shrink-0 place-items-center rounded-full border text-sm font-medium tabular-nums transition-colors duration-200 " +
                             (isSelected
-                              ? "border-orange-400 bg-tangerine text-ink"
-                              : "border-ink/15 bg-white text-ink/75")
+                              ? "border-orange-400 bg-tangerine text-ink dark:text-paper"
+                              : "border-ink/15 bg-(--color-surface) text-ink/75")
                           }
                         >
                           {index + 1}
@@ -155,7 +157,9 @@ function Sprint() {
                           <ChevronRight
                             className={
                               "size-4 transition-colors duration-150 @max-2xl:rotate-90 " +
-                              (isSelected ? "text-orange-800" : "text-ink/40")
+                              (isSelected
+                                ? "text-orange-800 dark:text-orange-300"
+                                : "text-ink/40")
                             }
                           />
                         </motion.span>
@@ -179,8 +183,8 @@ function Sprint() {
               </AnimatePresence>
             </div>
           </div>
-          <div className="grid items-center rounded-md border border-ink/15 bg-[radial-gradient(#20211918_1px,transparent_1px)] bg-size-[14px_14px] p-3 @min-[52rem]:p-6">
-            <div className="overflow-hidden rounded-md border border-ink/15 bg-white shadow-menu">
+          <div className="grid items-center rounded-md border border-ink/15 bg-[radial-gradient(#20211918_1px,transparent_1px)] bg-size-[14px_14px] p-3 @min-[52rem]:p-6 dark:bg-[radial-gradient(#f7f6f218_1px,transparent_1px)]">
+            <div className="overflow-hidden rounded-md border border-ink/15 bg-(--color-surface) shadow-menu">
               <div className="border-b border-ink/10 bg-paper">
                 <div className="flex items-center justify-between gap-2 px-4 py-2 text-xs font-medium text-ink/70">
                   <span>Campus check-in example</span>
@@ -274,7 +278,7 @@ function Sprint() {
                         {step.detail}
                       </p>
                       <span className="mt-auto flex w-full items-center gap-2 border-t border-ink/10 pt-3 text-sm font-medium">
-                        <ActiveResult className="size-4 shrink-0 text-teal-700" />
+                        <ActiveResult className="size-4 shrink-0 text-teal-700 dark:text-teal-300" />
                         {step.result}
                       </span>
                     </motion.div>
@@ -304,7 +308,7 @@ export function Questions({ open }: { open: (name: Shortcut) => void }) {
           </button>
           <a
             href={discord}
-            className="inline-flex items-center gap-1 text-sm text-ink/75 underline underline-offset-4 hover:text-violet-800"
+            className="inline-flex items-center gap-1 text-sm text-ink/75 underline underline-offset-4 hover:text-violet-800 dark:hover:text-violet-300"
           >
             Ask another question <ArrowUpRight className="size-4" />
           </a>
@@ -313,12 +317,12 @@ export function Questions({ open }: { open: (name: Shortcut) => void }) {
           multiple
           onKeyDownCapture={() => setKeyboard(true)}
           onPointerDownCapture={() => setKeyboard(false)}
-          className="divide-y divide-ink/10 rounded-md border border-ink/15 bg-white shadow-sm"
+          className="divide-y divide-ink/10 rounded-md border border-ink/15 bg-(--color-surface) shadow-sm"
         >
           {newcomerQuestions.map(({ question, answer }) => (
             <Accordion.Item key={question}>
               <Accordion.Header>
-                <Accordion.Trigger className="group flex w-full items-center justify-between gap-3 px-4 py-4 text-left font-medium hover:bg-violet-50/60 focus-visible:-outline-offset-2 aria-expanded:text-[#6842a8]">
+                <Accordion.Trigger className="group flex w-full items-center justify-between gap-3 px-4 py-4 text-left font-medium hover:bg-violet-50/60 focus-visible:-outline-offset-2 aria-expanded:text-[#6842a8] dark:hover:bg-violet-500/12 dark:aria-expanded:text-violet-300">
                   {question}
                   <ChevronDown
                     className={
@@ -375,7 +379,7 @@ export function ContributorGuide() {
                     <h4 className="font-medium">{title}</h4>
                     <p className="mt-1 text-sm/relaxed text-ink/75">{detail}</p>
                   </div>
-                  <span className="col-start-2 mt-2 inline-flex items-center gap-1 text-sm font-medium text-teal-800 underline-offset-4 group-hover:underline @lg:col-start-3 @lg:mt-0.5">
+                  <span className="col-start-2 mt-2 inline-flex items-center gap-1 text-sm font-medium text-teal-800 underline-offset-4 group-hover:underline @lg:col-start-3 @lg:mt-0.5 dark:text-teal-300">
                     {label}
                     <ArrowUpRight className="size-4" />
                   </span>
