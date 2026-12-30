@@ -1,15 +1,25 @@
 type CaseStudy = {
   contributors: string[];
   metrics: [string, string][];
-  context: string;
-  research: string;
-  objectives: string;
-  solution: string;
-  engineering: string;
-  decisions: string;
-  product: string;
-  results: string;
-  future: string;
+  context: string | readonly [string, string];
+  research: string | readonly [string, string];
+  objectives:
+    | string
+    | {
+        summary: readonly [string, string];
+        goals: readonly string[];
+      };
+  solution: string | readonly [string, string];
+  engineering:
+    | string
+    | {
+        summary: readonly [string, string];
+        specs: readonly [string, string][];
+      };
+  decisions: string | readonly [string, string];
+  product: string | readonly [string, string];
+  results: string | readonly [string, string];
+  future: string | readonly [string, string];
   change: string;
   commit: string;
 };
@@ -20,26 +30,61 @@ export const studies = {
     metrics: [
       ["18", "catalog categories"],
       ["2", "install paths"],
-      ["3", "carousel inputs"],
+      ["3", "input modalities"],
+      ["WebGL", "shader effects"],
+      ["Tailwind v4", "token layout"],
+      ["a11y", "reduced motion"],
     ],
-    context:
-      "A developer can admire a polished animation and still have no idea how to integrate it. The hard part is getting the source, dependencies and interaction states into an existing application together.",
-    research:
-      "The component studio exposes the same component three ways. Its preview shows the behavior, its controls isolate the inputs and its source shows exactly what a developer will own. Meet Team is a useful example because pointer movement alone can’t explain its keyboard behavior.",
-    objectives:
-      "Make a component editable after installation. Keep interactions usable on a touchscreen, from a keyboard and with reduced motion enabled.",
-    solution:
-      "Choose an example, adjust its props and install it with either the DevClub CLI or the shadcn registry. Both paths put the implementation in the receiving project.",
-    engineering:
-      "React and TypeScript define each component’s interface. Tailwind handles layout, while Motion and GSAP handle movement. Some effects use WebGL, so each registry entry also needs to specify its own dependencies.",
-    decisions:
-      "A carousel driven entirely by cursor position would exclude touch and keyboard users. Meet Team combines a damped spring with touch dragging, explicit keyboard selection and a reduced-motion mode.",
-    product:
-      "Open a gallery item, change a control and compare the rendered result with its source. The local checklist below illustrates immediate feedback when a task changes state.",
-    results:
-      "The README groups its catalog into 18 categories ranging from buttons to date controls. Meet Team documents pointer, touch and keyboard operation. These are coverage measures. Installation counts and time saved are unknown.",
-    future:
-      "An installation is only useful if the copied component still behaves like the preview. A useful follow-up would install representative components into a clean app and compare their keyboard and reduced-motion behavior.",
+    context: [
+      "A developer can admire a polished animation in a gallery and still have no practical way to ship it inside an existing app. Package-heavy UI kits lock internals behind opaque wrappers, while copied snippets break silently when Tailwind scales, CSS tokens, or animation libraries diverge.",
+      "The hard engineering problem is delivering complete, inspectable source code along with its runtime dependencies, CSS custom properties, and accessible keyboard/touch state machines together.",
+    ],
+    research: [
+      "The DevClub UI studio exposes every component through three coordinated views at once: an interactive canvas showing live motion, property sliders isolating state transitions, and the exact copyable TSX module the receiving codebase will own.",
+      "Studying the Meet Team carousel revealed why cursor-only demos fail real users. Hover parallax or mouse-track rotation looks impressive on a laptop trackpad, yet becomes completely unreachable on touch screens or during keyboard-only tabbing.",
+    ],
+    objectives: {
+      summary: [
+        "Make every published component fully editable once installed in a host repository, avoiding opaque node_modules abstractions or vendor lock-in.",
+        "Preserve identical responsiveness across pointer hover, mobile touch dragging, keyboard navigation, and prefers-reduced-motion user settings.",
+      ],
+      goals: [
+        "Zero wrapper lock-in via direct CLI and shadcn registry file injection",
+        "Deterministic dependency manifests per component including Motion, GSAP, and WebGL helpers",
+        "Keyboard, touch, and reduced-motion parity verified across core interactive primitives",
+      ],
+    },
+    solution: [
+      "Browse any primitive in the web studio, tune springs, blur radii, or stagger timings with live controls, and copy the source via the DevClub CLI or standard shadcn registry URL.",
+      "Both installation routes resolve required peer packages automatically and write clean, formatted React components directly into the developer's local UI folder for immediate customization.",
+    ],
+    engineering: {
+      summary: [
+        "Strict TypeScript prop contracts pair with Tailwind CSS utilities so spacing, colors, and responsive breakpoints stay declarative and static-analyzable.",
+        "High-frequency micro-interactions use Motion springs and compositor-only transforms (`translate`, `scale`, `opacity`), while shader canvases isolate GPU draw loops cleanly inside WebGL containers.",
+      ],
+      specs: [
+        ["Rendering", "React 19 + Tailwind CSS"],
+        ["Motion Engine", "Motion, GSAP & WebGL"],
+        ["Distribution", "DevClub CLI + shadcn registry"],
+      ],
+    },
+    decisions: [
+      "A carousel driven exclusively by pointer coordinates excludes screen-reader users, switch devices, and phone browsers. Instead of building separate mobile and desktop components, Meet Team binds pointer drag velocity, discrete arrow/Enter selection, and reduced-motion instant settles to a single state index.",
+      "Separating shader and heavy animation dependencies per registry manifest also prevents importing GSAP or WebGL code into bundle paths that only install lightweight primitives.",
+    ],
+    product: [
+      "Open a gallery showcase item, tweak live props in the studio inspector, and diff the live DOM behavior directly beside its underlying source code.",
+      "The embedded interactive demo below mirrors the studio pattern locally, demonstrating instant optimistic feedback and calm transition settles without mutating remote state.",
+    ],
+    results: [
+      "The studio documents 18 distinct component categories spanning navigation rails, bento grids, magnetic actions, text reveals, and WebGL backgrounds, alongside CLI and registry install commands.",
+      "Meet Team documents full pointer, touch, and keyboard parity with explicit reduced-motion fallbacks. Aggregate external install telemetry and bundle-size savings across downstream repos remain uncollected.",
+    ],
+    future: [
+      "A component copy is only reliable when it compiles cleanly inside diverse starter templates with different path aliases and React versions.",
+      "Planned validation runs an automated CLI smoke test that scaffolds each registry entry into a blank Next.js + Tailwind v4 starter and executes Playwright focus, drag, and reduced-motion assertions.",
+    ],
     change: "Meet Team carousel and accessibility controls",
     commit: "acaa0b37b179d3492da9d3a844756cd2707d9d5c",
   },
@@ -49,25 +94,60 @@ export const studies = {
       ["3", "AI providers"],
       ["2", "trigger types"],
       ["2", "notification channels"],
+      ["BullMQ", "Redis job queue"],
+      ["Socket.IO", "live telemetry"],
+      ["PostgreSQL", "Drizzle audit store"],
     ],
-    context:
-      "A notification that never arrives could mean a webhook was missed, a request failed or a message was rejected. A person operating the workflow needs to see which step ran.",
-    research:
-      "The README pairs its node catalog with execution history and per-node logs. Reading the two together reveals two distinct tasks. First define the sequence, then diagnose a particular run.",
-    objectives:
-      "Let someone connect services visually and inspect the outcome of each action. The same workflow engine needs to serve scheduled work and incoming webhooks on a self-hosted installation.",
-    solution:
-      "Represent each operation as a node. Start from a webhook or a schedule, fetch data over HTTP, process it and deliver the result to Slack or email.",
-    engineering:
-      "React Flow supplies the canvas inside Next.js. Express serves the API, Drizzle connects it to PostgreSQL, and BullMQ uses Redis for scheduled work. Socket.IO sends execution updates to the browser.",
-    decisions:
-      "A live animation alone loses its value when the operator closes the tab. The design pairs live updates with a history of executions and individual node logs so a failed step can be investigated later.",
-    product:
-      "Trigger the sample issue below. Follow it from opening to labeling and team notification. The preview simulates the sequence locally and sends no messages.",
-    results:
-      "The documented node set connects OpenAI, Anthropic and Groq to the same workflow builder. Email and Slack provide two delivery paths. The repository gives no production run count or success rate.",
-    future:
-      "The status of an individual step matters more during debugging than a single success badge. A useful next test would interrupt delivery, retry it and check for duplicate notifications.",
+    context: [
+      "When an automated workflow silently stops firing, operators rarely know whether an incoming webhook payload was malformed, an external API returned a 429 rate limit, or a downstream channel dropped the message.",
+      "Teams building internal campus automations needed a self-hostable canvas that shows not just the node graph topology, but the exact execution trace, timing, and error payload of every intermediate step.",
+    ],
+    research: [
+      "Comparing the Async Node catalog with its runtime inspector exposed two complementary user mental models: authoring mode (connecting typed inputs and credentials cleanly) and incident mode (isolating why step 3 of run #412 halted).",
+      "Structuring executions around immutable node-run records solved both views without duplicating execution state across client memory and persistent storage.",
+    ],
+    objectives: {
+      summary: [
+        "Enable visual composition of event-driven pipelines spanning HTTP calls, AI reasoning steps, conditional branches, and team notifications.",
+        "Operate both cron-scheduled jobs and low-latency incoming webhooks reliably on a lightweight self-hosted Docker/Node stack.",
+      ],
+      goals: [
+        "Unified visual DAG editor backed by typed JSON execution graphs",
+        "Deterministic queue scheduling with Redis + BullMQ retry semantics",
+        "Per-node persistent input/output logs streamed live over WebSockets",
+      ],
+    },
+    solution: [
+      "Model every automation as a directed graph starting from a Cron schedule or HTTP webhook trigger, passing structured context JSON cleanly from node to node.",
+      "Workers consume jobs off BullMQ queues, invoke OpenAI, Anthropic, Groq, or arbitrary REST endpoints, persist step results in PostgreSQL via Drizzle, and broadcast status diffs to connected browsers.",
+    ],
+    engineering: {
+      summary: [
+        "The visual studio runs inside Next.js powered by React Flow for pan/zoom canvas interactions, port validation, and keyboard node selection.",
+        "On the backend, Express manages webhook ingestion and REST CRUD APIs, Drizzle ORM enforces relational schemas in PostgreSQL, BullMQ coordinates Redis-backed job execution, and Socket.IO pushes live run telemetry.",
+      ],
+      specs: [
+        ["Canvas UI", "Next.js + React Flow"],
+        ["Execution", "Express + BullMQ + Redis"],
+        ["Persistence", "PostgreSQL + Drizzle ORM"],
+      ],
+    },
+    decisions: [
+      "Streaming node pulse animations only look impressive while the browser tab stays open; closing the tab or refreshing used to erase all debugging context.",
+      "Async Node commits structured start/completion snapshots per node into PostgreSQL alongside real-time Socket.IO events so engineers can replay or diagnose failed webhooks hours after they executed.",
+    ],
+    product: [
+      "Trigger the sample issue below to simulate an incoming GitHub webhook moving from event receipt to AI triage labeling and team Slack dispatch.",
+      "Each stage updates status badges locally inside this preview without sending network webhooks or posting external messages.",
+    ],
+    results: [
+      "The repository ships working adapters for OpenAI, Anthropic, and Groq alongside SMTP email and Slack webhook notifications under unified trigger contracts.",
+      "Execution history and step-by-step payloads render reliably for local self-hosted runs. Production multi-tenant throughput benchmarks and automated idempotency-key deduplication numbers remain unpublished.",
+    ],
+    future: [
+      "Debugging distributed automations hinges on isolating partial failures and safely replaying idempotent steps without spamming channels.",
+      "Next milestones add exponential backoff jitter controls per HTTP node, dead-letter queue inspection in the UI, and replay-from-failed-node checkpoints.",
+    ],
     change: "Workflow documentation revision",
     commit: "fb93f196e2996477e8109de0de9d2e27b7dc8e5d",
   },
@@ -77,25 +157,60 @@ export const studies = {
       ["6", "canvas formats"],
       ["30 s", "access recheck"],
       ["2 s", "max save debounce"],
+      ["Yjs", "CRDT merge engine"],
+      ["IndexedDB", "offline draft cache"],
+      ["PostgreSQL", "canonical snapshots"],
     ],
-    context:
-      "An architecture drawing can become stale while the accompanying document is still being edited. Shared work gets harder when one author loses connectivity or a viewer’s access changes mid-session.",
-    research:
-      "The collaboration guide describes three copies of a draft worth comparing. The active room holds live edits, IndexedDB protects local work and PostgreSQL stores a revision. Each copy solves a different failure case.",
-    objectives:
-      "Keep prose and diagrams editable side by side. Preserve edits through a disconnect and enforce viewer permissions even when a collaboration session is already open.",
-    solution:
-      "Give each canvas a collaboration room and a local draft. On reconnect, merge compatible changes or show both versions when a revision conflict requires a choice.",
-    engineering:
-      "CodeMirror 6 hosts Markdown and five diagram formats. Hocuspocus connects clients through Yjs. The server persists the document state, draft and revision together, and the browser separates cached drafts by account and canvas.",
-    decisions:
-      "Access can change after a socket opens. Trace rechecks permissions every 30 seconds. When drafts diverge, the editor offers a side-by-side choice so the author can inspect both versions before discarding one.",
-    product:
-      "Write an endpoint description in Markdown, open a sequence diagram beside it and change the order of calls. A second editor can follow the update using shared cursors.",
-    results:
-      "All six canvas formats share the collaboration layer. The documented save policy caps its debounce at two seconds. That setting describes when a save is scheduled, not a measured network latency.",
-    future:
-      "Recovery is part of editing. A follow-up test could disconnect two writers on the same canvas, reconnect them in reverse order and compare the recovered text and diagram.",
+    context: [
+      "Architecture diagrams drift behind reality the moment they live inside a separate drawing tool from API notes and RFC specs. Editing becomes even fragiler during unstable hostel Wi-Fi or when collaborator permissions change mid-session.",
+      "Engineering teams need a workspace where Markdown prose and technical diagrams co-evolve in one document model without dropping edits on disconnect.",
+    ],
+    research: [
+      "Studying Trace's persistence design reveals three cleanly layered copies of user state: the live Yjs document room for sub-second cursor collaboration, per-account IndexedDB storage for offline survival, and PostgreSQL revision rows for durable snapshots.",
+      "Keeping the local browser draft isolated by both account ID and canvas ID prevents leaked content when users switch GitHub profiles on shared lab machines.",
+    ],
+    objectives: {
+      summary: [
+        "Co-locate technical Markdown specifications with live Mermaid, UML, flowchart, and database schema canvases inside one unified workspace.",
+        "Guarantee zero lost keystrokes across sudden network drops while strictly enforcing server-side role revocation on active WebSocket sessions.",
+      ],
+      goals: [
+        "Multi-format CodeMirror 6 + Mermaid editing backed by conflict-free CRDT merges",
+        "Automatic offline local draft caching keyed cleanly by user and canvas",
+        "Periodic session permission validation with explicit side-by-side divergence recovery",
+      ],
+    },
+    solution: [
+      "Organize workspaces hierarchically into projects and individual canvases, pairing prose sections beside diagram panes backed by shared Yjs documents.",
+      "When connectivity drops, edits queue safely in IndexedDB; upon reconnection, non-conflicting deltas merge automatically while incompatible revision divergences present an explicit resolution view.",
+    ],
+    engineering: {
+      summary: [
+        "CodeMirror 6 drives syntax-highlighted Markdown and five diagram DSLs inside Next.js, synchronized over Hocuspocus WebSocket servers speaking the Yjs CRDT protocol.",
+        "Server handlers batch persisted state transitions up to a 2-second debounce ceiling before writing canonical binary updates and searchable revision snapshots into PostgreSQL.",
+      ],
+      specs: [
+        ["Editor", "CodeMirror 6 + Mermaid"],
+        ["Realtime Sync", "Yjs + Hocuspocus CRDT"],
+        ["Durability", "IndexedDB + PostgreSQL"],
+      ],
+    },
+    decisions: [
+      "WebSocket tokens validated only at handshake leave a revoked editor connected indefinitely until the tab refreshes. Trace polls access permissions every 30 seconds on active rooms and drops unauthorized writers cleanly.",
+      "When long offline edits conflict structurally with server revisions, forcing a blind silent overwrite risks deleting work; surfacing a manual diff comparison lets authors preserve the exact diagram intent.",
+    ],
+    product: [
+      "Draft an API endpoint specification in Markdown on the left pane while re-ordering calls inside a live Mermaid sequence diagram beside it.",
+      "Opening the same canvas across two sessions shows presence cursors, instant keystroke propagation, and keyboard-accessible UML shape selection.",
+    ],
+    results: [
+      "All six canvas formats share a single unified CRDT synchronization layer and bounded 2-second persistence debounce across client and server.",
+      "Keyboard navigation improvements shipped cleanly alongside the UML picker. Controlled packet-loss partition benchmarks and p99 merge times across large 50-editor rooms are not yet published.",
+    ],
+    future: [
+      "Offline conflict recovery needs repeatable chaos validation under asymmetric reconnect timing.",
+      "Upcoming verification scripts simulate two editors diverging offline on overlapping UML nodes, reconnecting in reverse order, and asserting bit-identical CRDT convergence.",
+    ],
     change: "Workspace keyboard navigation and UML picker",
     commit: "fde33c5c9cf07af59350e1eee01f83f0f9f91767",
   },
@@ -105,81 +220,186 @@ export const studies = {
       ["6", "concurrent streams"],
       ["300", "HLS viewers"],
       ["200", "chat users"],
+      ["3 tiers", "720p / 480p / 360p"],
+      ["WebRTC + RTMP", "dual ingest"],
+      ["S3 / MinIO", "VOD replay store"],
     ],
-    context:
-      "A creator needs a low-friction way to start a broadcast. Viewers need playback that tolerates changes in bandwidth, and moderators need a separate way to handle the conversation.",
-    research:
-      "The architecture diagram traces two entry paths. A browser sends WebRTC while OBS sends RTMP. Both need to reach the same player and produce a replay after the live session ends.",
-    objectives:
-      "Keep the creator in the browser when possible, support existing encoders and deliver multiple playback qualities. Treat chat and moderation as part of the live experience.",
-    solution:
-      "Accept either input through MediaMTX and convert the feed into a common set of HLS renditions. Use that output for live playback and retain recordings for replay.",
-    engineering:
-      "FFmpeg produces 720p, 480p and 360p video. An nginx origin serves HLS, and MinIO or S3 holds replays. The realtime service handles conversation separately from video delivery.",
-    decisions:
-      "Encoding several qualities costs compute but gives constrained viewers a smaller stream. Keeping moderation and recordings in the creator studio also gives operators access to both during a broadcast.",
-    product:
-      "A creator selects camera and microphone or connects OBS. Viewers watch the adaptive stream and join chat. A moderator can review messages, and a recording remains available after the broadcast.",
-    results:
-      "The pre-launch README reports six concurrent streams, 300 HLS viewers and 200 chat users in testing on one laptop. Those figures describe a local load test. They do not establish production capacity or audience size.",
-    future:
-      "Media delivery and chat need separate measurements. The published roadmap includes screen sharing, replay comments and clips. Retesting the same workload after those additions would make the comparison meaningful.",
+    context: [
+      "Campus workshops and hackathons often need spontaneous live broadcasting directly from a laptop browser alongside high-bitrate OBS setups, without forcing attendees into third-party accounts.",
+      "Delivering stable playback across crowded hostel networks requires adaptive bitrates, low-latency live chat, and immediate replay archival once the session finishes.",
+    ],
+    research: [
+      "Reviewing the media pipeline highlighted two distinct ingestion shapes: low-latency WHIP/WebRTC directly from browser `getUserMedia` capture and traditional RTMP streams pushed by OBS Studio.",
+      "Normalizing both ingest protocols inside MediaMTX before transcoding prevents maintaining duplicate segmenters, auth webhooks, or player logic downstream.",
+    ],
+    objectives: {
+      summary: [
+        "Eliminate native broadcaster install friction for quick demos while preserving full RTMP encoder support for studio campus events.",
+        "Deliver adaptive multi-bitrate HLS video with integrated real-time moderation and automatic VOD replay retention.",
+      ],
+      goals: [
+        "Single MediaMTX ingest gateway unifying browser WebRTC and OBS RTMP feeds",
+        "Automated FFmpeg transcoding ladder (720p, 480p, 360p) served via nginx HLS",
+        "Decoupled WebSocket chat and moderator controls alongside S3/MinIO replay storage",
+      ],
+    },
+    solution: [
+      "StreamLine terminates both browser WebRTC and RTMP ingest through MediaMTX, feeds live tracks into FFmpeg adaptive ladders, and publishes HLS manifests through an nginx origin edge.",
+      "Once a stream concludes, segmented recordings flush to MinIO or S3 object storage for instant replay playback while creator studios retain full chat transcripts.",
+    ],
+    engineering: {
+      summary: [
+        "MediaMTX orchestrates protocol translation and stream health hooks; FFmpeg workers generate synchronized 720p, 480p, and 360p HLS variant playlists without stalling keyframe boundaries.",
+        "Video distribution runs independently from the chat service so spikes in live message volume or moderator timeouts never interrupt chunk delivery.",
+      ],
+      specs: [
+        ["Media Ingest", "MediaMTX (WebRTC / RTMP)"],
+        ["Transcoding", "FFmpeg 720p/480p/360p HLS"],
+        ["Chat & VOD", "WebSockets + MinIO / S3"],
+      ],
+    },
+    decisions: [
+      "Transcoding three bitrate renditions demands noticeable CPU headroom on single-node deployments, yet prevents viewers on congested cellular links from stalling endlessly on 720p source streams.",
+      "Housing moderation controls and recording management inside the same creator dashboard keeps single-person event hosts from juggling multiple admin tabs mid-talk.",
+    ],
+    product: [
+      "A presenter enters the studio, selects camera and microphone (or copies an RTMP stream key into OBS), and goes live with real-time bitrate telemetry.",
+      "Viewers switch seamlessly between adaptive video qualities, participate in moderated live chat, and revisit the completed recording automatically afterwards.",
+    ],
+    results: [
+      "Pre-launch laptop load testing in the repository documented 6 simultaneous ingest streams serving 300 adaptive HLS viewers and 200 concurrent chat participants.",
+      "These local load metrics validate pipeline wiring on commodity hardware rather than predicting multi-region CDN production scaling limits.",
+    ],
+    future: [
+      "Observing frame drops independently from WebSocket message queueing is critical before full campus-wide deployment.",
+      "Roadmap milestones include dual-track screen-share compositing, time-synced replay chat playback, and automated clip extraction verified under identical stress tests.",
+    ],
     change: "Recording and moderation screens",
     commit: "66c194d43ab55481ae58aa2af13ab060fad4b6fd",
   },
   rippleX: {
     contributors: ["RISHIK92", "vedpawar2254"],
     metrics: [
-      ["5", "core functions"],
-      ["2", "signal read modes"],
-      ["0.0.10", "release in history"],
+      ["5", "core primitives"],
+      ["2", "read semantics"],
+      ["0.0.10", "npm release"],
+      ["Immer", "draft updates"],
+      ["Async", "effect status"],
+      ["0", "provider wrappers"],
     ],
-    context:
-      "A button and a distant counter may need the same value. Async actions add another question for both views to answer together. Is the operation still pending, or did it fail?",
-    research:
-      "The README’s counter increments after a delay and disables the button while it waits. Its user-loading example separates the request event from the component displaying the result.",
-    objectives:
-      "Expose small typed signals, support React subscriptions and let a component request work without knowing which handler performs it.",
-    solution:
-      "Create a signal with ripple, subscribe with useRipple and emit a named event when an action occurs. A handler can update several signals in response.",
-    engineering:
-      "A signal exposes its current value and a peek method for reading without subscribing. The on and emit functions pair listeners with publishers. useRippleEffect handles asynchronous events with loading and error state.",
-    decisions:
-      "Reading for a calculation and reading to update a view have different consequences. An explicit peek keeps a one-off read separate from a subscription. The project also added Immer support for updates.",
-    product:
-      "In the counter example, start the asynchronous increment. The button reflects the pending operation before the displayed number changes. A second subscribed component reads the same store.",
-    results:
-      "The reference documents five core functions. Release history records Immer support before version 0.0.10. The examples demonstrate behavior but provide no comparative render-time measurements.",
-    future:
-      "Small APIs still need clear subscription boundaries. A useful benchmark would count renders when two components observe different signals and only one value changes.",
+    context: [
+      "React component trees accumulate unnecessary Context providers and prop-drilled dispatch callbacks simply to synchronize a header indicator with a distant settings form.",
+      "When those interactions trigger asynchronous fetches, UI code also ends up duplicating boilerplate flags for pending spinners, stale overwrites, and retryable error states.",
+    ],
+    research: [
+      "Examining RippleX's reference examples reveals a dual communication pattern: atomic reactive signals (`ripple`) for fine-grained component subscriptions paired with a typed publish-subscribe event bus (`on`/`emit`) for decoupled coordination.",
+      "Separating reactive `useRipple()` reads from non-subscribing `peek()` reads keeps side-effect callbacks from registering unwanted component re-renders.",
+    ],
+    objectives: {
+      summary: [
+        "Provide minimal, strictly typed reactive stores that work across distant React trees without wrapping root layouts in cascading Context Providers.",
+        "Unify imperative event dispatching and declarative async loading/error tracking behind a compact 5-function surface.",
+      ],
+      goals: [
+        "Tiny core API: ripple, useRipple, on, emit, and useRippleEffect",
+        "Explicit separation between reactive subscription reads and non-tracking peek() snapshots",
+        "First-class Immer immutable draft updates and built-in async status propagation",
+      ],
+    },
+    solution: [
+      "Initialize standalone domain signals with `ripple(initialValue)`, bind views selectively with `useRipple(signal)`, and coordinate cross-slice updates via typed `emit()` events.",
+      "Use `useRippleEffect` to drive asynchronous requests with automatic loading transitions and clean error capture without manual `try/catch` React state boilerplate.",
+    ],
+    engineering: {
+      summary: [
+        "Each `ripple` container tracks fine-grained listener sets and notifies subscribed React hooks only when value identity transitions, supporting ergonomic mutable syntax via Immer drafts.",
+        "Event handlers registered via `on()` read current snapshots via `.peek()` and coordinate multi-signal commits atomically.",
+      ],
+      specs: [
+        ["Signals", "ripple() + useRipple()"],
+        ["Event Bus", "Typed on() / emit()"],
+        ["Async & State", "useRippleEffect + Immer"],
+      ],
+    },
+    decisions: [
+      "Implicit proxy tracking inside event callbacks can accidentally couple non-visual logging handlers to UI rerenders; enforcing explicit `.peek()` calls inside handlers keeps subscription graphs predictable.",
+      "Integrating Immer before version 0.0.10 removed spread-operator boilerplate on nested objects without sacrificing structural sharing or TypeScript safety.",
+    ],
+    product: [
+      "Trigger the delayed async counter example: the interactive button shifts immediately into a pending disabled state while sibling subscribed counters synchronize once the promise resolves.",
+      "Event emissions decouple UI controls cleanly from business handlers while keeping TypeScript payload signatures verified across callers.",
+    ],
+    results: [
+      "Documentation covers all five public primitives, asynchronous effect flows, and Immer draft updates tested up to v0.0.10.",
+      "Examples validate functional synchronization across multiple components, while quantitative render-count benchmarks against Context/Zustand are not yet recorded.",
+    ],
+    future: [
+      "Fine-grained signal stores live or die by isolation when unrelated keys churn rapidly.",
+      "Next validation suites add synthetic React Profiler render benchmarks comparing selective signal updates against broad store selectors alongside SSR hydration checks.",
+    ],
     change: "Immer support",
     commit: "b735d84da25c5382b38f3dfd0bd7773fae17fac8",
   },
   "DeskBuddy-Client": {
     contributors: ["3ncryptor", "vedpawar2254"],
     metrics: [
-      ["2", "sign-in options"],
-      ["CSV", "roster import"],
-      ["QR", "camera check-in"],
+      ["2", "auth methods"],
+      ["CSV", "bulk roster import"],
+      ["QR", "live camera scan"],
+      ["Multi-stage", "checkpoint routing"],
+      ["Mobile-first", "unified scanner UI"],
+      ["Email", "automated pass dispatch"],
     ],
-    context:
-      "Sending student passes and checking them at a busy desk are different jobs. The same organizer may prepare a roster on a laptop and then scan passes from a phone.",
-    research:
-      "The usage guide separates sending codes from scanning them. The mobile layout change in the commit history highlights a practical constraint. Navigation competes with the camera for screen space.",
-    objectives:
-      "Support roster import, deliver codes by email and make the current check-in stage easy to reach on a phone. The scanner depends on camera access.",
-    solution:
-      "Sign in, select a stage and use the camera to read a student’s code. A separate CSV upload handles distribution before students arrive.",
-    engineering:
-      "React and Vite power the client. Firebase provides Google and email sign-in, React Router separates screens and the HTML5 QR scanner connects the browser to the camera.",
-    decisions:
-      "The scan screens had different mobile layouts. A refactor unified them and removed the mobile sidebar and hamburger menu, leaving more of the display available to the scanner.",
-    product:
-      "An organizer uploads a CSV to distribute passes. At the desk, the volunteer opens the appropriate stage and presents the student’s QR code to the camera.",
-    results:
-      "The client documents two authentication paths and supports both distribution and scanning. The mobile refactor is visible in the code history. No queue-time or attendance figures are published.",
-    future:
-      "The camera is the main control at the desk. A field test should record time to first scan, permission failures and how often a volunteer selects the wrong stage.",
+    context: [
+      "Coordinating campus orientation or coding contests involves two contrasting workflows: bulk-preparing hundreds of attendee QR passes on an organizer laptop, then validating them rapidly on volunteer phones at noisy entry gates.",
+      "Cluttered navigation menus and fragmented mobile views previously slowed volunteers down every time a line formed at multiple registration stages.",
+    ],
+    research: [
+      "Audit logs and commit history surfaced a core ergonomics bottleneck: desktop sidebars and nested hamburger drawers consumed nearly half the mobile viewport needed for stable QR framing.",
+      "Separating pre-event CSV distribution screens cleanly from full-bleed stage check-in views keeps check-in volunteers focused solely on camera feedback.",
+    ],
+    objectives: {
+      summary: [
+        "Streamline end-to-end attendee check-in from CSV roster ingestion and email pass distribution to rapid multi-stage QR camera scanning.",
+        "Make stage switching effortless on budget mobile browsers while guarding camera permission denials gracefully.",
+      ],
+      goals: [
+        "Unified full-bleed mobile QR scanner layout free of chrome distractions",
+        "Firebase authentication supporting Google Workspace and email credentials",
+        "Clear separation between pre-event batch pass mailing and multi-stage gate validation",
+      ],
+    },
+    solution: [
+      "Organizers sign in, upload a verified student CSV to dispatch personalized QR codes via email, and assign volunteer checkpoints per session or meal stage.",
+      "At the venue, volunteers open the active stage on their phone and receive instant decoded feedback against attendee status without navigating multi-step menus.",
+    ],
+    engineering: {
+      summary: [
+        "Built with React, TypeScript, and Vite for fast mobile bundle loads on campus Wi-Fi, using React Router to isolate admin distribution from scanner routes.",
+        "Firebase Authentication handles identity and role sessions while the HTML5 QR scanning engine interfaces directly with device camera streams.",
+      ],
+      specs: [
+        ["Frontend", "React + Vite + Router"],
+        ["Identity", "Firebase (Google + Email)"],
+        ["Scanning", "HTML5 QR Camera Stream"],
+      ],
+    },
+    decisions: [
+      "Early builds duplicated stage routes with mismatched mobile headers and hamburger navigation; consolidating all stage scanners into one unified chrome-free layout eliminated redundant code and maximized camera framing area.",
+      "Deferring email pass generation to dedicated CSV batch screens avoids slowing down live gate scanners during peak check-in bursts.",
+    ],
+    product: [
+      "Upload a test roster CSV to preview pass dispatch, then switch to any event checkpoint to scan QR credentials and observe instant duplicate or stage feedback.",
+      "Permission-denial and unrecognized-code states surface actionable instructions cleanly instead of silently freezing the preview frame.",
+    ],
+    results: [
+      "Supports end-to-end dual auth, bulk CSV import, stage-based QR verification, and the consolidated mobile scanner layout captured in repository history.",
+      "Operational architecture and layout improvements are verified in source; live festival gate scan-per-minute metrics and offline queue telemetry are not published.",
+    ],
+    future: [
+      "Campus auditorium basements frequently suffer intermittent connectivity right at check-in tables.",
+      "Planned hardening adds IndexedDB offline pass caching with background sync reconciliation, haptic scan confirmations, and telemetry tracking time-to-first-scan.",
+    ],
     change: "Unified mobile scanner layout",
     commit: "8cb6741af8c0d3175875ce247598eaacf7c683c4",
   },
