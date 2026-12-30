@@ -1,4 +1,5 @@
 import { Accordion } from "@base-ui/react/accordion";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
   ArrowUpRight,
   CheckCheck,
@@ -11,7 +12,7 @@ import {
   Target,
 } from "@/app/components/ui/doodles";
 import { useState } from "react";
-import { Icon } from "@/app/components/ui/icons";
+import { Icon, type Shortcut } from "@/app/components/ui/icons";
 import {
   communityGuide,
   discord,
@@ -20,8 +21,8 @@ import {
   sprintSteps,
 } from "@/app/data/club";
 
-const section = "space-y-5 border-t border-ink/12 pt-8 @2xl:pt-10";
-const heading = "text-2xl font-medium tracking-tight text-balance";
+const section = "space-y-5 border-t border-ink/12 pt-7 scroll-mt-5";
+const heading = "text-2xl font-semibold tracking-tight text-balance";
 const stages = [
   {
     symbol: CircleDot,
@@ -66,126 +67,241 @@ const links = [
   },
 ] as const;
 
+const sprintSpring = {
+  type: "spring",
+  stiffness: 340,
+  damping: 30,
+  mass: 0.85,
+} as const;
+
+const sprintEase = [0.22, 1, 0.36, 1] as const;
+
 function Sprint() {
   const [active, setActive] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [keyboard, setKeyboard] = useState(false);
+
+  const step = sprintSteps[active];
+  const {
+    symbol: ActiveSymbol,
+    resultIcon: ActiveResult,
+    color,
+  } = stages[active];
+
+  function selectStep(nextIndex: number, isKeyboard: boolean) {
+    if (nextIndex === active) return;
+    setKeyboard(isKeyboard);
+    setDirection(nextIndex > active ? 1 : -1);
+    setActive(nextIndex);
+  }
+
   return (
-    <section className={section} aria-label="Build sprint">
-      <div className="space-y-2">
-        <h3 className={heading}>
-          How a{" "}
-          <span className="whitespace-nowrap text-orange-700">
-            build sprint
-          </span>{" "}
-          works
-        </h3>
-        <p className="leading-relaxed text-ink/75">
-          Select a step to follow a campus check-in bug from report to release.
-        </p>
-      </div>
-      <div className="grid gap-4 @2xl:grid-cols-2 @2xl:gap-7">
-        <ol className="grid gap-1">
-          {sprintSteps.map(({ title, description }, index) => (
-            <li key={title}>
-              <button
-                type="button"
-                aria-pressed={active === index}
-                onClick={(event) => {
-                  setKeyboard(event.detail === 0);
-                  setActive(index);
-                }}
-                className="group flex w-full items-center gap-3 rounded-md border border-transparent px-3 py-2 text-left transition-colors duration-150 hover:bg-ink/5 focus-visible:transition-none aria-pressed:border-orange-200 aria-pressed:bg-orange-50 @2xl:py-3"
-              >
-                <span className="grid size-7 shrink-0 place-items-center rounded-full border border-ink/15 bg-white text-sm font-medium tabular-nums group-aria-pressed:border-orange-400 group-aria-pressed:bg-tangerine">
-                  {index + 1}
-                </span>
-                <span className="flex-1">
-                  <strong className="font-medium">{title}</strong>
-                  <span className="mt-1 hidden text-sm/snug text-ink/75 @2xl:block">
-                    {description}
-                  </span>
-                </span>
-                <ChevronRight className="size-4 shrink-0 text-ink/40 group-aria-pressed:text-orange-800 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 @max-2xl:rotate-90" />
-              </button>
-            </li>
-          ))}
-        </ol>
-        <div className="grid text-sm/snug text-ink/75 @2xl:hidden">
-          {sprintSteps.map(({ description }, index) => (
-            <p
-              key={description}
-              aria-hidden={active !== index}
-              className="col-start-1 row-start-1 aria-hidden:invisible"
-            >
-              {description}
-            </p>
-          ))}
+    <MotionConfig reducedMotion="user">
+      <section className={section} aria-label="Build sprint">
+        <div className="space-y-2">
+          <h3 className={heading}>
+            How DevClub helps you build better products
+          </h3>
+          <h4 className="pt-2 text-lg font-medium">How a build sprint works</h4>
+          <p className="text-sm/relaxed text-ink/75">
+            What happens if a volunteer scans the same ticket twice? Follow this
+            example from the first bug report to the fix.
+          </p>
         </div>
-        <div className="grid items-center rounded-md border border-ink/15 bg-[radial-gradient(#20211918_1px,transparent_1px)] bg-size-[14px_14px] p-3 @min-[52rem]:p-6">
-          <div className="overflow-hidden rounded-md border border-ink/15 bg-white shadow-menu">
-            <div className="flex items-center justify-between gap-2 border-b border-ink/10 bg-paper px-4 py-2 text-xs font-medium text-ink/70">
-              Campus check-in example
-              <span className="shrink-0 tabular-nums">
-                {active + 1} / {sprintSteps.length}
-              </span>
-            </div>
-            <div className="grid" aria-live="polite" aria-atomic="true">
-              {sprintSteps.map(({ stage, example, detail, result }, index) => {
-                const {
-                  symbol: Symbol,
-                  resultIcon: Result,
-                  color,
-                } = stages[index];
+        <div className="grid items-stretch gap-5 @2xl:grid-cols-2 @2xl:gap-7">
+          <div className="flex flex-col justify-center gap-3">
+            <ol className="grid gap-1.5">
+              {sprintSteps.map(({ title, description }, index) => {
+                const isSelected = active === index;
                 return (
-                  <div
-                    key={stage}
-                    aria-hidden={active !== index}
-                    className={
-                      "col-start-1 row-start-1 flex flex-col items-start p-4 aria-hidden:pointer-events-none aria-hidden:opacity-0 aria-hidden:select-none " +
-                      (keyboard
-                        ? ""
-                        : "transition-opacity duration-150 ease-out")
-                    }
-                  >
-                    <span
-                      className={
-                        "inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-medium " +
-                        color
-                      }
+                  <li key={title}>
+                    <button
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={(event) => selectStep(index, event.detail === 0)}
+                      className="group relative flex w-full items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-left transition-colors duration-150 hover:bg-ink/5 focus-visible:transition-none motion-safe:active:not-focus-visible:scale-[0.99] @2xl:py-3"
                     >
-                      <Symbol className="size-3.5" />
-                      {stage}
-                    </span>
-                    <h4 className="mt-3 text-lg/tight font-medium">
-                      {example}
-                    </h4>
-                    <p className="mt-1.5 mb-4 text-sm/relaxed text-ink/75">
-                      {detail}
-                    </p>
-                    <span className="mt-auto flex w-full items-center gap-2 border-t border-ink/10 pt-3 text-sm font-medium">
-                      <Result className="size-4 shrink-0 text-teal-700" />
-                      {result}
-                    </span>
-                  </div>
+                      {isSelected && (
+                        <motion.span
+                          layoutId="sprint-step-highlight"
+                          transition={keyboard ? { duration: 0 } : sprintSpring}
+                          className="absolute inset-0 rounded-lg border border-orange-200 bg-orange-50 shadow-xs"
+                        />
+                      )}
+                      <span className="relative z-10 flex w-full items-center gap-3">
+                        <motion.span
+                          animate={{ scale: isSelected ? 1.06 : 1 }}
+                          transition={keyboard ? { duration: 0 } : sprintSpring}
+                          className={
+                            "grid size-7 shrink-0 place-items-center rounded-full border text-sm font-medium tabular-nums transition-colors duration-200 " +
+                            (isSelected
+                              ? "border-orange-400 bg-tangerine text-ink"
+                              : "border-ink/15 bg-white text-ink/75")
+                          }
+                        >
+                          {index + 1}
+                        </motion.span>
+                        <span className="min-w-0 flex-1">
+                          <strong className="block font-medium">{title}</strong>
+                          <span className="mt-1 hidden text-sm/snug text-ink/75 @2xl:block">
+                            {description}
+                          </span>
+                        </span>
+                        <motion.span
+                          animate={{ x: isSelected ? 2 : 0 }}
+                          transition={keyboard ? { duration: 0 } : sprintSpring}
+                          className="shrink-0"
+                        >
+                          <ChevronRight
+                            className={
+                              "size-4 transition-colors duration-150 @max-2xl:rotate-90 " +
+                              (isSelected ? "text-orange-800" : "text-ink/40")
+                            }
+                          />
+                        </motion.span>
+                      </span>
+                    </button>
+                  </li>
                 );
               })}
+            </ol>
+            <div className="min-h-10 text-sm/snug text-ink/75 @2xl:hidden">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.p
+                  key={step.description}
+                  initial={keyboard ? false : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={keyboard ? undefined : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.16, ease: sprintEase }}
+                >
+                  {step.description}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+          </div>
+          <div className="grid items-center rounded-md border border-ink/15 bg-[radial-gradient(#20211918_1px,transparent_1px)] bg-size-[14px_14px] p-3 @min-[52rem]:p-6">
+            <div className="overflow-hidden rounded-md border border-ink/15 bg-white shadow-menu">
+              <div className="border-b border-ink/10 bg-paper">
+                <div className="flex items-center justify-between gap-2 px-4 py-2 text-xs font-medium text-ink/70">
+                  <span>Campus check-in example</span>
+                  <span className="shrink-0 tabular-nums">
+                    {active + 1} / {sprintSteps.length}
+                  </span>
+                </div>
+                <div className="h-0.5 w-full bg-ink/8">
+                  <motion.div
+                    initial={false}
+                    animate={{
+                      scaleX: (active + 1) / sprintSteps.length,
+                    }}
+                    transition={keyboard ? { duration: 0 } : sprintSpring}
+                    style={{ originX: 0 }}
+                    className="h-full bg-tangerine"
+                  />
+                </div>
+              </div>
+              <div className="grid" aria-live="polite" aria-atomic="true">
+                {sprintSteps.map(
+                  ({ stage, example, detail, result }, index) => {
+                    const {
+                      symbol: SizerSymbol,
+                      resultIcon: SizerResult,
+                      color: sizerColor,
+                    } = stages[index];
+                    return (
+                      <div
+                        key={stage}
+                        aria-hidden="true"
+                        className="invisible col-start-1 row-start-1 flex flex-col items-start p-4 select-none"
+                      >
+                        <span
+                          className={
+                            "inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-medium " +
+                            sizerColor
+                          }
+                        >
+                          <SizerSymbol className="size-3.5" />
+                          {stage}
+                        </span>
+                        <h4 className="mt-3 text-lg/tight font-medium">
+                          {example}
+                        </h4>
+                        <p className="mt-1.5 mb-4 text-sm/relaxed">{detail}</p>
+                        <span className="mt-auto flex w-full items-center gap-2 border-t pt-3 text-sm font-medium">
+                          <SizerResult className="size-4 shrink-0" />
+                          {result}
+                        </span>
+                      </div>
+                    );
+                  },
+                )}
+                <div className="col-start-1 row-start-1 flex overflow-hidden">
+                  <AnimatePresence
+                    mode="wait"
+                    initial={false}
+                    custom={direction}
+                  >
+                    <motion.div
+                      key={step.stage}
+                      custom={direction}
+                      initial={
+                        keyboard
+                          ? false
+                          : { opacity: 0, y: direction * 10, scale: 0.99 }
+                      }
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={
+                        keyboard
+                          ? undefined
+                          : { opacity: 0, y: direction * -10, scale: 0.99 }
+                      }
+                      transition={keyboard ? { duration: 0 } : sprintSpring}
+                      className="flex w-full flex-col items-start p-4"
+                    >
+                      <span
+                        className={
+                          "inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-medium " +
+                          color
+                        }
+                      >
+                        <ActiveSymbol className="size-3.5" />
+                        {step.stage}
+                      </span>
+                      <h4 className="mt-3 text-lg/tight font-medium">
+                        {step.example}
+                      </h4>
+                      <p className="mt-1.5 mb-4 text-sm/relaxed text-ink/75">
+                        {step.detail}
+                      </p>
+                      <span className="mt-auto flex w-full items-center gap-2 border-t border-ink/10 pt-3 text-sm font-medium">
+                        <ActiveResult className="size-4 shrink-0 text-teal-700" />
+                        {step.result}
+                      </span>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </MotionConfig>
   );
 }
 
-export function Questions() {
+export function Questions({ open }: { open: (name: Shortcut) => void }) {
   const [keyboard, setKeyboard] = useState(false);
   return (
     <section id="about-questions" tabIndex={-1} className={section}>
       <div className="grid gap-5 @2xl:grid-cols-[1fr_2fr] @2xl:gap-7">
         <div className="space-y-2">
-          <h3 className={heading}>
-            Good to <span className="text-[#7553bb]">know</span>
-          </h3>
+          <h3 className={heading}>Good to know</h3>
+          <button
+            onClick={() => open("FAQ")}
+            className="flex min-h-10 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
+          >
+            Browse all FAQs <ChevronRight className="size-4" />
+          </button>
           <a
             href={discord}
             className="inline-flex items-center gap-1 text-sm text-ink/75 underline underline-offset-4 hover:text-violet-800"
@@ -239,31 +355,35 @@ export function ContributorGuide() {
     <>
       <Sprint />
       <section id="about-contribute" tabIndex={-1} className={section}>
-        <h3 className={heading}>
-          Your first <span className="text-teal-700">contribution</span>
-        </h3>
-        <ul className="grid gap-4 @2xl:grid-cols-3">
-          {links.map(({ icon, title, href, detail, label }) => (
-            <li key={title}>
-              <a
-                href={href}
-                className="group flex h-full flex-col items-start rounded-md border border-ink/15 bg-white p-4 shadow-sm transition-colors duration-150 hover:border-teal-600/60 motion-safe:transition-[border-color,scale] motion-safe:active:not-focus-visible:scale-[.99]"
-              >
-                <div className="flex w-full items-start justify-between">
+        <div className="grid gap-5 @2xl:grid-cols-[1fr_2fr] @2xl:gap-7">
+          <div>
+            <h3 className={heading}>Your first contribution</h3>
+            <p className="mt-2 text-sm/relaxed text-ink/75">
+              A missing setup step in a README is a great first fix. Here’s how
+              to get it reviewed.
+            </p>
+          </div>
+          <ol className="divide-y divide-ink/12">
+            {links.map(({ icon, title, href, detail, label }) => (
+              <li key={title}>
+                <a
+                  href={href}
+                  className="group grid grid-cols-[auto_1fr] items-start gap-x-3 py-4 @lg:grid-cols-[auto_1fr_auto]"
+                >
                   <Icon name={icon} />
-                  <ArrowUpRight className="size-5 text-ink/50 group-hover:text-teal-700 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
-                </div>
-                <h4 className="mt-3 text-lg/tight font-medium">{title}</h4>
-                <p className="mt-2 mb-4 text-sm/relaxed text-ink/75">
-                  {detail}
-                </p>
-                <span className="mt-auto text-sm font-medium text-teal-800 underline-offset-4 group-hover:underline">
-                  {label}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+                  <div>
+                    <h4 className="font-medium">{title}</h4>
+                    <p className="mt-1 text-sm/relaxed text-ink/75">{detail}</p>
+                  </div>
+                  <span className="col-start-2 mt-2 inline-flex items-center gap-1 text-sm font-medium text-teal-800 underline-offset-4 group-hover:underline @lg:col-start-3 @lg:mt-0.5">
+                    {label}
+                    <ArrowUpRight className="size-4" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
     </>
   );
