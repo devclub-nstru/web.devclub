@@ -26,7 +26,9 @@ export function WindowTitle({
           (enabled ? "[@media(hover:none)]:opacity-0" : "")
         }
       >
-        {name === "Search" || name === "Menu" ? (
+        {name === "Settings" ? (
+          <Glyph name="settings" />
+        ) : name === "Search" || name === "Menu" ? (
           <Glyph name={name === "Search" ? "search" : "menu"} />
         ) : (
           <Icon name={name === "Join DevClub" ? "Community" : name} />
@@ -46,7 +48,7 @@ export function WindowTitle({
         onPointerDown={(event) => event.stopPropagation()}
         onDoubleClick={(event) => event.stopPropagation()}
         className={
-          "pointer-events-none absolute top-1.5 -left-1.5 flex h-8 w-17 origin-top-left items-center overflow-hidden rounded-tool border border-ink/15 bg-white opacity-0 shadow-sm transition-opacity duration-150 ease-out group-hover/title:opacity-100 group-has-focus-visible/title:opacity-100 group-has-focus-visible/title:transition-none motion-safe:scale-95 motion-safe:transition-[scale,opacity] motion-safe:group-hover/title:scale-100 motion-safe:group-has-focus-visible/title:scale-100 " +
+          "pointer-events-none absolute top-1.5 -left-1.5 flex h-8 w-17 origin-top-left items-center overflow-hidden rounded-tool border border-ink/15 bg-(--color-surface) opacity-0 shadow-sm transition-opacity duration-150 ease-out group-hover/title:opacity-100 group-has-focus-visible/title:opacity-100 group-has-focus-visible/title:transition-none motion-safe:scale-95 motion-safe:transition-[scale,opacity] motion-safe:group-hover/title:scale-100 motion-safe:group-has-focus-visible/title:scale-100 dark:border-black/35 " +
           (enabled
             ? "group-hover/title:pointer-events-auto group-has-focus-visible/title:pointer-events-auto [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100"
             : "")
@@ -59,7 +61,7 @@ export function WindowTitle({
             disabled={!move}
             onClick={(event) => move?.(event.detail > 0)}
             className={
-              "relative grid h-full flex-1 place-items-center text-ink/85 transition-colors duration-150 focus-visible:-outline-offset-2 focus-visible:transition-none enabled:hover:bg-violet-50 enabled:hover:text-violet-800 enabled:active:bg-violet-100 disabled:cursor-default disabled:bg-stone-100/75 disabled:text-ink/30 " +
+              "relative grid h-full flex-1 place-items-center text-ink/85 transition-colors duration-150 focus-visible:-outline-offset-2 focus-visible:transition-none enabled:hover:bg-violet-50 enabled:hover:text-violet-800 enabled:active:bg-violet-100 disabled:cursor-default disabled:bg-ink/5 disabled:text-ink/30 dark:enabled:hover:bg-violet-500/18 dark:enabled:hover:text-violet-200 dark:enabled:active:bg-violet-500/28 " +
               (i
                 ? "rounded-r-[inherit] before:absolute before:left-0 before:h-4 before:w-px before:bg-ink/15"
                 : "rounded-l-[inherit]")

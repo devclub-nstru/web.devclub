@@ -30,7 +30,7 @@ export function ToolFilter<T extends string>({
         data-filtered={value !== options[0].name}
         onPointerDownCapture={() => setKeyboard(false)}
         onKeyDownCapture={() => setKeyboard(true)}
-        className="group flex h-8 shrink-0 items-center gap-1.5 rounded-tool border border-ink/15 bg-white px-2 text-sm font-medium shadow-sm transition-colors hover:border-ink/35 focus-visible:transition-none data-popup-open:border-violet-500 data-popup-open:ring-2 data-popup-open:ring-violet-100 data-[filtered=true]:border-violet-300 data-[filtered=true]:bg-violet-50"
+        className="group flex h-8 shrink-0 items-center gap-1.5 rounded-tool border border-ink/15 bg-(--color-surface) px-2 text-sm font-medium text-ink shadow-sm transition-colors hover:border-ink/35 focus-visible:transition-none data-popup-open:border-violet-500 data-popup-open:ring-2 data-popup-open:ring-violet-100 data-[filtered=true]:border-violet-300 data-[filtered=true]:bg-violet-50 dark:border-black/35 dark:hover:border-black/50 dark:data-popup-open:ring-violet-500/20 dark:data-[filtered=true]:border-violet-400/50 dark:data-[filtered=true]:bg-violet-500/18"
       >
         <Symbol className="size-4.5 shrink-0" />
         <Select.Value className="sr-only">{value}</Select.Value>
@@ -51,8 +51,9 @@ export function ToolFilter<T extends string>({
           className="z-200"
         >
           <Select.Popup
+            data-chrome=""
             className={
-              "w-42 max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-tool border border-ink/15 bg-white p-1 shadow-menu data-ending-style:opacity-0 data-starting-style:opacity-0 " +
+              "w-42 max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-tool border border-ink/15 bg-(--color-surface) p-1 text-ink shadow-menu data-ending-style:opacity-0 data-starting-style:opacity-0 dark:border-black/45 " +
               (keyboard
                 ? ""
                 : "transition-[opacity,scale] duration-150 ease-out motion-safe:data-ending-style:scale-95 motion-safe:data-starting-style:scale-95")
@@ -63,7 +64,7 @@ export function ToolFilter<T extends string>({
                 <Fragment key={name}>
                   <Select.Item
                     value={name}
-                    className="group/item flex min-h-8 cursor-pointer items-center gap-2 rounded-md px-2.5 text-sm font-medium text-ink transition-colors duration-150 ease-out outline-none select-none data-highlighted:bg-violet-50 data-selected:bg-violet-100/80 data-selected:text-violet-950"
+                    className="group/item flex min-h-8 cursor-pointer items-center gap-2 rounded-md px-2.5 text-sm font-medium text-ink transition-colors duration-150 ease-out outline-none select-none data-highlighted:bg-violet-50 data-selected:bg-violet-100/80 data-selected:text-violet-950 dark:data-highlighted:bg-violet-500/18 dark:data-selected:bg-violet-500/25 dark:data-selected:text-violet-100"
                   >
                     <Icon className="size-4.5 shrink-0" />
                     <Select.ItemText className="min-w-0 truncate">
@@ -72,7 +73,7 @@ export function ToolFilter<T extends string>({
                     {count !== undefined && (
                       <span
                         aria-hidden="true"
-                        className="ml-auto shrink-0 text-xs text-ink/60 tabular-nums group-data-selected/item:text-violet-900/75"
+                        className="ml-auto shrink-0 text-xs text-ink/60 tabular-nums group-data-selected/item:text-violet-900/75 dark:group-data-selected/item:text-violet-200/80"
                       >
                         {count}
                       </span>

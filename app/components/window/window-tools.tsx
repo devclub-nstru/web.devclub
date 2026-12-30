@@ -14,7 +14,7 @@ import { createPortal } from "react-dom";
 export const ToolSlot = createContext<HTMLDivElement | null>(null);
 
 export const toolLink =
-  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-tool border border-ink/15 bg-white px-2 text-sm font-medium shadow-sm transition-colors hover:bg-violet-50 hover:text-violet-900 focus-visible:transition-none @min-[54rem]:px-3 [&>svg]:size-4";
+  "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-tool border border-ink/15 bg-(--color-surface) px-2 text-sm font-medium text-ink shadow-sm transition-colors hover:bg-violet-50 hover:text-violet-900 focus-visible:transition-none dark:border-black/35 dark:hover:bg-violet-500/18 dark:hover:text-violet-200 @min-[54rem]:px-3 [&>svg]:size-4";
 
 type SearchProps = {
   label: string;
@@ -29,7 +29,7 @@ export function WindowTools({
   const slot = useContext(ToolSlot);
   if (!slot) return null;
   return createPortal(
-    <div className="order-2 flex min-w-0 basis-full items-center justify-end gap-1.5 px-2 pb-2 @min-[46rem]:order-0 @min-[46rem]:basis-auto @min-[46rem]:gap-2 @min-[46rem]:border-r @min-[46rem]:border-ink/15 @min-[46rem]:pr-3 @min-[46rem]:pb-0">
+    <div className="order-2 flex min-w-0 basis-full items-center justify-end gap-1.5 px-2 pb-2 @min-[46rem]:order-0 @min-[46rem]:basis-auto @min-[46rem]:gap-2 @min-[46rem]:border-r @min-[46rem]:border-ink/15 @min-[46rem]:pr-3 @min-[46rem]:pb-0 dark:@min-[46rem]:border-ink/10">
       {search.label ? (
         <SearchTools {...search}>{children}</SearchTools>
       ) : (
@@ -142,7 +142,7 @@ function SearchTools({
           aria-hidden={!expanded}
           inert={!expanded}
           className={
-            "absolute inset-y-0 right-0 flex w-[calc(100cqw-1rem)] items-center rounded-tool border border-ink/20 bg-white pr-0.5 pl-8 shadow-sm focus-within:border-violet-400 focus-within:ring-2 focus-within:ring-violet-100 focus-within:ring-inset @lg:w-44 @min-[54rem]:w-64" +
+            "absolute inset-y-0 right-0 flex w-[calc(100cqw-1rem)] items-center rounded-tool border border-ink/20 bg-(--color-surface) pr-0.5 pl-8 text-ink shadow-sm focus-within:border-violet-400 focus-within:ring-2 focus-within:ring-violet-100 focus-within:ring-inset @lg:w-44 @min-[54rem]:w-64 dark:border-black/40 dark:focus-within:ring-violet-500/20" +
             motion +
             (expanded
               ? " [clip-path:inset(-3px_round_var(--radius-tool))]"
@@ -187,8 +187,8 @@ function SearchTools({
             motion +
             travel +
             (expanded
-              ? " border-transparent text-violet-800 @max-lg:translate-x-[calc(3rem-100cqw)]"
-              : " border-ink/15 bg-white shadow-sm hover:bg-violet-50 hover:text-violet-900")
+              ? " border-transparent text-violet-800 @max-lg:translate-x-[calc(3rem-100cqw)] dark:text-violet-300"
+              : " border-ink/15 bg-(--color-surface) text-ink shadow-sm hover:bg-violet-50 hover:text-violet-900 dark:border-black/35 dark:hover:bg-violet-500/18 dark:hover:text-violet-200")
           }
         >
           <Search size={16} />
