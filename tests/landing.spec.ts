@@ -185,14 +185,12 @@ test("Light desktop and aligned window controls override a dark system preferenc
     .evaluateAll((nodes) =>
       nodes.map((node) => node.getBoundingClientRect().toJSON()),
     );
-  expect(icons).toHaveLength(9);
-  for (let i = 0; i < 4; i++) {
+  expect(icons).toHaveLength(10);
+  for (let i = 0; i < 5; i++) {
     expect(icons[i].x).toBe(icons[0].x);
-    expect(icons[i + 4].x).toBe(icons[4].x);
-    expect(icons[i].y).toBe(icons[i + 4].y);
+    expect(icons[i + 5].x).toBe(icons[5].x);
+    expect(icons[i].y).toBe(icons[i + 5].y);
   }
-  expect(icons[8].x).toBe(icons[4].x);
-  expect(icons[8].y).toBeGreaterThan(icons[7].y);
   await desktop.getByText("About").click();
   const frame = page.getByRole("dialog", { name: "About" });
   await expect(frame).toHaveCSS("transform", "none");
