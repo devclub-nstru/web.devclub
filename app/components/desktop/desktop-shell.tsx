@@ -90,6 +90,15 @@ function Desktop() {
       ),
     );
   }
+  const openLinkedHelp = useEffectEvent(() => open("FAQ"));
+  useEffect(() => {
+    function follow() {
+      if (/^#faq\/[a-z-]+$/.test(window.location.hash)) openLinkedHelp();
+    }
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
   const openSearch = useEffectEvent(() => open("Search"));
   useEffect(() => {
     if (!active && launcher.current?.isConnected)
