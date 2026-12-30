@@ -253,10 +253,10 @@ export function Answer({
             "h-(--collapsible-panel-height) overflow-hidden data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 " +
             (keyboard
               ? ""
-              : "motion-safe:transition-[height,opacity] motion-safe:[transition-duration:290ms,205ms] motion-safe:ease-settle motion-safe:data-ending-style:[transition-duration:255ms,175ms]")
+              : "motion-safe:transition-[height,opacity] motion-safe:duration-[290ms,205ms] motion-safe:ease-settle motion-safe:data-ending-style:duration-[255ms,175ms]")
           }
         >
-          <div className="space-y-3 pb-5 text-sm leading-relaxed text-ink/80 @sm:pr-9 @sm:pl-9 @3xl:text-[0.95rem]">
+          <div className="space-y-3 pb-5 text-sm/relaxed text-ink/80 @sm:pr-9 @sm:pl-9 @3xl:text-[0.95rem]">
             <p>
               <Highlight text={q.body} query={query} />
             </p>
@@ -270,7 +270,7 @@ export function Answer({
             )}
             {snippet && (
               <div className="flex items-start justify-between gap-2 rounded-lg border border-ink/15 bg-white p-2">
-                <pre className="min-w-0 p-1 text-xs leading-5 wrap-anywhere whitespace-pre-wrap">
+                <pre className="min-w-0 p-1 text-xs/5 wrap-anywhere whitespace-pre-wrap">
                   <code>{snippet}</code>
                 </pre>
                 <CopyButton snippet={snippet} id={q.id} />

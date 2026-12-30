@@ -39,9 +39,7 @@ export function Guide({
             {result.title}
             <ArrowRight className={arrow} />
           </button>
-          <p className="my-4 text-sm leading-relaxed text-ink/80">
-            {result.body}
-          </p>
+          <p className="my-4 text-sm/relaxed text-ink/80">{result.body}</p>
           <button className={toolLink} onClick={() => open(result.panel)}>
             Open {result.panel}
             <ArrowRight />
@@ -87,7 +85,7 @@ export function Dictionary({ jump }: { jump: (id: string) => void }) {
       {dictionary.map(([term, text, id]) => (
         <div key={term} className="border-b border-ink/10 py-3">
           <dt className="font-semibold">{term}</dt>
-          <dd className="text-sm leading-relaxed text-ink/80">
+          <dd className="text-sm/relaxed text-ink/80">
             {text}
             <button
               className="ml-2 text-sky-800 underline"

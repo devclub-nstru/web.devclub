@@ -256,7 +256,7 @@ function Reader({
           }),
         }}
         exit="leave"
-        className="absolute inset-0 min-w-0 [scrollbar-gutter:stable] overflow-y-auto overscroll-contain [overflow-anchor:none] inert:pointer-events-none"
+        className="absolute inset-0 min-w-0 scrollbar-gutter-stable overflow-y-auto overscroll-contain [overflow-anchor:none] inert:pointer-events-none"
       >
         <div className="mx-auto max-w-4xl px-4 pt-4 pb-6 @sm:px-7 @3xl:px-10 @3xl:pt-6">
           {warning && (

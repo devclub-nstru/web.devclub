@@ -67,13 +67,13 @@ export function HelpHeader({
         <div className="flex items-center gap-3 @sm:gap-4">
           {activeTopic && <TopicArt topic={activeTopic} />}
           <div className="min-w-0 flex-1">
-            <h3 className="text-2xl leading-tight font-semibold tracking-tight @sm:text-3xl @3xl:text-4xl">
+            <h3 className="text-2xl/tight font-semibold tracking-tight @sm:text-3xl @3xl:text-4xl">
               {title}
               <span className="text-sky-700">.</span>
             </h3>
             <p
               role="status"
-              className="mt-1 max-w-lg text-sm leading-snug text-ink/70 @3xl:text-base"
+              className="mt-1 max-w-lg text-sm/snug text-ink/70 @3xl:text-base"
             >
               {tip >= 0 && !search ? hints[tip] : description}
             </p>
