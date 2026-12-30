@@ -20,6 +20,12 @@ test("Projects keeps the icon at rest and search available while scrolling", asy
   await title.hover();
   await expect(history).toHaveCSS("opacity", "1");
   await expect(icon).toHaveCSS("opacity", "0");
+  await expect(
+    history.getByRole("button", { name: "Back" }).locator("svg"),
+  ).toHaveCSS("filter", /grayscale/);
+  await expect(
+    history.getByRole("button", { name: "Forward" }).locator("svg"),
+  ).toHaveCSS("filter", /grayscale/);
   const curve = await history.evaluate(
     (el) => getComputedStyle(el).borderTopLeftRadius,
   );

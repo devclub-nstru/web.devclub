@@ -59,13 +59,19 @@ export function WindowTitle({
             disabled={!move}
             onClick={(event) => move?.(event.detail > 0)}
             className={
-              "relative grid h-full flex-1 place-items-center text-ink/85 transition-colors duration-150 focus-visible:-outline-offset-2 focus-visible:transition-none enabled:hover:bg-violet-50 enabled:hover:text-violet-800 enabled:active:bg-violet-100 disabled:cursor-default disabled:text-ink/30 " +
+              "relative grid h-full flex-1 place-items-center text-ink/85 transition-colors duration-150 focus-visible:-outline-offset-2 focus-visible:transition-none enabled:hover:bg-violet-50 enabled:hover:text-violet-800 enabled:active:bg-violet-100 disabled:cursor-default disabled:bg-stone-100/75 disabled:text-ink/30 " +
               (i
                 ? "rounded-r-[inherit] before:absolute before:left-0 before:h-4 before:w-px before:bg-ink/15"
                 : "rounded-l-[inherit]")
             }
           >
-            <Arrow className="size-4" strokeWidth={2.2} />
+            <Arrow
+              className={
+                "size-4 transition-[filter,opacity] duration-150 " +
+                (move ? "" : "opacity-35 grayscale")
+              }
+              strokeWidth={2.2}
+            />
           </button>
         ))}
       </div>
