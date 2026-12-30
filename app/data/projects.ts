@@ -13,7 +13,7 @@ export type Project = {
   overview: string;
   tags: readonly string[];
   exercise: string;
-  highlights: readonly [string, string, string];
+  highlights: readonly string[];
   art:
     | "layers"
     | "flow"
@@ -42,16 +42,18 @@ export const catalog: readonly Project[] = [
     category: "Libraries",
     art: "layers",
     highlights: [
-      "Preview props in the component studio",
-      "Copy source via the CLI or shadcn",
-      "Explore GSAP, Motion and WebGL effects",
+      "Preview animations and interactive controls inside the live browser component studio",
+      "Copy editable TSX implementations via the DevClub CLI or standard shadcn registry",
+      "Inspect Motion springs, GSAP timelines, and isolated WebGL shader canvases",
+      "Built-in keyboard focus rings, touch drag parity, and prefers-reduced-motion fallbacks",
     ],
     tint: "bg-violet-100",
     demo: 0,
     summary:
-      "Animated React components with editable source and live controls.",
+      "Animated React components with editable source, studio controls, and accessible physics.",
     overview:
-      "DevClub UI lets you explore components in a browser studio, adjust their props and inspect the source. Add just the components you need through the shadcn registry or the DevClub CLI, then edit the files in your own project.",
+      "DevClub UI lets you inspect production UI components inside a live browser studio, adjust physics and styling props interactively, and view the complete TSX implementation. Install only the primitives you need via the shadcn registry or DevClub CLI so you own every line directly inside your codebase.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Motion", "GSAP"],
   },
   {
     ...projects[1],
@@ -59,16 +61,18 @@ export const catalog: readonly Project[] = [
     category: "Tools",
     art: "flow",
     highlights: [
-      "Build a workflow by dragging nodes",
-      "Connect HTTP requests to AI services",
-      "Send results by email or Slack",
+      "Compose multi-step automation graphs visually across webhook and schedule triggers",
+      "Connect REST HTTP requests cleanly to OpenAI, Anthropic, and Groq providers",
+      "Route outputs automatically to Slack notifications or transactional email channels",
+      "Trace execution history with persistent per-node input, output, and retry logs",
     ],
     tint: "bg-teal-100",
     demo: 1,
-    summary: "A visual workflow builder for APIs, scheduled jobs and webhooks.",
+    summary:
+      "A visual self-hosted workflow builder for APIs, AI steps, cron jobs, and webhooks.",
     overview:
-      "Connect triggers and actions on a canvas. Async Node can receive an event, make an HTTP request and send the result to another service. You can host the workflow engine yourself and follow an execution as it runs.",
-    tags: ["TypeScript", "Next.js", "Express", "Webhooks"],
+      "Connect event triggers, HTTP actions, AI reasoning nodes, and downstream notifications on a visual React Flow canvas. Async Node orchestrates background execution through BullMQ and Redis, records per-step PostgreSQL execution traces, and streams real-time progress straight to your browser.",
+    tags: ["TypeScript", "Next.js", "Express", "Webhooks", "PostgreSQL"],
   },
   {
     name: "Trace",
@@ -77,17 +81,19 @@ export const catalog: readonly Project[] = [
     category: "Tools",
     art: "diagram",
     highlights: [
-      "Edit Markdown with CodeMirror",
-      "Draw UML and database diagrams",
-      "Collaborate in real time with Yjs",
+      "Co-author Markdown specs alongside live Mermaid, UML, and database schema canvases",
+      "Collaborate in real time over conflict-free Yjs rooms and Hocuspocus sockets",
+      "Preserve work automatically across network drops in account-scoped IndexedDB drafts",
+      "Revalidate collaborator access every 30s and resolve divergent offline versions visually",
     ],
     tint: "bg-amber-100",
-    summary: "A shared workspace for technical writing and software diagrams.",
+    summary:
+      "A real-time collaborative workspace pairing technical Markdown specs with live diagrams.",
     overview:
-      "Trace puts Markdown documents beside diagrams so teammates can explain an architecture as they draw it. Its canvases include flowcharts, UML and database diagrams. Yjs keeps edits in sync across collaborators.",
-    tags: ["Next.js", "Mermaid", "Yjs", "CodeMirror"],
+      "Trace co-locates engineering documentation with live software diagrams so teams never let architecture specs fall out of sync. Powered by CodeMirror 6, Mermaid, and Yjs CRDT synchronization, every keystroke syncs instantaneously across browsers while saving resilient offline drafts locally.",
+    tags: ["Next.js", "Mermaid", "Yjs", "CodeMirror", "PostgreSQL"],
     exercise:
-      "Sketch a sign-in flow and write a short explanation beside it. Try editing the same workspace in two browser windows.",
+      "Sketch an authentication sequence diagram beside a Markdown API summary, then open the same workspace across two tabs to observe live Yjs cursor sync and conflict recovery.",
   },
   {
     name: "StreamLine",
@@ -96,17 +102,19 @@ export const catalog: readonly Project[] = [
     category: "Apps",
     art: "stream",
     highlights: [
-      "Broadcast from a browser or OBS",
-      "Watch adaptive HLS video and replays",
-      "Moderate chat and review analytics",
+      "Start live streams straight from a browser via WebRTC or external OBS via RTMP",
+      "Transcode feeds cleanly into adaptive 720p, 480p, and 360p HLS playback tiers",
+      "Operate low-latency WebSocket chat with real-time creator moderation tools",
+      "Archive completed live streams automatically to MinIO or S3 for instant VOD replay",
     ],
     tint: "bg-rose-100",
-    summary: "Go live from a browser with chat, moderation and replays.",
+    summary:
+      "Go live from your browser or OBS with adaptive HLS video, moderated chat, and VOD replays.",
     overview:
-      "StreamLine accepts a camera and microphone over WebRTC or a feed from an encoder such as OBS. Viewers get adaptive HLS playback, while moderators can manage the chat during a broadcast.",
-    tags: ["WebRTC", "HLS", "RTMP", "Streaming"],
+      "StreamLine unifies spontaneous browser WebRTC broadcasts and pro OBS RTMP feeds behind one MediaMTX and FFmpeg transcoding pipeline. Viewers watch adaptive multi-quality HLS streams over nginx while moderators manage live conversations and automatic S3 recordings.",
+    tags: ["WebRTC", "HLS", "RTMP", "FFmpeg", "Streaming"],
     exercise:
-      "Follow the quick start and compare how the broadcaster and viewer see the same test stream.",
+      "Run the MediaMTX quick start locally, push a test feed from OBS or the studio camera, and verify bitrate switching alongside archived replay output.",
   },
   {
     name: "Ripplex",
@@ -115,17 +123,19 @@ export const catalog: readonly Project[] = [
     category: "Libraries",
     art: "wave",
     highlights: [
-      "Define a reactive store with ripple()",
-      "Subscribe in React with useRipple()",
-      "Publish events with the built-in event bus",
+      "Declare minimal standalone reactive signals with ripple() and zero root providers",
+      "Bind React components selectively with useRipple() or snapshot cleanly with peek()",
+      "Coordinate cross-component workflows using typed on() and emit() event channels",
+      "Manage async loading and error lifecycles effortlessly with useRippleEffect and Immer",
     ],
     tint: "bg-sky-100",
-    summary: "Reactive state and an event bus for React applications.",
+    summary:
+      "Lightweight reactive signal stores and a typed async event bus for React applications.",
     overview:
-      "Ripplex connects components to small stores through React hooks. It also supports events and asynchronous state, so views can react to the same action without passing callbacks through each intermediate component.",
-    tags: ["React", "State management", "Events"],
+      "Ripplex connects distant React views to modular, zero-wrapper reactive signals without Context cascades. Built-in event channels (`on`/`emit`), non-subscribing `.peek()` reads, Immer draft support, and `useRippleEffect` keep state updates predictable from tiny widgets to async dashboards.",
+    tags: ["React", "TypeScript", "State management", "Events", "Immer"],
     exercise:
-      "Try the README’s counter example. Connect a second component to the same store and check that both values change together.",
+      "Wire two separated counter components to the same ripple(0) signal, emit a delayed increment event, and inspect pending state transitions cleanly.",
   },
   {
     name: "DeskBuddy",
@@ -134,17 +144,19 @@ export const catalog: readonly Project[] = [
     category: "Apps",
     art: "scan",
     highlights: [
-      "Sign in with Google or email",
-      "Deliver QR codes to students by email",
-      "Scan with a camera at each stage",
+      "Authenticate organizers swiftly with Google Workspace or institutional email via Firebase",
+      "Import student rosters via CSV and distribute individualized QR passes automatically",
+      "Validate attendees rapidly across multi-stage checkpoints on a clean mobile scanner UI",
+      "Handle camera permission denials and repeat scans with clear inline volunteer cues",
     ],
     tint: "bg-orange-100",
-    summary: "A QR scanning interface for student check-ins.",
+    summary:
+      "Multi-stage QR pass distribution and mobile camera check-in portal for campus events.",
     overview:
-      "DeskBuddy’s frontend helps organizers manage students across several check-in stages. It combines sign-in, a camera scanner and student records in a React application.",
-    tags: ["React", "Vite", "QR codes"],
+      "DeskBuddy equips campus event organizers to manage hundreds of attendees smoothly across check-in desks, workshop rooms, and meal stages. It combines pre-event CSV QR mailers with a unified, distraction-free mobile camera scanner built in React and Vite.",
+    tags: ["React", "Vite", "Firebase", "QR codes", "TypeScript"],
     exercise:
-      "Review the scanner interface. Sketch what a volunteer should see if the camera permission is denied.",
+      "Open the mobile scanner route at phone width, test stage selection, and verify how permission prompts and duplicate scans surface clearly to gate volunteers.",
   },
   {
     name: "DCODE",
@@ -153,17 +165,19 @@ export const catalog: readonly Project[] = [
     category: "Learning",
     art: "code",
     highlights: [
-      "Find the contributor list in the README",
-      "Add a name and GitHub profile link",
-      "Propose the edit in a pull request",
+      "Locate the structured contributor roster directly inside the repository README",
+      "Fork safely, create an isolated feature branch, and add your handle link cleanly",
+      "Inspect Markdown previews to verify broken links and handle spelling before submitting",
+      "Complete an authentic open source pull request review without local build hurdles",
     ],
     tint: "bg-lime-100",
-    summary: "Practice contributing by adding your name to the community.",
+    summary:
+      "Zero-barrier first pull request repository helping students master Git and review etiquette.",
     overview:
-      "DCODE is a DevClub initiative for students learning open source. Its community repository gives you a small, concrete contribution to practice before tackling a larger codebase.",
-    tags: ["Git", "GitHub", "Pull requests"],
+      "DCODE introduces campus students to real open source workflows before tackling complex application stacks. By submitting a clean fork-and-branch pull request to the shared community directory, learners practice branching, clean diffs, and maintainer review iterations safely.",
+    tags: ["Git", "GitHub", "Markdown", "Pull requests"],
     exercise:
-      "Read the contribution instructions, inspect an existing entry and prepare your own change on a separate branch.",
+      "Inspect an existing merged contributor PR in the repository history, create your own feature branch, and verify your formatted handle preview cleanly.",
   },
   {
     ...projects[2],
@@ -171,15 +185,18 @@ export const catalog: readonly Project[] = [
     category: "Libraries",
     art: "state",
     highlights: [
-      "Structured actions and modular stores",
-      "Async state and server caching",
-      "Type inference and middleware",
+      "Seven documented design goals pairing selective subscriptions with global action logs",
+      "Strict TypeScript type inference derived directly from namespaced store slices",
+      "Experimental developer-tools timeline trace bridging slice mutations",
+      "Architectural R&D spike informing DevClub's downstream Repplix state library",
     ],
     tint: "bg-blue-100",
     demo: 2,
-    summary: "An experimental state library exploring predictable updates.",
+    summary:
+      "An experimental state management spike exploring predictable tracing and strict inference.",
     overview:
-      "The YASML README outlines ideas for structured actions, asynchronous state and type inference. It says development moved to Repplix. Treat this repository as design research, with proposed features that may be unfinished.",
+      "The YASML repository documents clean architectural R&D balancing Zustand's lightweight ergonomics with Redux's traceable action logs. Explore the counter prototype and early developer-tools bridge while treating active downstream work as evolved inside Repplix.",
+    tags: ["TypeScript", "React", "State management", "DevTools"],
   },
   {
     name: "Open Source Tracker",
@@ -188,17 +205,19 @@ export const catalog: readonly Project[] = [
     category: "Tools",
     art: "chart",
     highlights: [
-      "Collect issues and pull requests",
-      "Filter spam before ranking contributors",
-      "Refresh rankings with a Kubernetes job",
+      "Collect public GitHub issues and pull requests transparently via the Search API",
+      "Screen out low-effort spam and duplicate submissions before awarding leaderboard rank",
+      "Refresh standings reliably every 15 minutes through an in-cluster Kubernetes CronJob",
+      "Persist normalized standings in Valkey with administrative moderation controls",
     ],
     tint: "bg-indigo-100",
-    summary: "A leaderboard for student contributions across GitHub.",
+    summary:
+      "Campus GitHub contribution leaderboard with automated spam screening and cluster sync.",
     overview:
-      "The tracker gathers pull requests and issues from GitHub and ranks contributors by qualifying merged changes. It includes spam filtering and an administration workflow for keeping the leaderboard useful.",
-    tags: ["GitHub API", "Kubernetes", "GitHub Actions"],
+      "Open Source Tracker monitors public student contributions across GitHub and ranks eligible merged pull requests transparently. Backed by Valkey and a 15-minute Kubernetes CronJob scraper, it eliminates CI schedule drift while keeping admin exception handling crisp.",
+    tags: ["GitHub API", "Kubernetes", "Valkey", "TypeScript"],
     exercise:
-      "Trace one merged pull request through the ranking rules. Identify which checks keep duplicate or spam submissions out.",
+      "Trace one merged pull request through the qualification pipeline and check how the cluster CronJob isolates ingestion from SSR page rendering.",
   },
   {
     name: "Tekron Check-in",
@@ -207,17 +226,19 @@ export const catalog: readonly Project[] = [
     category: "Apps",
     art: "ticket",
     highlights: [
-      "Assign access based on participant role",
-      "Check participants in at the festival",
-      "Show event updates and locations",
+      "Separate participant, gate admin, and super-admin permissions via guarded API routes",
+      "Keep digital QR tickets and campus maps visible prior to physical gate admission",
+      "Unlock live event schedules, venue updates, and announcements upon gate verification",
+      "Transition attendees cleanly to a dedicated post-event conclusion state after close",
     ],
     tint: "bg-yellow-100",
-    summary: "Festival entry, participant updates and event assignments.",
+    summary:
+      "Festival entry pass, gate validation scanner, and live schedule app for Tekron NST Pune.",
     overview:
-      "Built for the Tekron festival at NST Pune, the mobile app helps participants find their assigned events after check-in. Organizers and participants use different tools based on their roles.",
-    tags: ["React Native", "Node.js", "PostgreSQL"],
+      "Built for NST Pune's annual Tekron tech fest, this React Native application serves distinct participant and organizer workflows over an Express + Prisma PostgreSQL backend—handling pre-arrival passes, gate QR approvals, live announcements, and post-event wrap-ups.",
+    tags: ["React Native", "Node.js", "PostgreSQL", "Prisma", "Express"],
     exercise:
-      "Compare the participant and organizer flows. Document how an organizer can recognize a repeat check-in.",
+      "Walk through the pre-approval attendee pass view versus the gate admin scanner flow, paying attention to how duplicate gate check-ins are flagged.",
   },
   {
     name: "Cluster Watch",
@@ -226,17 +247,19 @@ export const catalog: readonly Project[] = [
     category: "Tools",
     art: "monitor",
     highlights: [
-      "Compare CPU usage by owner",
-      "Inspect node and workload totals",
-      "Review personal resource limits",
+      "Attribute live Kubernetes CPU utilization transparently across shared student owner buckets",
+      "Gate private pod logs and container metrics cleanly behind 6-digit email OTP login",
+      "Track 1-minute usage spikes for 8 days alongside compressed 30-day hourly rollups in SQLite",
+      "Preserve partially typed compute request forms cleanly during 30s background refreshes",
     ],
     tint: "bg-emerald-100",
-    summary: "See how computing resources are shared across a cluster.",
+    summary:
+      "Owner-attributed Kubernetes CPU visibility, private pod metrics, and quota monitoring.",
     overview:
-      "Cluster Watch groups resource usage by owner and visualizes current CPU consumption. Students can inspect their own workload and see how much of the cluster is in use.",
-    tags: ["Kubernetes", "CPU", "Monitoring"],
+      "Cluster Watch makes shared campus compute capacity transparent without exposing neighboring students' private workloads. Live charts bucket cluster CPU by owner every 30 seconds, retain SQLite time-series rollups, and display student 2-core reservations vs 4-core burst limits.",
+    tags: ["Kubernetes", "SQLite", "Monitoring", "CPU Quotas"],
     exercise:
-      "Read the student guide and compare how the dashboard explains personal usage and overall capacity.",
+      "Compare the 1-hour live CPU resolution against 30-day hourly rollups, and inspect how partial form edits survive background polling cycles untouched.",
   },
   {
     name: "Open Source Dojo",
@@ -245,16 +268,18 @@ export const catalog: readonly Project[] = [
     category: "Learning",
     art: "branch",
     highlights: [
-      "Practice with a fork and upstream remote",
-      "Submit six pull requests in sequence",
-      "Use bot feedback to correct each quest",
+      "Master fork syncing and upstream branch discipline across six progressive quests",
+      "Advance from Markdown docs and SVG avatars up to typed Python modules and pytest suites",
+      "Receive instant base-branch validation and actionable bot review feedback on PRs",
+      "Complete Quest 6 by reproducing an assigned bug, shipping its fix, and linking issue closure",
     ],
     tint: "bg-fuchsia-100",
-    summary: "Six guided pull requests with automated feedback.",
+    summary:
+      "Six sequential open source quests featuring automated GitHub bot feedback and Python tests.",
     overview:
-      "Practice forking, branching and submitting changes through a sequence of quests. A bot checks your work, explains what needs attention and merges a successful submission.",
-    tags: ["Git", "Python", "Pull requests"],
+      "Open Source Dojo turns Git fundamentals into hands-on muscle memory across six structured pull requests. An automated Python bot verifies target branches first, grades formatting and pytest suites per quest, and teaches learners to iterate on open PR review threads.",
+    tags: ["Git", "Python", "Pytest", "GitHub Actions", "Pull requests"],
     exercise:
-      "Read the naming rules in the first quest before creating your branch. Check the bot’s feedback after opening your pull request.",
+      "Review the six quest milestones in sequence, trace how base-branch checks catch wrong upstream targets early, and test updating a PR without closing it.",
   },
 ];
