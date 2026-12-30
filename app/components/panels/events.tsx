@@ -52,7 +52,7 @@ const art = {
   Community: { art: "flow" },
 } as const;
 const linkStyle =
-  "inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-ink/15 bg-white px-3 text-sm font-medium shadow-sm transition-colors duration-150 hover:border-ink/35 hover:bg-paper focus-visible:transition-none [&>svg]:size-4";
+  "inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-ink/15 bg-(--color-surface) px-3 text-sm font-medium shadow-sm transition-colors duration-150 hover:border-ink/35 hover:bg-paper focus-visible:transition-none dark:border-black/35 dark:hover:border-black/50 [&>svg]:size-4";
 const upcoming = (entry: ClubEvent, today: string) =>
   (entry.end ?? entry.start) >= today;
 
@@ -72,7 +72,7 @@ function EventCard({
       formatDate(entry.end)
     : formatDate(entry.start);
   return (
-    <li className="rounded-xl border border-ink/15 bg-white shadow-sm transition-colors hover:border-ink/30">
+    <li className="rounded-xl border border-ink/15 bg-(--color-surface) shadow-sm transition-colors hover:border-ink/30 dark:border-black/35 dark:hover:border-black/50">
       <Collapsible.Root
         onOpenChange={(open) => {
           if (open) locate();
@@ -86,7 +86,7 @@ function EventCard({
           >
             <ProjectArt compact project={art[entry.kind]} />
             <span className="min-w-0 flex-1 wrap-anywhere">
-              <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#75469b]">
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#75469b] dark:text-violet-300">
                 <time dateTime={entry.start}>{date}</time>
                 <span className="rounded bg-paper px-1.5 py-0.5 text-ink/70">
                   {entry.kind}
@@ -103,7 +103,7 @@ function EventCard({
             </span>
             <ChevronDown
               className={
-                "size-4 shrink-0 text-ink/65 group-aria-expanded:rotate-180 group-aria-expanded:text-[#75469b] " +
+                "size-4 shrink-0 text-ink/65 group-aria-expanded:rotate-180 group-aria-expanded:text-[#75469b] dark:group-aria-expanded:text-violet-300 " +
                 (keyboard
                   ? ""
                   : "transition-colors duration-200 ease-settle motion-safe:transition-[rotate,color]")
@@ -126,7 +126,7 @@ function EventCard({
             <p>{entry.details}</p>
             {entry.link && (
               <a
-                className="mt-2 inline-flex items-center gap-1 font-medium text-violet-800 hover:underline"
+                className="mt-2 inline-flex items-center gap-1 font-medium text-violet-800 hover:underline dark:text-violet-300"
                 href={entry.link[1]}
               >
                 {entry.link[0]}
@@ -260,11 +260,11 @@ export function Events() {
               select={setDay}
             />
             {noUpcoming && range !== 1 && (
-              <div className="rounded-xl border border-violet-200 bg-violet-50 p-4 text-sm text-violet-950">
+              <div className="rounded-xl border border-violet-200 bg-violet-50 p-4 text-sm text-violet-950 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-100">
                 <h4 className="font-semibold">What’s next?</h4>
                 <p className="my-1">No upcoming dates announced yet.</p>
                 <a
-                  className="inline-flex items-center gap-1 font-medium text-violet-800 hover:underline"
+                  className="inline-flex items-center gap-1 font-medium text-violet-800 hover:underline dark:text-violet-300"
                   href={discord}
                 >
                   Follow on Discord <ArrowUpRight size={16} />
@@ -283,7 +283,7 @@ export function Events() {
               {day && (
                 <button
                   onClick={() => setDay("")}
-                  className="flex items-center gap-1 rounded bg-violet-100 px-2 py-1 text-sm text-violet-900"
+                  className="flex items-center gap-1 rounded bg-violet-100 px-2 py-1 text-sm text-violet-900 dark:bg-violet-500/20 dark:text-violet-200"
                 >
                   {formatDate(day)}
                   <X size={14} />
@@ -318,7 +318,7 @@ export function Events() {
                   </a>
                 )}
                 <button
-                  className="text-sm font-medium text-violet-800 hover:underline"
+                  className="text-sm font-medium text-violet-800 hover:underline dark:text-violet-300"
                   onClick={reset}
                 >
                   Show all events

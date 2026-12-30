@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from "@/app/components/ui/doodles";
 import { formatDate, onDay, type ClubEvent } from "@/app/data/events";
 
 const style =
-  "grid size-8 place-items-center rounded-md transition-colors hover:bg-violet-50 active:bg-violet-100 focus-visible:transition-none disabled:opacity-35";
+  "grid size-8 place-items-center rounded-md transition-colors hover:bg-violet-50 active:bg-violet-100 focus-visible:transition-none disabled:opacity-35 dark:hover:bg-violet-500/18 dark:active:bg-violet-500/28";
 
 export function EventCalendar({
   month,
@@ -39,7 +39,7 @@ export function EventCalendar({
   return (
     <section
       aria-label="Event calendar"
-      className="rounded-xl border border-ink/15 bg-white p-3 shadow-sm @sm:p-4"
+      className="rounded-xl border border-ink/15 bg-(--color-surface) p-3 shadow-sm @sm:p-4"
     >
       <div className="mb-3 flex items-center justify-between">
         <h4 aria-live="polite" className="text-lg font-semibold tracking-tight">
@@ -93,7 +93,7 @@ export function EventCalendar({
                 (active
                   ? "bg-[#8050a3] font-semibold text-white"
                   : count
-                    ? "bg-violet-100 font-semibold text-violet-950 hover:bg-violet-200"
+                    ? "bg-violet-100 font-semibold text-violet-950 hover:bg-violet-200 dark:bg-violet-500/25 dark:text-violet-100 dark:hover:bg-violet-500/35"
                     : "text-ink/75 hover:bg-paper")
               }
             >
@@ -124,7 +124,7 @@ export function EventCalendar({
         </button>
         {!marked.length && nearest ? (
           <button
-            className="min-h-8 rounded px-1 text-violet-800 hover:bg-violet-50"
+            className="min-h-8 rounded px-1 text-violet-800 hover:bg-violet-50 dark:text-violet-300 dark:hover:bg-violet-500/18"
             onClick={() => browse(nearest)}
           >
             Jump to event
