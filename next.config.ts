@@ -1,7 +1,23 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  logging: { incomingRequests: { ignore: [/^\/auth\//] } },
+  async headers() {
+    return ["/admin/:path*", "/auth/:path*", "/api/admin/:path*"].map(
+      (source) => ({
+        source,
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
+          },
+        ],
+      }),
+    );
+  },
   experimental: {
     agentFeedback: true,
   },
