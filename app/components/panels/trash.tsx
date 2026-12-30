@@ -75,7 +75,7 @@ function ShortcutTile({
             }
       }
       transition={trashSpring}
-      className="group flex flex-col items-center rounded-xl border border-ink/12 bg-white px-2 py-2.5 text-center shadow-xs transition-[border-color,box-shadow] duration-150 ease-out hover:border-violet-300 hover:shadow-sm"
+      className="group flex flex-col items-center rounded-xl border border-ink/12 bg-(--color-surface) px-2 py-2.5 text-center shadow-xs transition-[border-color,box-shadow] duration-150 ease-out hover:border-violet-300 hover:shadow-sm"
     >
       <span className="grid size-12 place-items-center transition-transform duration-150 ease-out group-hover:-translate-y-0.5 [&>svg]:size-11">
         <Icon name={id} />
@@ -88,7 +88,7 @@ function ShortcutTile({
         aria-label={"Restore " + name}
         whileTap={reduced ? undefined : { scale: 0.94 }}
         onClick={onRestore}
-        className="group/btn mt-2 inline-flex h-7 items-center gap-1 rounded-tool border border-ink/15 bg-paper px-2.5 text-xs font-medium text-ink transition-colors hover:border-violet-300 hover:bg-violet-50 hover:text-violet-950"
+        className="group/btn mt-2 inline-flex h-7 items-center gap-1 rounded-tool border border-ink/15 bg-paper px-2.5 text-xs font-medium text-ink transition-colors hover:border-violet-300 hover:bg-violet-50 hover:text-violet-950 dark:border-black/35 dark:hover:border-violet-400/50 dark:hover:bg-violet-500/18 dark:hover:text-violet-100"
       >
         <Undo2 className="size-3 transition-transform duration-150 ease-out group-hover/btn:-rotate-12" />
         Restore
@@ -121,7 +121,7 @@ function RestrictedFileTile({
         <TrashFileIcon kind={file.icon} />
         <span
           aria-hidden="true"
-          className="absolute -right-0.5 -bottom-0.5 grid size-4.5 scale-75 place-items-center rounded-full border border-ink/20 bg-paper text-ink/80 opacity-0 shadow-xs transition-[opacity,transform] duration-150 ease-out pointer-fine:group-hover:scale-100 pointer-fine:group-hover:opacity-100"
+          className="absolute -right-0.5 -bottom-0.5 grid size-4.5 scale-75 place-items-center rounded-full border border-ink/20 bg-paper text-ink/80 opacity-0 shadow-xs transition-[opacity,transform] duration-150 ease-out dark:border-black/40 pointer-fine:group-hover:scale-100 pointer-fine:group-hover:opacity-100"
         >
           <Ban className="size-2.5" />
         </span>
@@ -257,7 +257,7 @@ export function Trash() {
                     }
               }
               transition={trashSpring}
-              className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-sm shadow-xs"
+              className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ink/15 bg-(--color-surface) px-3.5 py-2.5 text-sm shadow-xs dark:border-black/35"
             >
               <span className="text-ink/85">
                 Restored{" "}
@@ -271,7 +271,7 @@ export function Trash() {
                   type="button"
                   whileTap={reduced ? undefined : { scale: 0.95 }}
                   onClick={moveBackToTrash}
-                  className="inline-flex h-7 items-center gap-1 rounded-tool border border-ink/15 bg-paper px-2.5 text-xs font-medium text-ink transition-colors hover:border-violet-300 hover:bg-violet-50 hover:text-violet-950"
+                  className="inline-flex h-7 items-center gap-1 rounded-tool border border-ink/15 bg-paper px-2.5 text-xs font-medium text-ink transition-colors hover:border-violet-300 hover:bg-violet-50 hover:text-violet-950 dark:border-black/35 dark:hover:border-violet-400/50 dark:hover:bg-violet-500/18 dark:hover:text-violet-100"
                 >
                   <RotateCcw className="size-3" />
                   Move back
