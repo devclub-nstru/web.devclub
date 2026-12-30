@@ -99,3 +99,42 @@ test("Newsletter adapts cleanly to phone width and reduced motion", async ({
     );
   expect(fits).toBe(true);
 });
+
+test("Newsletter keeps issue controls, archive and rail in sync through rapid navigation and empty filters", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByLabel("Desktop shortcuts").getByText("Newsletter").click();
+  const frame = page.getByRole("dialog", { name: "Newsletter" });
+  const rail = frame.getByRole("navigation", { name: "Issue navigation" });
+  const next = frame.getByRole("button", { name: "Next issue" });
+  await next.dblclick();
+  const reader = frame.getByRole("region", { name: "Issue 10" });
+  await expect(reader).toBeVisible();
+  await expect(rail.locator('[aria-current="location"]')).toHaveAccessibleName(
+    /^Issue 10:/,
+  );
+  const current = frame
+    .getByRole("region", { name: "All issues" })
+    .locator('[aria-current="location"]');
+  await expect(current).toHaveText(
+    await reader.getByRole("heading").innerText(),
+  );
+  await next.press("Enter");
+  await expect(
+    frame.getByRole("region", { name: "Issue 09" }).getByRole("heading"),
+  ).toBeFocused();
+  await frame
+    .getByRole("button", { name: "Bookmark issue", exact: true })
+    .click();
+  await frame.getByRole("button", { name: "Filter saved articles" }).click();
+  await expect(rail.getByRole("button")).toHaveCount(1);
+  await frame
+    .getByRole("button", { name: "Remove bookmark", exact: true })
+    .click();
+  await expect(frame.getByText("No bookmarked issues yet.")).toBeVisible();
+  await expect(rail).toHaveCount(0);
+  await frame.getByRole("button", { name: "Reset filters" }).click();
+  await expect(rail.getByRole("button")).toHaveCount(12);
+});
