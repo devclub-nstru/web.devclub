@@ -6,6 +6,7 @@ import { studies } from "@/app/data/case-studies";
 
 export const chapters = [
   ["Project Overview", "overview"],
+  ["Team & Credits", "contributors"],
   ["Impact at a Glance", "metrics"],
   ["Context & Problem Statement", "context"],
   ["Research & Discovery", "research"],
@@ -16,7 +17,6 @@ export const chapters = [
   ["Final Product", "product"],
   ["Results & Impact", "results"],
   ["Learnings & Future Scope", "future"],
-  ["Team & Credits", "contributors"],
 ] as const;
 export const chapterNumber = (index: number) =>
   String(index + 1).padStart(2, "0");
@@ -24,12 +24,20 @@ export const chapterNumber = (index: number) =>
 export function StudyNavigation({ project }: { project: Project }) {
   const study = studies[project.repo];
   const excerpts = {
-    ...study,
     overview: project.summary,
+    contributors: study.contributors.map((name) => "@" + name).join(", "),
     metrics: study.metrics
       .map(([value, label]) => value + " " + label)
       .join(" · "),
-    contributors: study.contributors.map((name) => "@" + name).join(", "),
+    context: study.context[0],
+    research: study.research[0],
+    objectives: study.objectives.summary[0],
+    solution: study.solution[0],
+    engineering: study.engineering.summary[0],
+    decisions: study.decisions[0],
+    product: study.product[0],
+    results: study.results[0],
+    future: study.future[0],
   };
   const bar = useRef<HTMLDivElement>(null);
   const endTarget = useRef<number | null>(null);
@@ -199,7 +207,7 @@ export function StudyNavigation({ project }: { project: Project }) {
                 {chapterNumber(preview)} / {chapters.length}
               </span>
               <strong className="font-semibold">{chapters[preview][0]}</strong>
-              <span className="line-clamp-3 text-xs leading-relaxed text-ink/70">
+              <span className="line-clamp-3 text-xs/relaxed text-ink/70">
                 {excerpts[chapters[preview][1]]}
               </span>
             </div>
