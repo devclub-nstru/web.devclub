@@ -68,7 +68,8 @@ export function CloudTools({
       <button
         type="button"
         className={
-          toolLink + " aria-pressed:border-violet-300 aria-pressed:bg-violet-50"
+          toolLink +
+          " aria-pressed:border-violet-300 aria-pressed:bg-violet-50 dark:aria-pressed:border-violet-400/50 dark:aria-pressed:bg-violet-500/18"
         }
         aria-label="Show saved photos"
         title="Show saved photos"

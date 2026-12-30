@@ -331,32 +331,33 @@ export function CloudPreview({
         handleClose();
       }}
       onPointerDownCapture={() => setKeyboard(false)}
+      data-chrome=""
       data-preview-open=""
       className="fixed inset-0 m-0 size-full max-h-none max-w-none items-center justify-center overflow-hidden bg-transparent p-2 text-ink backdrop:bg-transparent open:flex sm:p-5"
     >
       <div
         ref={backdropRef}
         onClick={(e) => handleClose(e.detail === 0)}
-        className="absolute inset-0 bg-ink/35 backdrop-blur-xs"
+        className="absolute inset-0 bg-ink/35 backdrop-blur-xs dark:bg-black/60"
       />
       <div
         ref={dialogRef}
         className={
-          "flex flex-col overflow-hidden border border-ink/25 bg-paper shadow-2xl outline-none " +
+          "flex flex-col overflow-hidden border border-ink/25 bg-paper shadow-2xl outline-none dark:border-black/50 " +
           (maximized
             ? "fixed inset-2 rounded-xl sm:inset-3"
             : "relative h-[min(46rem,calc(100dvh-1.5rem))] w-[min(64rem,calc(100vw-1rem))] rounded-2xl")
         }
       >
-        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-ink/15 bg-paper px-2.5 py-2 select-none sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:px-3">
-          <div className="col-start-2 row-start-1 flex items-center gap-1 sm:col-start-3 sm:border-l sm:border-ink/15 sm:pl-2">
+        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-ink/15 bg-paper px-2.5 py-2 select-none sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:px-3 dark:border-black/35">
+          <div className="col-start-2 row-start-1 flex items-center gap-1 sm:col-start-3 sm:border-l sm:border-ink/15 sm:pl-2 dark:sm:border-black/35">
             <button
               ref={closeButtonRef}
               type="button"
               aria-label="Close preview"
               title="Close (Esc)"
               onClick={(e) => handleClose(e.detail === 0)}
-              className="order-last grid size-8 shrink-0 place-items-center rounded-tool border border-transparent text-ink/80 transition-colors hover:border-red-600/35 hover:bg-red-500/12 hover:text-red-700 motion-safe:active:not-focus-visible:scale-97"
+              className="order-last grid size-8 shrink-0 place-items-center rounded-tool border border-transparent text-ink/80 transition-colors hover:border-red-600/35 hover:bg-red-500/12 hover:text-red-700 motion-safe:active:not-focus-visible:scale-97 dark:hover:border-red-400/35 dark:hover:bg-red-500/20 dark:hover:text-red-300"
             >
               <X className="size-4" />
             </button>
@@ -391,11 +392,11 @@ export function CloudPreview({
               aria-pressed={saved}
               onClick={toggleSaved}
               title={saved ? "Unsave photo" : "Save photo"}
-              className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-white shadow-sm transition-colors hover:bg-violet-50 aria-pressed:bg-violet-50 motion-safe:active:not-focus-visible:scale-95"
+              className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-(--color-surface) shadow-sm transition-colors hover:bg-violet-50 aria-pressed:bg-violet-50 motion-safe:active:not-focus-visible:scale-95 dark:border-black/35 dark:hover:bg-violet-500/18 dark:aria-pressed:bg-violet-500/20"
             >
               <Bookmark saved={saved} size={17} />
             </button>
-            <div className="flex items-center rounded-tool border border-ink/15 bg-white shadow-sm">
+            <div className="flex items-center rounded-tool border border-ink/15 bg-(--color-surface) shadow-sm dark:border-black/35">
               <button
                 type="button"
                 aria-label="Zoom out"
@@ -403,7 +404,7 @@ export function CloudPreview({
                 onClick={() =>
                   setZoom((z) => Math.max(0.75, Number((z - 0.25).toFixed(2))))
                 }
-                className="grid size-8 place-items-center rounded-tool transition-colors hover:bg-violet-50 disabled:opacity-40 motion-safe:active:not-focus-visible:scale-97"
+                className="grid size-8 place-items-center rounded-tool transition-colors hover:bg-violet-50 disabled:opacity-40 motion-safe:active:not-focus-visible:scale-97 dark:hover:bg-violet-500/18"
               >
                 <ZoomOut className="size-4" />
               </button>
@@ -422,7 +423,7 @@ export function CloudPreview({
                 onClick={() =>
                   setZoom((z) => Math.min(2.5, Number((z + 0.25).toFixed(2))))
                 }
-                className="grid size-8 place-items-center rounded-tool transition-colors hover:bg-violet-50 disabled:opacity-40 motion-safe:active:not-focus-visible:scale-97"
+                className="grid size-8 place-items-center rounded-tool transition-colors hover:bg-violet-50 disabled:opacity-40 motion-safe:active:not-focus-visible:scale-97 dark:hover:bg-violet-500/18"
               >
                 <ZoomIn className="size-4" />
               </button>
@@ -432,7 +433,7 @@ export function CloudPreview({
               aria-label="Rotate clockwise"
               title="Rotate 90° (R)"
               onClick={() => setRotation((r) => r + 90)}
-              className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-white shadow-sm transition-colors hover:bg-violet-50 motion-safe:active:not-focus-visible:scale-97"
+              className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-(--color-surface) shadow-sm transition-colors hover:bg-violet-50 motion-safe:active:not-focus-visible:scale-97 dark:border-black/35 dark:hover:bg-violet-500/18"
             >
               <RotateCw className="size-4" />
             </button>
@@ -448,7 +449,7 @@ export function CloudPreview({
             aria-label="Previous photo"
             disabled={photos.length < 2}
             onClick={() => step(-1)}
-            className="absolute top-1/2 left-3 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-tool border border-ink/15 bg-white/90 shadow-sm transition-colors hover:bg-white disabled:hidden motion-safe:active:not-focus-visible:scale-97"
+            className="absolute top-1/2 left-3 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-tool border border-ink/15 bg-(--color-surface)/90 text-ink shadow-sm transition-colors hover:bg-(--color-surface) disabled:hidden motion-safe:active:not-focus-visible:scale-97 dark:border-black/35"
           >
             <ChevronLeft className="size-5" />
           </button>
@@ -498,7 +499,7 @@ export function CloudPreview({
             aria-label="Next photo"
             disabled={photos.length < 2}
             onClick={() => step(1)}
-            className="absolute top-1/2 right-3 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-tool border border-ink/15 bg-white/90 shadow-sm transition-colors hover:bg-white disabled:hidden motion-safe:active:not-focus-visible:scale-97"
+            className="absolute top-1/2 right-3 z-20 grid size-9 -translate-y-1/2 place-items-center rounded-tool border border-ink/15 bg-(--color-surface)/90 text-ink shadow-sm transition-colors hover:bg-(--color-surface) disabled:hidden motion-safe:active:not-focus-visible:scale-97 dark:border-black/35"
           >
             <ChevronRight className="size-5" />
           </button>
@@ -507,7 +508,7 @@ export function CloudPreview({
         <nav
           ref={stripRef}
           aria-label="Preview thumbnails"
-          className="flex shrink-0 scrollbar-none items-center justify-center-safe gap-2 overflow-x-auto border-t border-ink/15 bg-paper px-3 py-2 [&::-webkit-scrollbar]:hidden"
+          className="flex shrink-0 scrollbar-none items-center justify-center-safe gap-2 overflow-x-auto border-t border-ink/15 bg-paper px-3 py-2 dark:border-black/35 [&::-webkit-scrollbar]:hidden"
         >
           {photos.map((item) => {
             const active = item.id === photo.id;
@@ -523,7 +524,7 @@ export function CloudPreview({
                   "relative size-11 shrink-0 overflow-hidden rounded-md border transition-[scale,border-color,opacity] duration-150 ease-settle motion-reduce:transition-none " +
                   (active
                     ? "border-violet-600 ring-2 ring-violet-300 motion-safe:scale-105"
-                    : "border-ink/15 opacity-75 hover:opacity-100")
+                    : "border-ink/15 opacity-75 hover:opacity-100 dark:border-black/35")
                 }
               >
                 <Image

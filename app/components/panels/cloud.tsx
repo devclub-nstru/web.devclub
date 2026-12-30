@@ -52,7 +52,7 @@ function PhotoTile({
         type="button"
         aria-label={"Preview " + photo.title}
         onClick={(e) => onOpen(photo, e.detail === 0)}
-        className="block w-full overflow-hidden rounded-xl border border-ink/15 bg-white p-1 shadow-sm transition-colors hover:border-violet-400 focus-visible:border-violet-600 focus-visible:outline-offset-2 motion-safe:active:not-focus-visible:scale-97 @sm:p-1.5"
+        className="block w-full overflow-hidden rounded-xl border border-ink/15 bg-(--color-surface) p-1 shadow-sm transition-colors hover:border-violet-400 focus-visible:border-violet-600 focus-visible:outline-offset-2 motion-safe:active:not-focus-visible:scale-97 @sm:p-1.5"
       >
         <div
           style={{
@@ -99,7 +99,7 @@ function PhotoTile({
           )}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-2 bottom-2 grid size-7 place-items-center rounded-tool border border-ink/15 bg-white/95 opacity-0 shadow-sm transition-opacity duration-150 group-focus-within/tile:opacity-100 pointer-fine:group-hover/tile:opacity-100"
+            className="pointer-events-none absolute right-2 bottom-2 grid size-7 place-items-center rounded-tool border border-ink/15 bg-(--color-surface)/95 text-ink opacity-0 shadow-sm transition-opacity duration-150 group-focus-within/tile:opacity-100 pointer-fine:group-hover/tile:opacity-100"
           >
             <Maximize2 className="size-3.5" />
           </span>
@@ -110,7 +110,7 @@ function PhotoTile({
         aria-label={(saved ? "Unsave " : "Save ") + photo.title}
         aria-pressed={saved}
         onClick={toggle}
-        className="absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-tool border border-ink/15 bg-white/95 shadow-sm transition-[opacity,scale] duration-150 hover:bg-violet-50 motion-safe:active:not-focus-visible:scale-95 pointer-fine:opacity-0 pointer-fine:group-focus-within/tile:opacity-100 pointer-fine:group-hover/tile:opacity-100 pointer-fine:aria-pressed:opacity-100"
+        className="absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-tool border border-ink/15 bg-(--color-surface)/95 text-ink shadow-sm transition-[opacity,scale] duration-150 hover:bg-violet-50 motion-safe:active:not-focus-visible:scale-95 dark:hover:bg-violet-500/20 pointer-fine:opacity-0 pointer-fine:group-focus-within/tile:opacity-100 pointer-fine:group-hover/tile:opacity-100 pointer-fine:aria-pressed:opacity-100"
       >
         <Bookmark size={17} saved={saved} />
       </button>
@@ -218,7 +218,10 @@ export function Cloud() {
         toggleSaved={() => setSavedOnly((value) => !value)}
       />
       {warning && (
-        <p className="mb-3 rounded-md bg-amber-100 p-2 text-sm" role="alert">
+        <p
+          className="mb-3 rounded-md bg-amber-100 p-2 text-sm dark:bg-amber-500/20 dark:text-amber-100"
+          role="alert"
+        >
           Browser storage is unavailable. Saved photos may be lost when you
           close Cloud.
         </p>

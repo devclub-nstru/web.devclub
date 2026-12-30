@@ -75,7 +75,7 @@ export function PreviewImage({
             href={cloudFileUrl(photo.id)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-violet-800 underline"
+            className="inline-flex items-center gap-1 text-sm font-medium text-violet-800 underline dark:text-violet-300"
           >
             Open in Google Drive <ArrowUpRight size={16} />
           </a>
