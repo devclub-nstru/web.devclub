@@ -297,7 +297,7 @@ function MemberButton({
       className={
         selected
           ? "mx-auto w-36 rounded-full motion-safe:active:not-focus-visible:scale-97 @xl:w-full @xl:max-w-60"
-          : "group/person flex size-full flex-col items-center rounded-xl px-1 py-2 text-center transition-colors hover:bg-violet-100/45 focus-visible:bg-violet-100/60"
+          : "group/person flex size-full flex-col items-center rounded-xl px-1 py-2 text-center transition-colors hover:bg-violet-100/45 focus-visible:bg-violet-100/60 dark:hover:bg-violet-500/18 dark:focus-visible:bg-violet-500/25"
       }
       onClick={(e) =>
         selected
@@ -337,7 +337,7 @@ function MemberButton({
       </span>
       {!selected && (
         <>
-          <strong className="mt-1 text-sm/tight font-semibold tracking-tight text-balance group-hover/person:text-violet-800 @sm:text-base @3xl:text-lg">
+          <strong className="mt-1 text-sm/tight font-semibold tracking-tight text-balance group-hover/person:text-violet-800 @sm:text-base @3xl:text-lg dark:group-hover/person:text-violet-300">
             {member.name}
           </strong>
           <span className="mt-0.5 text-xs text-ink/70 @sm:text-sm">
@@ -348,7 +348,7 @@ function MemberButton({
               className={
                 "mt-0.5 text-xs font-light tracking-wide italic " +
                 (member.role === "Mavens"
-                  ? "text-violet-700/85"
+                  ? "text-violet-700/85 dark:text-violet-300/90"
                   : "text-ink/55")
               }
             >

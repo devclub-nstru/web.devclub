@@ -13,7 +13,7 @@ import { type Member, type PersonalProject } from "@/app/data/community";
 import { ProjectArt } from "./project-art";
 
 const link =
-  "inline-flex min-h-8 items-center gap-1.5 rounded-md text-sm font-medium hover:text-violet-800 hover:underline [&>svg]:size-4";
+  "inline-flex min-h-8 items-center gap-1.5 rounded-md text-sm font-medium hover:text-violet-800 hover:underline dark:hover:text-violet-300 [&>svg]:size-4";
 
 function PersonalWork({
   project,
@@ -27,7 +27,7 @@ function PersonalWork({
     "Demo request for " + project.name + " by " + member.name,
   );
   return (
-    <li className="flex min-w-0 flex-col rounded-xl border border-ink/15 bg-white p-4 shadow-sm transition-colors focus-within:border-violet-400 hover:border-violet-300">
+    <li className="flex min-w-0 flex-col rounded-xl border border-ink/15 bg-(--color-surface) p-4 shadow-sm transition-colors focus-within:border-violet-400 hover:border-violet-300">
       <div className="flex items-center justify-between gap-2 text-xs font-medium text-ink/65">
         <span>{project.status}</span>
         <span className="flex gap-3">
@@ -49,7 +49,7 @@ function PersonalWork({
         <Collapsible.Trigger
           onKeyDownCapture={() => setKeyboard(true)}
           onPointerDownCapture={() => setKeyboard(false)}
-          className="group/work flex w-full items-center justify-between gap-2 rounded text-left text-lg font-semibold tracking-tight hover:text-violet-800"
+          className="group/work flex w-full items-center justify-between gap-2 rounded text-left text-lg font-semibold tracking-tight hover:text-violet-800 dark:hover:text-violet-300"
         >
           {project.name}
           <ChevronDown className="size-4 shrink-0 group-data-panel-open/work:rotate-180 focus-visible:transition-none motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-settle" />
@@ -64,7 +64,9 @@ function PersonalWork({
           }
         >
           <div className="mt-3 border-t border-ink/10 pt-3">
-            <strong className="font-medium text-violet-800">Demo goal</strong>
+            <strong className="font-medium text-violet-800 dark:text-violet-300">
+              Demo goal
+            </strong>
             <p>{project.milestone}</p>
             {project.stack && (
               <p className="mt-2 text-xs text-ink/70">{project.stack}</p>
@@ -86,7 +88,7 @@ function PersonalWork({
           </a>
         ) : (
           <a
-            className={link + " text-violet-800"}
+            className={link + " text-violet-800 dark:text-violet-300"}
             href={`mailto:${member.email ?? contact}?subject=${subject}`}
           >
             <Mail />
@@ -101,7 +103,7 @@ function PersonalWork({
 export function MemberOverview({ member }: { member: Member }) {
   return (
     <div className="min-w-0">
-      <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-medium text-violet-800">
+      <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-medium text-violet-800 dark:text-violet-300">
         <span>{member.focus}</span>
         <span aria-hidden="true" className="text-ink/35">
           ·
@@ -118,7 +120,7 @@ export function MemberOverview({ member }: { member: Member }) {
               className={
                 "text-xs font-light tracking-wide italic " +
                 (member.role === "Mavens"
-                  ? "text-violet-700/85"
+                  ? "text-violet-700/85 dark:text-violet-300/90"
                   : "text-ink/60")
               }
             >
@@ -132,7 +134,7 @@ export function MemberOverview({ member }: { member: Member }) {
         className="mt-1 text-3xl/tight font-semibold tracking-tight text-balance outline-none @3xl:text-4xl"
       >
         {member.name}{" "}
-        <span className="inline-block -rotate-3 rounded-md border border-amber-300 bg-amber-100 px-2 py-0.5 align-middle text-base font-medium tracking-normal text-amber-950">
+        <span className="inline-block -rotate-3 rounded-md border border-amber-300 bg-amber-100 px-2 py-0.5 align-middle text-base font-medium tracking-normal text-amber-950 dark:border-amber-400/35 dark:bg-amber-500/20 dark:text-amber-100">
           “{member.nickname}”
         </span>
       </h3>
