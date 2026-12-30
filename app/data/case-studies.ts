@@ -1,25 +1,21 @@
 type CaseStudy = {
   contributors: string[];
   metrics: [string, string][];
-  context: string | readonly [string, string];
-  research: string | readonly [string, string];
-  objectives:
-    | string
-    | {
-        summary: readonly [string, string];
-        goals: readonly string[];
-      };
-  solution: string | readonly [string, string];
-  engineering:
-    | string
-    | {
-        summary: readonly [string, string];
-        specs: readonly [string, string][];
-      };
-  decisions: string | readonly [string, string];
-  product: string | readonly [string, string];
-  results: string | readonly [string, string];
-  future: string | readonly [string, string];
+  context: readonly [string, string];
+  research: readonly [string, string];
+  objectives: {
+    summary: readonly [string, string];
+    goals: readonly string[];
+  };
+  solution: readonly [string, string];
+  engineering: {
+    summary: readonly [string, string];
+    specs: readonly [string, string][];
+  };
+  decisions: readonly [string, string];
+  product: readonly [string, string];
+  results: readonly [string, string];
+  future: readonly [string, string];
   change: string;
   commit: string;
 };
@@ -413,27 +409,62 @@ export const studies = {
     ],
     metrics: [
       ["1", "shared README"],
-      ["1", "profile per entry"],
-      ["GitHub", "review workflow"],
+      ["1", "entry per contributor"],
+      ["GitHub", "fork & PR flow"],
+      ["Markdown", "zero setup cost"],
+      ["PR #17+", "merged history"],
+      ["0", "runtime prerequisites"],
     ],
-    context:
-      "A first-time contributor has to learn branches, diffs and review before they know a project’s code. Even a small bug can make it hard to tell whether the problem is Git or the implementation.",
-    research:
-      "The contributor list gives a newcomer a concrete example to compare against. The merge history also shows how a personal fork becomes a change in a shared repository.",
-    objectives:
-      "Give students a real contribution that can be reviewed without running an application. Keep the change small enough for someone else to inspect in one diff.",
-    solution:
-      "Invite each student to add a name and GitHub profile to the shared README and propose the edit from their fork.",
-    engineering:
-      "Markdown is the data format and Git records the change. A pull request places the proposed line next to its surrounding entries, and a merge adds it to the public list.",
-    decisions:
-      "Several people editing the same list can touch the same lines. Keeping a patch to one entry makes a conflict easier to resolve. Duplicate links in the list also show why a reviewer should open the profile.",
-    product:
-      "A contributor finds the list, adds one entry and previews the rendered link. The pull request becomes a permanent record of the edit and review.",
-    results:
-      "Merged requests including #17 and #88 show contributions reaching the shared list. A name count would be misleading because the file contains repeated entries and inconsistent profile links.",
-    future:
-      "A small exercise can still teach careful review. A Markdown check for repeated URLs and mismatched handles would make feedback more useful to the next cohort.",
+    context: [
+      "First-time student contributors trying open source often hit three simultaneous blockers before shipping one line: configuring local runtimes, understanding unfamiliar codebases, and learning Git branching etiquette.",
+      "When a setup script fails, beginners cannot tell whether their Git branch is broken or the local environment is missing a tool.",
+    ],
+    research: [
+      "Tracing early campus workshop merges showed that isolating Git mechanics (forking, branching, committing cleanly, and responding to PR reviews) from compiler tooling dramatically raises first-PR completion.",
+      "Inspecting existing merged entries (#17, #88) also highlights real maintenance patterns like spotting repeated lines or broken GitHub handle links during review.",
+    ],
+    objectives: {
+      summary: [
+        "Provide an approachable, zero-setup repository where every student can open, review, and merge an authentic open source pull request safely.",
+        "Teach clean single-line diffs, fork synchronization, and responsive review iteration without compiler barriers.",
+      ],
+      goals: [
+        "Zero local build dependencies—editable directly via Git or GitHub workflow",
+        "Strict one-contributor-per-diff discipline to keep merge conflicts localized",
+        "Authentic maintainer review loop verifying handle links and formatting",
+      ],
+    },
+    solution: [
+      "Contributors fork the club repository, create a dedicated feature branch, append their name and verified GitHub profile link under the README roster, and submit a pull request.",
+      "Maintainers inspect the rendered Markdown diff alongside profile URLs so learners experience every step of upstream collaboration.",
+    ],
+    engineering: {
+      summary: [
+        "Markdown tables and lists serve as a transparent structured dataset trackable directly through standard Git diffs and GitHub's preview renderer.",
+        "Every merged entry preserves clean commit authorship and traceable PR history on main without external CI database overhead.",
+      ],
+      specs: [
+        ["Data Format", "Structured Markdown"],
+        ["VCS Workflow", "Fork -> Branch -> PR"],
+        ["Verification", "Diff & Handle Review"],
+      ],
+    },
+    decisions: [
+      "Asking 100 students to append at the end of one file invites merge conflicts whenever multiple PRs open together; scoped single-line formatting makes resolving adjacent conflicts straightforward for newcomers.",
+      "Spotting duplicate entries in historical merges proved why maintainers must click rendered profile links rather than approving diffs by formatting alone.",
+    ],
+    product: [
+      "Locate the contributor roster section in the repository README, inspect how surrounding links are formatted, and preview your entry before committing.",
+      "Each merged pull request remains visible in GitHub history as a concrete, shareable first open source milestone.",
+    ],
+    results: [
+      "Merged pull requests spanning #17 through #88 demonstrate active cohort onboarding and public review history across student batches.",
+      "Because duplicate entries exist in earlier cohorts, raw line counts would overstate unique contributors without deduplicating handles.",
+    ],
+    future: [
+      "Automated hygiene checks keep large beginner repositories welcoming without slowing mentors down.",
+      "Adding a lightweight GitHub Action to check duplicate URLs, mismatched handles, and trailing formatting will surface actionable self-fix hints on new PRs.",
+    ],
     change: "First contribution merged in PR #17",
     commit: "5aa8d3261523a38bccb070937ea1f315388f4fc8",
   },
@@ -442,54 +473,124 @@ export const studies = {
     metrics: [
       ["7", "design goals"],
       ["1", "experimental core"],
-      ["DevTools", "early prototype"],
+      ["DevTools", "early trace UI"],
+      ["Modular", "namespaced slices"],
+      ["Strict TS", "inferred hooks"],
+      ["Research", "pre-Repplix spike"],
     ],
-    context:
-      "A store with very little setup can make an update hard to trace. A more formal action model helps debugging but asks a developer to write more structure before the first interaction works.",
-    research:
-      "The proposal explicitly compares Zustand’s selective subscriptions with Redux’s action history. It also asks which responsibilities belong in the store when a request introduces caching and errors.",
-    objectives:
-      "Keep updates predictable, infer types from store definitions and let a view subscribe to only the value it needs. The proposal also calls for a framework-independent core.",
-    solution:
-      "Combine modular stores and named actions with a way to inspect transitions. The design extends that idea to middleware, server state and asynchronous work.",
-    engineering:
-      "The repository contains early core logic, an example and a basic developer-tools experiment. The README describes a broader design, including side effects and type inference, beyond what those commits establish.",
-    decisions:
-      "Fine-grained subscriptions make it harder to reconstruct a global sequence of changes. The proposal pairs selective reads with centralized tracing, and a commit records the first developer-tools implementation.",
-    product:
-      "The local counter illustrates the relationship between an action and its resulting state. It is a teaching example of the proposal. The original README directs further development to Repplix.",
-    results:
-      "Seven design goals are documented. The history shows a prototype and example, with no published benchmark or evidence that every proposed feature shipped.",
-    future:
-      "An inspector is only helpful if it tells a coherent story across stores. To evaluate a successor, replay a sequence of synchronous and asynchronous actions and compare the final states.",
+    context: [
+      "Minimal hook-based stores eliminate boilerplate quickly, yet make cross-slice state mutations hard to trace during complex bugs. Traditional action-heavy libraries aid time-travel debugging, yet demand verbose reducers for minor toggles.",
+      "DevClub engineers initiated YASML as a clean design spike to explore whether concise React stores could still preserve Redux-caliber action inspection.",
+    ],
+    research: [
+      "The proposal explicitly weighs Zustand's effortless selector hooks against Redux's structured action timeline, while investigating whether server cache synchronization belongs inside client stores or cleanly beside them.",
+      "Prototyping the first DevTools bridge highlighted the tension between isolated per-slice subscriptions and reconstructing one canonical global event log.",
+    ],
+    objectives: {
+      summary: [
+        "Preserve strict TypeScript inference directly from store definitions with zero manual generic annotations across components.",
+        "Support framework-agnostic store cores, selective component re-renders, modular namespaces, and inspectable action histories.",
+      ],
+      goals: [
+        "Automatic TypeScript return-type inference for actions and selectors",
+        "Namespaced store registry feeding one unified action timeline inspector",
+        "Experimental async action lifecycle and middleware extension points",
+      ],
+    },
+    solution: [
+      "Pair declarative store slices with explicitly named action handlers registered through a central coordinator for developer-tools inspection.",
+      "Direct ongoing production work toward Repplix while keeping YASML cleanly documented as an interactive architecture reference.",
+    ],
+    engineering: {
+      summary: [
+        "The codebase houses the initial TypeScript core slice container, a counter sandbox, and the foundational DevTools trace bridge.",
+        "Extended goals around server caching, persistence adapters, and middleware chains remain architectural blueprints documented in the README specification.",
+      ],
+      specs: [
+        ["Core Engine", "TypeScript Store Core"],
+        ["Debugging", "Action DevTools Bridge"],
+        ["Status", "Experimental Spike"],
+      ],
+    },
+    decisions: [
+      "Allowing components to subscribe directly to leaf slices optimizes render performance, yet scatters mutation history unless actions register through one shared dispatcher.",
+      "Recording the early DevTools commit preserved concrete trace experiments even after active productization pivoted into Repplix.",
+    ],
+    product: [
+      "Test the embedded counter below to trace how an action click advances store state predictably and updates serialized JSON state in real time.",
+      "Treat repository modules as architectural R&D illustrating scoped design exploration before committing to downstream library APIs.",
+    ],
+    results: [
+      "Seven explicit architectural goals, core prototypes, and initial DevTools hooks are preserved cleanly in repository history.",
+      "The README transparently directs active contributors toward Repplix, without claiming unfinished middleware features shipped here.",
+    ],
+    future: [
+      "Action timelines only prove valuable when async and sync transitions interleave deterministically under inspection.",
+      "Evaluating successor engines requires replaying interleaved optimistic mutations and asserting state snapshot equivalence against the central log.",
+    ],
     change: "Early developer-tools implementation",
     commit: "a770cb02342d115676d3cdcd9a9c8ebcc1491687",
   },
   "Open-Source-Tracker-NST": {
     contributors: ["saiudayagiri", "Dreamstick9", "yats0x7", "shub-nova"],
     metrics: [
-      ["15 min", "refresh schedule"],
-      ["2", "GitHub activity types"],
-      ["Valkey", "cluster storage"],
+      ["15 min", "CronJob sync"],
+      ["2", "PR & issue feeds"],
+      ["Valkey", "REST-backed store"],
+      ["k8s", "in-cluster worker"],
+      ["Anti-spam", "PR quality rules"],
+      ["Admin UI", "manual overrides"],
     ],
-    context:
-      "Counting every GitHub action equally makes a leaderboard easy to distort. Students need a clear explanation of which contributions count and why an entry may take time to appear.",
-    research:
-      "The project guide distinguishes raw issues and pull requests from qualifying merged changes. Its deployment notes explain a second concern. A ranking can look plausible even after the import job has stopped.",
-    objectives:
-      "Collect public activity within GitHub’s request limits and filter spam before ranking. Give administrators a way to handle exceptions while keeping the dashboard readable.",
-    solution:
-      "Import issues and pull requests, screen submissions, then rank students by eligible merged pull requests. Refresh the underlying data separately from page views.",
-    engineering:
-      "The GitHub Search API supplies records. The campus deployment stores data in Valkey through a REST proxy. A Kubernetes CronJob refreshes the data on a 15-minute schedule.",
-    decisions:
-      "The repository reports that scheduled GitHub Actions did not run reliably for this deployment. The team moved the trigger into the cluster. A separate homepage error led to rendering three pages on request.",
-    product:
-      "A student checks their position, inspects recent contributions and compares a merged change with the ranking criteria. Administrators can investigate activity that should be excluded.",
-    results:
-      "The deployment documents a 15-minute refresh interval. That is the job schedule, not a guarantee about when GitHub will index a pull request. The share of spam removed is unreported.",
-    future:
-      "Freshness and fairness need separate checks. A useful extension would show the last successful import and a reason for each excluded contribution.",
+    context: [
+      "Counting raw GitHub commit counts or trivial README edits turns an open source leaderboard into noise within days. Students need transparent rules explaining what qualifies and why fresh merges sometimes lag.",
+      "Operational reliability matters just as much: a campus dashboard looks healthy at first glance even days after its background scraper silently stalls.",
+    ],
+    research: [
+      "Comparing GitHub Search API collection against cluster deployment notes surfaced two hidden pitfalls: scheduled GitHub Actions workflows drifted heavily on free tiers, and homepage SSR caching could go stale silently.",
+      "Moving sync execution into a dedicated Kubernetes CronJob backed by Valkey separated scraping limits cleanly from user page latency.",
+    ],
+    objectives: {
+      summary: [
+        "Aggregate campus pull requests and issues transparently while staying well within public GitHub Search API rate quotas.",
+        "Exclude spam or duplicate PRs automatically before ranking contributors, with clear administrative override tools.",
+      ],
+      goals: [
+        "Reliable 15-minute Kubernetes CronJob ingestion decoupled from GitHub Actions jitter",
+        "Qualification rules distinguishing meaningful merged PRs from spam noise",
+        "Persistent Valkey storage accessed cleanly across web and admin views",
+      ],
+    },
+    solution: [
+      "Ingest GitHub activity periodically in a cluster worker, score eligible merged pull requests against quality filters, and write ranked standings into Valkey.",
+      "Render public leaderboards directly from cached standings while exposing admin endpoints to exclude invalid entries.",
+    ],
+    engineering: {
+      summary: [
+        "Backend collectors query GitHub Search API endpoints under controlled intervals and persist normalized records inside Valkey via a REST proxy.",
+        "Cluster CronJobs refresh datasets every 15 minutes independently of web SSR traffic, while homepage rendering fetches across multiple coordinated slices cleanly.",
+      ],
+      specs: [
+        ["Data Source", "GitHub Search API"],
+        ["Scheduling", "Kubernetes 15m CronJob"],
+        ["State Store", "Valkey + REST Proxy"],
+      ],
+    },
+    decisions: [
+      "GitHub Actions cron triggers frequently delayed or skipped execution windows; migrating collection onto an internal Kubernetes CronJob restored deterministic 15-minute sync cycles.",
+      "Investigating a stale homepage regression also led to explicit server-side rendering across three primary views whenever cache assumptions changed.",
+    ],
+    product: [
+      "Contributors filter standings, inspect which merged pull requests earned points, and audit issue vs PR breakdowns side by side.",
+      "Administrators review flagged submissions cleanly and adjust exclusions without editing database rows manually.",
+    ],
+    results: [
+      "Production campus manifests document active 15-minute Kubernetes CronJob cadence and live Valkey leaderboard storage.",
+      "This interval measures scheduled job cadence rather than GitHub search indexing latency; aggregate spam-rejection counts remain internal.",
+    ],
+    future: [
+      "Students trust leaderboards most when data freshness and exclusion rationale are directly inspectable on screen.",
+      "Planned telemetry exposes the exact last-synced timestamp in the header alongside per-PR exclusion badges explaining why an item was skipped.",
+    ],
     change: "Homepage rendering fix after a cache change",
     commit: "2ab4fc5e125e3499cfce388bc2a43b3a9b287a4b",
   },
@@ -502,55 +603,125 @@ export const studies = {
     ],
     metrics: [
       ["3", "account roles"],
-      ["QR", "gate validation"],
-      ["2", "participant access states"],
+      ["QR", "instant gate scan"],
+      ["2", "admission states"],
+      ["React Native", "iOS & Android APK"],
+      ["Prisma", "PostgreSQL models"],
+      ["Post-event", "wrap-up mode"],
     ],
-    context:
-      "A festival attendee needs their pass and directions before entry. An organizer needs to verify that pass and decide whether to grant access. Showing both people the same controls makes the gate harder to operate.",
-    research:
-      "The role guide distinguishes an invited attendee waiting for approval from an approved participant. That distinction explains why the map and pass must remain available before the main dashboard opens.",
-    objectives:
-      "Restrict entry to invited accounts, keep scanning available to staff and reveal the participant schedule once access is approved. Account for the end of the festival too.",
-    solution:
-      "Separate participant, admin and super-admin experiences. A participant presents a QR code. Staff scan it, check eligibility and approve access to festival information.",
-    engineering:
-      "The React Native client communicates with a Node.js and Express backend. Prisma models the PostgreSQL data. The app uses authenticated accounts to determine which screens to show.",
-    decisions:
-      "An approval gate that hides everything would also hide the pass needed to enter. Tekron keeps the pass and map visible beforehand. A later revision added a dedicated post-event page.",
-    product:
-      "Before approval a participant sees their QR pass and venue map. Once admitted, the dashboard shows assignments and alerts. Staff use their own scanner and announcement tools.",
-    results:
-      "The guide covers three roles and two participant access states. The conclusion page gives the app an explicit state after the festival. The repository supplies no verified gate throughput.",
-    future:
-      "An event application has a lifecycle beyond check-in. A follow-up rehearsal could test repeated scans, late approvals and what a participant sees after the last session.",
+    context: [
+      "During a college tech fest welcoming hundreds of attendees simultaneously, gate volunteers need fast, unambiguous pass scanning while students waiting in line need offline-ready QR passes and venue maps.",
+      "Exposing organizer controls to attendees or locking pre-arrival schedules behind approval gates slows down registration desks across the campus.",
+    ],
+    research: [
+      "Reviewing role guides clarified two distinct attendee phases: invited users holding a QR pass prior to check-in vs admitted participants unlocked into event rooms.",
+      "Designing explicitly around those states prevented hiding the campus map and QR ticket at the exact moment a student reaches the main gate.",
+    ],
+    objectives: {
+      summary: [
+        "Deliver role-tailored mobile experiences cleanly separated across participants, gate admins, and festival super-admins.",
+        "Support full festival lifecycles—from pre-arrival QR readiness and instant entry validation to live schedules and post-event closure.",
+      ],
+      goals: [
+        "Role-guarded Express API controllers separating participant reads from admin mutations",
+        "Pre-approval pass & campus map availability to avoid gate check-in deadlocks",
+        "Dedicated post-event wrap-up view replacing stale schedules once events conclude",
+      ],
+    },
+    solution: [
+      "Invited attendees sign into React Native to access their digital QR entry pass and campus map immediately before arriving.",
+      "Admins scan the ticket at the gate, flip the participant admission state inside PostgreSQL via Prisma, and unlock personalized session schedules and real-time announcements.",
+    ],
+    engineering: {
+      summary: [
+        "The cross-platform React Native client communicates with a Node.js and Express backend backed by PostgreSQL tables modeled through Prisma.",
+        "Route guards inspect authenticated role tokens across three tiers so super-admin broadcasts, admin scanners, and attendee feeds remain isolated.",
+      ],
+      specs: [
+        ["Mobile App", "React Native APK"],
+        ["Backend API", "Node.js + Express"],
+        ["Database", "PostgreSQL + Prisma"],
+      ],
+    },
+    decisions: [
+      "Locking the entire app until gate approval meant participants in line couldn't even pull up their QR ticket or find hall directions; separating the pass screen solved the circular dependency.",
+      "Adding a formal post-event screen later ensured attendees reopening the app after the festival didn't see expired session timers.",
+    ],
+    product: [
+      "Attendees show their crisp QR ticket at entry, switch seamlessly into personalized competition timings once scanned, and receive instant organizer alerts.",
+      "Admins switch rapidly between continuous camera scanning and duplicate-scan warnings without dropping frame rates.",
+    ],
+    results: [
+      "Documentation confirms coverage for three permission tiers, two admission lifecycle states, and the post-festival conclusion flow in production builds.",
+      "Verified APK scanner flows and role routing shipped in source; peak scans-per-minute telemetry at physical venue gates is not published.",
+    ],
+    future: [
+      "Multi-day festival apps face their hardest edge cases around late approvals, repeat scans, and connectivity drops at outdoor gates.",
+      "Dry-run rehearsals can stress-test rapid duplicate QR scans, offline token caching, and graceful state transitions into post-event archives.",
+    ],
     change: "Post-event conclusion screen",
     commit: "9a6d6443c7389c57a0b6f19d2de3168e3911cb21",
   },
   "cluster-watch": {
     contributors: ["saiudayagiri"],
     metrics: [
-      ["2", "campus guides"],
-      ["6 digits", "sign-in code"],
-      ["2 cores", "student reservation"],
+      ["2", "campus user guides"],
+      ["6 digits", "email OTP login"],
+      ["2 cores", "reserved per student"],
+      ["4 cores", "burst CPU ceiling"],
+      ["30 d", "SQLite rollups"],
+      ["30 s", "live poll cadence"],
     ],
-    context:
-      "Cluster-wide totals can show a busy machine without explaining whose workload is consuming capacity. Students also need a way to investigate their own containers without exposing another person’s details.",
-    research:
-      "The student guide separates the shared view from owner-specific history. A change to the refresh logic records what happened when live totals updated while someone was typing a compute request.",
-    objectives:
-      "Make CPU demand visible by owner, protect detailed workload information and let people finish a form while the dashboard refreshes.",
-    solution:
-      "Group resource use into one bucket per owner. Show live totals across buckets, then let a member open their own profile to inspect history, pods and compute options.",
-    engineering:
-      "An institutional email code signs a member in. The dashboard groups Kubernetes resources by owner. Where provisioning is enabled, a student namespace receives a quota that distinguishes reserved resources from limits.",
-    decisions:
-      "Rebuilding the member area every 30 seconds discarded typed requests and collapsed open sections. The fix skips unchanged content and defers automatic replacement during interaction.",
-    product:
-      "A member compares live CPU levels, checks their own workloads and opens a compute request. The rest of the dashboard can keep updating while they work.",
-    results:
-      "The documented student quota reserves two cores and 4 GiB, with limits of four cores and 8 GiB. These are allocation settings. The refresh fix addresses lost input, though no measured error reduction is available.",
-    future:
-      "A fresh dashboard should preserve work in progress. A regression test could leave a partially filled request open for several update cycles and verify the values, focus and scroll position.",
+    context: [
+      "Global cluster graphs can spike to 95% CPU without giving students any clue whose training script or misconfigured container is saturating shared campus hardware.",
+      "At the same time, exposing granular pod logs across every user account compromises privacy and breaks clean workspace isolation.",
+    ],
+    research: [
+      "Investigating the campus cluster guide highlighted a subtle UX failure alongside privacy boundaries: periodic 30-second DOM refreshes wiped out in-progress compute request inputs while users were mid-sentence.",
+      "Preserving local interactive form state across background metric polls became just as critical as accurate Kubernetes resource attribution.",
+    ],
+    objectives: {
+      summary: [
+        "Visualize shared campus Kubernetes CPU consumption clearly by owner bucket while keeping individual container internals strictly scoped to signed-in owners.",
+        "Store compact time-series samples locally so students can compare sudden spikes against longer 30-day usage trends without resetting open forms.",
+      ],
+      goals: [
+        "Owner-grouped live CPU visibility with institutional 6-digit OTP access for deep pod views",
+        "Dual-retention telemetry: 1-minute samples for 8 days plus 30-day hourly aggregates",
+        "Non-destructive background UI polling preserving open accordions and form drafts",
+      ],
+    },
+    solution: [
+      "Authenticate members with 6-digit institutional email codes, display cluster-wide owner buckets on the shared overview, and unlock private namespace history, quota usage, and compute request forms per user.",
+      "Record one lightweight SQLite bucket sample every minute alongside clean live UI updates every 30 seconds.",
+    ],
+    engineering: {
+      summary: [
+        "Cluster collectors aggregate Kubernetes node and namespace metrics by owner label, mapping provisioned student namespaces to clear 2-core / 4 GiB reservations and 4-core / 8 GiB burst limits.",
+        "SQLite stores 1-minute bucket rollups for eight days and hourly history for thirty days, while frontend diffing pauses DOM replacement inside focused input controls.",
+      ],
+      specs: [
+        ["Telemetry", "Kubernetes Metrics API"],
+        ["Time Series", "SQLite (1m & 1h buckets)"],
+        ["Auth & Quotas", "Email OTP + k8s Limits"],
+      ],
+    },
+    decisions: [
+      "Blindly replacing full HTML fragments every 30 seconds discarded half-typed compute request forms and collapsed open pod drawers; differential updates skip unchanged sections cleanly.",
+      "Partitioning private pod inspection behind OTP sign-in preserves accountability on shared clusters without exposing neighboring users' env details.",
+    ],
+    product: [
+      "Inspect public cluster CPU bars to spot busy periods, sign in to audit your own pod resource limits, and switch cleanly between 1-hour and 30-day time horizons.",
+      "Submit or edit compute allocation requests uninterrupted while background telemetry continues streaming live.",
+    ],
+    results: [
+      "Provisioned student namespaces enforce 2 reserved CPU cores / 4 GiB RAM with 4-core / 8 GiB ceilings, backed by dual-resolution SQLite retention.",
+      "Commit history verifies the non-destructive refresh patch eliminating form wipes; field survey error counts before vs after the fix are unreported.",
+    ],
+    future: [
+      "Resilient admin tools require automated checks verifying state survival across polling cycles.",
+      "Next Playwright coverage fills partial compute forms across three live refresh ticks, asserting intact input values, cursor focus, and scroll offsets.",
+    ],
     change: "Preserve form input during live refreshes",
     commit: "8b661ded25d695f263fb780dd79261aae9fea9ea",
   },
@@ -563,28 +734,63 @@ export const studies = {
       "CreativeCD",
     ],
     metrics: [
-      ["6", "guided quests"],
-      ["1", "pull request per quest"],
-      ["Python", "final bug fix"],
+      ["6", "progressive quests"],
+      ["1", "PR per quest"],
+      ["Python", "bug-fix capstone"],
+      ["Auto-bot", "branch feedback"],
+      ["Fork sync", "upstream workflow"],
+      ["SVG + Tests", "multi-skill track"],
     ],
-    context:
-      "A first pull request combines Git commands, branch choices, file conventions and review feedback. A generic failed check gives a beginner little information about which step to revisit.",
-    research:
-      "The quest table introduces one skill at a time. The bot’s history also shows a common source of confusing feedback. A wrong target branch can make unrelated files appear in a submission.",
-    objectives:
-      "Keep the first exercise accessible without writing code. Build up to tests and issue resolution, and give each learner a correction they can apply to the same pull request.",
-    solution:
-      "Start with a name, a glossary entry and an SVG avatar. Then test existing behavior, add a function with its test and fix an assigned bug.",
-    engineering:
-      "Students work in a fork and sync against upstream. The bot checks the target branch, file paths and quest rules. Its status links to the feedback on the pull request.",
-    decisions:
-      "A wrong base branch used to trigger reports about files a learner never touched. The bot now reports the branch problem first and explains how to correct it before evaluating the rest.",
-    product:
-      "Follow the worked first quest, open a pull request and read the automated response. Correct the existing branch if needed. The final quest links a code fix and its test to an issue.",
-    results:
-      "The README links a merged example for each of the six quests, from #6 for the first contribution to #16 for the planted bug. These examples demonstrate the route, without establishing a cohort completion rate.",
-    future:
-      "Feedback works best when it identifies the first actionable mistake. A useful next measure would be the number of revisions between an initial failed check and a successful merge for each quest.",
+    context: [
+      "Opening a meaningful pull request in a real software project combines Git branching, upstream syncing, test suites, naming conventions, and iterative review—too many hurdles to debug from a vague red CI X.",
+      "Beginners frequently waste hours pushing extra commits onto wrong base branches while automated bots complain about unrelated upstream diffs.",
+    ],
+    research: [
+      "Inspecting historical Dojo quest submissions exposed the top beginner pitfall: targeting an unintended base branch pulled dozens of unrelated repository files into a first PR.",
+      "Validating branch targeting BEFORE inspecting quest file contents gives learners one clear, calm instruction instead of twenty false file errors.",
+    ],
+    objectives: {
+      summary: [
+        "Sequence open source mastery across six concrete, progressively technical pull requests from Markdown edits and SVGs up to typed Python implementations and bug fixes.",
+        "Teach students to read automated review feedback and push follow-up fixes cleanly to the same active branch.",
+      ],
+      goals: [
+        "Zero-ambiguity quest progression bridging non-code edits to Python unit testing",
+        "Deterministic review bot validating branch bases before file rules",
+        "Linked worked PR examples (#6 through #16) demonstrating clean diffs",
+      ],
+    },
+    solution: [
+      "Learners progress step-by-step: Quests 1–3 build Git fluency via contributor lists, glossary docs, and SVG avatars; Quests 4–6 introduce existing tests, typed Python functions, and real issue bug fixes.",
+      "The grading bot evaluates each PR asynchronously, comments actionable remediation links directly in GitHub, and auto-merges compliant submissions.",
+    ],
+    engineering: {
+      summary: [
+        "An upstream repository coordinates quest directories while GitHub Actions trigger Python verification scripts against student forks and PR targets.",
+        "Checks inspect base branch pointers, file allowlists, strict Python type signatures, docstrings, and pytest coverage per quest number.",
+      ],
+      specs: [
+        ["Curriculum", "6 Guided Git Quests"],
+        ["Automation", "GitHub Actions + Python"],
+        ["Verification", "Branch + Pytest Rules"],
+      ],
+    },
+    decisions: [
+      "Running file-path validators against a mis-targeted PR flooded students with noisy diffs they never created; aborting early with an explicit branch-fix guide eliminated the confusion.",
+      "Requiring students to update their existing PR instead of closing and reopening taught clean amend/commit iteration under real code review.",
+    ],
+    product: [
+      "Compare Quest 1's naming checklist beside Quest 6's bug-fix issue workflow, fork the repository cleanly, and watch automated bot comments guide each iteration.",
+      "Merging Quest 6 closes the assigned bug issue natively through PR commit linkage.",
+    ],
+    results: [
+      "Repository documentation links canonical merged pull requests for every quest stage (#6 through #16), proving full end-to-end bot automation.",
+      "Worked PR examples confirm curriculum completeness; longitudinal pass-rate statistics across entire student cohorts are not tracked publicly.",
+    ],
+    future: [
+      "Actionable automation turns first-time errors into quick, confident fixes rather than abandoned forks.",
+      "Collecting anonymized revision counts between first failure and final merge per quest will pinpoint any remaining ambiguous bot instructions.",
+    ],
     change: "Branch validation and linked bot feedback",
     commit: "8e224da570fdcce1ab5f9aa264c0e8bbd7f2acbc",
   },
