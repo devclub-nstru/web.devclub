@@ -232,14 +232,14 @@ export function Newsletter() {
             className={
               toolLink +
               (savedOnly
-                ? " border-[#c2410c]/40 bg-orange-50 text-[#9a3412]"
+                ? " border-[#c2410c]/40 bg-orange-50 text-[#9a3412] dark:border-orange-400/40 dark:bg-orange-500/18 dark:text-orange-200"
                 : "")
             }
           >
             <Bookmark saved={savedOnly} />
             <span className="hidden @2xl:inline">Bookmarks</span>
             {bookmarks.size > 0 && (
-              <span className="rounded-full bg-[#c2410c]/12 px-1.5 py-0.5 text-xs font-semibold text-[#c2410c] tabular-nums">
+              <span className="rounded-full bg-[#c2410c]/12 px-1.5 py-0.5 text-xs font-semibold text-[#c2410c] tabular-nums dark:bg-orange-500/20 dark:text-orange-300">
                 {bookmarks.size}
               </span>
             )}
@@ -247,7 +247,10 @@ export function Newsletter() {
         </WindowTools>
 
         {warning && (
-          <p role="alert" className="mb-3 rounded-md bg-amber-100 p-2 text-sm">
+          <p
+            role="alert"
+            className="mb-3 rounded-md bg-amber-100 p-2 text-sm dark:bg-amber-500/20 dark:text-amber-100"
+          >
             Browser storage unavailable. Bookmarks and reading progress may be
             lost when you close Newsletter.
           </p>
@@ -272,11 +275,11 @@ export function Newsletter() {
           <>
             <section
               aria-label={`Issue ${formatIssueNumber(activeIssue.issue)}`}
-              className="overflow-hidden rounded-xl border border-ink/15 bg-white shadow-sm"
+              className="overflow-hidden rounded-xl border border-ink/15 bg-(--color-surface) shadow-sm dark:border-black/35"
             >
               <div className="flex items-center justify-between gap-2 border-b border-ink/10 px-3 py-2 @sm:px-5 @3xl:px-7">
                 <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold tabular-nums">
-                  <span className="tracking-wider text-[#c2410c]">
+                  <span className="tracking-wider text-[#c2410c] dark:text-orange-400">
                     ISSUE {formatIssueNumber(activeIssue.issue)}
                   </span>
                   <span
@@ -302,8 +305,8 @@ export function Newsletter() {
                     className={
                       "inline-flex size-8 items-center justify-center gap-1.5 rounded-tool border px-1 text-xs font-medium transition-colors motion-safe:active:not-focus-visible:scale-97 @sm:w-20 " +
                       (bookmarks.has(activeIssue.id)
-                        ? "border-[#c2410c]/40 bg-orange-50 text-[#9a3412]"
-                        : "border-ink/15 bg-white text-ink/75 hover:border-ink/30")
+                        ? "border-[#c2410c]/40 bg-orange-50 text-[#9a3412] dark:border-orange-400/40 dark:bg-orange-500/18 dark:text-orange-200"
+                        : "border-ink/15 bg-(--color-surface) text-ink/75 hover:border-ink/30 dark:border-black/35 dark:hover:border-black/50")
                     }
                   >
                     <Bookmark
@@ -321,7 +324,7 @@ export function Newsletter() {
                         type="button"
                         aria-label="Previous issue"
                         onClick={(e) => stepIssue(-1, e.detail > 0)}
-                        className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-white text-ink/80 transition-colors hover:border-ink/30 motion-safe:active:not-focus-visible:scale-97"
+                        className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-(--color-surface) text-ink/80 transition-colors hover:border-ink/30 motion-safe:active:not-focus-visible:scale-97 dark:border-black/35 dark:hover:border-black/50"
                       >
                         <ChevronLeft className="size-4" />
                       </button>
@@ -329,7 +332,7 @@ export function Newsletter() {
                         type="button"
                         aria-label="Next issue"
                         onClick={(e) => stepIssue(1, e.detail > 0)}
-                        className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-white text-ink/80 transition-colors hover:border-ink/30 motion-safe:active:not-focus-visible:scale-97"
+                        className="grid size-8 place-items-center rounded-tool border border-ink/15 bg-(--color-surface) text-ink/80 transition-colors hover:border-ink/30 motion-safe:active:not-focus-visible:scale-97 dark:border-black/35 dark:hover:border-black/50"
                       >
                         <ChevronRight className="size-4" />
                       </button>
@@ -392,7 +395,7 @@ export function Newsletter() {
                       key={index}
                       className={
                         index === 0
-                          ? "first-letter:float-left first-letter:mr-2.5 first-letter:text-4xl first-letter:leading-none first-letter:font-bold first-letter:text-[#c2410c]"
+                          ? "first-letter:float-left first-letter:mr-2.5 first-letter:text-4xl first-letter:leading-none first-letter:font-bold first-letter:text-[#c2410c] dark:first-letter:text-orange-400"
                           : undefined
                       }
                     >
@@ -407,7 +410,7 @@ export function Newsletter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => markRead(activeIssue.id)}
-                    className="group/cta inline-flex min-h-10 items-center gap-2 rounded-tool border border-ink/20 bg-tangerine px-2.5 text-sm font-medium text-ink shadow-sm transition-colors duration-150 hover:bg-orange-300 motion-safe:active:not-focus-visible:scale-97"
+                    className="group/cta inline-flex min-h-10 items-center gap-2 rounded-tool border border-ink/20 bg-tangerine px-2.5 text-sm font-medium text-ink shadow-sm transition-colors duration-150 hover:bg-orange-300 motion-safe:active:not-focus-visible:scale-97 dark:border-black/40 dark:text-paper"
                   >
                     Continue reading on Substack
                     <ArrowUpRight className="size-4 transition-transform duration-150 motion-safe:pointer-fine:group-hover/cta:translate-x-0.5 motion-safe:pointer-fine:group-hover/cta:-translate-y-0.5" />
@@ -416,9 +419,9 @@ export function Newsletter() {
                     href={newsletterSubscribeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/sub inline-flex min-h-10 items-center gap-1.5 rounded-tool border border-ink/15 bg-paper px-3.5 text-sm font-medium text-ink transition-colors hover:border-[#c2410c]/40 hover:text-[#9a3412]"
+                    className="group/sub inline-flex min-h-10 items-center gap-1.5 rounded-tool border border-ink/15 bg-paper px-3.5 text-sm font-medium text-ink transition-colors hover:border-[#c2410c]/40 hover:text-[#9a3412] dark:border-black/35 dark:hover:border-orange-400/40 dark:hover:text-orange-300"
                   >
-                    <Mail className="size-4 text-[#c2410c] transition-transform duration-200 ease-settle motion-safe:pointer-fine:group-hover/sub:scale-105 motion-safe:pointer-fine:group-hover/sub:-rotate-6" />
+                    <Mail className="size-4 text-[#c2410c] transition-transform duration-200 ease-settle dark:text-orange-400 motion-safe:pointer-fine:group-hover/sub:scale-105 motion-safe:pointer-fine:group-hover/sub:-rotate-6" />
                     Subscribe free
                   </a>
                 </div>
@@ -433,7 +436,7 @@ export function Newsletter() {
               selectIssue={selectIssue}
               toggleBookmark={toggleBookmark}
             />
-            <footer className="mt-5 flex items-center justify-between gap-3 border-t border-ink/15 pt-3">
+            <footer className="mt-5 flex items-center justify-between gap-3 border-t border-ink/15 pt-3 dark:border-black/30">
               <div className="min-w-0">
                 <p className="text-xs font-semibold tracking-wider text-[#c2410c] uppercase">
                   DevClub Dispatch

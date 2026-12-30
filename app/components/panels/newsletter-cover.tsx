@@ -20,7 +20,7 @@ export function NewsletterCover({
   return (
     <div
       className={
-        "relative grid place-items-center overflow-hidden border border-ink/10 bg-white " +
+        "relative grid place-items-center overflow-hidden border border-ink/10 bg-(--color-surface) " +
         coverSizes[variant]
       }
     >
