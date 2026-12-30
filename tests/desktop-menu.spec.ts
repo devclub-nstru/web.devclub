@@ -162,8 +162,16 @@ test("Shortcut menus rename, open, trash and restore a moved shortcut across rel
   await page.reload();
   await icon("Trash").click();
   const trash = page.getByRole("dialog", { name: "Trash" });
+  await expect(
+    trash.getByRole("heading", { name: /Recently deleted\s*\(7\)/ }),
+  ).toBeVisible();
   await trash.getByRole("button", { name: "Restore Builds" }).click();
-  await expect(trash.getByText("Trash is empty")).toBeVisible();
+  await expect(
+    trash.getByRole("heading", { name: /Recently deleted\s*\(6\)/ }),
+  ).toBeVisible();
+  await expect(
+    trash.getByRole("button", { name: "Restore Builds" }),
+  ).toHaveCount(0);
   await page.reload();
   await expect.poll(() => icon("Builds").boundingBox()).toEqual(position);
 });
@@ -189,7 +197,11 @@ test("Trash is protected and restoring all preserves occupied slots", async ({
   await expect(icon("Projects")).toBeVisible();
   expect(await icon("Projects").boundingBox()).not.toEqual(original);
   await icon("Trash").click();
-  await expect(page.getByText("Trash is empty")).toBeVisible();
+  const trash = page.getByRole("dialog", { name: "Trash" });
+  await expect(
+    trash.getByRole("heading", { name: /Recently deleted\s*\(6\)/ }),
+  ).toBeVisible();
+  await expect(trash.getByRole("button", { name: /^Restore / })).toHaveCount(0);
 });
 
 test("Inline editing wraps long names beneath the icon and commits on blur", async ({
