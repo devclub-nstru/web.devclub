@@ -38,7 +38,7 @@ export function ResourceGuide({
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center gap-2 rounded-md border border-ink/20 bg-tangerine px-3 text-sm font-medium shadow-sm transition-colors hover:bg-orange-300 focus-visible:transition-none"
+            className="inline-flex min-h-10 items-center gap-2 rounded-md border border-ink/20 bg-tangerine px-3 text-sm font-medium text-ink shadow-sm transition-colors hover:bg-orange-300 focus-visible:transition-none dark:text-paper"
           >
             Open on {item.source}
             <ArrowUpRight size={16} />
@@ -70,7 +70,7 @@ export function ResourceGuide({
             </h4>
             <span
               role="status"
-              className="text-sm font-medium text-[#75469b] tabular-nums"
+              className="text-sm font-medium text-[#75469b] tabular-nums dark:text-violet-300"
             >
               {count} of {item.steps.length} done
             </span>
@@ -86,7 +86,7 @@ export function ResourceGuide({
               return (
                 <label
                   key={key}
-                  className="flex min-h-14 cursor-pointer items-start gap-3 border-b border-ink/10 py-3 text-sm/relaxed hover:text-violet-900 has-checked:text-teal-800"
+                  className="flex min-h-14 cursor-pointer items-start gap-3 border-b border-ink/10 py-3 text-sm/relaxed hover:text-violet-900 has-checked:text-teal-800 dark:hover:text-violet-200 dark:has-checked:text-teal-300"
                 >
                   <input
                     type="checkbox"
@@ -102,7 +102,7 @@ export function ResourceGuide({
           <div className="mt-4 grid justify-items-start gap-3">
             {count === item.steps.length && next && (
               <button
-                className="flex min-h-10 items-center gap-2 text-left text-sm font-semibold text-violet-800 hover:underline"
+                className="flex min-h-10 items-center gap-2 text-left text-sm font-semibold text-violet-800 hover:underline dark:text-violet-300"
                 onClick={(e) => visit(next, e.detail > 0)}
               >
                 Next guide · {next.title}
@@ -116,7 +116,7 @@ export function ResourceGuide({
             </p>
             <button
               onClick={(e) => finish(e.detail > 0)}
-              className="min-h-9 rounded-md border border-ink/15 bg-white px-3 text-sm font-medium shadow-sm hover:border-ink/35"
+              className="min-h-9 rounded-md border border-ink/15 bg-(--color-surface) px-3 text-sm font-medium shadow-sm hover:border-ink/35"
             >
               Return to library
             </button>

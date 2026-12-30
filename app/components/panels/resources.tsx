@@ -14,7 +14,7 @@ import { ResourceGuide } from "./resource-guide";
 import { PathProgress, ResourcePath, UpNext } from "./resource-path";
 
 const chip =
-  "min-h-8 rounded-md border border-ink/15 bg-white px-2 text-xs font-medium text-ink/75 transition-colors hover:border-ink/35 focus-visible:transition-none aria-pressed:border-violet-300 aria-pressed:bg-violet-100 aria-pressed:text-violet-950 @min-[30rem]:px-3 @min-[30rem]:text-sm";
+  "min-h-8 rounded-md border border-ink/15 bg-(--color-surface) px-2 text-xs font-medium text-ink/75 transition-colors hover:border-ink/35 focus-visible:transition-none aria-pressed:border-violet-300 aria-pressed:bg-violet-100 aria-pressed:text-violet-950 dark:aria-pressed:border-violet-400/50 dark:aria-pressed:bg-violet-500/22 dark:aria-pressed:text-violet-100 @min-[30rem]:px-3 @min-[30rem]:text-sm";
 
 export function Resources() {
   const [query, setQuery] = useState("");
@@ -71,7 +71,10 @@ export function Resources() {
         className="mx-auto max-w-6xl px-3 py-4 @min-[21rem]:px-4 @xl:p-7 @min-[52rem]:px-[6.5%] @min-[52rem]:py-9"
       >
         {warning && (
-          <p role="alert" className="mb-3 rounded-md bg-amber-100 p-2 text-sm">
+          <p
+            role="alert"
+            className="mb-3 rounded-md bg-amber-100 p-2 text-sm dark:bg-amber-500/20 dark:text-amber-100"
+          >
             Browser storage unavailable. Changes may be lost when you close
             Resources.
           </p>

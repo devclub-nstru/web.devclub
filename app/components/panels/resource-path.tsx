@@ -230,7 +230,7 @@ export function PathProgress({
             aria-pressed={i === topic}
             className={
               categoryTab +
-              " hover:bg-ink/5 focus-visible:outline-offset-1 aria-pressed:bg-violet-100 aria-pressed:text-violet-950 group-data-[ready=true]/tabs:aria-pressed:bg-transparent group-data-[ready=true]/tabs:aria-pressed:text-inherit group-data-[ready=true]/tabs:aria-pressed:hover:bg-transparent"
+              " hover:bg-ink/5 focus-visible:outline-offset-1 aria-pressed:bg-violet-100 aria-pressed:text-violet-950 group-data-[ready=true]/tabs:aria-pressed:bg-transparent group-data-[ready=true]/tabs:aria-pressed:text-inherit group-data-[ready=true]/tabs:aria-pressed:hover:bg-transparent dark:aria-pressed:bg-violet-500/22 dark:aria-pressed:text-violet-100"
             }
             onClick={(e) => {
               pointer.current = i !== topic && e.detail > 0;
@@ -275,7 +275,7 @@ export function PathProgress({
           data-slider=""
           style={{ clipPath }}
           className={
-            "pointer-events-none absolute inset-0 hidden bg-violet-100 text-violet-950 group-data-[ready=true]/tabs:grid " +
+            "pointer-events-none absolute inset-0 hidden bg-violet-100 text-violet-950 group-data-[ready=true]/tabs:grid dark:bg-violet-500/25 dark:text-violet-100 " +
             categoryGrid
           }
         >
@@ -283,7 +283,7 @@ export function PathProgress({
             <span key={name} className={categoryTab}>
               <span className="flex items-center justify-center gap-1 @3xl:justify-between">
                 {name}
-                <span className="hidden text-xs text-violet-950/70 tabular-nums @3xl:inline">
+                <span className="hidden text-xs text-violet-950/70 tabular-nums @3xl:inline dark:text-violet-200/80">
                   {done}/{total}
                 </span>
               </span>
@@ -324,7 +324,7 @@ export function UpNext({
     pending.find((item) => recent?.startsWith(item.id + ":")) ?? pending[0];
   if (!next)
     return (
-      <div className="flex items-center gap-3 pb-5 text-teal-800">
+      <div className="flex items-center gap-3 pb-5 text-teal-800 dark:text-teal-300">
         <CircleCheck />
         <p className="font-medium">
           All matching guides complete. Revisit any lesson below.
@@ -336,7 +336,7 @@ export function UpNext({
   return (
     <div className="grid grid-cols-[1fr_auto] items-center gap-2 pb-5 @xl:gap-5">
       <div className="grid min-w-0 justify-items-start gap-2">
-        <span className="flex items-center gap-1.5 text-xs font-semibold text-[#75469b]">
+        <span className="flex items-center gap-1.5 text-xs font-semibold text-[#75469b] dark:text-violet-300">
           <Flag size={14} />
           {count ? "Continue learning" : "Up next"} · {next.category}
         </span>
@@ -402,8 +402,8 @@ export function ResourcePath({
                           (done
                             ? "border-teal-700 bg-teal-700 text-white"
                             : count
-                              ? "border-violet-400 bg-violet-100 text-violet-950"
-                              : "border-ink/20 bg-white text-ink/65")
+                              ? "border-violet-400 bg-violet-100 text-violet-950 dark:bg-violet-500/25 dark:text-violet-100"
+                              : "border-ink/20 bg-(--color-surface) text-ink/65")
                         }
                       >
                         {done ? (
@@ -416,7 +416,7 @@ export function ResourcePath({
                         <span className="text-xs text-ink/65">
                           {item.source} · {item.format} · {item.level}
                         </span>
-                        <strong className="leading-tight font-semibold group-hover/lesson:text-violet-800">
+                        <strong className="leading-tight font-semibold group-hover/lesson:text-violet-800 dark:group-hover/lesson:text-violet-300">
                           {item.title}
                         </strong>
                         <span className="text-sm/relaxed text-pretty text-ink/75">
