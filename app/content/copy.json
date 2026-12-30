@@ -1,0 +1,269 @@
+{
+  "wallpaper": {
+    "Wallpaper preview": "Wallpaper preview"
+  },
+  "wallpaper-picker": {
+    "Wallpaper": "Wallpaper",
+    "Choose photo": "Choose photo",
+    "JPEG PNG or WebP up to": "JPEG, PNG or WebP up to 12 MB",
+    "Edit current link": "Edit current link",
+    "HTTPS image link": "HTTPS image link",
+    "Use link": "Use link"
+  },
+  "settings-controls": {
+    "Applies to menus windows and panels": "Applies to menus, windows and panels. Auto follows your device.",
+    "Color theme": "Color theme",
+    "Uses your local time zone The": "Uses your local time zone. The clock is hidden on small screens.",
+    "Wallpaper unavailable Showing Campus until you": "Wallpaper unavailable. Showing Campus until you choose another image or reload."
+  },
+  "settings": {
+    "Search settings": "Search settings",
+    "No matching settings": "No matching settings.",
+    "Reset all four sections and remove": "Reset all four sections and remove your custom wallpaper? Shortcut names, positions and Trash will stay as they are.",
+    "Cancel": "Cancel"
+  },
+  "answer": {
+    "Open": "Open",
+    "Related": "Related ·",
+    "Tell the team what s missing": "Tell the team what’s missing"
+  },
+  "navigation": {
+    "EXPLORE": "EXPLORE"
+  },
+  "guide": {
+    "Open": "Open",
+    "Start over": "Start over",
+    "See example": "See example",
+    "Hello DevClub": "Hello, DevClub!",
+    "Open developer dictionary": "Open developer dictionary",
+    "Pixel looked under the desktop No": "Pixel looked under the desktop. No answer here."
+  },
+  "help-header": {
+    "Find my answer": "Find my answer"
+  },
+  "help-desk": {
+    "Browser storage unavailable or unreadable Changes": "Browser storage unavailable or unreadable. Changes may only last in this window.",
+    "Still stuck": "Still stuck?",
+    "Ask the team": "Ask the team"
+  },
+  "trash-icons": {
+    "PDF": "PDF",
+    "Aa": "Aa"
+  },
+  "trash": {
+    "Restore": "Restore",
+    "Restore all": "Restore all",
+    "Restored": "Restored",
+    "to Desktop": "to Desktop",
+    "Move back": "Move back",
+    "No matching files in Trash": "No matching files in Trash.",
+    "Show all files": "Show all files"
+  },
+  "newsletter-archive": {
+    "Issue Archive": "Issue Archive",
+    "ISSUE": "ISSUE"
+  },
+  "newsletter-sidebar": {
+    "Issues": "Issues",
+    "Reading progress": "Reading progress",
+    "read": "read",
+    "ISSUE": "ISSUE"
+  },
+  "newsletter": {
+    "Bookmarks": "Bookmarks",
+    "Browser storage unavailable Bookmarks and reading": "Browser storage unavailable. Bookmarks and reading progress may be lost when you close Newsletter.",
+    "ISSUE": "ISSUE",
+    "Continue reading on Substack": "Continue reading on Substack",
+    "Subscribe free": "Subscribe free",
+    "DevClub Dispatch": "DevClub Dispatch",
+    "Engineering notes published by DevClub NST": "Engineering notes published by DevClub, NST × RU.",
+    "Subscribe on Substack": "Subscribe on Substack",
+    "Reset filters": "Reset filters"
+  },
+  "cloud-tools": {
+    "Saved": "Saved"
+  },
+  "cloud-image": {
+    "Preview unavailable": "Preview unavailable",
+    "Open in Google Drive": "Open in Google Drive"
+  },
+  "cloud": {
+    "Browser storage is unavailable Saved photos": "Browser storage is unavailable. Saved photos may be lost when you close Cloud.",
+    "Show all photos": "Show all photos"
+  },
+  "member-profile": {
+    "GitHub": "GitHub",
+    "Demo goal": "Demo goal",
+    "Live demo": "Live demo",
+    "Request demo": "Request demo",
+    "Batch": "Batch",
+    "LinkedIn": "LinkedIn",
+    "Overview": "Overview",
+    "Personal projects": "Personal projects"
+  },
+  "community": {
+    "Everyone": "Everyone",
+    "Surprise me": "Surprise me",
+    "Meet the team": "Meet the team",
+    "Batch": "Batch",
+    "No matching people or projects": "No matching people or projects.",
+    "Show everyone": "Show everyone"
+  },
+  "club-life": {
+    "Photo unavailable": "Photo unavailable",
+    "Loading photo": "Loading photo…",
+    "Life on campus": "Life on campus"
+  },
+  "contributor-guide": {
+    "How DevClub helps you build better": "How DevClub helps you build better products",
+    "How a build sprint works": "How a build sprint works",
+    "What happens if a volunteer scans": "What happens if a volunteer scans the same ticket twice? Follow this example from the first bug report to the fix.",
+    "Campus check in example": "Campus check-in example",
+    "Good to know": "Good to know",
+    "Browse all FAQs": "Browse all FAQs",
+    "Ask another question": "Ask another question",
+    "Your first contribution": "Your first contribution",
+    "A missing setup step in a": "A missing setup step in a README is a great first fix. Here’s how to get it reviewed."
+  },
+  "project-preview": {
+    "Component review": "Component review"
+  },
+  "about": {
+    "GitHub": "GitHub",
+    "Try it locally": "Try it locally.",
+    "git clone": "git clone",
+    "git": ".git",
+    "NST": "NST ×",
+    "rishihood edu in": "https://rishihood.edu.in/",
+    "Rishihood University": "Rishihood University",
+    "Sonipat": "· Sonipat",
+    "We re": "We’re",
+    "DevClub": "DevClub",
+    "We re the student developer club": "We’re the student developer club at Newton School of Technology. Our open-source projects range from React components to campus check-in tools. Pick one below and try it right here.",
+    "Join Discord": "Join Discord",
+    "Meet the team": "Meet the team",
+    "Try our projects": "Try our projects",
+    "All projects": "All projects",
+    "www linkedin com company dev club": "https://www.linkedin.com/company/dev-club-nstru/",
+    "www instagram com devclub nstru": "https://www.instagram.com/devclub.nstru/"
+  },
+  "event-calendar": {
+    "Today": "Today",
+    "Jump to event": "Jump to event",
+    "event": "event"
+  },
+  "events": {
+    "Today": "Today",
+    "IST": "IST",
+    "Contact club": "Contact club",
+    "What s next": "What’s next?",
+    "No upcoming dates announced yet": "No upcoming dates announced yet.",
+    "Follow on Discord": "Follow on Discord",
+    "Get updates on Discord": "Get updates on Discord",
+    "Show all events": "Show all events"
+  },
+  "resource-path": {
+    "Your progress": "Your progress",
+    "of": "of",
+    "steps": "steps",
+    "guides": "guides",
+    "All matching guides complete Revisit any": "All matching guides complete. Revisit any lesson below.",
+    "complete": "complete"
+  },
+  "resource-guide": {
+    "Open on": "Open on",
+    "Practice checklist": "Practice checklist",
+    "of": "of",
+    "done": "done",
+    "Next guide": "Next guide ·",
+    "Return to library": "Return to library"
+  },
+  "resources": {
+    "Browser storage unavailable Changes may be": "Browser storage unavailable. Changes may be lost when you close Resources.",
+    "No matching resources": "No matching resources",
+    "Try another topic or search term": "Try another topic or search term.",
+    "Browse all resources": "Browse all resources"
+  },
+  "project-filters": {
+    "GitHub": "GitHub"
+  },
+  "project-walkthrough": {
+    "Explore the workflow": "Explore the workflow"
+  },
+  "project-details": {
+    "View repository": "View repository",
+    "Issues": "Issues",
+    "Pull requests": "Pull requests",
+    "Selected contributors to": "Selected contributors to",
+    "from the": "from the",
+    "GitHub organization": "GitHub organization.",
+    "Project documentation": "Project documentation",
+    "Local demo Changes stay in this": "Local demo · Changes stay in this preview",
+    "Try it yourself": "Try it yourself",
+    "Related projects": "Related projects"
+  },
+  "projects": {
+    "0 repos found Not even inside": "0 repos found. Not even inside",
+    "node modules": "node_modules",
+    "We checked every branch stashed commit": "We checked every branch, stashed commit, and rubber duck on campus.",
+    "git grep": "$ git grep",
+    "fatal zero student repos survived that": "fatal: zero student repos survived that query.",
+    "hint blame a typo bribe the": "hint: blame a typo, bribe the compiler, or hit reset below.",
+    "Reset filters": "Reset filters"
+  },
+  "join-letter": {
+    "Your introduction": "Your introduction",
+    "To": "To",
+    "Your name": "Your name",
+    "First name": "First name",
+    "Year": "Year",
+    "Year 1": "Year 1",
+    "GitHub ID": "GitHub ID",
+    "octocat": "octocat",
+    "What are you learning": "What are you learning?",
+    "I m learning Git and would": "I’m learning Git and would love help with my first pull request.",
+    "All fields are required": "All fields are required",
+    "Airmail NST RU": "Airmail · NST × RU",
+    "Ask to join DevClub": "Ask to join DevClub",
+    "Preview": "Preview",
+    "Draft": "Draft",
+    "Please fill out all required fields": "Please fill out all required fields before sending."
+  },
+  "join-club": {
+    "Before you join": "Before you join",
+    "Check Discord for intake dates The": "Check Discord for intake dates. The team can confirm eligibility and next steps by email.",
+    "Community guide": "Community guide",
+    "Meet the team": "Meet the team",
+    "Join Discord": "Join Discord",
+    "Come build": "Come build",
+    "with us": "with us.",
+    "Tell us what you re learning": "Tell us what you’re learning and open a pull request on your first campus sprint. We’ll help you draft a clean intro.",
+    "Go to draft": "Go to draft",
+    "What you unlock in runtime": "What you unlock in runtime"
+  },
+  "contents": {
+    "Search shortcuts": "Search shortcuts…",
+    "Settings": "Settings",
+    "No matching shortcuts": "No matching shortcuts."
+  },
+  "desktop-menu": {
+    "Open": "Open",
+    "Restore all": "Restore all",
+    "Rename": "Rename",
+    "Move to Trash": "Move to Trash",
+    "Refresh": "Refresh",
+    "Sort icons": "Sort icons",
+    "Name A Z": "Name (A–Z)",
+    "Name Z A": "Name (Z–A)",
+    "Reset positions": "Reset positions",
+    "Settings": "Settings"
+  },
+  "shortcuts": {
+    "Drag on the desktop or press": "Drag on the desktop or press Space to select shortcuts. Drag or use the arrow keys to move. Press Enter to open. Drop shortcuts onto Trash to remove them.",
+    "Browser storage unavailable Changes will last": "Browser storage unavailable. Changes will last until you reload."
+  },
+  "desktop-shell": {
+    "DevClub": "DevClub",
+    "Join": "Join"
+  }
+}
