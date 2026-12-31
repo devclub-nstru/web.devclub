@@ -10,10 +10,10 @@ test("Projects combines filters, keeps the result through restore and resets emp
     frame.getByRole("button", { name, exact: true });
   const cards = frame.getByRole("listitem");
   await expect(frame.getByRole("status")).toHaveCount(0);
-  await expect(cards).toHaveCount(12);
+  await expect(cards).toHaveCount(10);
   await frame.getByRole("combobox", { name: "Project source" }).click();
   await page.getByRole("option", { name: "DevClub", exact: true }).click();
-  await expect(cards).toHaveCount(8);
+  await expect(cards).toHaveCount(5);
   await frame.getByRole("combobox", { name: "Project category" }).click();
   await page.getByRole("option", { name: "Tools", exact: true }).click();
   await expect(cards).toHaveCount(2);
@@ -53,7 +53,7 @@ test("Projects combines filters, keeps the result through restore and resets emp
   await search.fill("z".repeat(160));
   await expect(frame.getByText(/0 repos found/)).toBeVisible();
   await control("Reset filters").click();
-  await expect(cards).toHaveCount(12);
+  await expect(cards).toHaveCount(10);
   await expect(search).toHaveValue("");
 });
 
@@ -73,20 +73,20 @@ test("Narrow Projects supports campus filters and the shared About demo", async 
   await fits();
   await frame.getByRole("combobox", { name: "Project source" }).click();
   await page.getByRole("option", { name: "Campus", exact: true }).click();
-  await expect(frame.getByRole("listitem")).toHaveCount(4);
-  await frame.getByRole("button", { name: "Open Source Tracker" }).click();
+  await expect(frame.getByRole("listitem")).toHaveCount(5);
+  await frame.getByRole("button", { name: "Kompile" }).click();
   await expect(frame.getByRole("link", { name: "Issues" })).toHaveAttribute(
     "href",
-    "https://github.com/nst-sdc/Open-Source-Tracker-NST/issues",
+    "https://github.com/sarthak-gupta229/Kompile/issues",
   );
   await fits();
   await frame.getByRole("heading", { name: "Projects", exact: true }).hover();
   await frame.getByRole("button", { name: "Back", exact: true }).click();
   await frame.getByRole("combobox", { name: "Project source" }).click();
   await page.getByRole("option", { name: "All sources", exact: true }).click();
-  await frame.getByRole("button", { name: "YASML" }).click();
-  await frame.getByRole("button", { name: "Increase count" }).click();
-  await expect(frame.getByText('{"count":1}')).toBeVisible();
+  await frame.getByRole("button", { name: "Async Node" }).click();
+  await frame.getByRole("button", { name: "Trigger issue" }).click();
+  await expect(frame.getByRole("button", { name: "Next step" })).toBeVisible();
   await fits();
 });
 
@@ -98,7 +98,7 @@ test("Project filters follow keyboard and pointer changes without closing the wi
   const frame = page.getByRole("dialog", { name: "Projects" });
   const source = frame.getByRole("combobox", { name: "Project source" });
   await source.click();
-  await expect(page.getByRole("option", { name: "Campus" })).toContainText("4");
+  await expect(page.getByRole("option", { name: "Campus" })).toContainText("5");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("listbox")).toBeHidden();
   await expect(source).toBeFocused();
@@ -123,7 +123,7 @@ test("Project filters follow keyboard and pointer changes without closing the wi
   await page.keyboard.press("End");
   await expect(category("Learning")).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(frame.getByRole("listitem")).toHaveCount(1);
+  await expect(frame.getByRole("listitem")).toHaveCount(2);
   for (const name of ["Tools", "Apps", "All", "Tools"]) {
     await categories.click();
     await category(name).click();
@@ -131,11 +131,11 @@ test("Project filters follow keyboard and pointer changes without closing the wi
     await expect(categories).toHaveText(name);
   }
   await expect(categories).toHaveText("Tools");
-  await expect(frame.getByRole("listitem")).toHaveCount(2);
+  await expect(frame.getByRole("listitem")).toHaveCount(1);
   await categories.click();
   await expect(categories).toHaveAttribute("aria-expanded", "true");
   await expect(category("Tools")).toHaveAttribute("aria-selected", "true");
-  await expect(category("Tools")).toContainText("2");
+  await expect(category("Tools")).toContainText("1");
   await expect(category("Tools").locator("svg")).toHaveCount(1);
   await expect(category("Tools")).not.toHaveCSS(
     "background-color",
@@ -148,24 +148,22 @@ test("Project filters follow keyboard and pointer changes without closing the wi
   ).toBeLessThan(180);
   await page.keyboard.press("Escape");
   await expect(categories).toBeFocused();
-  await frame.getByRole("button", { name: "Cluster Watch" }).click();
+  await categories.click();
+  await category("All").click();
+  await frame.getByRole("button", { name: "Kizuna" }).click();
   await expect(
     frame.getByRole("link", { name: "View repository" }),
-  ).toHaveAttribute("href", "https://github.com/nst-sdc/cluster-watch");
-  await frame.getByRole("button", { name: /Trace/ }).click();
-  await expect(frame.getByRole("heading", { name: "Trace" })).toBeVisible();
+  ).toHaveAttribute("href", "https://github.com/skxm03/Kizuna");
+  await frame.getByRole("button", { name: /Synora/ }).click();
+  await expect(frame.getByRole("heading", { name: "Synora" })).toBeVisible();
   await frame.getByRole("heading", { name: "Projects", exact: true }).hover();
   await frame.getByRole("button", { name: "Back", exact: true }).click();
-  await expect(
-    frame.getByRole("heading", { name: "Cluster Watch" }),
-  ).toBeVisible();
+  await expect(frame.getByRole("heading", { name: "Kizuna" })).toBeVisible();
   await frame.getByRole("button", { name: "Forward", exact: true }).click();
-  await expect(frame.getByRole("heading", { name: "Trace" })).toBeVisible();
+  await expect(frame.getByRole("heading", { name: "Synora" })).toBeVisible();
   await frame.getByRole("button", { name: "Back", exact: true }).click();
   await frame.getByRole("button", { name: "Back", exact: true }).click();
-  await expect(
-    frame.getByRole("button", { name: "Cluster Watch" }),
-  ).toBeFocused();
+  await expect(frame.getByRole("button", { name: "Kizuna" })).toBeFocused();
 });
 
 test("Project artwork animates only in view and preserves playback across navigation", async ({
@@ -209,9 +207,7 @@ test("Project artwork animates only in view and preserves playback across naviga
   await frame.getByRole("button", { name: "Back", exact: true }).click();
   await layers.scrollIntoViewIfNeeded();
   await expect.poll(running).toBeGreaterThan(0);
-  await frame
-    .getByRole("button", { name: "Open Source Dojo" })
-    .scrollIntoViewIfNeeded();
+  await frame.getByRole("button", { name: "Kompile" }).scrollIntoViewIfNeeded();
   await expect.poll(running).toBe(0);
   await layers.scrollIntoViewIfNeeded();
   await expect.poll(running).toBeGreaterThan(0);
@@ -262,7 +258,7 @@ test("Title hover reveals navigation and related projects end with a compact ins
   await expect(history).toHaveCSS("opacity", "0");
   const viewport = frame.locator("[data-window-scroll]");
   await viewport.evaluate((node) => (node.scrollTop = node.scrollHeight));
-  const last = frame.getByRole("button", { name: /YASML/ });
+  const last = frame.getByRole("button", { name: /Blackbox/ });
   await expect(last).toBeInViewport();
   await expect
     .poll(() =>
