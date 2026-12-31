@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -5,14 +6,14 @@ import {
   GitCommitHorizontal,
   Github,
 } from "@/app/components/ui/doodles";
-import { studies } from "@/app/data/case-studies";
-import { catalog, type Project } from "@/app/data/projects";
+
+import { type Project } from "@/app/data/projects";
 import { Glyph } from "@/app/components/ui/icons";
 import { ProjectArt } from "./project-art";
 import { projectSource } from "./project-filters";
 import { ProjectWalkthrough } from "./project-walkthrough";
 import { ProjectPreview } from "./project-preview";
-import { chapters, chapterNumber, StudyNavigation } from "./study-navigation";
+import { chapterNumber, StudyNavigation } from "./study-navigation";
 
 const link =
   "inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-md border border-ink/15 bg-(--color-surface) px-3 text-sm font-medium text-ink shadow-sm transition-colors hover:border-violet-400 hover:text-violet-900 focus-visible:transition-none dark:border-black/35 dark:hover:text-violet-200 [&>svg]:size-4 [&>svg]:shrink-0";
@@ -30,6 +31,8 @@ function Prose({ paragraphs }: { paragraphs: readonly string[] }) {
 }
 
 function Overview({ project, url }: { project: Project; url: string }) {
+  const { copy } = useSite();
+
   return (
     <section
       data-chapter={0}
@@ -58,13 +61,13 @@ function Overview({ project, url }: { project: Project; url: string }) {
             className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-ink/20 bg-tangerine px-3 text-sm font-medium text-ink shadow-sm transition-colors hover:bg-orange-300 dark:border-black/40 dark:text-paper"
             href={url}
           >
-            View repository <Github size={16} />
+            {copy["project-details"]["View repository"]} <Github size={16} />
           </a>
           <a className={link} href={url + "/issues"}>
-            Issues <ArrowUpRight />
+            {copy["project-details"]["Issues"]} <ArrowUpRight />
           </a>
           <a className={link} href={url + "/pulls"}>
-            Pull requests <ArrowUpRight />
+            {copy["project-details"]["Pull requests"]} <ArrowUpRight />
           </a>
         </div>
       </div>
@@ -76,11 +79,14 @@ function Overview({ project, url }: { project: Project; url: string }) {
 }
 
 function Credits({ project }: { project: Project }) {
+  const { copy, studies } = useSite();
+
   return (
     <>
       <p>
-        Selected contributors to {project.repo} from the{" "}
-        {project.owner.split("/").pop()} GitHub organization.
+        {copy["project-details"]["Selected contributors to"]} {project.repo}{" "}
+        {copy["project-details"]["from the"]} {project.owner.split("/").pop()}{" "}
+        {copy["project-details"]["GitHub organization"]}
       </p>
       <div className="flex flex-wrap gap-2">
         {studies[project.repo].contributors.map((name) => (
@@ -101,6 +107,8 @@ export function ProjectDetails({
   project: Project;
   explore: (project: Project, pointer: boolean) => void;
 }) {
+  const { studies, catalog, copy, chapters } = useSite();
+
   const study = studies[project.repo];
   const url = project.owner + "/" + project.repo;
   const related = catalog
@@ -133,7 +141,7 @@ export function ProjectDetails({
     <div key="research" className="grid justify-items-start gap-3">
       <Prose paragraphs={study.research} />
       <a href={url + "#readme"} className={inline}>
-        Project documentation <ArrowUpRight />
+        {copy["project-details"]["Project documentation"]} <ArrowUpRight />
       </a>
     </div>,
     <div key="objectives" className="grid gap-4">
@@ -197,13 +205,13 @@ export function ProjectDetails({
         <div className="mx-auto grid w-full max-w-lg gap-2">
           <ProjectPreview index={project.demo} />
           <p className="text-center text-xs text-ink/65">
-            Local demo · Changes stay in this preview
+            {copy["project-details"]["Local demo Changes stay in this"]}
           </p>
         </div>
       )}
       <div className="rounded-lg border border-ink/10 bg-(--color-surface) p-4 text-sm/relaxed">
         <strong className="mb-1 block font-semibold text-ink">
-          Try it yourself
+          {copy["project-details"]["Try it yourself"]}
         </strong>
         {project.exercise}
       </div>
@@ -234,7 +242,7 @@ export function ProjectDetails({
       ))}
       <section className="grid gap-4 border-t border-ink/15 pt-6">
         <h4 className="text-xl font-semibold tracking-tight">
-          Related projects
+          {copy["project-details"]["Related projects"]}
         </h4>
         <div className="grid gap-3 @min-[38rem]:grid-cols-2">
           {related.map((item) => (
