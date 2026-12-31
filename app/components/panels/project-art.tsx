@@ -717,6 +717,66 @@ const illustrations = {
       <Block x={2} y={24} w={14} d={14} h={10} color="mint" />
     </>
   ),
+  academy: (
+    <>
+      <Block
+        x={-36}
+        y={-32}
+        w={34}
+        d={34}
+        h={20}
+        color="ink"
+        front={<path d="M7 8h20M7 13h14" stroke="white" strokeWidth="2" />}
+      />
+      <Block x={-36} y={-32} z={20} w={34} d={34} h={12} color="violet">
+        <path fill="#fff8ef" stroke="none" d="M12 9v16l13-8Z" />
+      </Block>
+      <Block x={4} y={-30} w={32} d={60} h={14} color="cream">
+        <rect x="6" y="8" width="20" height="8" rx="2" fill="#9bdcff" />
+        <path d="M7 24h18M7 31h14M7 38h18" strokeWidth="2.4" />
+        <rect x="6" y="45" width="20" height="7" rx="2" fill="#74e5c4" />
+      </Block>
+      <Part duration={3400} frames={lift(8, 0.72)} linear>
+        <Block x={-30} y={8} z={6} w={28} d={28} h={9} color="gold">
+          <path d="m7 14 5 5 9-10" stroke="#332e45" strokeWidth="2.8" />
+        </Block>
+      </Part>
+    </>
+  ),
+  meeting: (
+    <>
+      <Block x={-26} y={-14} w={52} d={28} h={6} color="violet" />
+      <Screen color="violet">
+        <rect x="10" y="9" width="28" height="15" rx="2" fill="#9bdcff" />
+        <rect x="42" y="9" width="28" height="15" rx="2" fill="#93efcf" />
+        <rect x="10" y="27" width="28" height="15" rx="2" fill="#ffdc73" />
+        <rect x="42" y="27" width="28" height="15" rx="2" fill="#ffaaa1" />
+        <Part
+          duration={3200}
+          frames={{
+            opacity: [0.2, 1, 1, 0.2, 0.2],
+            offset: [0, 0.18, 0.6, 0.82, 1],
+          }}
+        >
+          <rect
+            x="42"
+            y="9"
+            width="28"
+            height="15"
+            rx="2"
+            stroke="#71ffd2"
+            strokeWidth="2.5"
+          />
+        </Part>
+      </Screen>
+      <Part duration={3600} delay={220} frames={lift(7, 0.68)} linear>
+        <Block x={10} y={10} w={28} d={24} h={10} color="gold">
+          <rect x="4" y="4" width="20" height="5" rx="1.5" fill="#fff8ef" />
+          <path d="m9 15 4 4 7-7" stroke="#332e45" strokeWidth="2.4" />
+        </Block>
+      </Part>
+    </>
+  ),
 };
 
 export function ProjectArt({
