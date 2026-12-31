@@ -57,7 +57,9 @@ export function buildPublicCatalog({
           summary: project.summary,
           category: project.category,
           tags: project.tags,
-          url: project.owner + "/" + project.repo,
+          url: project.privateRepo
+            ? (project.live ?? project.owner)
+            : project.owner + "/" + project.repo,
         })),
       ),
       members: unique(
