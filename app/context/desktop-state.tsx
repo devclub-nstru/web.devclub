@@ -49,6 +49,7 @@ function useItems() {
   }
   return {
     ...usePreferences(hydrated),
+    hydrated,
     items,
     commit,
     change,
