@@ -20,6 +20,7 @@ export type Member = {
   batch: Batch;
   role?: "Mavens" | "Associates";
   focus: string;
+  avatar?: string;
   portrait: Portrait;
   github?: string;
   linkedin?: string;
@@ -34,11 +35,14 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Mavens",
     focus: "Distributed storage",
+    avatar: "/members/nimit-sharma.png",
     portrait: {
-      hair: "quiff",
+      hair: "fringe",
       tone: "honey",
-      accessory: "glasses",
-      accent: "#ffbb50",
+      accessory: "none",
+      accent: "#e8e3d9",
+      mustache: true,
+      sleepy: true,
     },
     overview: [
       "Nimit works on what happens after a database says a write succeeded. If a server goes down a moment later, the next machine in charge still needs to have that data.",
@@ -72,11 +76,12 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Mavens",
     focus: "Real-time backends",
+    avatar: "/members/abhimanyu.png",
     portrait: {
       hair: "waves",
       tone: "maple",
-      accessory: "headphones",
-      accent: "#80ccff",
+      accessory: "glasses",
+      accent: "#df4b4b",
     },
     github: "4bhiy23",
     overview: [
@@ -124,11 +129,13 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Mavens",
     focus: "Reliability",
+    avatar: "/members/sarthak-gupta.png",
     portrait: {
       hair: "side",
       tone: "peach",
-      accessory: "freckles",
-      accent: "#ad91fc",
+      accessory: "glasses",
+      accent: "#292d38",
+      mustache: true,
     },
     github: "sarthak-gupta229",
     linkedin: "sarthak-gupta-58b7793b9",
@@ -237,11 +244,12 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Mavens",
     focus: "Real-time media",
+    avatar: "/members/saksham-saini.png",
     portrait: {
-      hair: "crop",
-      tone: "cocoa",
+      hair: "fringe",
+      tone: "honey",
       accessory: "glasses",
-      accent: "#f69272",
+      accent: "#e8e7df",
     },
     overview: [
       "Saksham explores how people stay connected as a conversation grows from a small group into a university-wide network.",
@@ -276,11 +284,13 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Associates",
     focus: "Developer tools",
+    avatar: "/members/dittya-maity.png",
     portrait: {
-      hair: "waves",
-      tone: "peach",
+      hair: "side",
+      tone: "maple",
       accessory: "glasses",
-      accent: "#b097ff",
+      accent: "#2d323e",
+      mustache: true,
     },
     github: "thedittya471",
     linkedin: "dittya-maity25150",
@@ -320,11 +330,12 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Mavens",
     focus: "Execution & networking",
+    avatar: "/members/sayed-al-amaan-zaidi.png",
     portrait: {
-      hair: "quiff",
+      hair: "thin",
       tone: "maple",
       accessory: "beard",
-      accent: "#ffc354",
+      accent: "#2d2a32",
     },
     github: "amaan1114",
     linkedin: "amaan-zaidi-1214801b9",
@@ -363,11 +374,14 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Associates",
     focus: "Applied AI & storage",
+    avatar: "/members/khanak-jain.png",
     portrait: {
       hair: "bob",
       tone: "honey",
       accessory: "hoops",
-      accent: "#ed97bc",
+      accent: "#26334d",
+      long: true,
+      lashes: true,
     },
     github: "khanakjain511",
     linkedin: "khanakjain0511",
@@ -416,6 +430,7 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Mavens",
     focus: "Systems & interfaces",
+    avatar: "/members/yatharth-khandelwal.png",
     portrait: {
       hair: "side",
       tone: "honey",
@@ -482,6 +497,7 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Associates",
     focus: "Edge & caching",
+    avatar: "/members/arpit-chhimpa.png",
     portrait: {
       hair: "crop",
       tone: "honey",
@@ -520,11 +536,13 @@ export const members: readonly Member[] = [
     nickname: "Shard",
     batch: "2024-2028",
     focus: "Data pipelines",
+    avatar: "/members/aryan-vibhuti.png",
     portrait: {
-      hair: "quiff",
-      tone: "maple",
-      accessory: "headphones",
-      accent: "#6bd4b8",
+      hair: "crop",
+      tone: "honey",
+      accessory: "glasses",
+      accent: "#b8c246",
+      beard: true,
     },
     overview: [
       "Aryan works on moving high-volume event streams safely from producers to analytics tables without dropping records or breaking downstream schemas.",
@@ -564,6 +582,8 @@ export const members: readonly Member[] = [
       tone: "peach",
       accessory: "freckles",
       accent: "#8c9eff",
+      long: true,
+      lashes: true,
     },
     overview: [
       "Bhavya explores how students actually search for answers across messy lecture slides, PDFs and codebase notes when exact keywords fall short.",
@@ -603,6 +623,8 @@ export const members: readonly Member[] = [
       tone: "peach",
       accessory: "glasses",
       accent: "#f48fb1",
+      long: true,
+      lashes: true,
     },
     overview: [
       "Devishi cares about the bridge between visual craft and keyboard-accessible primitives so interfaces stay consistent as projects grow.",
@@ -675,11 +697,12 @@ export const members: readonly Member[] = [
     nickname: "Signal",
     batch: "2024-2028",
     focus: "Real-time & sync",
+    avatar: "/members/kevish-sewliya.png",
     portrait: {
-      hair: "waves",
-      tone: "cocoa",
-      accessory: "headphones",
-      accent: "#69c2ff",
+      hair: "crop",
+      tone: "maple",
+      accessory: "none",
+      accent: "#222733",
     },
     overview: [
       "Kevish works on collaborative browser applications that stay responsive even on flaky hostel Wi-Fi and reconcile concurrent edits once reconnected.",
@@ -714,11 +737,12 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Mavens",
     focus: "Cloud & containers",
+    avatar: "/members/kushagar-garg.png",
     portrait: {
-      hair: "quiff",
-      tone: "peach",
+      hair: "fringe",
+      tone: "maple",
       accessory: "glasses",
-      accent: "#7ee081",
+      accent: "#e8eae6",
     },
     overview: [
       "Kushagar builds developer infrastructure that turns manual server setups into reproducible container workflows for student teams.",
@@ -752,11 +776,12 @@ export const members: readonly Member[] = [
     nickname: "Frame",
     batch: "2024-2028",
     focus: "Motion & UI",
+    avatar: "/members/piyush-yadav.png",
     portrait: {
-      hair: "side",
+      hair: "crop",
       tone: "maple",
-      accessory: "glasses",
-      accent: "#b895ff",
+      accessory: "beard",
+      accent: "#b5b8bd",
     },
     github: "PiyushY111",
     overview: [
@@ -791,11 +816,13 @@ export const members: readonly Member[] = [
     nickname: "Index",
     batch: "2024-2028",
     focus: "Database internals",
+    avatar: "/members/rajdeep-sanyal.png",
     portrait: {
-      hair: "crop",
+      hair: "waves",
       tone: "maple",
-      accessory: "freckles",
-      accent: "#ff9a62",
+      accessory: "glasses",
+      accent: "#e8e7e2",
+      mustache: true,
     },
     overview: [
       "Rajdeep digs under query planners and storage engines to see how bytes move on disk when keys split, compact and recover.",
@@ -830,6 +857,7 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Mavens",
     focus: "API infrastructure",
+    avatar: "/members/shreyansh-agrawal.png",
     portrait: {
       hair: "fringe",
       tone: "honey",
@@ -869,11 +897,12 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Mavens",
     focus: "DevOps & observability",
+    avatar: "/members/shubham-rao.png",
     portrait: {
-      hair: "crop",
-      tone: "cocoa",
-      accessory: "beard",
-      accent: "#ffd166",
+      hair: "waves",
+      tone: "peach",
+      accessory: "none",
+      accent: "#e7e9e1",
     },
     overview: [
       "Shubham works on keeping student deployments predictable after launch day by pairing crisp metrics with clear incident visibility.",
@@ -908,6 +937,7 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Associates",
     focus: "Applied ML & vision",
+    avatar: "/members/subrat-kumar.png",
     portrait: {
       hair: "waves",
       tone: "maple",
@@ -1025,11 +1055,13 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Associates",
     focus: "Media & audio tools",
+    avatar: "/members/yuvansh-juneja.png",
     portrait: {
-      hair: "fringe",
-      tone: "peach",
-      accessory: "headphones",
+      hair: "side",
+      tone: "honey",
+      accessory: "none",
       accent: "#72d6ff",
+      mustache: true,
     },
     overview: [
       "Yuvansh builds low-latency media utilities in the browser, turning Web Audio and WebCodecs APIs into lightweight creative tools.",
