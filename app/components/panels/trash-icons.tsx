@@ -1,6 +1,9 @@
+import { useSite } from "@/app/context/site";
 import type { TrashIconKind } from "@/app/data/trash";
 
 export function TrashFileIcon({ kind }: { kind: TrashIconKind }) {
+  const { copy } = useSite();
+
   return (
     <svg
       aria-hidden="true"
@@ -38,7 +41,7 @@ export function TrashFileIcon({ kind }: { kind: TrashIconKind }) {
             fontWeight="700"
             textAnchor="middle"
           >
-            PDF
+            {copy["trash-icons"]["PDF"]}
           </text>
         </>
       )}
@@ -58,7 +61,7 @@ export function TrashFileIcon({ kind }: { kind: TrashIconKind }) {
             fontWeight="700"
             textAnchor="middle"
           >
-            Aa
+            {copy["trash-icons"]["Aa"]}
           </text>
           <path
             d="M14 22h14M14 26.5h14M14 31h14M14 35h10"
@@ -151,7 +154,7 @@ export function TrashFileIcon({ kind }: { kind: TrashIconKind }) {
             fontWeight="700"
             textAnchor="middle"
           >
-            PDF
+            {copy["trash-icons"]["PDF"]}
           </text>
           <path d="M18 24v-2.5a4 4 0 0 1 8 0V24" strokeWidth="1.8" />
           <rect x="15.5" y="24" width="13" height="10" rx="2" fill="#f3cd61" />

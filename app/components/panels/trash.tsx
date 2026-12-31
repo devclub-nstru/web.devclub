@@ -1,5 +1,6 @@
 "use client";
 
+import { useSite } from "@/app/context/site";
 import { useMemo, useState } from "react";
 import {
   AnimatePresence,
@@ -12,7 +13,7 @@ import { Ban, RotateCcw, Search, Undo2, X } from "lucide-react";
 import { Icon, type Shortcut } from "@/app/components/ui/icons";
 import { WindowTools, toolLink } from "@/app/components/window/window-tools";
 import { useDesktop } from "@/app/context/desktop-state";
-import { trashFiles, type TrashFile } from "@/app/data/trash";
+import { type TrashFile } from "@/app/data/trash";
 import { TrashFileIcon } from "./trash-icons";
 
 const trashSpring = {
@@ -56,6 +57,8 @@ function ShortcutTile({
   reduced: boolean;
   onRestore: () => void;
 }) {
+  const { copy } = useSite();
+
   const present = useIsPresent();
 
   return (
@@ -91,7 +94,7 @@ function ShortcutTile({
         className="group/btn mt-2 inline-flex h-7 items-center gap-1 rounded-tool border border-ink/15 bg-paper px-2.5 text-xs font-medium text-ink transition-colors hover:border-violet-300 hover:bg-violet-50 hover:text-violet-950 dark:border-black/35 dark:hover:border-violet-400/50 dark:hover:bg-violet-500/18 dark:hover:text-violet-100"
       >
         <Undo2 className="size-3 transition-transform duration-150 ease-out group-hover/btn:-rotate-12" />
-        Restore
+        {copy["trash"]["Restore"]}
       </motion.button>
     </motion.li>
   );
@@ -134,6 +137,8 @@ function RestrictedFileTile({
 }
 
 export function Trash() {
+  const { trashFiles, copy } = useSite();
+
   const { items, commit, restore } = useDesktop();
   const [query, setQuery] = useState("");
   const [lastRestored, setLastRestored] = useState<{
@@ -163,7 +168,7 @@ export function Trash() {
           file.section === "recent" &&
           (!needle || file.name.toLowerCase().includes(needle)),
       ),
-    [needle],
+    [needle, trashFiles],
   );
 
   const archiveFiles = useMemo(
@@ -173,7 +178,7 @@ export function Trash() {
           file.section === "archive" &&
           (!needle || file.name.toLowerCase().includes(needle)),
       ),
-    [needle],
+    [needle, trashFiles],
   );
 
   const recentCount = matchingShortcuts.length + recentFiles.length;
@@ -234,7 +239,9 @@ export function Trash() {
                 onClick={handleRestoreAll}
               >
                 <Undo2 />
-                <span className="hidden @2xl:inline">Restore all</span>
+                <span className="hidden @2xl:inline">
+                  {copy["trash"]["Restore all"]}
+                </span>
               </motion.button>
             )}
           </AnimatePresence>
@@ -260,11 +267,11 @@ export function Trash() {
               className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ink/15 bg-(--color-surface) px-3.5 py-2.5 text-sm shadow-xs dark:border-black/35"
             >
               <span className="text-ink/85">
-                Restored{" "}
+                {copy["trash"]["Restored"]}{" "}
                 <strong className="font-semibold text-ink">
                   {lastRestored.label}
                 </strong>{" "}
-                to Desktop
+                {copy["trash"]["to Desktop"]}
               </span>
               <div className="flex items-center gap-1.5">
                 <motion.button
@@ -274,7 +281,7 @@ export function Trash() {
                   className="inline-flex h-7 items-center gap-1 rounded-tool border border-ink/15 bg-paper px-2.5 text-xs font-medium text-ink transition-colors hover:border-violet-300 hover:bg-violet-50 hover:text-violet-950 dark:border-black/35 dark:hover:border-violet-400/50 dark:hover:bg-violet-500/18 dark:hover:text-violet-100"
                 >
                   <RotateCcw className="size-3" />
-                  Move back
+                  {copy["trash"]["Move back"]}
                 </motion.button>
                 <button
                   type="button"
@@ -346,14 +353,16 @@ export function Trash() {
             className="grid justify-items-center gap-3 py-14 text-center"
           >
             <Search />
-            <p className="text-sm text-ink/75">No matching files in Trash.</p>
+            <p className="text-sm text-ink/75">
+              {copy["trash"]["No matching files in Trash"]}
+            </p>
             <button
               type="button"
               className={toolLink}
               onClick={() => setQuery("")}
             >
               <RotateCcw className="size-4" />
-              Show all files
+              {copy["trash"]["Show all files"]}
             </button>
           </motion.div>
         )}
