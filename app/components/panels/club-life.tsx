@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import Image from "next/image";
 import { useState } from "react";
 import {
@@ -6,27 +7,7 @@ import {
   ChevronRight,
 } from "@/app/components/ui/doodles";
 import { Icon } from "@/app/components/ui/icons";
-import { cloudPhotos, cloudPhotoUrl } from "@/app/data/cloud";
-import { events } from "@/app/data/events";
-
-const album = [
-  [
-    "IMG-20261031-WA0061.jpg",
-    "Hack Day crew",
-    "Students gathered between rows of auditorium seats",
-  ],
-  ["IMG_3499.HEIC", "Pair programming", "Students working together on laptops"],
-  [
-    "IMG_3733.HEIC",
-    "On the panel",
-    "Panel discussion on the Hacktoberfest stage",
-  ],
-  [
-    "IMG-20261102-WA0023.jpg",
-    "Prize time",
-    "Hack Day winners holding their prize on campus",
-  ],
-] as const;
+import { cloudPhotoUrl } from "@/app/data/cloud";
 
 function Photograph({
   file,
@@ -37,7 +18,11 @@ function Photograph({
   alt: string;
   eager?: boolean;
 }) {
-  const photo = cloudPhotos.find((item) => item.title === file);
+  const { cloudPhotos, copy } = useSite();
+
+  const photo = cloudPhotos.find(
+    (item) => (item.original ?? item.title) === file,
+  );
   const [status, setStatus] = useState<"loading" | "ready" | "failed">(
     "loading",
   );
@@ -47,7 +32,7 @@ function Photograph({
         <span className="mx-auto mb-1">
           <Icon name="Cloud" />
         </span>
-        Photo unavailable
+        {copy["club-life"]["Photo unavailable"]}
       </div>
     );
   return (
@@ -57,11 +42,11 @@ function Photograph({
           aria-hidden
           className="absolute inset-0 grid place-items-center bg-paper text-sm text-ink/65"
         >
-          Loading photo…
+          {copy["club-life"]["Loading photo"]}
         </span>
       )}
       <Image
-        src={cloudPhotoUrl(photo.id, 800)}
+        src={photo.image || cloudPhotoUrl(photo.id, 800)}
         alt={alt}
         fill
         unoptimized
@@ -80,6 +65,7 @@ function Photograph({
 const arrow =
   "grid size-9 place-items-center rounded-tool transition-colors hover:bg-ink/7 motion-safe:active:not-focus-visible:scale-95 [&>svg]:size-4";
 export function Scrapbook() {
+  const { album } = useSite();
   const [current, setCurrent] = useState(0);
   const [instant, setInstant] = useState(false);
   function move(step: number, keyboard: boolean) {
@@ -149,18 +135,6 @@ export function Scrapbook() {
   );
 }
 
-const highlights = [
-  [
-    "2026-10-31",
-    "IMG_3714.HEIC",
-    "Hacktoberfest Hack Day on the auditorium screen",
-  ],
-  [
-    "2026-09-04",
-    "20260904_201554.jpg",
-    "Speaker presenting the Blackbox bootcamp",
-  ],
-] as const;
 const date = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
@@ -168,6 +142,8 @@ const date = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 export function ClubLife() {
+  const { copy, events, campusHighlights: highlights } = useSite();
+
   return (
     <section
       id="about-campus"
@@ -175,7 +151,9 @@ export function ClubLife() {
       aria-label="Campus life"
       className="scroll-mt-5 space-y-5 border-t border-ink/15 pt-7"
     >
-      <h3 className="text-2xl font-semibold tracking-tight">Life on campus</h3>
+      <h3 className="text-2xl font-semibold tracking-tight">
+        {copy["club-life"]["Life on campus"]}
+      </h3>
       {highlights.map(([start, file, alt]) => {
         const item = events.find((event) => event.start === start);
         if (!item) return null;
