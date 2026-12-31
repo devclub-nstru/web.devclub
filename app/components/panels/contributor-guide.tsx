@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { Accordion } from "@base-ui/react/accordion";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
@@ -13,13 +14,6 @@ import {
 } from "@/app/components/ui/doodles";
 import { useState } from "react";
 import { Icon, type Shortcut } from "@/app/components/ui/icons";
-import {
-  communityGuide,
-  discord,
-  newcomerQuestions,
-  organization,
-  sprintSteps,
-} from "@/app/data/club";
 
 const section = "space-y-5 border-t border-ink/12 pt-7 scroll-mt-5";
 const heading = "text-2xl font-semibold tracking-tight text-balance";
@@ -42,33 +36,6 @@ const stages = [
     color: "bg-teal-100 text-teal-800 dark:bg-teal-500/18 dark:text-teal-200",
   },
 ] as const;
-const links = [
-  {
-    icon: "Resources",
-    title: "Read the guide",
-    detail:
-      "Check the code of conduct and contribution guidelines before you start.",
-    label: "Community guide",
-    href: communityGuide,
-  },
-  {
-    icon: "Community",
-    title: "Find a first issue",
-    detail:
-      "Tell the team what you’d like to learn and ask for a small task to try.",
-    label: "Ask on Discord",
-    href: discord,
-  },
-  {
-    icon: "Projects",
-    title: "Propose your change",
-    detail:
-      "Choose a repository and describe your change and how you tested it.",
-    label: "Browse GitHub",
-    href: organization + "?tab=repositories",
-  },
-] as const;
-
 const sprintSpring = {
   type: "spring",
   stiffness: 340,
@@ -79,6 +46,8 @@ const sprintSpring = {
 const sprintEase = [0.22, 1, 0.36, 1] as const;
 
 function Sprint() {
+  const { sprintSteps, copy } = useSite();
+
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
   const [keyboard, setKeyboard] = useState(false);
@@ -102,12 +71,13 @@ function Sprint() {
       <section className={section} aria-label="Build sprint">
         <div className="space-y-2">
           <h3 className={heading}>
-            How DevClub helps you build better products
+            {copy["contributor-guide"]["How DevClub helps you build better"]}
           </h3>
-          <h4 className="pt-2 text-lg font-medium">How a build sprint works</h4>
+          <h4 className="pt-2 text-lg font-medium">
+            {copy["contributor-guide"]["How a build sprint works"]}
+          </h4>
           <p className="text-sm/relaxed text-ink/75">
-            What happens if a volunteer scans the same ticket twice? Follow this
-            example from the first bug report to the fix.
+            {copy["contributor-guide"]["What happens if a volunteer scans"]}
           </p>
         </div>
         <div className="grid items-stretch gap-5 @2xl:grid-cols-2 @2xl:gap-7">
@@ -187,7 +157,9 @@ function Sprint() {
             <div className="overflow-hidden rounded-md border border-ink/15 bg-(--color-surface) shadow-menu">
               <div className="border-b border-ink/10 bg-paper">
                 <div className="flex items-center justify-between gap-2 px-4 py-2 text-xs font-medium text-ink/70">
-                  <span>Campus check-in example</span>
+                  <span>
+                    {copy["contributor-guide"]["Campus check in example"]}
+                  </span>
                   <span className="shrink-0 tabular-nums">
                     {active + 1} / {sprintSteps.length}
                   </span>
@@ -294,23 +266,29 @@ function Sprint() {
 }
 
 export function Questions({ open }: { open: (name: Shortcut) => void }) {
+  const { copy, discord, newcomerQuestions } = useSite();
+
   const [keyboard, setKeyboard] = useState(false);
   return (
     <section id="about-questions" tabIndex={-1} className={section}>
       <div className="grid gap-5 @2xl:grid-cols-[1fr_2fr] @2xl:gap-7">
         <div className="space-y-2">
-          <h3 className={heading}>Good to know</h3>
+          <h3 className={heading}>
+            {copy["contributor-guide"]["Good to know"]}
+          </h3>
           <button
             onClick={() => open("FAQ")}
             className="flex min-h-10 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
           >
-            Browse all FAQs <ChevronRight className="size-4" />
+            {copy["contributor-guide"]["Browse all FAQs"]}{" "}
+            <ChevronRight className="size-4" />
           </button>
           <a
             href={discord}
             className="inline-flex items-center gap-1 text-sm text-ink/75 underline underline-offset-4 hover:text-violet-800 dark:hover:text-violet-300"
           >
-            Ask another question <ArrowUpRight className="size-4" />
+            {copy["contributor-guide"]["Ask another question"]}{" "}
+            <ArrowUpRight className="size-4" />
           </a>
         </div>
         <Accordion.Root
@@ -355,16 +333,47 @@ export function Questions({ open }: { open: (name: Shortcut) => void }) {
 }
 
 export function ContributorGuide() {
+  const { organization, communityGuide, discord } = useSite();
+  const links = [
+    {
+      icon: "Resources",
+      title: "Read the guide",
+      detail:
+        "Check the code of conduct and contribution guidelines before you start.",
+      label: "Community guide",
+      href: communityGuide,
+    },
+    {
+      icon: "Community",
+      title: "Find a first issue",
+      detail:
+        "Tell the team what you’d like to learn and ask for a small task to try.",
+      label: "Ask on Discord",
+      href: discord,
+    },
+    {
+      icon: "Projects",
+      title: "Propose your change",
+      detail:
+        "Choose a repository and describe your change and how you tested it.",
+      label: "Browse GitHub",
+      href: organization + "?tab=repositories",
+    },
+  ] as const;
+
+  const { copy } = useSite();
+
   return (
     <>
       <Sprint />
       <section id="about-contribute" tabIndex={-1} className={section}>
         <div className="grid gap-5 @2xl:grid-cols-[1fr_2fr] @2xl:gap-7">
           <div>
-            <h3 className={heading}>Your first contribution</h3>
+            <h3 className={heading}>
+              {copy["contributor-guide"]["Your first contribution"]}
+            </h3>
             <p className="mt-2 text-sm/relaxed text-ink/75">
-              A missing setup step in a README is a great first fix. Here’s how
-              to get it reviewed.
+              {copy["contributor-guide"]["A missing setup step in a"]}
             </p>
           </div>
           <ol className="divide-y divide-ink/12">
