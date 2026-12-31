@@ -1,14 +1,5 @@
 import { useSite } from "@/app/context/site";
 import {
-  Zap,
-  Music,
-  Star,
-  Flame,
-  Radio,
-  Heart,
-  Rocket,
-  Flower2,
-  Gamepad2,
   Dices,
   Search,
   Users,
@@ -18,24 +9,11 @@ import {
 import { useLayoutEffect, useRef, useState } from "react";
 import { useWindowHistory } from "@/app/context/window-history";
 import { batches, type Member } from "@/app/data/community";
-import { AvatarTracking } from "./avatar-tracking";
 import { WindowTools, toolLink } from "../window/window-tools";
 import { IllustrationPlayback } from "./illustration-motion";
 import { MemberAvatar } from "./member-avatar";
 import { MemberOverview, MemberProjects } from "./member-profile";
 import { PortraitStage } from "./portrait-stage";
-
-const emotes = [
-  Zap,
-  Music,
-  Star,
-  Flame,
-  Radio,
-  Heart,
-  Rocket,
-  Flower2,
-  Gamepad2,
-];
 
 function matches(member: Member, query: string) {
   const text = [
@@ -119,153 +97,147 @@ export function Community() {
   }
   return (
     <IllustrationPlayback>
-      <AvatarTracking>
-        <article
-          ref={article}
-          className="mx-auto max-w-5xl px-3 py-4 @sm:px-6 @3xl:px-10"
-        >
-          {current ? (
-            <>
-              <WindowTools>
-                <button
-                  className={toolLink}
-                  onClick={(e) => visit(undefined, e.detail > 0)}
-                >
-                  <Users />
-                  {copy["community"]["Everyone"]}
-                </button>
-                {group.length > 1 && (
-                  <>
-                    <button
-                      className={toolLink}
-                      aria-label="Previous member"
-                      onClick={(e) =>
-                        visit(
-                          group[(index + group.length - 1) % group.length],
-                          e.detail > 0,
-                        )
-                      }
-                    >
-                      <ChevronLeft />
-                    </button>
-                    <span className="text-xs text-ink/70 tabular-nums">
-                      {index + 1} / {group.length}
-                    </span>
-                    <button
-                      className={toolLink}
-                      aria-label="Next member"
-                      onClick={(e) =>
-                        visit(group[(index + 1) % group.length], e.detail > 0)
-                      }
-                    >
-                      <ChevronRight />
-                    </button>
-                  </>
-                )}
-              </WindowTools>
-            </>
-          ) : null}
-          <div hidden={!!current}>
-            {!current && (
-              <WindowTools
-                label="Search the team"
-                value={query}
-                change={setQuery}
+      <article
+        ref={article}
+        className="mx-auto max-w-5xl px-3 py-4 @sm:px-6 @3xl:px-10"
+      >
+        {current ? (
+          <>
+            <WindowTools>
+              <button
+                className={toolLink}
+                onClick={(e) => visit(undefined, e.detail > 0)}
               >
-                <button
-                  ref={randomButton}
-                  title="Meet someone at random"
-                  aria-label="Surprise me"
-                  disabled={!ordered.length}
-                  className={
-                    toolLink + " disabled:cursor-default disabled:opacity-50"
-                  }
-                  onClick={(e) =>
-                    show(
-                      ordered[Math.floor(Math.random() * ordered.length)],
-                      e.currentTarget,
-                      e.detail > 0,
-                    )
-                  }
-                >
-                  <Dices />
-                  <span className="hidden @min-[54rem]:inline">
-                    {copy["community"]["Surprise me"]}
+                <Users />
+                {copy["community"]["Everyone"]}
+              </button>
+              {group.length > 1 && (
+                <>
+                  <button
+                    className={toolLink}
+                    aria-label="Previous member"
+                    onClick={(e) =>
+                      visit(
+                        group[(index + group.length - 1) % group.length],
+                        e.detail > 0,
+                      )
+                    }
+                  >
+                    <ChevronLeft />
+                  </button>
+                  <span className="text-xs text-ink/70 tabular-nums">
+                    {index + 1} / {group.length}
                   </span>
-                </button>
-              </WindowTools>
-            )}
-            <h3 className="sr-only">{copy["community"]["Meet the team"]}</h3>
-            <p role="status" className="sr-only">
-              {count}
-            </p>
-          </div>
-          <PortraitStage members={members} current={current} pointer={pointer}>
-            {group.length ? (
-              <div
+                  <button
+                    className={toolLink}
+                    aria-label="Next member"
+                    onClick={(e) =>
+                      visit(group[(index + 1) % group.length], e.detail > 0)
+                    }
+                  >
+                    <ChevronRight />
+                  </button>
+                </>
+              )}
+            </WindowTools>
+          </>
+        ) : null}
+        <div hidden={!!current}>
+          {!current && (
+            <WindowTools
+              label="Search the team"
+              value={query}
+              change={setQuery}
+            >
+              <button
+                ref={randomButton}
+                title="Meet someone at random"
+                aria-label="Surprise me"
+                disabled={!ordered.length}
                 className={
-                  current
-                    ? "grid items-center gap-4 border-b border-ink/15 pb-6 @xl:grid-cols-[32%_1fr] @xl:gap-7 @3xl:py-6"
-                    : "grid grid-cols-2 gap-x-2 gap-y-3 @min-[30rem]:grid-cols-3 @min-[30rem]:gap-x-4"
+                  toolLink + " disabled:cursor-default disabled:opacity-50"
+                }
+                onClick={(e) =>
+                  show(
+                    ordered[Math.floor(Math.random() * ordered.length)],
+                    e.currentTarget,
+                    e.detail > 0,
+                  )
                 }
               >
-                {activeSections.flatMap(
-                  ({ batch: sectionBatch, list }, sectionIndex) => [
-                    !current && (
-                      <div
-                        key={`header-${sectionBatch}`}
-                        className={
-                          "col-span-full flex items-baseline justify-between gap-3 border-b border-ink/15 pb-2 " +
-                          (sectionIndex > 0 ? "mt-6" : "")
-                        }
-                      >
-                        <h4 className="text-base font-semibold tracking-tight text-ink @sm:text-lg">
-                          {copy["community"]["Batch"]} {sectionBatch}
-                        </h4>
-                        <span className="text-xs font-medium text-ink/60 tabular-nums">
-                          {list.length}{" "}
-                          {list.length === 1 ? "person" : "people"}
-                        </span>
-                      </div>
-                    ),
-                    ...list.map((member) => (
-                      <MemberButton
-                        key={member.name}
-                        member={member}
-                        selected={current === member}
-                        hidden={!!current && current !== member}
-                        show={show}
-                      />
-                    )),
-                  ],
-                )}
-                {current && (
-                  <div
-                    key={current.name}
-                    className={pointer ? enter : "min-w-0"}
-                  >
-                    <MemberOverview member={current} />
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="grid justify-items-center gap-3 py-16">
-                <Search />
-                <p>{copy["community"]["No matching people or projects"]}</p>
-                <button className={toolLink} onClick={() => setQuery("")}>
-                  {copy["community"]["Show everyone"]}
-                </button>
-              </div>
-            )}
+                <Dices />
+                <span className="hidden @min-[54rem]:inline">
+                  {copy["community"]["Surprise me"]}
+                </span>
+              </button>
+            </WindowTools>
+          )}
+          <h3 className="sr-only">{copy["community"]["Meet the team"]}</h3>
+          <p role="status" className="sr-only">
+            {count}
+          </p>
+        </div>
+        <PortraitStage members={members} current={current} pointer={pointer}>
+          {group.length ? (
+            <div
+              className={
+                current
+                  ? "grid items-center gap-4 border-b border-ink/15 pb-6 @xl:grid-cols-[32%_1fr] @xl:gap-7 @3xl:py-6"
+                  : "grid grid-cols-2 gap-x-2 gap-y-3 @min-[30rem]:grid-cols-3 @min-[30rem]:gap-x-4"
+              }
+            >
+              {activeSections.flatMap(
+                ({ batch: sectionBatch, list }, sectionIndex) => [
+                  !current && (
+                    <div
+                      key={`header-${sectionBatch}`}
+                      className={
+                        "col-span-full flex items-baseline justify-between gap-3 border-b border-ink/15 pb-2 " +
+                        (sectionIndex > 0 ? "mt-6" : "")
+                      }
+                    >
+                      <h4 className="text-base font-semibold tracking-tight text-ink @sm:text-lg">
+                        {copy["community"]["Batch"]} {sectionBatch}
+                      </h4>
+                      <span className="text-xs font-medium text-ink/60 tabular-nums">
+                        {list.length} {list.length === 1 ? "person" : "people"}
+                      </span>
+                    </div>
+                  ),
+                  ...list.map((member) => (
+                    <MemberButton
+                      key={member.name}
+                      member={member}
+                      selected={current === member}
+                      hidden={!!current && current !== member}
+                      show={show}
+                    />
+                  )),
+                ],
+              )}
+              {current && (
+                <div key={current.name} className={pointer ? enter : "min-w-0"}>
+                  <MemberOverview member={current} />
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="grid justify-items-center gap-3 py-16">
+              <Search />
+              <p>{copy["community"]["No matching people or projects"]}</p>
+              <button className={toolLink} onClick={() => setQuery("")}>
+                {copy["community"]["Show everyone"]}
+              </button>
+            </div>
+          )}
 
-            {current && (
-              <div key={current.name} className={pointer ? enter : "min-w-0"}>
-                <MemberProjects member={current} />
-              </div>
-            )}
-          </PortraitStage>
-        </article>
-      </AvatarTracking>
+          {current && (
+            <div key={current.name} className={pointer ? enter : "min-w-0"}>
+              <MemberProjects member={current} />
+            </div>
+          )}
+        </PortraitStage>
+      </article>
     </IllustrationPlayback>
   );
 }
@@ -292,7 +264,6 @@ function MemberButton({
 
   const [stars, setStars] = useState(false);
   const seed = members.indexOf(member);
-  const Emote = emotes[seed % emotes.length];
   return (
     <button
       hidden={hidden}
@@ -301,8 +272,8 @@ function MemberButton({
       title={selected ? "Star eyes" : undefined}
       className={
         selected
-          ? "mx-auto w-36 rounded-full motion-safe:active:not-focus-visible:scale-97 @xl:w-full @xl:max-w-60"
-          : "group/person flex size-full flex-col items-center rounded-xl px-1 py-2 text-center transition-colors hover:bg-violet-100/45 focus-visible:bg-violet-100/60 dark:hover:bg-violet-500/18 dark:focus-visible:bg-violet-500/25"
+          ? "mx-auto w-36 rounded-2xl @xl:w-full @xl:max-w-60"
+          : "group/person flex size-full flex-col items-center rounded-xl px-1 py-2 text-center focus-visible:bg-violet-100/60 dark:focus-visible:bg-violet-500/25"
       }
       onClick={(e) =>
         selected
@@ -317,32 +288,16 @@ function MemberButton({
           (selected ? "w-full" : "w-24 @sm:w-30 @3xl:w-34")
         }
       >
-        <MemberAvatar portrait={member.portrait} seed={seed} stars={stars} />
-        {!selected && (
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 124 116"
-            className="pointer-events-none absolute -inset-1 z-10 w-[108%] opacity-0 group-focus-visible/person:opacity-100 group-focus-visible/person:transition-none motion-safe:scale-90 motion-safe:transition-[scale,opacity] motion-safe:duration-200 motion-safe:ease-settle pointer-fine:group-hover/person:opacity-100 motion-safe:pointer-fine:group-hover/person:scale-100"
-          >
-            <Emote
-              x={3}
-              y={4}
-              size={21}
-              fill={member.portrait.accent}
-              stroke="#392638"
-              strokeWidth={1.65}
-            />
-            <path
-              fill="#bf9ff4"
-              stroke="#563785"
-              d="M112 82Q113 90 120 91Q113 92 112 100Q111 92 104 91Q111 90 112 82Z"
-            />
-          </svg>
-        )}
+        <MemberAvatar
+          avatar={member.avatar}
+          portrait={member.portrait}
+          seed={seed}
+          stars={stars}
+        />
       </span>
       {!selected && (
         <>
-          <strong className="mt-1 text-sm/tight font-semibold tracking-tight text-balance group-hover/person:text-violet-800 @sm:text-base @3xl:text-lg dark:group-hover/person:text-violet-300">
+          <strong className="mt-1 text-sm/tight font-semibold tracking-tight text-balance @sm:text-base @3xl:text-lg">
             {member.name}
           </strong>
           <span className="mt-0.5 text-xs text-ink/70 @sm:text-sm">
