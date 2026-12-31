@@ -13,10 +13,14 @@ services:
       - key: NODE_VERSION
         value: "24"
       - key: DEVCLUB_FRONTEND_URL
-        value: https://devclubos.vercel.app
+        value: https://devclubxnst.com
       - key: DATABASE_URL
         sync: false
-      - key: SIGNET_PUBLISHABLE_KEY
+      - key: KAEL_ISSUER
+        value: https://api.kael.devclubxnst.com
+      - key: KAEL_CLIENT_ID
         sync: false
-      - key: SIGNET_SECRET_KEY
+      - key: KAEL_CLIENT_SECRET
+        sync: false
+      - key: KAEL_ADMIN_PERMISSION
         sync: false

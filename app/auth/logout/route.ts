@@ -1,4 +1,4 @@
-import { go, logout, sameOrigin } from "@/app/server/signet";
+import { go, logout, sameOrigin } from "@/app/server/kael";
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return new Response(null, { status: 403 });
   try {

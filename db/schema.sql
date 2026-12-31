@@ -5,12 +5,13 @@ CREATE TABLE IF NOT EXISTS club_login (
   verifier text NOT NULL,
   expires timestamptz NOT NULL DEFAULT now()+interval '5 minutes'
 );
-CREATE TABLE IF NOT EXISTS club_session (
+DROP TABLE IF EXISTS club_session;
+CREATE TABLE IF NOT EXISTS club_kael_session (
   digest text PRIMARY KEY,
-  subject uuid NOT NULL,
-  member uuid NOT NULL,
-  sid uuid NOT NULL,
-  environment uuid NOT NULL,
+  subject text NOT NULL,
+  email text NOT NULL,
+  sid text,
+  access_token text NOT NULL,
   expires timestamptz NOT NULL DEFAULT now()+interval '4 hours',
   last_seen timestamptz NOT NULL DEFAULT now()
 );

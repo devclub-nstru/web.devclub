@@ -1,5 +1,5 @@
 import "server-only";
-import { admin, sameOrigin } from "./signet";
+import { admin, sameOrigin } from "./kael";
 import { InvalidEdit } from "./fields";
 
 export const failure = (status: number, error: string) =>
@@ -35,7 +35,7 @@ export async function protectedWrite(
     if (err instanceof InvalidEdit) return failure(422, err.message);
     return failure(
       503,
-      "Unable to complete the request. Check Signet and PostgreSQL.",
+      "Unable to complete the request. Check Kael and PostgreSQL.",
     );
   }
 }

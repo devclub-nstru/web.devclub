@@ -1,4 +1,4 @@
-import { go, startLogin } from "@/app/server/signet";
+import { go, startLogin } from "@/app/server/kael";
 export async function GET() {
   try {
     return await startLogin();

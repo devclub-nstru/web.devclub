@@ -9,7 +9,7 @@ import {
   origin,
   ready,
   requestHost,
-} from "../server/signet";
+} from "../server/kael";
 import { snapshot } from "../server/content";
 import Dashboard from "./dashboard";
 
@@ -19,11 +19,11 @@ export const metadata = {
 };
 const messages = {
   config:
-    "Connect PostgreSQL and set your Signet keys in the environment variables. Restart or redeploy to continue.",
-  denied: "This account needs a verified email and the DevClub admin role.",
+    "Connect PostgreSQL and set your Kael credentials in the environment variables. Restart or redeploy to continue.",
+  denied: "This account needs a verified email and access to DevClub Studio.",
   login: "This login could not be verified. Start a new sign-in.",
   unavailable:
-    "Check your PostgreSQL connection and Signet access, then try again.",
+    "Check your PostgreSQL connection and Kael access, then try again.",
   local: "Open Studio at " + origin + "/admin.",
 };
 function Notice({
@@ -46,7 +46,7 @@ function Notice({
               className="rounded-tool bg-tangerine px-4 py-2 font-medium"
               href="/auth/login"
             >
-              Continue with Signet
+              Continue with Kael
             </a>
             <Link href="/" className="underline">
               Desktop
