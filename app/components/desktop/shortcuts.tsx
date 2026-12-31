@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { useEffect, useRef, useState } from "react";
 import { trashDrop } from "@/app/lib/trash-drop";
 import { ShortcutName } from "./shortcut-name";
@@ -193,6 +194,8 @@ export function Shortcuts({
 }: {
   open: (item: Shortcut | "Settings") => void;
 }) {
+  const { copy } = useSite();
+
   const [editing, setEditing] = useState<Shortcut>();
   const [selection, setSelection] = useState<Shortcut[]>([]);
   const { items, commit, saveFailed, preferences } = useDesktop();
@@ -277,9 +280,7 @@ export function Shortcuts({
           className="group/desktop pointer-events-none absolute inset-x-2 top-2 bottom-16 hidden data-hidden:invisible desktop:block group-data-[size=Large]/workspace:[&_button>svg]:size-11 group-data-[size=Small]/workspace:[&_button>svg]:size-7"
         >
           <span className="sr-only" id="shortcut-help">
-            Drag on the desktop or press Space to select shortcuts. Drag or use
-            the arrow keys to move. Press Enter to open. Drop shortcuts onto
-            Trash to remove them.
+            {copy["shortcuts"]["Drag on the desktop or press"]}
           </span>
           {visible.map(({ id: item }, index) => (
             <DesktopIcon
@@ -314,7 +315,7 @@ export function Shortcuts({
           role="status"
           className="absolute bottom-16 left-1/2 z-30 -translate-x-1/2 rounded-lg bg-paper px-4 py-2 text-sm shadow-md"
         >
-          Browser storage unavailable. Changes will last until you reload.
+          {copy["shortcuts"]["Browser storage unavailable Changes will last"]}
         </p>
       )}
     </>

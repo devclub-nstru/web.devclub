@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { ContextMenu } from "@base-ui/react/context-menu";
 import { useState, type ReactNode } from "react";
 import { Glyph } from "@/app/components/ui/icons";
@@ -23,6 +24,8 @@ export function DesktopMenu({
   rename: (id: Shortcut) => void;
   editing: boolean;
 }) {
+  const { copy } = useSite();
+
   const { items, commit, restore, change } = useDesktop();
   const [target, setTarget] = useState<DesktopItem>();
 
@@ -88,7 +91,7 @@ export function DesktopMenu({
                   }}
                 >
                   <Glyph name="open" />
-                  Open
+                  {copy["desktop-menu"]["Open"]}
                 </ContextMenu.Item>
                 {target.id === "Trash" ? (
                   <ContextMenu.Item
@@ -100,7 +103,7 @@ export function DesktopMenu({
                     onClick={() => restore()}
                   >
                     <Glyph name="undo" />
-                    Restore all
+                    {copy["desktop-menu"]["Restore all"]}
                   </ContextMenu.Item>
                 ) : (
                   <>
@@ -109,7 +112,7 @@ export function DesktopMenu({
                       onClick={() => rename(target.id)}
                     >
                       <Glyph name="rename" />
-                      Rename
+                      {copy["desktop-menu"]["Rename"]}
                     </ContextMenu.Item>
                     <ContextMenu.Separator className="mx-2 my-1 h-px bg-ink/10" />
                     <ContextMenu.Item
@@ -122,7 +125,7 @@ export function DesktopMenu({
                       }}
                     >
                       <Glyph name="trash" />
-                      Move to Trash
+                      {copy["desktop-menu"]["Move to Trash"]}
                     </ContextMenu.Item>
                   </>
                 )}
@@ -134,7 +137,7 @@ export function DesktopMenu({
                   onClick={() => window.location.reload()}
                 >
                   <Glyph name="refresh" />
-                  Refresh
+                  {copy["desktop-menu"]["Refresh"]}
                 </ContextMenu.Item>
                 <ContextMenu.Separator className="mx-2 my-1 h-px bg-ink/10" />
                 <ContextMenu.SubmenuRoot>
@@ -144,7 +147,9 @@ export function DesktopMenu({
                     className={item}
                   >
                     <Glyph name="sort" />
-                    <span className="flex-1">Sort icons</span>
+                    <span className="flex-1">
+                      {copy["desktop-menu"]["Sort icons"]}
+                    </span>
                     <Glyph name="chevron" />
                   </ContextMenu.SubmenuTrigger>
                   <ContextMenu.Portal>
@@ -162,13 +167,13 @@ export function DesktopMenu({
                           className={item}
                           onClick={() => arrange("asc")}
                         >
-                          Name (A–Z)
+                          {copy["desktop-menu"]["Name A Z"]}
                         </ContextMenu.Item>
                         <ContextMenu.Item
                           className={item}
                           onClick={() => arrange("desc")}
                         >
-                          Name (Z–A)
+                          {copy["desktop-menu"]["Name Z A"]}
                         </ContextMenu.Item>
                       </ContextMenu.Popup>
                     </ContextMenu.Positioner>
@@ -179,7 +184,7 @@ export function DesktopMenu({
                   onClick={() => arrange("reset")}
                 >
                   <Glyph name="grid" />
-                  Reset positions
+                  {copy["desktop-menu"]["Reset positions"]}
                 </ContextMenu.Item>
                 <ContextMenu.Separator className="mx-2 my-1 h-px bg-ink/10" />
                 <ContextMenu.Item
@@ -190,7 +195,7 @@ export function DesktopMenu({
                   }}
                 >
                   <Glyph name="settings" />
-                  Settings
+                  {copy["desktop-menu"]["Settings"]}
                 </ContextMenu.Item>
               </>
             )}
