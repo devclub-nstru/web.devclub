@@ -183,6 +183,7 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Associates",
     focus: "Backend & ML",
+    avatar: "/members/shikhar-srivastava.png",
     portrait: {
       hair: "fringe",
       tone: "honey",
@@ -577,6 +578,7 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Associates",
     focus: "Search & ranking",
+    avatar: "/members/bhavya-saini.png",
     portrait: {
       hair: "waves",
       tone: "peach",
@@ -618,6 +620,7 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Associates",
     focus: "Design systems",
+    avatar: "/members/devishi-grover.png",
     portrait: {
       hair: "bob",
       tone: "peach",
@@ -659,6 +662,7 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Associates",
     focus: "Backend & reliability",
+    avatar: "/members/kapish-garg.png",
     portrait: {
       hair: "fringe",
       tone: "honey",
@@ -977,6 +981,7 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Associates",
     focus: "Networking & queues",
+    avatar: "/members/swastik-mishra.png",
     portrait: {
       hair: "side",
       tone: "peach",
@@ -1016,6 +1021,7 @@ export const members: readonly Member[] = [
     batch: "2025-2029",
     role: "Associates",
     focus: "Full-stack web",
+    avatar: "/members/vansh-jain.png",
     portrait: {
       hair: "quiff",
       tone: "honey",
