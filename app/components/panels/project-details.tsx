@@ -341,7 +341,35 @@ function ProductShowcase({ project }: { project: Project }) {
           </div>
         )}
       </div>
-
+      {images.length > 1 && (
+        <div className="flex items-center justify-center gap-1.5 overflow-x-auto py-0.5">
+          {images.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              aria-label={`View screenshot ${i + 1}`}
+              aria-current={active === i ? "true" : undefined}
+              onClick={() => setActive(i)}
+              className={
+                "relative h-10 w-16 shrink-0 overflow-hidden rounded border transition-colors " +
+                (active === i
+                  ? "border-[#855bc7] ring-2 ring-[#855bc7]/30"
+                  : "border-ink/15 opacity-70 hover:opacity-100")
+              }
+            >
+              <Image
+                unoptimized
+                src={src}
+                alt=""
+                width={128}
+                height={72}
+                referrerPolicy="no-referrer"
+                className="size-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
       <figcaption className="flex flex-wrap items-center justify-center gap-x-2 text-center text-xs text-ink/65">
         <span>
           {project.name} ·{" "}
