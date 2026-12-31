@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { useState, useEffect, useRef } from "react";
 import {
   Check,
@@ -8,23 +9,20 @@ import {
   Tag,
   ArrowRight,
 } from "@/app/components/ui/doodles";
-import { projects } from "@/app/data/club";
+
 import { brandLogos } from "./brand-logos";
 import { useReducedMotion } from "motion/react";
 
 const control =
   "inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-ink/15 bg-(--color-surface) shadow-sm transition-[background-color,scale] duration-150 ease-out hover:bg-ink/8 motion-safe:active:not-focus-visible:scale-95 [&>svg]:size-4";
-const tasks = [
-  "Review the design",
-  "Test the interaction",
-  "Open a pull request",
-];
 const steps = [
   { icon: GitPullRequest, label: "Issue opened" },
   { icon: Tag, label: "Add label" },
   { icon: Bell, label: "Notify team" },
 ];
 export function ProjectPreview({ index }: { index: number }) {
+  const { projects, copy, tasks } = useSite();
+
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -53,7 +51,7 @@ export function ProjectPreview({ index }: { index: number }) {
       );
     }, 1400);
     return () => clearInterval(timer);
-  }, [visible, playing]);
+  }, [visible, playing, tasks]);
   return (
     <div
       ref={ref}
@@ -68,7 +66,7 @@ export function ProjectPreview({ index }: { index: number }) {
       {index === 0 ? (
         <div className="w-full max-w-72 rounded-lg border border-ink/15 bg-(--color-surface) p-3 shadow-menu">
           <div className="mb-2 flex items-center justify-between text-sm font-medium">
-            Component review
+            {copy["project-preview"]["Component review"]}{" "}
             <span className="text-xs text-ink/65 tabular-nums">
               {checked.length} / 3
             </span>
