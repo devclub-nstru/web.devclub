@@ -80,9 +80,9 @@ const choices: Record<string, readonly string[]> = {
   status: ["Scoped", "Concept", "Partially built"],
   level: levels,
   topic: Object.keys(topics),
-  hair: ["quiff", "waves", "bob", "side", "crop", "fringe"],
+  hair: ["quiff", "waves", "bob", "side", "crop", "fringe", "thin"],
   tone: ["peach", "maple", "cocoa", "honey"],
-  accessory: ["glasses", "beard", "freckles", "headphones", "hoops"],
+  accessory: ["glasses", "beard", "freckles", "headphones", "hoops", "none"],
   art: artwork,
   answer: ["0", "1", "2"],
 };
@@ -106,7 +106,8 @@ const pretty = (s: string) =>
     .replace(/([a-z])([A-Z])/g, "$1 $2")
     .replace(/[-_]/g, " ")
     .replace(/^./, (c) => c.toUpperCase());
-const imagePattern = /^(\/api\/media\/[a-f0-9-]{36}|\/projects\/[\w./-]+)$/;
+const imagePattern =
+  /^(\/api\/media\/[a-f0-9-]{36}|\/(?:projects|members)\/[\w./-]+)$/;
 const validUrl = (value: string) => {
   if (!URL.canParse(value)) return false;
   const url = new URL(value);
@@ -193,7 +194,7 @@ function fieldType(
   if (
     root === "wallpapers" ||
     path.includes("screenshots") ||
-    ["image", "logo", "coverImage", "screenshot"].includes(name)
+    ["image", "logo", "coverImage", "screenshot", "avatar"].includes(name)
   )
     return { kind: "image" };
   if (name === "email" || root === "contact") return { kind: "email" };

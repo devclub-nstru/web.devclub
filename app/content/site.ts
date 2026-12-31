@@ -196,6 +196,7 @@ export function defaults(issues: readonly NewsletterIssue[]) {
     walkthroughs,
     members: members.map((member): Member => ({
       ...member,
+      avatar: member.avatar ?? "",
       projects: member.projects.map((project) => ({
         ...project,
         repo: project.repo ?? "",
