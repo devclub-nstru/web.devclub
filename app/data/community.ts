@@ -937,7 +937,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Subrat Kumar",
-    nickname: "da**a",
+    nickname: "logitech",
     batch: "2025-2029",
     role: "Associates",
     focus: "Applied ML & vision",
