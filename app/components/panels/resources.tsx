@@ -1,13 +1,9 @@
+import { useSite } from "@/app/context/site";
 import { WindowTools } from "../window/window-tools";
 import { Search } from "@/app/components/ui/doodles";
 import { type MouseEvent, useLayoutEffect, useRef, useState } from "react";
 import { useWindowHistory } from "@/app/context/window-history";
-import {
-  matchesSearch,
-  resources,
-  topics,
-  type Resource,
-} from "@/app/data/resources";
+import { matchesSearch, topics, type Resource } from "@/app/data/resources";
 import { useResourceProgress } from "@/app/hooks/resource-progress";
 import { IllustrationPlayback } from "./illustration-motion";
 import { ResourceGuide } from "./resource-guide";
@@ -17,6 +13,8 @@ const chip =
   "min-h-8 rounded-md border border-ink/15 bg-(--color-surface) px-2 text-xs font-medium text-ink/75 transition-colors hover:border-ink/35 focus-visible:transition-none aria-pressed:border-violet-300 aria-pressed:bg-violet-100 aria-pressed:text-violet-950 dark:aria-pressed:border-violet-400/50 dark:aria-pressed:bg-violet-500/22 dark:aria-pressed:text-violet-100 @min-[30rem]:px-3 @min-[30rem]:text-sm";
 
 export function Resources() {
+  const { resources, copy } = useSite();
+
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState(0);
   const { marks, toggle, warning } = useResourceProgress();
@@ -75,8 +73,7 @@ export function Resources() {
             role="alert"
             className="mb-3 rounded-md bg-amber-100 p-2 text-sm dark:bg-amber-500/20 dark:text-amber-100"
           >
-            Browser storage unavailable. Changes may be lost when you close
-            Resources.
+            {copy["resources"]["Browser storage unavailable Changes may be"]}
           </p>
         )}
         {current && (
@@ -123,12 +120,14 @@ export function Resources() {
               ) : (
                 <div className="grid justify-items-center gap-3 rounded-xl border border-dashed border-ink/20 px-4 py-9 text-center">
                   <Search size={24} />
-                  <h4 className="font-semibold">No matching resources</h4>
+                  <h4 className="font-semibold">
+                    {copy["resources"]["No matching resources"]}
+                  </h4>
                   <p className="text-sm text-ink/70">
-                    Try another topic or search term.
+                    {copy["resources"]["Try another topic or search term"]}
                   </p>
                   <button className={chip} onClick={clear}>
-                    Browse all resources
+                    {copy["resources"]["Browse all resources"]}
                   </button>
                 </div>
               )}
