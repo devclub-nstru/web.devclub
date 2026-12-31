@@ -179,7 +179,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Shikhar Srivastava",
-    nickname: "404 sleep",
+    nickname: "pan masala",
     batch: "2025-2029",
     role: "Associates",
     focus: "Backend & ML",
@@ -574,7 +574,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Bhavya Saini",
-    nickname: "ctrl+f",
+    nickname: "excited atom",
     batch: "2025-2029",
     role: "Associates",
     focus: "Search & ranking",
@@ -616,7 +616,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Devishi Grover",
-    nickname: "pixel police",
+    nickname: "pixel perfect",
     batch: "2025-2029",
     role: "Associates",
     focus: "Design systems",
@@ -777,7 +777,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Piyush Yadav",
-    nickname: "huge dictator",
+    nickname: "third floor",
     batch: "2024-2028",
     focus: "Motion & UI",
     avatar: "/members/piyush-yadav.png",
@@ -897,7 +897,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Shubham Rao",
-    nickname: "internship",
+    nickname: "404 Not Found",
     batch: "2025-2029",
     role: "Mavens",
     focus: "DevOps & observability",
