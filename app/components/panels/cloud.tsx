@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import Image from "next/image";
 import { useInView } from "motion/react";
 import {
@@ -8,7 +9,7 @@ import {
 } from "@/app/components/ui/doodles";
 import { Camera } from "./cloud-icons";
 import { useCallback, useLayoutEffect, useRef, useState, useMemo } from "react";
-import { cloudPhotoUrl, cloudPhotos, type CloudPhoto } from "@/app/data/cloud";
+import { cloudPhotoUrl, type CloudPhoto } from "@/app/data/cloud";
 import { toolLink } from "../window/window-tools";
 import { CloudTools, fitsFormat, type PhotoFormat } from "./cloud-tools";
 import { useCloudBookmarks } from "@/app/hooks/cloud-bookmarks";
@@ -75,11 +76,11 @@ function PhotoTile({
                 style={{ aspectRatio: "inherit" }}
               >
                 <source
-                  srcSet={`${cloudPhotoUrl(photo.id, 420)} 420w, ${cloudPhotoUrl(photo.id, 900)} 900w`}
+                  srcSet={`${photo.image || cloudPhotoUrl(photo.id, 420)} 420w, ${photo.image || cloudPhotoUrl(photo.id, 900)} 900w`}
                   sizes="auto, 260px"
                 />
                 <Image
-                  src={cloudPhotoUrl(photo.id, 900)}
+                  src={photo.image || cloudPhotoUrl(photo.id, 900)}
                   alt={photo.title}
                   width={photo.width}
                   height={photo.height}
@@ -119,6 +120,8 @@ function PhotoTile({
 }
 
 export function Cloud() {
+  const { cloudPhotos, copy } = useSite();
+
   const { saved, toggle, warning } = useCloudBookmarks();
   const [grid, setGrid] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
@@ -144,7 +147,7 @@ export function Cloud() {
       results,
       photos: results.filter((photo) => fitsFormat(photo, format)),
     };
-  }, [query, format, savedOnly, saved]);
+  }, [query, format, savedOnly, saved, cloudPhotos]);
   function reset() {
     setQuery("");
     setSavedOnly(false);
@@ -222,8 +225,7 @@ export function Cloud() {
           className="mb-3 rounded-md bg-amber-100 p-2 text-sm dark:bg-amber-500/20 dark:text-amber-100"
           role="alert"
         >
-          Browser storage is unavailable. Saved photos may be lost when you
-          close Cloud.
+          {copy["cloud"]["Browser storage is unavailable Saved photos"]}
         </p>
       )}
       <div className="mb-4 flex items-center justify-between gap-2 border-b border-ink/10 pb-3">
@@ -267,7 +269,7 @@ export function Cloud() {
               : "No matching photos in this folder."}
           </p>
           <button type="button" className={toolLink} onClick={reset}>
-            Show all photos
+            {copy["cloud"]["Show all photos"]}
           </button>
         </div>
       )}
