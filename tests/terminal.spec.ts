@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { ADMIN_BOOTSTRAP_COMMAND } from "../app/lib/cli/commands";
 
 test("Terminal opens from desktop, executes commands, and enforces allowlist safety", async ({
   page,
@@ -41,9 +42,9 @@ test("Terminal opens from desktop, executes commands, and enforces allowlist saf
   await expect(frame).toContainText("Desktop shortcuts");
   await expect(frame).toContainText("terminal");
 
-  await input.fill("projects list --query tekron");
+  await input.fill("projects list --query kizuna");
   await input.press("Enter");
-  await expect(frame).toContainText("Tekron");
+  await expect(frame).toContainText("Kizuna");
 
   await input.fill(`faq show ${firstFaqId}`);
   await input.press("Enter");
@@ -71,9 +72,31 @@ test("Terminal opens from desktop, executes commands, and enforces allowlist saf
   await input.press("Control+l");
   await expect(frame).not.toContainText("devclub-os-cli 1.0.0");
 
+  await input.fill("admin");
+  await input.press("Enter");
+  await expect(frame).toContainText("command not found: admin");
+  await expect(page).not.toHaveURL(/\/admin/);
+
+  await input.fill("open admin");
+  await input.press("Enter");
+  await expect(frame).toContainText('Unknown panel "admin"');
+  await expect(page).not.toHaveURL(/\/admin/);
+
   await input.fill("open projects");
   await input.press("Enter");
   await expect(page.getByRole("dialog", { name: "Projects" })).toBeVisible();
+});
+
+test("Terminal requires full studio bootstrap command to open /admin", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#panel/terminal");
+  const frame = page.getByRole("dialog", { name: "Terminal" });
+  const input = frame.getByLabel("Terminal command input");
+  await input.fill(ADMIN_BOOTSTRAP_COMMAND);
+  await input.press("Enter");
+  await expect(page).toHaveURL(/\/admin$/);
 });
 
 test("Terminal lists and restores trashed desktop shortcuts", async ({
