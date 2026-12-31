@@ -1,10 +1,11 @@
+import { useSite } from "@/app/context/site";
 import { Menu } from "@base-ui/react/menu";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { MenuSurface } from "@/app/components/ui/menu-surface";
-import { sections } from "@/app/data/content";
+
 import { Glyph, Icon } from "@/app/components/ui/icons";
 
-type Topic = keyof typeof sections;
+type Topic = keyof import("@/app/content/site").Site["sections"];
 type Entry = { title: string; topic: Topic; heading: string; related: Topic[] };
 const entries: Entry[] = [
   {
@@ -44,17 +45,6 @@ const entries: Entry[] = [
     related: ["About", "Projects", "FAQ"],
   },
 ];
-const labels: Record<Topic, string> = {
-  About: "About DevClub",
-  Projects: "Browse projects",
-  Events: "Workshops & hackathons",
-  Resources: "Learning resources",
-  Terminal: "DevClub terminal",
-  Community: "Meet the team",
-  Newsletter: "Club newsletter",
-  Cloud: "Cloud storage & tools",
-  FAQ: "Frequently asked questions",
-};
 function LinkIcon({ href }: { href: string }) {
   if (href.endsWith("/Open-Source-Tracker-NST")) return <Glyph name="chart" />;
   if (href.endsWith("/tekron-2.0-APK")) return <Glyph name="ticket" />;
@@ -84,6 +74,8 @@ function MenuContent({
   entry: Entry;
   open: (id: Topic) => void;
 }) {
+  const { sections, navLabels: labels } = useSite();
+
   const { topic, heading: group, related } = entry;
   const links = sections[topic].links;
   return (
@@ -170,6 +162,7 @@ export function Navigation({
 }: {
   open: (id: Topic | "Join DevClub") => void;
 }) {
+  const { shortcuts } = useSite();
   const actions = useRef<Menu.Root.Actions>(null);
   const [phase, setPhase] = useState<Phase>("closed");
   return (
@@ -211,8 +204,8 @@ export function Navigation({
               const isJoin = entry.title === "Join DevClub";
               return (
                 <Menu.Trigger
-                  key={entry.title}
-                  data-section={entry.title}
+                  key={shortcuts[entry.title] ?? entry.title}
+                  data-section={shortcuts[entry.title] ?? entry.title}
                   payload={entry}
                   openOnHover
                   delay={phase === "closed" ? 100 : 25}
@@ -224,7 +217,7 @@ export function Navigation({
                     open(isJoin ? "Join DevClub" : entry.topic);
                   }}
                 >
-                  {entry.title}
+                  {shortcuts[entry.title] ?? entry.title}
                   {isJoin && <Glyph name="external" />}
                 </Menu.Trigger>
               );
