@@ -870,6 +870,63 @@ const illustrations = {
       </Part>
     </>
   ),
+  fest: (
+    <>
+      <Block x={-36} y={-28} w={72} d={54} h={9} color="gold">
+        <rect x="8" y="8" width="22" height="16" rx="2.5" fill="#fff8ef" />
+        <rect x="36" y="8" width="28" height="16" rx="2.5" fill="#93efcf" />
+        <rect x="8" y="30" width="56" height="16" rx="2.5" fill="#c7b0ff" />
+      </Block>
+      <Part duration={3500} frames={lift(8, 0.7)} linear>
+        <Block
+          x={-20}
+          y={-6}
+          z={10}
+          w={44}
+          d={28}
+          h={14}
+          color="violet"
+          front={
+            <>
+              <circle cx="10" cy="7" r="2" fill="#ffdc73" stroke="none" />
+              <circle cx="22" cy="7" r="2" fill="#71ffd2" stroke="none" />
+              <circle cx="34" cy="7" r="2" fill="#ffaaa1" stroke="none" />
+            </>
+          }
+        >
+          <path fill="#ffdc73" d="m22 4 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" />
+        </Block>
+      </Part>
+    </>
+  ),
+  arena: (
+    <>
+      <Block x={-26} y={-18} w={52} d={30} h={6} color="blue" />
+      <Screen color="blue">
+        <path
+          d="m24 14-8 6 8 6M56 14l8 6-8 6M44 12l-8 16"
+          stroke="#93efcf"
+          strokeWidth="2.8"
+        />
+        <rect
+          x="14"
+          y="34"
+          width="52"
+          height="4"
+          rx="2"
+          fill="#ffdc73"
+          stroke="none"
+        />
+      </Screen>
+      <Block x={-32} y={10} w={18} d={18} h={16} color="mint" />
+      <Part duration={3200} frames={lift(7, 0.65)} linear>
+        <Block x={-9} y={10} w={18} d={18} h={24} color="gold">
+          <path d="M5 9h8M9 5v8" stroke="#332e45" strokeWidth="2.2" />
+        </Block>
+      </Part>
+      <Block x={14} y={10} w={18} d={18} h={12} color="violet" />
+    </>
+  ),
 };
 
 export function ProjectArt({
