@@ -151,7 +151,7 @@ test("Community search, profile history and reduced motion work at phone width",
   await expect(result).toBeFocused();
 });
 
-test("Visible portraits follow the pointer and settle when motion is reduced", async ({
+test("Portraits remain static 2D illustrations on hover without running animations", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -163,22 +163,14 @@ test("Visible portraits follow the pointer and settle when motion is reduced", a
   await expect(frame.getByText("Ask to join DevClub")).toHaveCount(0);
   const member = frame.getByRole("button", { name: /Abhimanyu/ });
   await member.scrollIntoViewIfNeeded();
-  const position = () =>
-    member
-      .locator("[data-avatar-head],[data-avatar-gaze]")
-      .evaluateAll((nodes) =>
-        nodes.map((node) =>
-          Math.sign(new DOMMatrix(getComputedStyle(node).transform).m41),
-        ),
-      );
   await frame.getByText("Sarthak Gupta").hover();
-  await expect.poll(position).toEqual([1, 1, 1]);
-  await frame.getByText("Nimit Sharma").hover();
-  await expect.poll(position).toEqual([-1, -1, -1]);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect.poll(position).toEqual([0, 0, 0]);
-  await frame.getByText("Sarthak Gupta").hover();
-  expect(await position()).toEqual([0, 0, 0]);
+  await expect(member.locator("[data-portrait] img")).toBeVisible();
+  await expect(member.locator("[data-portrait] svg")).toHaveCount(0);
+  expect(
+    await member
+      .locator("[data-portrait]")
+      .evaluate((portrait) => portrait.getAnimations({ subtree: true }).length),
+  ).toBe(0);
 });
 
 test("A scrolled portrait expands in place and reverses without a jump", async ({
