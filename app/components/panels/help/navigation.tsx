@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { motion, useReducedMotion, useSpring } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
@@ -18,7 +19,7 @@ import {
   Trophy,
   type DoodleIcon,
 } from "@/app/components/ui/doodles";
-import { questions } from "@/app/data/faq";
+
 import { isTopic, type Section } from "@/app/lib/help";
 import { ToolFilter } from "../../window/tool-filter";
 
@@ -83,6 +84,8 @@ export function Sidebar({
   saved,
   animate,
 }: NavProps & { saved: number; animate: boolean }) {
+  const { copy, questions } = useSite();
+
   const [small, setSmall] = useState(false);
   const [expandedWidth, setExpandedWidth] = useState(208);
   const navRef = useRef<HTMLElement>(null);
@@ -148,7 +151,7 @@ export function Sidebar({
           }
           className="overflow-hidden whitespace-nowrap"
         >
-          EXPLORE
+          {copy["navigation"]["EXPLORE"]}
         </motion.span>
         <motion.button
           onClick={() => setSmall(!small)}
