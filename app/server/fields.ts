@@ -66,6 +66,12 @@ const artwork = [
   "cluster",
   "mesh",
   "canvas",
+  "academy",
+  "meeting",
+  "collab",
+  "formflow",
+  "fest",
+  "arena",
 ];
 const choices: Record<string, readonly string[]> = {
   kind: ["Hackathon", "Masterclass", "Community"],
@@ -100,7 +106,7 @@ const pretty = (s: string) =>
     .replace(/([a-z])([A-Z])/g, "$1 $2")
     .replace(/[-_]/g, " ")
     .replace(/^./, (c) => c.toUpperCase());
-const imagePattern = /^\/api\/media\/[a-f0-9-]{36}$/;
+const imagePattern = /^(\/api\/media\/[a-f0-9-]{36}|\/projects\/[\w./-]+)$/;
 const validUrl = (value: string) => {
   if (!URL.canParse(value)) return false;
   const url = new URL(value);
@@ -184,13 +190,20 @@ function fieldType(
             ? choices[name]
             : undefined;
   if (options) return { kind: "choice", options: [...options] };
-  if (root === "wallpapers" || ["image", "logo", "coverImage"].includes(name))
+  if (
+    root === "wallpapers" ||
+    path.includes("screenshots") ||
+    ["image", "logo", "coverImage", "screenshot"].includes(name)
+  )
     return { kind: "image" };
   if (name === "email" || root === "contact") return { kind: "email" };
   if (["start", "end", "publishedAt"].includes(name)) return { kind: "date" };
   if (name === "accent") return { kind: "color" };
   if (name === "issue") return { kind: "number" };
-  if (/^(https?:|mailto:)/i.test(value) || ["live", "url"].includes(name))
+  if (
+    /^(https?:|mailto:)/i.test(value) ||
+    ["live", "url", "video", "evidence", "portfolio"].includes(name)
+  )
     return { kind: "url" };
   return { kind: "text" };
 }
