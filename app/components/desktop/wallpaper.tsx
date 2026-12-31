@@ -40,7 +40,7 @@ export function Wallpaper({ preview = false }: { preview?: boolean }) {
     style,
     fill: true,
     unoptimized: true,
-    onError: () => failWallpaper(src),
+    onError: () => failWallpaper(wallpaper),
     className: blur ? "scale-110" : "",
   };
   if (preview)
@@ -58,6 +58,8 @@ export function Wallpaper({ preview = false }: { preview?: boolean }) {
         {...shared}
         referrerPolicy="no-referrer"
         alt=""
+        data-startup=""
+        loading={campus ? undefined : "eager"}
         preload={campus}
         className={
           shared.className +
@@ -73,6 +75,8 @@ export function Wallpaper({ preview = false }: { preview?: boolean }) {
       >
         <Image
           {...shared}
+          data-startup=""
+          loading="eager"
           alt=""
           referrerPolicy="no-referrer"
           className={

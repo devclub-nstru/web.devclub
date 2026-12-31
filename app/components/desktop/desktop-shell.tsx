@@ -1,11 +1,14 @@
 "use client";
 
 import { useSite } from "@/app/context/site";
+import { BootScreen } from "./boot-screen";
+import { useDesktopBoot } from "@/app/hooks/desktop-boot";
 import { Wallpaper } from "./wallpaper";
 import { MenuClock } from "./menu-clock";
 import { AnimatePresence } from "motion/react";
 import Image from "next/image";
 import {
+  type RefObject,
   useCallback,
   useEffect,
   useEffectEvent,
@@ -55,7 +58,30 @@ export function DesktopShell({
 
 function Desktop() {
   const { copy, brand } = useSite();
+  const { desktop, hydrated, ready, started } = useDesktopBoot();
+  return (
+    <>
+      {!started && (
+        <BootScreen
+          name={copy["desktop-shell"]["DevClub"]}
+          logo={brand.logo}
+          hydrated={hydrated}
+          ready={ready}
+        />
+      )}
+      <DesktopSurface desktop={desktop} started={started} />
+    </>
+  );
+}
 
+function DesktopSurface({
+  desktop,
+  started,
+}: {
+  desktop: RefObject<HTMLElement | null>;
+  started: boolean;
+}) {
+  const { copy, brand } = useSite();
   const { label, items, preferences } = useDesktop();
 
   const [windows, setWindows] = useState<Entry[]>([]);
@@ -156,11 +182,13 @@ function Desktop() {
   }, [active, dismiss]);
   return (
     <main
+      ref={desktop}
+      inert={!started}
       data-fit={preferences.fit === "Fit" || undefined}
       onPointerDownCapture={() => {
         keyboardInput.current = false;
       }}
-      className="relative isolate flex h-dvh min-h-80 flex-col overflow-clip bg-[#aabd81] pt-[max(0.625rem,env(safe-area-inset-top))] pr-[max(0.625rem,env(safe-area-inset-right))] pb-[max(0.625rem,env(safe-area-inset-bottom))] pl-[max(0.625rem,env(safe-area-inset-left))] text-ink data-fit:bg-zinc-900"
+      className="relative isolate flex h-dvh min-h-80 flex-col overflow-clip bg-[#aabd81] pt-[max(0.625rem,env(safe-area-inset-top))] pr-[max(0.625rem,env(safe-area-inset-right))] pb-[max(0.625rem,env(safe-area-inset-bottom))] pl-[max(0.625rem,env(safe-area-inset-left))] text-ink inert:invisible data-fit:bg-zinc-900"
     >
       <Wallpaper />
       <header
@@ -171,6 +199,8 @@ function Desktop() {
         <h1 className="mr-auto flex items-center gap-2 px-1 text-xl font-normal tracking-tight desktop:mr-5">
           <Image
             unoptimized
+            data-startup=""
+            loading="eager"
             src={brand.logo || fox}
             width={33}
             height={32}
@@ -258,7 +288,7 @@ function Desktop() {
                 snapshots={snapshots}
                 dockVisible={dock.length > 0}
                 name={name}
-                active={name === active}
+                active={started && name === active}
                 status={status}
                 dismiss={dismiss}
                 open={open}
