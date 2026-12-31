@@ -35,6 +35,8 @@ function ProjectCard({
           <span>{projectSource(project)}</span>
           <span aria-hidden="true">·</span>
           <span>{project.category}</span>
+          <span aria-hidden="true">·</span>
+          <span className="text-ink/80">{project.stage}</span>
         </div>
         <h4>
           <button
@@ -48,7 +50,7 @@ function ProjectCard({
         <p className="mt-1 text-sm/relaxed text-ink/75">{project.summary}</p>
         {!compact && (
           <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
-            {project.tags.slice(0, 2).map((tag) => (
+            {project.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
                 className="rounded border border-ink/10 bg-paper px-1.5 py-0.5 text-xs text-ink/75"
@@ -109,6 +111,12 @@ export function Projects() {
       project.name,
       project.repo,
       project.category,
+      project.stage,
+      project.timeline,
+      project.license,
+      project.tagline,
+      project.audience,
+      ...project.domains,
       project.summary,
       project.overview,
       ...project.highlights,
