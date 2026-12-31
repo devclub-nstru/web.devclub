@@ -1,9 +1,10 @@
 "use client";
 
+import { useSite } from "@/app/context/site";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { RefreshCw } from "@/app/components/ui/doodles";
 import { useState } from "react";
-import { showcaseSets } from "@/app/data/club";
+
 import { brandLogos } from "./brand-logos";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
@@ -47,6 +48,8 @@ const itemVariants = {
 };
 
 export function AboutShowcase() {
+  const { showcaseSets } = useSite();
+
   const [index, setIndex] = useState(0);
   const [keyboard, setKeyboard] = useState(false);
   const active = showcaseSets[index];
