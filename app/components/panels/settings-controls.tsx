@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { useDesktop } from "@/app/context/desktop-state";
@@ -119,6 +120,8 @@ function Range({
   );
 }
 export function Appearance() {
+  const { copy } = useSite();
+
   const { preferences: p, update } = useDesktop();
   return (
     <>
@@ -130,13 +133,13 @@ export function Appearance() {
           change={(mode) => update({ mode })}
         />
         <p className="py-3 text-sm text-ink/75">
-          Applies to menus, windows and panels. Auto follows your device.
+          {copy["settings-controls"]["Applies to menus windows and panels"]}
         </p>
       </Group>
       <Group>
         <fieldset className="min-w-0 py-4">
           <legend className="float-left mb-3 w-full text-sm font-medium">
-            Color theme
+            {copy["settings-controls"]["Color theme"]}
           </legend>
           <div className="clear-both grid grid-cols-2 gap-2 @xs:grid-cols-4">
             {themes.map((theme) => (
@@ -250,6 +253,8 @@ export function DesktopOptions() {
   );
 }
 export function ClockOptions() {
+  const { copy } = useSite();
+
   const { preferences: p, update } = useDesktop();
   return (
     <Group>
@@ -278,12 +283,14 @@ export function ClockOptions() {
         </>
       )}
       <p className="py-3 text-sm text-ink/70">
-        Uses your local time zone. The clock is hidden on small screens.
+        {copy["settings-controls"]["Uses your local time zone The"]}
       </p>
     </Group>
   );
 }
 export function Preview() {
+  const { copy } = useSite();
+
   const { wallpaperFailed } = useDesktop();
   return (
     <div>
@@ -298,8 +305,11 @@ export function Preview() {
       </div>
       {wallpaperFailed && (
         <p role="alert" className="mt-2 text-sm">
-          Wallpaper unavailable. Showing Campus until you choose another image
-          or reload.
+          {
+            copy["settings-controls"][
+              "Wallpaper unavailable Showing Campus until you"
+            ]
+          }
         </p>
       )}
     </div>

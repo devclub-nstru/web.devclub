@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Upload, Check } from "lucide-react";
@@ -5,6 +6,8 @@ import { useDesktop } from "@/app/context/desktop-state";
 import { scenes, wallpapers, photo, loadLink } from "@/app/lib/wallpaper";
 
 export function WallpaperPicker() {
+  const { copy, wallpapers: published } = useSite();
+
   const { wallpaper, chooseWallpaper } = useDesktop();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -38,7 +41,9 @@ export function WallpaperPicker() {
   }
   return (
     <fieldset disabled={busy} className="min-w-0 space-y-3 disabled:opacity-70">
-      <legend className="sr-only">Wallpaper</legend>
+      <legend className="sr-only">
+        {copy["wallpaper-picker"]["Wallpaper"]}
+      </legend>
       <div className="grid grid-cols-2 gap-3 @sm:grid-cols-4">
         {scenes.map((scene) => (
           <button
@@ -51,7 +56,7 @@ export function WallpaperPicker() {
             className="relative min-w-0 overflow-hidden rounded-xl border border-ink/15 pb-1.5 text-sm font-medium hover:bg-ink/5 aria-pressed:ring-2 aria-pressed:ring-ink motion-safe:active:not-focus-visible:scale-97 dark:border-black/35 dark:aria-pressed:ring-tangerine"
           >
             <Image
-              src={wallpapers[scene]}
+              src={published[scene]}
               width={160}
               height={100}
               unoptimized
@@ -68,7 +73,7 @@ export function WallpaperPicker() {
       <div className="flex flex-wrap items-center gap-3">
         <label className="relative flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-ink/15 px-3 text-sm font-medium hover:bg-ink/5 has-focus-visible:outline-2 dark:border-black/35">
           <Upload className="size-4" />
-          Choose photo
+          {copy["wallpaper-picker"]["Choose photo"]}{" "}
           <input
             type="file"
             className="sr-only"
@@ -81,7 +86,7 @@ export function WallpaperPicker() {
           />
         </label>
         <span className="text-xs text-ink/70">
-          JPEG, PNG or WebP up to 12 MB
+          {copy["wallpaper-picker"]["JPEG PNG or WebP up to"]}
         </span>
       </div>
       {wallpaper.startsWith("https:") && (
@@ -90,7 +95,7 @@ export function WallpaperPicker() {
           className="min-h-10 text-sm underline"
           onClick={() => setLink(wallpaper)}
         >
-          Edit current link
+          {copy["wallpaper-picker"]["Edit current link"]}
         </button>
       )}
       <form
@@ -104,7 +109,7 @@ export function WallpaperPicker() {
           type="text"
           inputMode="url"
           aria-label="Image link"
-          placeholder="HTTPS image link"
+          placeholder={copy["wallpaper-picker"]["HTTPS image link"]}
           autoComplete="off"
           maxLength={4096}
           value={link}
@@ -118,7 +123,7 @@ export function WallpaperPicker() {
           disabled={!link.trim()}
           className="rounded-lg bg-tangerine px-3 text-sm font-semibold text-ink disabled:cursor-default disabled:opacity-60 dark:text-paper"
         >
-          Use link
+          {copy["wallpaper-picker"]["Use link"]}
         </button>
       </form>
       <p className="text-xs text-ink/75">

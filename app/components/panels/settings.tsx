@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import {
   animate,
   motion,
@@ -69,6 +70,8 @@ const pages = [
   },
 ];
 export function Settings() {
+  const { copy } = useSite();
+
   const { update, temporary, chooseWallpaper } = useDesktop();
   const [confirm, setConfirm] = useState(false);
   const [resetVersion, setResetVersion] = useState(0);
@@ -193,7 +196,7 @@ export function Settings() {
             <input
               type="search"
               aria-label="Search settings"
-              placeholder="Search settings"
+              placeholder={copy["settings"]["Search settings"]}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(event) => {
@@ -242,7 +245,7 @@ export function Settings() {
             ))}
             {!matches.length && (
               <p role="status" className="col-span-full px-2 py-3 text-sm">
-                No matching settings.
+                {copy["settings"]["No matching settings"]}
               </p>
             )}
           </div>
@@ -272,8 +275,7 @@ export function Settings() {
               </p>
               {confirm && (
                 <p className="w-full text-sm">
-                  Reset all four sections and remove your custom wallpaper?
-                  Shortcut names, positions and Trash will stay as they are.
+                  {copy["settings"]["Reset all four sections and remove"]}
                 </p>
               )}
               {confirm && (
@@ -281,7 +283,7 @@ export function Settings() {
                   className="min-h-10 px-3 text-sm"
                   onClick={() => setConfirm(false)}
                 >
-                  Cancel
+                  {copy["settings"]["Cancel"]}
                 </button>
               )}
               <button
