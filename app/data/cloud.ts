@@ -4,6 +4,8 @@ export const cloudFolderUrl =
 export type CloudPhoto = {
   id: string;
   title: string;
+  original?: string;
+  image?: string;
   width: number;
   height: number;
   tilt: number;
