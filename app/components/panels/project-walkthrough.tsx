@@ -1,16 +1,19 @@
+import { useSite } from "@/app/context/site";
 import { useId, useState } from "react";
 import type { Project } from "@/app/data/projects";
-import { walkthroughs } from "@/app/data/project-walkthroughs";
+
 import { ProjectArt } from "./project-art";
 
 export function ProjectWalkthrough({ project }: { project: Project }) {
+  const { walkthroughs, copy } = useSite();
+
   const steps = walkthroughs[project.repo];
   const [current, setCurrent] = useState(0);
   const name = useId();
   return (
     <fieldset className="group min-w-0">
       <legend className="mb-2 text-sm font-semibold text-ink">
-        Explore the workflow
+        {copy["project-walkthrough"]["Explore the workflow"]}
       </legend>
       <div className="grid grid-cols-3 gap-1.5 @sm:gap-3">
         {steps.map(([art, label], i) => (

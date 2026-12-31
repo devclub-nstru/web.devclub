@@ -1,27 +1,15 @@
+import { useSite } from "@/app/context/site";
 import { Menu } from "@base-ui/react/menu";
 import { List } from "@/app/components/ui/doodles";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { Project } from "@/app/data/projects";
-import { studies } from "@/app/data/case-studies";
 
-export const chapters = [
-  ["Project Overview", "overview"],
-  ["Team & Credits", "contributors"],
-  ["Impact at a Glance", "metrics"],
-  ["Context & Problem Statement", "context"],
-  ["Research & Discovery", "research"],
-  ["Objectives & Constraints", "objectives"],
-  ["Proposed Solution", "solution"],
-  ["Design & Engineering", "engineering"],
-  ["Challenges & Decisions", "decisions"],
-  ["Final Product", "product"],
-  ["Results & Impact", "results"],
-  ["Learnings & Future Scope", "future"],
-] as const;
 export const chapterNumber = (index: number) =>
   String(index + 1).padStart(2, "0");
 
 export function StudyNavigation({ project }: { project: Project }) {
+  const { studies, chapters } = useSite();
+
   const study = studies[project.repo];
   const excerpts = {
     overview: project.summary,
