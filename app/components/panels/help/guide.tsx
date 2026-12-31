@@ -1,7 +1,7 @@
+import { useSite } from "@/app/context/site";
 import { useState } from "react";
 import { ArrowRight, RotateCcw, Terminal } from "@/app/components/ui/doodles";
-import { byId } from "@/app/data/faq";
-import { dictionary, routes } from "@/app/lib/help";
+
 import { toolLink } from "../../window/window-tools";
 import type { Panel } from "../contents";
 
@@ -17,6 +17,8 @@ export function Guide({
   jump: (id: string) => void;
   open: (panel: Panel) => void;
 }) {
+  const { routes, byId, copy } = useSite();
+
   const [route, setRoute] = useState<(typeof routes)[number]>();
   const [id, setId] = useState("");
   const result = byId.get(id);
@@ -41,7 +43,7 @@ export function Guide({
           </button>
           <p className="my-4 text-sm/relaxed text-ink/80">{result.body}</p>
           <button className={toolLink} onClick={() => open(result.panel)}>
-            Open {result.panel}
+            {copy["guide"]["Open"]} {result.panel}
             <ArrowRight />
           </button>
         </>
@@ -73,13 +75,15 @@ export function Guide({
           }}
         >
           <RotateCcw size={14} />
-          Start over
+          {copy["guide"]["Start over"]}
         </button>
       )}
     </section>
   );
 }
 export function Dictionary({ jump }: { jump: (id: string) => void }) {
+  const { dictionary, copy } = useSite();
+
   return (
     <dl>
       {dictionary.map(([term, text, id]) => (
@@ -91,7 +95,7 @@ export function Dictionary({ jump }: { jump: (id: string) => void }) {
               className="ml-2 text-sky-800 underline dark:text-sky-300"
               onClick={() => jump(id)}
             >
-              See example
+              {copy["guide"]["See example"]}
             </button>
           </dd>
         </div>
@@ -106,12 +110,15 @@ export function Secret({
   query: string;
   unlock: () => void;
 }) {
+  const { copy } = useSite();
+
   if (query === "hello world")
     return (
       <div className="my-4 rounded-lg bg-slate-900 p-4 font-mono text-sm text-emerald-300">
         <Terminal className="mb-3 size-5" />$ echo &quot;Hello, DevClub!&quot;
         <br />
-        Hello, DevClub! <span className="motion-safe:animate-pulse">▊</span>
+        {copy["guide"]["Hello DevClub"]}{" "}
+        <span className="motion-safe:animate-pulse">▊</span>
       </div>
     );
   if (query === "42" || query === "dictionary")
@@ -123,7 +130,7 @@ export function Secret({
             : "You found Pixel’s pocket reference."}
         </p>
         <button className={toolLink} onClick={unlock}>
-          Open developer dictionary
+          {copy["guide"]["Open developer dictionary"]}
         </button>
       </div>
     );
@@ -144,7 +151,7 @@ export function Secret({
           <rect x="58" y="9" width="53" height="55" rx="10" fill="#aadcff" />
           <path d="M72 26v4m24 -4v4M75 50Q84 40 94 50" />
         </svg>
-        Pixel looked under the desktop. No answer here.
+        {copy["guide"]["Pixel looked under the desktop No"]}
       </div>
     );
   return null;
