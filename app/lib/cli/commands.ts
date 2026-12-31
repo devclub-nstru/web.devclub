@@ -31,8 +31,11 @@ export type CommandResult = {
   clear?: boolean;
 };
 
-const MAX_INPUT_LENGTH = 512;
-const MAX_TOKENS = 32;
+const MAX_INPUT_LENGTH = 2048;
+const MAX_TOKENS = 128;
+
+export const ADMIN_BOOTSTRAP_COMMAND =
+  "devclub-studio bootstrap --runtime nextjs-16 --bundler turbopack --compiler react-19 --mode production --auth signet-oidc --pkce s256 --jwks rs256 --session-store postgres-16 --connection-pool 64 --isolation serializable --migration-strategy zero-downtime --cache redis-7 --eviction adaptive-lfu --rate-limit sliding-window --token-rotation strict --grace-window 10s --cookie-scope host-only --csp strict-dynamic --frame-ancestors none --csrf origin-verify --schema-validator zod-v4 --max-payload 4MiB --media-store postgres-bytea --image-codec sharp-webp --reverse-proxy caddy-tls --transport http3-quic --compression brotli:11 --crdt-sync yjs-hocuspocus --worker-queue bullmq --retry-policy exponential-jitter --max-retries 16 --circuit-breaker half-open --deadlock-detection enabled --hash-function blake3 --encryption aes-256-gcm --signing ed25519 --telemetry opentelemetry --metrics prometheus --tracing distributed --profile cpu,memory,io,network --audit-trail immutable --reproducible --verify-invariants --verify-on-completion --output-format json --output ./artifacts/studio-session.json --strict --verbose";
 
 const COLLECTIONS: readonly CatalogCollection[] = [
   "projects",
@@ -63,7 +66,6 @@ const PANEL_ALIASES: Record<string, Panel> = {
 
 const TOP_COMMANDS = [
   "help",
-  "admin",
   "version",
   "doctor",
   "ls",
@@ -257,7 +259,6 @@ function helpLines(): Omit<TerminalLine, "id">[] {
     line("    <collection> show <id> [--json]"),
     line(""),
     line("DESKTOP & SYSTEM", "accent"),
-    line("  admin                       Sign in to the content dashboard"),
     line("  open <panel>                Open a DevClub OS window"),
     line("  web open <panel>            Alias for open <panel>"),
     line("  ls                          List desktop shortcuts and status"),
