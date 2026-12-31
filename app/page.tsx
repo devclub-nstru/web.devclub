@@ -2,6 +2,7 @@ import { frontend } from "./server/deployment";
 import { redirect } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import { Suspense } from "react";
+import { BootScreen } from "@/app/components/desktop/boot-screen";
 import { DesktopShell } from "@/app/components/desktop/desktop-shell";
 import { SiteProvider } from "./context/site";
 import { publicSite } from "./server/content";
@@ -23,7 +24,7 @@ async function PublishedDesktop() {
 }
 export default function Home() {
   return (
-    <Suspense fallback={<div className="min-h-dvh bg-paper" />}>
+    <Suspense fallback={<BootScreen />}>
       <PublishedDesktop />
     </Suspense>
   );
