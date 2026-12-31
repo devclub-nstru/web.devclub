@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { Bookmark } from "../ui/doodles";
 import {
   formatIssueDate,
@@ -21,11 +22,13 @@ export function NewsletterArchive({
   selectIssue: (id: string, pointer: boolean) => void;
   toggleBookmark: (id: string) => void;
 }) {
+  const { copy } = useSite();
+
   return (
     <section aria-label="All issues" className="mt-6">
       <div className="mb-3 flex items-baseline justify-between gap-2 border-b border-ink/15 pb-2">
         <h4 className="text-lg font-semibold tracking-tight text-ink">
-          Issue Archive
+          {copy["newsletter-archive"]["Issue Archive"]}
         </h4>
         <span className="text-xs font-medium text-ink/60 tabular-nums">
           {issues.length} {issues.length === 1 ? "issue" : "issues"}
@@ -49,7 +52,10 @@ export function NewsletterArchive({
               <NewsletterCover issue={entry} variant="archive" />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-1.5 text-xs font-semibold text-[#c2410c] tabular-nums dark:text-orange-400">
-                  <span>ISSUE {formatIssueNumber(entry.issue)}</span>
+                  <span>
+                    {copy["newsletter-archive"]["ISSUE"]}{" "}
+                    {formatIssueNumber(entry.issue)}
+                  </span>
                   <span
                     aria-hidden="true"
                     className="hidden text-ink/30 @sm:inline"

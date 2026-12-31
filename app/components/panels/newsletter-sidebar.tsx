@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { Menu } from "@base-ui/react/menu";
 import { NewsletterCover } from "./newsletter-cover";
 import { Bookmark, List } from "@/app/components/ui/doodles";
@@ -23,6 +24,8 @@ export function NewsletterSidebar({
   totalCount: number;
   onSelect: (id: string, fromPointer: boolean) => void;
 }) {
+  const { copy } = useSite();
+
   const [previewIndex, setPreviewIndex] = useState(0);
   const [visible, setVisible] = useState(false);
   const [keyboard, setKeyboard] = useState(false);
@@ -75,7 +78,7 @@ export function NewsletterSidebar({
             }
             className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-tool border border-ink/15 bg-(--color-surface) px-2 text-xs font-medium text-ink shadow-sm hover:bg-orange-50 dark:border-black/35 dark:hover:bg-orange-500/18"
           >
-            <List size={16} /> Issues{" "}
+            <List size={16} /> {copy["newsletter-sidebar"]["Issues"]}{" "}
             <span className="text-ink/65 tabular-nums">{issues.length}</span>
           </Menu.Trigger>
           <Menu.Portal>
@@ -85,9 +88,10 @@ export function NewsletterSidebar({
                 className="max-h-(--available-height) w-76 max-w-(--available-width) overflow-y-auto overscroll-contain rounded-lg border border-ink/15 bg-(--color-surface) p-1 text-ink shadow-menu dark:border-black/45"
               >
                 <div className="flex items-center justify-between border-b border-ink/10 px-2 py-1.5 text-xs font-medium text-ink/65">
-                  <span>Reading progress</span>
+                  <span>{copy["newsletter-sidebar"]["Reading progress"]}</span>
                   <span className="text-[#c2410c] tabular-nums dark:text-orange-400">
-                    {read.size} / {totalCount} read
+                    {read.size} / {totalCount}{" "}
+                    {copy["newsletter-sidebar"]["read"]}
                   </span>
                 </div>
                 {issues.map((entry) => {
@@ -187,11 +191,12 @@ export function NewsletterSidebar({
             >
               <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#c2410c] tabular-nums dark:text-orange-400">
                 <span>
-                  ISSUE {formatIssueNumber(previewIssue.issue)} ·{" "}
+                  {copy["newsletter-sidebar"]["ISSUE"]}{" "}
+                  {formatIssueNumber(previewIssue.issue)} ·{" "}
                   {previewIssue.category}
                 </span>
                 <span className="font-medium text-ink/60">
-                  {read.size}/{totalCount} read
+                  {read.size}/{totalCount} {copy["newsletter-sidebar"]["read"]}
                 </span>
               </div>
               <NewsletterCover issue={previewIssue} variant="preview" />
