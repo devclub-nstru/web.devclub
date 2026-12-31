@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: devclub-os-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: feat/devclub-studio
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:render
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DEVCLUB_FRONTEND_URL
+        value: https://devclubos.vercel.app
+      - key: DATABASE_URL
+        sync: false
+      - key: SIGNET_PUBLISHABLE_KEY
+        sync: false
+      - key: SIGNET_SECRET_KEY
+        sync: false
