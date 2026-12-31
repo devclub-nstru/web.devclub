@@ -1,13 +1,45 @@
 const cuts = {
   quiff:
-    "M28 80Q13 44 33 32Q23 19 38 10C56 23 77 -3 110 12Q145 24 132 80L124 77Q124 49 111 42C92 53 64 36 44 46Q34 49 35 80Z",
+    "M37 76 Q34 52 40 34 Q46 18 66 15 Q82 11 102 17 Q122 23 123 44 Q125 60 123 76 L118 72 Q118 48 109 39 Q94 34 78 36 Q58 34 46 43 Q41 52 42 72 Z",
   waves:
-    "M29 80C10 74 15 51 20 48Q10 31 34 24Q41 5 61 12Q78 -1 96 12Q123 4 127 25Q152 32 139 56Q147 72 127 82L124 58Q107 62 100 46Q87 61 73 46Q49 61 42 47L34 80Z",
-  bob: "M28 90C-1 42 33 9 62 10Q77 4 86 14C126 3 153 46 132 88L121 87Q125 50 82 33Q70 54 37 65L36 86Z",
-  side: "M27 82Q10 44 32 31C50 -1 97 3 117 23Q146 26 131 80L123 80Q123 49 109 38Q86 61 38 54L36 80Z",
-  crop: "M26 82Q14 13 75 13Q145 8 133 82L122 75L116 46Q83 54 44 46L37 75Z",
+    "M37 75 C32 54 35 34 44 25 C52 15 68 11 82 13 C98 11 114 17 120 29 C127 42 126 58 123 75 L118 68 C119 52 115 41 106 38 C98 44 90 36 81 40 C72 35 63 43 54 38 C45 41 41 52 42 68 Z",
+  bob: "M35 84 C26 50 38 18 66 15 Q80 12 94 15 C122 18 134 50 125 84 L118 82 C119 54 108 36 84 29 C70 43 49 52 42 82 Z",
+  side: "M37 76 Q34 47 44 30 C56 13 94 12 112 25 C124 34 126 54 123 76 L118 72 Q117 47 104 37 Q84 44 46 45 Q41 54 42 72 Z",
+  crop: "M38 74 Q36 42 46 28 Q60 15 80 15 Q100 15 114 28 Q124 42 122 74 L118 68 Q117 44 105 37 Q80 32 55 37 Q43 44 42 68 Z",
   fringe:
-    "M26 80Q7 23 53 17C83 -4 141 17 136 60L130 83L122 76Q123 66 111 49L105 58L90 47L88 57L65 48L43 58L35 78Z",
+    "M37 75 Q33 43 46 25 C60 11 102 12 116 27 C126 40 126 58 123 75 L118 70 Q117 50 107 43 L100 49 L90 42 L80 49 L68 42 L57 49 L47 43 Q41 52 42 70 Z",
+  thin: "M38 74 Q36 48 44 35 Q54 22 68 23 Q80 20 92 23 Q106 22 116 35 Q124 48 122 74 L118 68 Q117 46 105 36 Q80 27 55 36 Q43 46 42 68 Z",
+};
+
+const highlights: Record<keyof typeof cuts, readonly string[]> = {
+  quiff: [
+    "M54 26 Q72 19 96 24",
+    "M48 34 Q68 26 92 31",
+    "M84 21 Q104 22 115 34",
+  ],
+  waves: [
+    "M48 28 Q60 20 74 26 Q86 19 100 26",
+    "M45 36 Q58 29 70 35 Q84 29 98 35 Q109 30 116 38",
+    "M56 20 Q72 14 88 19 Q100 15 110 23",
+  ],
+  bob: [
+    "M78 18 Q56 28 45 58",
+    "M84 18 Q104 28 115 58",
+    "M68 20 Q50 36 40 72",
+    "M92 20 Q110 36 120 72",
+  ],
+  side: [
+    "M52 24 Q78 18 106 28",
+    "M47 33 Q74 26 102 34",
+    "M62 39 Q86 35 112 42",
+  ],
+  crop: ["M54 24 Q80 18 106 24", "M48 32 Q80 25 112 32"],
+  fringe: [
+    "M54 23 Q78 17 104 24",
+    "M48 32 Q66 26 84 34",
+    "M74 28 Q94 26 112 36",
+  ],
+  thin: ["M60 25 Q80 21 100 25"],
 };
 
 export function PortraitHair({
@@ -19,105 +51,75 @@ export function PortraitHair({
   cut: keyof typeof cuts;
   seed: number;
 }) {
-  const curls = cut === "waves";
-  const swept = cut === "side";
   const base = "url(#" + id + "hair)";
   const variant = seed % 9;
   const glint = [
-    "#72504c",
-    "#493938",
-    "#a86943",
-    "#554244",
-    "#453333",
-    "#935338",
-    "#3f3943",
-    "#633338",
-    "#443545",
+    "#5b453e",
+    "#3f3332",
+    "#6d4f3c",
+    "#473a3b",
+    "#3c2f2f",
+    "#664638",
+    "#39343c",
+    "#53393b",
+    "#3f333f",
   ][variant];
+
   return (
     <>
       <defs>
         <clipPath id={id + "cut"}>
           <path d={cuts[cut]} />
         </clipPath>
-        <radialGradient id={id + "lock"} cx=".34" cy=".26" r=".74">
-          <stop stopColor={glint} />
-          <stop offset=".52" stopColor="#382422" />
-          <stop offset="1" stopColor="#170f19" />
-        </radialGradient>
-        <linearGradient id={id + "shine"} x2="0" y2="1">
-          <stop stopColor="#130d14" />
-          <stop offset=".35" stopColor={glint} />
-          <stop offset=".54" stopColor="#ffe1bb" stopOpacity=".34" />
-          <stop offset="1" stopColor="#1f1216" />
+        <linearGradient id={id + "shine"} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor={glint} stopOpacity=".25" />
+          <stop offset=".5" stopColor="#f5dec0" stopOpacity=".22" />
+          <stop offset="1" stopColor="#1b1418" stopOpacity=".2" />
         </linearGradient>
       </defs>
+
       <path
         d={cuts[cut]}
-        transform="translate(0 3)"
-        fill="#431823"
-        opacity=".21"
+        transform="translate(0 1.8)"
+        fill="#2b161b"
+        opacity=".18"
       />
       <path d={cuts[cut]} fill={base} />
+
       <g clipPath={"url(#" + id + "cut)"}>
-        {Array.from({ length: cut === "crop" ? 34 : 17 }, (_, i) => {
-          const x = i * 8 - 4;
-          const d =
-            cut === "crop"
-              ? `M${i * 4 + 10} 8q-12 18 0 44`
-              : cut === "bob"
-                ? `M82 10 Q${x} 15 ${x < 82 ? x - 24 : x + 24} 87`
-                : cut === "fringe"
-                  ? `M${x + 19} 10q-34 26 -3 51`
-                  : swept
-                    ? `M${x + 52} 6Q${x + 37} 44 ${x - 28} 58`
-                    : `M${x - 14} 3 Q${x - 3} 42 ${x + 37} 43`;
-          return (
-            <g key={i}>
-              <path d={d} stroke="#130d13" strokeWidth="9" opacity=".45" />
-              <path
-                d={d}
-                stroke={"url(#" + id + "shine)"}
-                strokeWidth="6"
-                opacity=".67"
-              />
-              <path d={d} stroke="#fff4da" strokeWidth=".9" opacity=".17" />
-            </g>
-          );
-        })}
-      </g>
-      {curls &&
-        [
-          [34, 39],
-          [109, 27],
-          [54, 27],
-          [78, 21],
-          [121, 43],
-          [44, 46],
-          [91, 38],
-          [69, 41],
-        ].map(([x, y], i) => (
-          <g
-            key={x}
-            transform={`translate(${x} ${y + (variant === 5 ? 3 : 0)}) rotate(${i * 32 - 90})`}
-          >
-            <ellipse
-              rx={i % 2 ? 17 : 14}
-              ry="15"
-              fill={"url(#" + id + "lock)"}
-            />
-            <path
-              d="M-11 2Q-10 -12 4 -10M-8 0Q-6 -8 1 -7"
-              stroke="#ffe1bc"
-              strokeOpacity=".2"
-              strokeWidth="1.5"
-            />
-          </g>
+        <ellipse
+          cx="78"
+          cy="24"
+          rx="36"
+          ry="13"
+          fill="#fff0d8"
+          opacity={cut === "thin" ? 0.05 : 0.09}
+        />
+        {highlights[cut].map((d) => (
+          <path
+            key={d}
+            d={d}
+            stroke={"url(#" + id + "shine)"}
+            strokeWidth={cut === "thin" ? 2 : 3.5}
+            opacity={cut === "thin" ? 0.4 : 0.72}
+          />
         ))}
-      {cut === "quiff" && (
-        <path d="M38 40Q28 29 32 12Q35 30 73 39Q42 37 35 24Z" fill={base} />
+        {cut !== "bob" && (
+          <>
+            <path d="M37 46 L42 74 L36 74 Z" fill="#191318" opacity=".35" />
+            <path d="M123 46 L118 74 L124 74 Z" fill="#191318" opacity=".35" />
+          </>
+        )}
+      </g>
+
+      {cut === "side" && (
+        <path
+          d="M52 25 Q64 21 76 23"
+          stroke="#161015"
+          strokeOpacity=".45"
+          strokeWidth="1.2"
+        />
       )}
-      {swept && <path d="M109 29Q90 60 41 63Q85 54 99 30" fill={base} />}
     </>
   );
 }
