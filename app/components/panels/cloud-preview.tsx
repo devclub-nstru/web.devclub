@@ -261,7 +261,7 @@ export function CloudPreview({
       if (!neighbor || neighbor.id === photo.id) continue;
       const preloader = new window.Image();
       preloader.referrerPolicy = "no-referrer";
-      preloader.src = cloudPhotoUrl(neighbor.id, 900);
+      preloader.src = neighbor.image || cloudPhotoUrl(neighbor.id, 900);
     }
   }, [index, photo.id, photos]);
 
@@ -528,7 +528,7 @@ export function CloudPreview({
                 }
               >
                 <Image
-                  src={cloudPhotoUrl(item.id, 180)}
+                  src={item.image || cloudPhotoUrl(item.id, 180)}
                   alt=""
                   width={180}
                   height={Math.round((180 * item.height) / item.width)}
