@@ -154,7 +154,7 @@ test("Shortcut menus rename, open, trash and restore a moved shortcut across rel
   await icon("Builds").click({ button: "right" });
   await item("Open").click();
   const frame = page.getByRole("dialog", { name: "Builds" });
-  await expect(frame.getByText("Open Source Tracker")).toBeVisible();
+  await expect(frame.getByText("DevClub UI")).toBeVisible();
   await frame.getByLabel("Close").click();
   await icon("Builds").click({ button: "right" });
   await item("Move to Trash").click();
