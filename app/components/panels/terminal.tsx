@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Panel } from "@/app/components/panels/contents";
 import { useDesktop } from "@/app/context/desktop-state";
@@ -29,6 +30,7 @@ const toneClass: Record<TerminalLine["tone"], string> = {
 };
 
 export function Terminal({ open }: { open: (panel: Panel) => void }) {
+  const router = useRouter();
   const { items, restore } = useDesktop();
   const [blocks, setBlocks] = useState<OutputBlock[]>([]);
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
@@ -40,7 +42,7 @@ export function Terminal({ open }: { open: (panel: Panel) => void }) {
   const [busy, setBusy] = useState(false);
 
   const nextId = useRef(1);
-  const catalogCache = useRef<CatalogV1 | null>(null);
+
   const inputRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -53,7 +55,6 @@ export function Terminal({ open }: { open: (panel: Panel) => void }) {
   }, [blocks, input]);
 
   async function loadCatalog(): Promise<CatalogV1> {
-    if (catalogCache.current) return catalogCache.current;
     const response = await fetch("/api/v1/catalog", {
       headers: { Accept: "application/json" },
     });
@@ -64,7 +65,7 @@ export function Terminal({ open }: { open: (panel: Panel) => void }) {
     if (payload.schemaVersion !== 1 || !payload.data) {
       throw new Error("Unsupported catalog schema version.");
     }
-    catalogCache.current = payload;
+
     return payload;
   }
 
@@ -107,6 +108,10 @@ export function Terminal({ open }: { open: (panel: Panel) => void }) {
       return;
     }
 
+    if (/^(?:open\s+)?admin$/i.test(trimmed)) {
+      router.push("/admin");
+      return;
+    }
     setBusy(true);
     try {
       const result = await runTerminalCommand(trimmed, {
