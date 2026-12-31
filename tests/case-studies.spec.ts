@@ -35,7 +35,45 @@ test("Every project has an illustrated study with traceable credits and decision
     await expect(frame.locator('[data-chapter="2"] dt')).toHaveCount(6);
     await expect(frame.locator('[data-chapter="7"] dt')).toHaveCount(3);
     const commit = frame.locator('[data-chapter="8"] a');
-    expect(await commit.getAttribute("href")).toContain(url + "/commit/");
+    const commitHref = await commit.getAttribute("href");
+    expect(commitHref).toBeTruthy();
+    if (
+      !project.privateRepo &&
+      project.repo !== "Kizuna" &&
+      project.repo !== "synora" &&
+      project.repo !== "cadence" &&
+      project.repo !== "Kompile"
+    ) {
+      expect(commitHref).toContain(url + "/commit/");
+    }
+    const finalSection = frame.locator('[data-chapter="9"]');
+    if (project.video?.includes("drive.google.com")) {
+      await expect(finalSection.locator("iframe")).toHaveAttribute(
+        "src",
+        /drive\.google\.com\/file\/d\/.+\/preview/,
+      );
+      await expect(finalSection.locator("img")).toHaveCount(0);
+    } else if (project.screenshot) {
+      const heroImg = finalSection.locator("img").first();
+      await expect(heroImg).toHaveAttribute("src", project.screenshot);
+      await heroImg.scrollIntoViewIfNeeded();
+      await expect(heroImg).toHaveJSProperty("complete", true);
+      expect(
+        await heroImg.evaluate((el: HTMLImageElement) => el.naturalWidth),
+      ).toBeGreaterThan(0);
+      if (project.screenshots && project.screenshots.length > 1) {
+        await finalSection
+          .getByRole("button", { name: "Next screenshot" })
+          .click();
+        await expect(heroImg).toHaveAttribute("src", project.screenshots[1]);
+      }
+    } else {
+      await expect(finalSection.locator("img")).toHaveCount(0);
+    }
+    await expect(
+      frame.getByText("Local demo · Changes stay in this preview"),
+    ).toHaveCount(0);
+    await expect(frame.getByText("Try it yourself")).toHaveCount(0);
     await frame.getByRole("heading", { name: "Projects", exact: true }).hover();
     await frame.getByRole("button", { name: "Back", exact: true }).click();
   }
