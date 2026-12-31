@@ -1,5 +1,14 @@
-type CaseStudy = {
+export type TeamCredit = {
+  name: string;
+  contribution: string;
+  github?: string;
+  linkedin?: string;
+  portfolio?: string;
+};
+
+export type CaseStudy = {
   contributors: string[];
+  team?: readonly TeamCredit[];
   metrics: [string, string][];
   context: readonly [string, string];
   research: readonly [string, string];
@@ -11,18 +20,45 @@ type CaseStudy = {
   engineering: {
     summary: readonly [string, string];
     specs: readonly [string, string][];
+    stackDetails: readonly [string, string][];
   };
   decisions: readonly [string, string];
   product: readonly [string, string];
   results: readonly [string, string];
   future: readonly [string, string];
+  evidence?: string;
   change: string;
-  commit: string;
+  commit?: string;
 };
 
 export const studies = {
   component_library: {
     contributors: ["Heyykrishnna", "PiyushY111", "thedittya471", "4bhiy23"],
+    team: [
+      {
+        name: "Yatharth Khandelwal",
+        contribution: "Core Architecture & Primitives · Batch 2029",
+        github: "Heyykrishnna",
+        linkedin: "khandelwalyatharth",
+      },
+      {
+        name: "Piyush Yadav",
+        contribution: "Motion & WebGL Shaders · Batch 2028",
+        github: "PiyushY111",
+      },
+      {
+        name: "Dittya Maity",
+        contribution: "Components & Studio UI · Batch 2029",
+        github: "thedittya471",
+        linkedin: "dittya-maity25150",
+        portfolio: "https://dittya.dev/",
+      },
+      {
+        name: "Abhimanyu",
+        contribution: "Registry & Accessibility · Batch 2029",
+        github: "4bhiy23",
+      },
+    ],
     metrics: [
       ["18", "catalog categories"],
       ["2", "install paths"],
@@ -64,14 +100,20 @@ export const studies = {
         ["Motion Engine", "Motion, GSAP & WebGL"],
         ["Distribution", "DevClub CLI + shadcn registry"],
       ],
+      stackDetails: [
+        ["Languages", "TypeScript, GLSL, CSS"],
+        ["Libraries", "React 19, Motion, GSAP, Tailwind CSS v4"],
+        ["Distribution", "shadcn registry JSON + DevClub CLI"],
+        ["Studio", "Live prop inspector & TSX code viewer"],
+      ],
     },
     decisions: [
       "A carousel driven exclusively by pointer coordinates excludes screen-reader users, switch devices, and phone browsers. Instead of building separate mobile and desktop components, Meet Team binds pointer drag velocity, discrete arrow/Enter selection, and reduced-motion instant settles to a single state index.",
       "Separating shader and heavy animation dependencies per registry manifest also prevents importing GSAP or WebGL code into bundle paths that only install lightweight primitives.",
     ],
     product: [
-      "Open a gallery showcase item, tweak live props in the studio inspector, and diff the live DOM behavior directly beside its underlying source code.",
-      "The embedded interactive demo below mirrors the studio pattern locally, demonstrating instant optimistic feedback and calm transition settles without mutating remote state.",
+      "Open a gallery showcase item at ui.devclubxnst.com, tweak live props in the studio inspector, and diff the live DOM behavior directly beside its underlying source code.",
+      "The embedded interactive checklist preview below mirrors the studio pattern locally, demonstrating instant optimistic feedback and calm transition settles.",
     ],
     results: [
       "The studio documents 18 distinct component categories spanning navigation rails, bento grids, magnetic actions, text reveals, and WebGL backgrounds, alongside CLI and registry install commands.",
@@ -81,11 +123,37 @@ export const studies = {
       "A component copy is only reliable when it compiles cleanly inside diverse starter templates with different path aliases and React versions.",
       "Planned validation runs an automated CLI smoke test that scaffolds each registry entry into a blank Next.js + Tailwind v4 starter and executes Playwright focus, drag, and reduced-motion assertions.",
     ],
+    evidence: "https://ui.devclubxnst.com/",
     change: "Meet Team carousel and accessibility controls",
     commit: "acaa0b37b179d3492da9d3a844756cd2707d9d5c",
   },
   Async_node: {
     contributors: ["amaan1114", "khanakjain511", "akshay26-ui", "harshilv17"],
+    team: [
+      {
+        name: "Amaan Zaidi",
+        contribution: "Workflow Engine & Execution · Batch 2029",
+        github: "amaan1114",
+        linkedin: "amaan-zaidi-1214801b9",
+        portfolio: "https://www.amaanzaidi.tech/",
+      },
+      {
+        name: "Khanak Jain",
+        contribution: "Backend & Node Adapters · Batch 2029",
+        github: "khanakjain511",
+        linkedin: "khanakjain0511",
+      },
+      {
+        name: "Akshay",
+        contribution: "Frontend Canvas & UI",
+        github: "akshay26-ui",
+      },
+      {
+        name: "Harshil",
+        contribution: "Workers & Telemetry",
+        github: "harshilv17",
+      },
+    ],
     metrics: [
       ["3", "AI providers"],
       ["2", "trigger types"],
@@ -127,6 +195,12 @@ export const studies = {
         ["Execution", "Express + BullMQ + Redis"],
         ["Persistence", "PostgreSQL + Drizzle ORM"],
       ],
+      stackDetails: [
+        ["Languages", "TypeScript, SQL"],
+        ["Libraries", "Next.js, React Flow, Express, Drizzle ORM, Socket.IO"],
+        ["Queue & Cache", "Redis + BullMQ worker queues"],
+        ["Integrations", "OpenAI, Anthropic, Groq, Slack Webhooks, SMTP"],
+      ],
     },
     decisions: [
       "Streaming node pulse animations only look impressive while the browser tab stays open; closing the tab or refreshing used to erase all debugging context.",
@@ -144,654 +218,677 @@ export const studies = {
       "Debugging distributed automations hinges on isolating partial failures and safely replaying idempotent steps without spamming channels.",
       "Next milestones add exponential backoff jitter controls per HTTP node, dead-letter queue inspection in the UI, and replay-from-failed-node checkpoints.",
     ],
+    evidence: "https://github.com/devclub-nstru/Async_node",
     change: "Workflow documentation revision",
     commit: "fb93f196e2996477e8109de0de9d2e27b7dc8e5d",
   },
-  Trace: {
-    contributors: ["4bhiy23", "sarthak-gupta229"],
+  blackbox: {
+    contributors: ["amaan1114"],
+    team: [
+      {
+        name: "Amaan Zaidi",
+        contribution: "Team Lead & Full-stack · Batch 2029",
+        github: "amaan1114",
+        linkedin: "amaan-zaidi-1214801b9",
+        portfolio: "https://www.amaanzaidi.tech/",
+      },
+      {
+        name: "Aryan Vibhuti",
+        contribution: "Backend Developer",
+      },
+    ],
     metrics: [
-      ["6", "canvas formats"],
-      ["30 s", "access recheck"],
-      ["2 s", "max save debounce"],
-      ["Yjs", "CRDT merge engine"],
-      ["IndexedDB", "offline draft cache"],
-      ["PostgreSQL", "canonical snapshots"],
+      ["150", "users (reported till Dec 2027)"],
+      ["Production", "AWS EC2 live"],
+      ["Aug 8, 2026", "launch date"],
+      ["3-tier", "Docker Compose stack"],
+      ["2 sources", "YouTube & Rumble"],
+      ["KAEL OAuth", "authenticated access"],
     ],
     context: [
-      "Architecture diagrams drift behind reality the moment they live inside a separate drawing tool from API notes and RFC specs. Editing becomes even fragiler during unstable hostel Wi-Fi or when collaborator permissions change mid-session.",
-      "Engineering teams need a workspace where Markdown prose and technical diagrams co-evolve in one document model without dropping edits on disconnect.",
+      "BlackBox solves the problem of fragmented and unorganized learning experiences. Students often rely on multiple platforms and scattered resources to access course materials, track assignments, monitor deadlines, and keep up with their learning progress.",
+      "That fragmentation creates confusion, reduces productivity, and makes it difficult for students and educators to identify areas needing improvement before deadlines pass.",
     ],
     research: [
-      "Studying Trace's persistence design reveals three cleanly layered copies of user state: the live Yjs document room for sub-second cursor collaboration, per-account IndexedDB storage for offline survival, and PostgreSQL revision rows for durable snapshots.",
-      "Keeping the local browser draft isolated by both account ID and canvas ID prevents leaked content when users switch GitHub profiles on shared lab machines.",
+      "Designing BlackBox for university students, educators, and academic communities highlighted how traditional Learning Management Systems stop at passive file listings instead of combining resource discovery with engagement analytics.",
+      "A major technical challenge was centralizing video content from both YouTube and Rumble, requiring distinct API and authentication mechanisms for automated playlist and upload aggregation.",
     ],
     objectives: {
       summary: [
-        "Co-locate technical Markdown specifications with live Mermaid, UML, flowchart, and database schema canvases inside one unified workspace.",
-        "Guarantee zero lost keystrokes across sudden network drops while strictly enforcing server-side role revocation on active WebSocket sessions.",
+        "Bring centralized learning resources, course organization, assignment tracking, and student progress monitoring together in one unified academic workspace.",
+        "Go beyond a traditional LMS by combining engagement insights and at-risk student identification to enable proactive academic support.",
       ],
       goals: [
-        "Multi-format CodeMirror 6 + Mermaid editing backed by conflict-free CRDT merges",
-        "Automatic offline local draft caching keyed cleanly by user and canvas",
-        "Periodic session permission validation with explicit side-by-side divergence recovery",
+        "Centralized course materials, notes, documents, and structured modules in one portal",
+        "Automated YouTube Data API playlist retrieval and authenticated Rumble upload aggregation",
+        "Personalized student dashboards paired with engagement analytics and at-risk learner signals",
       ],
     },
     solution: [
-      "Organize workspaces hierarchically into projects and individual canvases, pairing prose sections beside diagram panes backed by shared Yjs documents.",
-      "When connectivity drops, edits queue safely in IndexedDB; upon reconnection, non-conflicting deltas merge automatically while incompatible revision divergences present an explicit resolution view.",
+      "BlackBox brings everything into one centralized platform: students sign in via KAEL OAuth, browse enrolled courses and learning modules, access notes and aggregated lectures, track assignment submissions, and review their personal learning activity.",
+      "Progress monitoring and engagement tracking surface students who may be falling behind so educators and mentors can provide proactive support.",
     ],
     engineering: {
       summary: [
-        "CodeMirror 6 drives syntax-highlighted Markdown and five diagram DSLs inside Next.js, synchronized over Hocuspocus WebSocket servers speaking the Yjs CRDT protocol.",
-        "Server handlers batch persisted state transitions up to a 2-second debounce ceiling before writing canonical binary updates and searchable revision snapshots into PostgreSQL.",
+        "BlackBox follows a three-tier, Docker-based architecture on AWS EC2. The Frontend Layer (Next.js, React, TypeScript, Tailwind CSS) handles dashboards, course browsing, resource access, and assignment management over REST APIs.",
+        "The Backend Layer (Node.js, Express.js, TypeScript) manages auth, business logic, courses, assignments, and progress tracking, persisting structured relational data in a containerized PostgreSQL Database Layer behind an Nginx HTTPS reverse proxy.",
       ],
       specs: [
-        ["Editor", "CodeMirror 6 + Mermaid"],
-        ["Realtime Sync", "Yjs + Hocuspocus CRDT"],
-        ["Durability", "IndexedDB + PostgreSQL"],
+        ["Frontend Layer", "Next.js + React + Tailwind CSS"],
+        ["Backend Layer", "Node.js + Express.js + TS"],
+        ["Infra & DB", "PostgreSQL + Docker + Nginx EC2"],
+      ],
+      stackDetails: [
+        ["Languages", "TypeScript"],
+        ["Frameworks", "Next.js, React, Express.js, Tailwind CSS"],
+        ["Infrastructure", "AWS EC2, Docker Compose, Nginx HTTPS"],
+        ["Integrations", "KAEL OAuth, YouTube Data API, Rumble Token API"],
       ],
     },
     decisions: [
-      "WebSocket tokens validated only at handshake leave a revoked editor connected indefinitely until the tab refreshes. Trace polls access permissions every 30 seconds on active rooms and drops unauthorized writers cleanly.",
-      "When long offline edits conflict structurally with server revisions, forcing a blind silent overwrite risks deleting work; surfacing a manual diff comparison lets authors preserve the exact diagram intent.",
+      "Because YouTube and Rumble expose fundamentally different APIs, the team combined YouTube Data API bulk playlist queries with an authenticated access-token pipeline to retrieve account-specific uploaded videos from Rumble automatically.",
+      "Isolating the Next.js frontend, Express backend, and PostgreSQL database inside separate Docker Compose containers behind Nginx on AWS EC2 kept service boundaries clean and HTTPS routing straightforward.",
     ],
     product: [
-      "Draft an API endpoint specification in Markdown on the left pane while re-ordering calls inside a live Mermaid sequence diagram beside it.",
-      "Opening the same canvas across two sessions shows presence cursors, instant keystroke propagation, and keyboard-accessible UML shape selection.",
+      "Launched to production on August 8, 2026 (started June 1, 2026) at blackbox.devclubxnst.com for university students, educators, and academic communities.",
+      "Includes centralized learning resources, course management, assignment submission tracking, student progress analytics, at-risk identification, and personalized dashboards.",
     ],
     results: [
-      "All six canvas formats share a single unified CRDT synchronization layer and bounded 2-second persistence debounce across client and server.",
-      "Keyboard navigation improvements shipped cleanly alongside the UML picker. Controlled packet-loss partition benchmarks and p99 merge times across large 50-editor rooms are not yet published.",
+      "Running in production at blackbox.devclubxnst.com with 150 users reported in the project showcase submission (till Dec 2027).",
+      "Source code carries no public open-source license (private repository); formal synthetic load benchmarks and open-source contributor stats are not published.",
     ],
     future: [
-      "Offline conflict recovery needs repeatable chaos validation under asymmetric reconnect timing.",
-      "Upcoming verification scripts simulate two editors diverging offline on overlapping UML nodes, reconnecting in reverse order, and asserting bit-identical CRDT convergence.",
+      "Continue refining student progress analytics and proactive at-risk learner signals across university cohorts.",
+      "Expand course resource pipelines and automated engagement reporting for educators and academic communities.",
     ],
+    evidence: "https://blackbox.devclubxnst.com/",
+    change: "Authenticated Rumble & YouTube video aggregation pipeline",
+  },
+  Kizuna: {
+    contributors: ["skxm03"],
+    team: [
+      {
+        name: "Saksham Saini",
+        contribution: "Creator & Full-stack Engineer · Batch 2029",
+        github: "skxm03",
+        linkedin: "saksham-saini-011b86310",
+        portfolio: "https://github.com/skxm03",
+      },
+    ],
+    metrics: [
+      ["3", "isolated Go services"],
+      ["< 300 MB", "backend RAM footprint"],
+      ["509 KB", "initial JS (165 KB gz)"],
+      ["10–40", "k6 room load targets"],
+      ["10 s", "refresh grace window"],
+      ["RFC 5545", "native .ics invites"],
+    ],
+    context: [
+      "Teams and organizers usually have to juggle multiple apps just to run a single meeting: one tool to schedule and send calendar invites, another for the video call, and a separate doc to write down agendas and action items.",
+      "Existing video suites often force heavy client bundles, Google Calendar OAuth lock-in, or bloated interfaces for small teams, remote collaborators, and community organizers.",
+    ],
+    research: [
+      "Offloading heavy WebRTC SFU media to LiveKit Cloud allowed three compact Go services (api, meeting, realtime) to handle OIDC PKCE auth, host approval gates, webhook-driven room cleanup, and Redis-synced WebSockets under 300 MB of RAM.",
+      "Splitting the frontend (Vercel) and backend (AWS EC2 VPS) across subdomains exposed strict __Host-/__Secure- cookie scoping requirements, CORS preflight nuances, and concurrent-tab refresh-token races.",
+    ],
+    objectives: {
+      summary: [
+        "Bring instant and scheduled meetings, calendar invitations, host-controlled video calls, live chat, and meeting notes into one calm Japanese editorial workspace.",
+        "Deliver interactive Gmail RSVP cards over plain SMTP without requiring Google Calendar API OAuth scopes.",
+      ],
+      goals: [
+        "RFC 5545 .ics (METHOD:REQUEST) multipart SMTP invitations with zero Calendar API lock-in",
+        "Breach-detecting refresh token rotation with PostgreSQL optimistic locking and a 10s grace window",
+        "Automatic abandoned-room cleanup via LiveKit webhooks paired with a PostgreSQL grace-period sweeper",
+      ],
+    },
+    solution: [
+      "Users sign in once via Kael OIDC (OAuth 2.0 + PKCE S256 + RS256 JWKS), start instant rooms or schedule meetings with automatic .ics email invites, check mic/camera/speakers in a pre-join lobby, and join LiveKit WebRTC calls.",
+      "Hosts moderate via Admit/Deny approval lobbies, participant muting, and screen-share permissions, while Redis Pub/Sub WebSockets drive live chat alongside per-room Markdown notes and a paginated past-meetings archive.",
+    ],
+    engineering: {
+      summary: [
+        "Browser (React 19, React Router v7, Tailwind CSS v4, Vite, Axios, LiveKit Client SDK, Lucide React on Vercel at kizuna.devclubxnst.com) connects via Nginx Reverse Proxy (TLS + CORS, Certbot HTTPS) to three isolated Go services (api, meeting, realtime) on an AWS EC2 Ubuntu VPS.",
+        "api and meeting share PostgreSQL 16 (pgx/v5) for users, rotating sessions, meetings, join requests, invitations, and webhook deduplication; meeting and realtime coordinate through Redis 7 (go-redis/v9 + gorilla/websocket); media connects directly to LiveKit Cloud SFU; CI/CD builds via GitHub Actions and GHCR over SSH.",
+      ],
+      specs: [
+        ["Frontend (Vercel)", "React 19 + Vite + LiveKit SDK"],
+        ["Go Services (EC2)", "api + meeting + realtime"],
+        ["Data & Edge", "PostgreSQL 16 + Redis 7 + Nginx"],
+      ],
+      stackDetails: [
+        ["Languages", "Go, JavaScript (JSX), SQL, HTML, CSS"],
+        ["Backend & Data", "pgx/v5, go-redis/v9, gorilla/websocket, GHCR"],
+        [
+          "Auth & Cookies",
+          "Kael OIDC PKCE, __Host-access_token, __Secure-refresh_token",
+        ],
+        [
+          "Integrations",
+          "LiveKit Cloud SFU & Webhooks, RFC 5322/5545 SMTP, GCal links",
+        ],
+      ],
+    },
+    decisions: [
+      "Using PostgreSQL optimistic locking (rotation_counter) with a 10-second grace window lets concurrent tab refreshes succeed cleanly while reuse outside the window revokes the entire session family.",
+      "In realtime, routing WebSocket control close frames through a single writePump goroutine with a WaitGroup-backed SIGTERM drain fixed concurrent write races during SSH deploys; lazy-loading the room workspace deferred the 646 KB LiveKit SDK chunk and cut initial JS from 1.28 MB to 509 KB (165 KB gzipped).",
+    ],
+    product: [
+      "Launched to production on December 29, 2026 (started November 3, 2026) at kizuna.devclubxnst.com with open-source Go & React codebase at github.com/skxm03/Kizuna.",
+      "End-to-end internal testing completed across Kael OIDC sign-in, scheduled .ics invites, LiveKit video/screen sharing, host approval lobbies, and real-time chat.",
+    ],
+    results: [
+      "Measured Vite production build reduced initial JS bundle from 1.28 MB to 509 KB (165 KB gzipped); repository ships a k6 HTTP + WebSocket load suite (tests/load/meeting-load.js) targeting 10, 25, and 40 concurrent room participants plus cross-service recovery suites (tests/reliability/).",
+      "As of Dec 30, 2026 (1 contributor, 22 commits), formal production VPS latency benchmarks, user-pilot time-savings metrics, and public analytics tracking have not been collected yet.",
+    ],
+    future: [
+      "Near-term: upgrade local Markdown notes to real-time collaborative multi-user editing synced across participants, and expose Prometheus /metrics + Grafana dashboards/alerts across api, meeting, and realtime.",
+      "Long-term: introduce opt-in GenAI in-room meeting agents that transcribe discussions with host permission, draft structured Minutes of Meeting (decisions, owners, action items), and enable search across past meetings.",
+    ],
+    evidence: "https://github.com/skxm03/Kizuna",
+    change: "RFC 5545 .ics SMTP invites & 10s rotation grace window",
+  },
+  Trace: {
+    contributors: ["4bhiy23"],
+    team: [
+      {
+        name: "Abhimanyu",
+        contribution: "Creator & Full-stack Engineer · Batch 2029",
+        github: "4bhiy23",
+      },
+    ],
+    metrics: [
+      ["6", "canvas formats"],
+      ["3", "Turborepo packages"],
+      ["Yjs", "CRDT + Hocuspocus"],
+      ["IndexedDB", "offline draft cache"],
+      ["RBAC", "server-enforced roles"],
+      ["OpenAPI 3.1", "Swagger /api/docs"],
+    ],
+    context: [
+      "Software engineers, students, and product teams constantly split technical planning across disconnected tools—Markdown specs in one app, database ERDs in another, and architecture or UML diagrams in generic whiteboards.",
+      "Those diagrams quickly drift out of sync with the actual design, lack fine-grained team permissions, and are painful to co-edit in real time or share cleanly with stakeholders.",
+    ],
+    research: [
+      "Building two-way synchronization between the Mermaid visual diagram renderer and the code editor proved challenging because Mermaid is designed for one-way text-to-diagram rendering.",
+      "Mapping visual edits back to exact positions in the source code without breaking formatting or causing sync loops required custom offset-preserving parsing and targeted range updates.",
+    ],
+    objectives: {
+      summary: [
+        "Unify Markdown docs, interactive DBML schemas, Architecture diagrams, Flowcharts, and UML Class & Sequence diagrams inside structured workspaces and projects.",
+        "Support live multi-user CRDT co-editing, offline-resilient IndexedDB caching, server-enforced workspace/project RBAC, and one-click public read-only sharing.",
+      ],
+      goals: [
+        "Single shared contract layer (@trace/shared) preventing route, Zod, and RBAC drift",
+        "Unified Yjs + Hocuspocus room model across 6 canvas formats with ephemeral DBML drag awareness",
+        "Tactile ResizeObserver-driven SVG torn-paper notebook design system with full keyboard navigation",
+      ],
+    },
+    solution: [
+      "Users create workspaces, invite teammates via Resend email with owner, admin, explicit per-project editor grants, or viewer roles, and spin up independent canvases for six engineering formats.",
+      "Each canvas runs in its own PostgreSQL-backed Yjs/Hocuspocus room with read-only viewer enforcement on the server, automatic IndexedDB offline recovery, and toggleable public read-only links for canvases or entire projects.",
+    ],
+    engineering: {
+      summary: [
+        "pnpm + Turborepo monorepo split into apps/web (Next.js 16 App Router, React 19, Tailwind CSS 4, TanStack Query, CodeMirror 6, @xyflow/react, Mermaid, @dbml/core, idb on Vercel), apps/server (Express 5 REST API + Hocuspocus WebSocket server, Drizzle ORM, Pino, Swagger UI Express on DevClub's VPS), and packages/shared (@trace/shared Zod schemas and RBAC helpers).",
+        "Standard API calls proxy through Next.js (/api rewrite) to Express 5 RBAC middleware and PostgreSQL 16; live edits upgrade over /api/collaboration to Hocuspocus with session/access checks and IndexedDB offline reconciliation.",
+      ],
+      specs: [
+        ["Frontend (Vercel)", "Next.js 16 + CodeMirror 6 + Flow"],
+        ["Realtime Server", "Express 5 + Yjs + Hocuspocus"],
+        ["Storage & Auth", "PostgreSQL 16 + Drizzle + Kael OIDC"],
+      ],
+      stackDetails: [
+        ["Languages", "TypeScript, SQL"],
+        [
+          "Diagram & Editor",
+          "CodeMirror 6, @xyflow/react, Mermaid, @dbml/core, idb",
+        ],
+        [
+          "Backend & API",
+          "Express 5, Drizzle ORM, Zod, Pino, OpenAPI 3.1 / Swagger",
+        ],
+        [
+          "Integrations",
+          "Kael OIDC (with backchannel logout), Resend Email API",
+        ],
+      ],
+    },
+    decisions: [
+      "Sharing one Yjs/Hocuspocus room lifecycle across all six canvas formats—including ephemeral awareness for live DBML table drag previews before committing layout positions—avoided duplicating sync engines.",
+      "Replacing brittle CSS raster filters with a ResizeObserver-driven SVG generator created deterministic deckled torn-paper masks and hand-inked strokes across UI controls in both light and dark modes.",
+    ],
+    product: [
+      "Live MVP at trace.devclubxnst.com (started October 3, 2026) with six engineering canvas formats, interactive DBML dragging, email invitations, project archiving/restoration, and one-click public sharing.",
+      "API contracts are auto-documented via OpenAPI 3.1 / Swagger UI at /api/openapi.json and /api/docs.",
+    ],
+    results: [
+      "Ships unified CRDT synchronization, @trace/shared contract layer, custom torn-paper SVG engine, offline IndexedDB recovery, and server-enforced RBAC under devclub-nstru/Trace.",
+      "Repository carries no public open-source license (private); controlled multi-instance chaos and latency benchmarks are not yet published.",
+    ],
+    future: [
+      "Planned roadmap includes explicit append-only canvas version history (immutable snapshots on manual Save with Yjs owner/admin restore), canvas tags/nested subfolders, and PNG/SVG/Markdown/SQL export.",
+      "Further milestones cover inline comments and review threads on diagram nodes or doc sections, plus a Redis pub/sub adapter for horizontal multi-instance Hocuspocus scaling.",
+    ],
+    evidence: "https://trace.devclubxnst.com",
     change: "Workspace keyboard navigation and UML picker",
     commit: "fde33c5c9cf07af59350e1eee01f83f0f9f91767",
   },
-  "re-Streamline": {
-    contributors: ["itzshikharofficial12"],
+  synora: {
+    contributors: ["khanakjain511"],
+    team: [
+      {
+        name: "Khanak Jain",
+        contribution: "Sole Contributor & Full-stack Developer · Batch 2029",
+        github: "khanakjain511",
+      },
+    ],
     metrics: [
-      ["6", "concurrent streams"],
-      ["300", "HLS viewers"],
-      ["200", "chat users"],
-      ["3 tiers", "720p / 480p / 360p"],
-      ["WebRTC + RTMP", "dual ingest"],
-      ["S3 / MinIO", "VOD replay store"],
+      ["In Dev", "local demo workflow"],
+      ["2 apps", "Next.js + Express"],
+      ["Port 4000", "API + Socket.IO"],
+      ["PostgreSQL", "Drizzle ORM (5433)"],
+      ["Zod", "payload validation"],
+      ["Real-time", "team chat & alerts"],
     ],
     context: [
-      "Campus workshops and hackathons often need spontaneous live broadcasting directly from a laptop browser alongside high-bitrate OBS setups, without forcing attendees into third-party accounts.",
-      "Delivering stable playback across crowded hostel networks requires adaptive bitrates, low-latency live chat, and immediate replay archival once the session finishes.",
+      "Finding suitable projects and compatible collaborators, coordinating join requests, and tracking open team positions and capacity are often fragmented across informal chats and spreadsheets.",
+      "Builders and students looking to form project teams lack a unified workspace to showcase skills, filter opportunities, review applications, and communicate in real time.",
     ],
     research: [
-      "Reviewing the media pipeline highlighted two distinct ingestion shapes: low-latency WHIP/WebRTC directly from browser `getUserMedia` capture and traditional RTMP streams pushed by OBS Studio.",
-      "Normalizing both ingest protocols inside MediaMTX before transcoding prevents maintaining duplicate segmenters, auth webhooks, or player logic downstream.",
+      "Coordinating real-time team messaging, live workspace updates, and application notifications alongside relational team-capacity and join-request state in PostgreSQL required tightly aligned API and WebSocket lifecycles.",
+      "Co-locating Express and Socket.IO on port 4000, validating payloads with Zod schemas, and persisting structured membership state via Drizzle ORM kept state consistent across live updates.",
     ],
     objectives: {
       summary: [
-        "Eliminate native broadcaster install friction for quick demos while preserving full RTMP encoder support for studio campus events.",
-        "Deliver adaptive multi-bitrate HLS video with integrated real-time moderation and automatic VOD replay retention.",
+        "Centralize project and teammate discovery with search and filtering, structured project creation with open positions and capacity tracking, and owner join-request reviews.",
+        "Keep direct and project-based team messaging plus application/message notifications together inside one modular workspace.",
       ],
       goals: [
-        "Single MediaMTX ingest gateway unifying browser WebRTC and OBS RTMP feeds",
-        "Automated FFmpeg transcoding ladder (720p, 480p, 360p) served via nginx HLS",
-        "Decoupled WebSocket chat and moderator controls alongside S3/MinIO replay storage",
+        "Searchable project and builder discovery with skill, preferred-role, and portfolio profiles",
+        "Structured position/status management, owner join-request review, and team capacity tracking",
+        "Real-time direct and project team chat with Socket.IO workspace and application notifications",
       ],
     },
     solution: [
-      "StreamLine terminates both browser WebRTC and RTMP ingest through MediaMTX, feeds live tracks into FFmpeg adaptive ladders, and publishes HLS manifests through an nginx origin edge.",
-      "Once a stream concludes, segmented recordings flush to MinIO or S3 object storage for instant replay playback while creator studios retain full chat transcripts.",
+      "Users browse projects and teammate profiles using search and filters, maintain profiles with skills and social links, and create or edit projects with position and status controls.",
+      "Project owners review incoming join requests, update team capacity, and collaborate with accepted members immediately through direct and project team channels over Socket.IO.",
     ],
     engineering: {
       summary: [
-        "MediaMTX orchestrates protocol translation and stream health hooks; FFmpeg workers generate synchronized 720p, 480p, and 360p HLS variant playlists without stalling keyframe boundaries.",
-        "Video distribution runs independently from the chat service so spikes in live message volume or moderator timeouts never interrupt chunk delivery.",
+        "Modular pnpm monorepo on Node.js 24+ separating apps/web (Next.js interface, Tailwind CSS styles, reusable UI components on port 3000) from apps/api/src/platform (Express API, Zod schemas, Socket.IO events, workspace persistence on port 4000 via NEXT_PUBLIC_SOCKET_URL).",
+        "PostgreSQL runs locally via Docker Compose on 127.0.0.1:5433 and is managed through Drizzle ORM.",
       ],
       specs: [
-        ["Media Ingest", "MediaMTX (WebRTC / RTMP)"],
-        ["Transcoding", "FFmpeg 720p/480p/360p HLS"],
-        ["Chat & VOD", "WebSockets + MinIO / S3"],
+        ["Frontend (3000)", "Next.js + TypeScript + Tailwind"],
+        ["Backend & WS (4000)", "Express + Zod + Socket.IO"],
+        ["Database (5433)", "PostgreSQL + Drizzle ORM"],
+      ],
+      stackDetails: [
+        ["Languages", "JavaScript, TypeScript, CSS, SQL"],
+        [
+          "Frameworks",
+          "Next.js, Tailwind CSS, Express, Zod, Socket.IO, Drizzle ORM",
+        ],
+        ["Local Runtime", "Node.js 24+, pnpm monorepo, Docker Compose (5433)"],
+        ["Pending Auth", "Local sample profile selector (OAuth/auth pending)"],
       ],
     },
     decisions: [
-      "Transcoding three bitrate renditions demands noticeable CPU headroom on single-node deployments, yet prevents viewers on congested cellular links from stalling endlessly on 720p source streams.",
-      "Housing moderation controls and recording management inside the same creator dashboard keeps single-person event hosts from juggling multiple admin tabs mid-talk.",
+      "Co-locating Express and Socket.IO on port 4000 unified HTTP mutations with real-time broadcast emission and avoided local split-origin WebSocket configuration complexity during initial development.",
+      "Shipping a local profile selector with sample profiles and projects enabled immediate end-to-end validation of team-formation and messaging workflows prior to production deployment.",
     ],
     product: [
-      "A presenter enters the studio, selects camera and microphone (or copies an RTMP stream key into OBS), and goes live with real-time bitrate telemetry.",
-      "Viewers switch seamlessly between adaptive video qualities, participate in moderated live chat, and revisit the completed recording automatically afterwards.",
+      "In development since September 27, 2026 under devclub-nstru/synora, running locally as a demonstration workflow with sample profiles and projects.",
+      "Full account authentication, OAuth, Cloudinary image uploads, and production deployment are not yet integrated.",
     ],
     results: [
-      "Pre-launch laptop load testing in the repository documented 6 simultaneous ingest streams serving 300 adaptive HLS viewers and 200 concurrent chat participants.",
-      "These local load metrics validate pipeline wiring on commodity hardware rather than predicting multi-region CDN production scaling limits.",
+      "Implements discovery search/filters, project position and capacity management, join request owner reviews, builder profiles, and Socket.IO direct/team chat + notifications locally.",
+      "Not yet deployed publicly; user adoption, engagement, and production performance metrics are not yet applicable.",
     ],
     future: [
-      "Observing frame drops independently from WebSocket message queueing is critical before full campus-wide deployment.",
-      "Roadmap milestones include dual-track screen-share compositing, time-synced replay chat playback, and automated clip extraction verified under identical stress tests.",
+      "Planned work noted in the repository includes full account authentication replacing the local profile selector demonstration workflow.",
+      "Subsequent milestones cover OAuth integration, Cloudinary image uploads, and production cloud deployment.",
     ],
+    evidence: "https://github.com/devclub-nstru/synora",
+    change: "Co-located Express + Socket.IO workspace & Drizzle persistence",
+  },
+  canvasflow: {
+    contributors: ["thedittya471"],
+    team: [
+      {
+        name: "Dittya Maity",
+        contribution: "Creator & Full-stack Engineer · Batch 2029",
+        github: "thedittya471",
+        linkedin: "dittya-maity25150",
+        portfolio: "https://dittya.dev/",
+      },
+    ],
+    metrics: [
+      ["112", "registered accounts"],
+      ["1,036", "form responses"],
+      ["5 processes", "Turborepo monorepo"],
+      ["202 Async", "claim-token uploads"],
+      ["/api/v1", "REST + signed webhooks"],
+      ["Menti", "QR live polls & quizzes"],
+    ],
+    context: [
+      "People who collect answers often—such as club leads, event organizers, and teachers—usually build forms as one long vertical list where conditional branching quickly becomes impossible to trace.",
+      "The workflow is also split across separate tools for form creation, response analysis, and live audience polls, while single-owner accounts break team access when members leave.",
+    ],
+    research: [
+      "Preventing duplicate submissions without dropping valid responses under double clicks, network retries, and simultaneous requests required idempotency keys alongside careful transaction design.",
+      "Separating business rules into a framework-independent services package shared by the API and BullMQ worker—while isolating Menti WebSockets into its own service—kept the form API fast and stateless.",
+    ],
+    objectives: {
+      summary: [
+        "Make form logic visible on an open canvas alongside team RBAC workspaces, response charts, CSV/Google Sheets export, a developer REST/webhook API, and Menti QR live sessions.",
+        "Guarantee reliability via permanent field IDs, optimistic editor conflict checks, idempotent submissions, and asynchronous background uploads.",
+      ],
+      goals: [
+        "Canvas-first React Flow + outline builder with visual conditional branching rules",
+        "202 claim-token async file uploads claimed atomically inside PostgreSQL answer transactions",
+        "Graceful degradation when Redis is unavailable by falling back to PostgreSQL + in-process limits",
+      ],
+    },
+    solution: [
+      "Authors arrange questions visually on a canvas or outline, group them into pages with branching rules, publish short links (with optional account gates, close dates, and one-response limits), and analyze charts or sync Google Sheets.",
+      "Team workspaces preserve shared access with activity logs, while Menti lets live event audiences scan a QR code to join polls, word clouds, and quizzes from their phones.",
+    ],
+    engineering: {
+      summary: [
+        "Turborepo + pnpm monorepo running five application processes in Docker containers on AWS EC2 behind Nginx: Web (Next.js 16, React 19, Tailwind CSS v4, Radix UI, React Flow, TanStack Query, React Hook Form, Recharts, Motion), API (Express 5 + tRPC 11 + Zod + /api/v1), Worker (BullMQ for Cloudinary uploads, cleanup, and Google Sheets sync), Menti (Express + Socket.io + Mongoose/MongoDB), and a Menti PPTX-to-slides worker.",
+        "PostgreSQL (Drizzle ORM) stores users, workspaces, forms, and responses; Redis handles caching, rate limits, and BullMQ queues; CI runs typechecks, Vitest tests, Docker Hub pushes, and SSH deploys via GitHub Actions.",
+      ],
+      specs: [
+        ["Web & Builder", "Next.js 16 + React Flow + tRPC 11"],
+        ["API & Workers", "Express 5 + BullMQ + Redis"],
+        ["Data & Live", "PostgreSQL + MongoDB + Socket.io"],
+      ],
+      stackDetails: [
+        ["Languages", "TypeScript, JavaScript, SQL"],
+        [
+          "Libraries",
+          "Radix UI, React Hook Form, Recharts, Motion, Winston, Vitest",
+        ],
+        ["Infra & Media", "Docker, Nginx, AWS EC2, Cloudinary, GitHub Actions"],
+        [
+          "Integrations",
+          "Kael OIDC, Google Sheets API, SMTP, /api/v1 + Webhooks",
+        ],
+      ],
+    },
+    decisions: [
+      "Returning a 202 claim token immediately on upload lets respondents submit without waiting on Cloudinary, while the PostgreSQL transaction claims files atomically and durably records Menti cleanup on account deletion so tasks survive Redis or worker failures.",
+      "Version conflict checks stop two editors from silently overwriting each other, and permanent field IDs let authors reword live questions without invalidating earlier responses; if Redis goes down, form reads fall back to PostgreSQL and rate limits run in-process.",
+    ],
+    product: [
+      "In production at canvasflow.devclubxnst.com (started June 19, launched September 10, 2026) serving students, clubs, teachers, and developers.",
+      "Combines visual form mapping, branching rules, response analytics, team RBAC, /api/v1 webhooks, and Menti QR live presentations in one workspace.",
+    ],
+    results: [
+      "Recorded 112 registered accounts between September 14 and December 30, 2026, and collected 1,036 form responses between September 16 and December 30, 2026.",
+      "Repository carries no public open-source license (private); the trade-off of extra infrastructure (PostgreSQL, Redis, BullMQ worker, MongoDB Menti service) was chosen deliberately for reliability.",
+    ],
+    future: [
+      "Planned unshipped features include custom form themes with custom colors and logos, plus a template gallery for creating forms from ready-made designs.",
+      "Upcoming response tooling adds email alerts for new submissions and a triaged response inbox with statuses and tags.",
+    ],
+    evidence: "https://canvasflow.devclubxnst.com/",
+    change: "Claim-token async uploads & idempotent form submissions",
+  },
+  "re-Streamline": {
+    contributors: ["itzshikharofficial12"],
+    team: [
+      {
+        name: "Shikhar Srivastava",
+        contribution: "Creator & Primary Maintainer · Batch 2029",
+        github: "itzshikharofficial12",
+        linkedin: "itzshikhar12",
+        portfolio: "https://shikhars-portfolio-six.vercel.app",
+      },
+    ],
+    metrics: [
+      ["6", "concurrent 720p30 streams"],
+      ["300", "simulated HLS viewers"],
+      ["320 ms", "p95 playlist latency"],
+      ["355 ms", "p95 chat delivery"],
+      ["40 PRs", "merged in repository"],
+      ["16 users", "Dec 2026 launch"],
+    ],
+    context: [
+      "Live streaming often requires complex software like OBS, intricate technical configurations, and multiple disconnected tools, creating barriers for creators who simply want to broadcast.",
+      "Streamline brings browser-native broadcasting, channel management, scheduling, adaptive playback, chat moderation, and VOD recordings into one accessible ecosystem.",
+    ],
+    research: [
+      "Maintaining accurate live stream status during network interruptions, browser crashes, and publisher disconnections failed when relying on client-side events alone, which could not distinguish brief dropouts from ended broadcasts.",
+      "Implementing an API-based MediaMTX health synchronization mechanism polling active streams every 2 seconds with a 15-second reconnection grace period prevented premature stream termination.",
+    ],
+    objectives: {
+      summary: [
+        "Eliminate OBS setup friction with direct browser WebRTC/WHIP broadcasting while preserving RTMP ingest support.",
+        "Deliver adaptive multi-bitrate HLS video with signed private playback, Redis Pub/Sub live chat, and automatic MinIO VOD archiving.",
+      ],
+      goals: [
+        "Unified MediaMTX ingestion supporting browser WebRTC/WHIP and external RTMP",
+        "Automated FFmpeg adaptive HLS transcoding served through Nginx with signed private URLs",
+        "Background workers handling stream health, transcoding, recording uploads, analytics, and batched chat",
+      ],
+    },
+    solution: [
+      "Creators set up channels, configure schedules, and go live from the browser studio (or OBS); MediaMTX ingests the feed, FFmpeg encodes adaptive HLS tiers served over Nginx, and MinIO stores recordings and assets.",
+      "A dedicated Socket.IO service manages live chat, presence, and notifications via Redis Pub/Sub alongside integrated creator moderation and analytics.",
+    ],
+    engineering: {
+      summary: [
+        "Modular service-oriented Turborepo + pnpm stack running in Docker Compose behind Caddy automatic HTTPS on Linux: Next.js 14 + React + TanStack Query + Radix UI + Video.js + HLS.js + LiveKit client, communicating with a Node.js 24 + Express.js API (Prisma ORM, Zod, JOSE, Argon2) backed by PostgreSQL 16 and Redis 7 (ioredis).",
+        "MediaMTX handles WebRTC/WHIP and RTMP ingest, FFmpeg generates adaptive HLS variants for Nginx delivery, MinIO (S3-compatible) archives VODs, and Socket.IO + Redis Pub/Sub drive real-time chat and notifications.",
+      ],
+      specs: [
+        ["Media Pipeline", "MediaMTX + FFmpeg + Nginx HLS"],
+        ["App & Realtime", "Next.js 14 + Express + Socket.IO"],
+        ["Storage & Edge", "PostgreSQL 16 + Redis 7 + MinIO + Caddy"],
+      ],
+      stackDetails: [
+        ["Languages", "TypeScript, JavaScript, SQL"],
+        [
+          "Video & Realtime",
+          "WebRTC/WHIP, RTMP, HLS.js, Video.js, LiveKit, ioredis",
+        ],
+        [
+          "Security & Ops",
+          "JOSE, Argon2, Signed HLS URLs, Docker Compose, Caddy",
+        ],
+        [
+          "Integrations",
+          "MediaMTX API, LiveKit Webhooks, S3/MinIO, SMTP, Sentry",
+        ],
+      ],
+    },
+    decisions: [
+      "Polling MediaMTX health every 2 seconds with a 15-second reconnection grace window stabilized live broadcast status across temporary publisher drops and browser crashes.",
+      "Batching chat persistence and running transcoding and MinIO recording uploads in background processes prevented real-time chat or VOD archival from saturating the main API.",
+    ],
+    product: [
+      "MVP launched on December 28, 2026 (started September 6, 2026) at streamline.devclubxnst.com with public repo at devclub-nstru/re-Streamline.",
+      "Watch the recorded demo video walkthrough below or inspect LOAD_TESTING.md in the repository.",
+    ],
+    results: [
+      "Load tested Dec 13, 2026 (single MacBook, 8 GB Docker Desktop VM, FFmpeg/k6/Socket.IO): sustained 6 concurrent 720p30 RTMP streams, 300 simulated HLS viewers, and 200 chat users—9.1 GB delivered across 33,933 requests (~440 Mbps), 320 ms p95 playlist latency, 355 ms p95 chat delivery, 898/898 chat messages persisted, <10% CPU on API/Redis/PostgreSQL/realtime.",
+      "As of Dec 30, 2026, production holds 16 registered users (1 creator, 16 sign-ups in 30 days), 1 live broadcast, and 2 replays; 40 merged PRs in public repo (currently no open-source license).",
+    ],
+    future: [
+      "Security & Creator roadmap: two-factor authentication, trust & safety workflows, advanced camera layouts/scenes, starting-soon screens, and replay comments, clips, chapters, and thumbnail previews.",
+      "Platform & Meetings roadmap: redesigned Explore/Browse discovery, TURN relay, end-to-end encryption, raise-hand controls, mobile QA, transparency reports, and data-retention automation.",
+    ],
+    evidence:
+      "https://github.com/devclub-nstru/re-Streamline/blob/main/docs/development/LOAD_TESTING.md",
     change: "Recording and moderation screens",
     commit: "66c194d43ab55481ae58aa2af13ab060fad4b6fd",
   },
-  rippleX: {
-    contributors: ["RISHIK92", "vedpawar2254"],
+  cadence: {
+    contributors: ["ABUDIYAAAA", "skxm03"],
+    team: [
+      {
+        name: "Nimit Sharma",
+        contribution: "Backend & UX · Batch 2029",
+        github: "ABUDIYAAAA",
+        linkedin: "nimit-sharma-004343273",
+      },
+      {
+        name: "Saksham Saini",
+        contribution: "Frontend & Backend · Batch 2029",
+        github: "skxm03",
+        linkedin: "saksham-saini-011b86310",
+        portfolio: "https://github.com/skxm03",
+      },
+    ],
     metrics: [
-      ["5", "core primitives"],
-      ["2", "read semantics"],
-      ["0.0.10", "npm release"],
-      ["Immer", "draft updates"],
-      ["Async", "effect status"],
-      ["0", "provider wrappers"],
+      ["600", "reported fest users"],
+      ["6 days", "Oct 25 – Oct 31 build"],
+      ["Go + Next.js", "full-stack split"],
+      ["PostgreSQL", "primary event store"],
+      ["Redis", "VPS cache layer"],
+      ["MVP", "V3 planned next"],
     ],
     context: [
-      "React component trees accumulate unnecessary Context providers and prop-drilled dispatch callbacks simply to synchronize a header indicator with a distant settings form.",
-      "When those interactions trigger asynchronous fetches, UI code also ends up duplicating boilerplate flags for pending spinners, stale overwrites, and retryable error states.",
+      "College fests and student events typically spread operational tasks across disconnected forms and manual coordination.",
+      "Cadence is tuned specifically toward college fests, helping club leads and event organizers manage fest operations in one centralized portal.",
     ],
     research: [
-      "Examining RippleX's reference examples reveals a dual communication pattern: atomic reactive signals (`ripple`) for fine-grained component subscriptions paired with a typed publish-subscribe event bus (`on`/`emit`) for decoupled coordination.",
-      "Separating reactive `useRipple()` reads from non-subscribing `peek()` reads keeps side-effect callbacks from registering unwanted component re-renders.",
+      "Scoping the MVP strictly around core fest CRUD workflows allowed the two-person team to build and ship from October 25 to October 31, 2026 in six days.",
+      "Pairing Next.js with a GoLang backend and PostgreSQL + Redis on a VPS kept deployment lightweight for campus event peaks.",
     ],
     objectives: {
       summary: [
-        "Provide minimal, strictly typed reactive stores that work across distant React trees without wrapping root layouts in cascading Context Providers.",
-        "Unify imperative event dispatching and declarative async loading/error tracking behind a compact 5-function surface.",
+        "Manage all college fest operations in one place through intuitive online workflows.",
+        "Deliver fast Create, Read, Update, and Delete fest management backed by Go, PostgreSQL, and Redis.",
       ],
       goals: [
-        "Tiny core API: ripple, useRipple, on, emit, and useRippleEffect",
-        "Explicit separation between reactive subscription reads and non-tracking peek() snapshots",
-        "First-class Immer immutable draft updates and built-in async status propagation",
+        "Intuitive fest management portal tuned for college fests and student clubs",
+        "Complete fest lifecycle CRUD workflows (Create, Read, Update, Delete)",
+        "Containerized Next.js, GoLang, PostgreSQL, and Redis deployment on VPS",
       ],
     },
     solution: [
-      "Initialize standalone domain signals with `ripple(initialValue)`, bind views selectively with `useRipple(signal)`, and coordinate cross-slice updates via typed `emit()` events.",
-      "Use `useRippleEffect` to drive asynchronous requests with automatic loading transitions and clean error capture without manual `try/catch` React state boilerplate.",
+      "Organizers and club leads manage fest entries, schedules, and operational workflows from a single Next.js + Tailwind CSS web interface.",
+      "Requests flow directly from the client through the GoLang API to PostgreSQL and Redis on the VPS.",
     ],
     engineering: {
       summary: [
-        "Each `ripple` container tracks fine-grained listener sets and notifies subscribed React hooks only when value identity transitions, supporting ergonomic mutable syntax via Immer drafts.",
-        "Event handlers registered via `on()` read current snapshots via `.peek()` and coordinate multi-signal commits atomically.",
+        "Client -> API -> PostgreSQL architecture: a Next.js, TypeScript, and Tailwind CSS frontend communicates with a GoLang API backend.",
+        "PostgreSQL stores persistent fest data alongside a Redis cache running inside Docker containers on a VPS with no external third-party API integrations.",
       ],
       specs: [
-        ["Signals", "ripple() + useRipple()"],
-        ["Event Bus", "Typed on() / emit()"],
-        ["Async & State", "useRippleEffect + Immer"],
+        ["Frontend", "Next.js + TypeScript + Tailwind"],
+        ["Backend", "GoLang API"],
+        ["Infra & DB", "PostgreSQL + Redis + Docker"],
+      ],
+      stackDetails: [
+        ["Languages", "GoLang, TypeScript, SQL"],
+        ["Frameworks", "Next.js, Tailwind CSS"],
+        ["Database & Infra", "PostgreSQL and Redis on VPS (Docker)"],
+        ["Integrations", "Standalone (no external integrations)"],
       ],
     },
     decisions: [
-      "Implicit proxy tracking inside event callbacks can accidentally couple non-visual logging handlers to UI rerenders; enforcing explicit `.peek()` calls inside handlers keeps subscription graphs predictable.",
-      "Integrating Immer before version 0.0.10 removed spread-operator boilerplate on nested objects without sacrificing structural sharing or TypeScript safety.",
+      "Keeping the architecture focused (Client -> Go API -> PostgreSQL + Redis) without external API dependencies enabled a 6-day ship timeline for October campus events.",
+      "Focusing on core fest CRUD workflows left advanced multi-integration orchestration for the upcoming V3 release.",
     ],
     product: [
-      "Trigger the delayed async counter example: the interactive button shifts immediately into a pending disabled state while sibling subscribed counters synchronize once the promise resolves.",
-      "Event emissions decouple UI controls cleanly from business handlers while keeping TypeScript payload signatures verified across callers.",
+      "Live MVP deployed at cadence.devclubxnst.com with source hosted at github.com/ABUDIYAAAA/cadence.",
+      "Built for college students, club leads, and event organizers to coordinate fest operations in one place.",
     ],
     results: [
-      "Documentation covers all five public primitives, asynchronous effect flows, and Immer draft updates tested up to v0.0.10.",
-      "Examples validate functional synchronization across multiple components, while quantitative render-count benchmarks against Context/Zustand are not yet recorded.",
+      "Showcase entry reports 600 users and engagement tied to campus Hacktoberfest operations (0 stars, 2 contributors, 0 merged external PRs as of Dec 31, 2026).",
+      "Repository carries no public open-source license (private); formal automated load benchmarks are not published.",
     ],
     future: [
-      "Fine-grained signal stores live or die by isolation when unrelated keys churn rapidly.",
-      "Next validation suites add synthetic React Profiler render benchmarks comparing selective signal updates against broad store selectors alongside SSR hydration checks.",
+      "V3 is planned on the roadmap to expand beyond core MVP fest CRUD workflows.",
+      "Future iterations can introduce richer event workflows and reproducible performance benchmarks.",
     ],
-    change: "Immer support",
-    commit: "b735d84da25c5382b38f3dfd0bd7773fae17fac8",
+    evidence: "https://cadence.devclubxnst.com",
+    change: "Go API + PostgreSQL fest CRUD workflow",
   },
-  "DeskBuddy-Client": {
-    contributors: ["3ncryptor", "vedpawar2254"],
+  Kompile: {
+    contributors: ["sarthak-gupta229"],
+    team: [
+      {
+        name: "Sarthak Gupta",
+        contribution: "Creator & Maintainer · Batch 2029",
+        github: "sarthak-gupta229",
+        linkedin: "sarthak-gupta-58b7793b9",
+        portfolio: "https://www.sarthak229.me",
+      },
+    ],
     metrics: [
-      ["2", "auth methods"],
-      ["CSV", "bulk roster import"],
-      ["QR", "live camera scan"],
-      ["Multi-stage", "checkpoint routing"],
-      ["Mobile-first", "unified scanner UI"],
-      ["Email", "automated pass dispatch"],
+      ["27", "registered users"],
+      ["470 ms", "p95 backend latency"],
+      ["100%", "160-req benchmark pass"],
+      ["73 PRs", "3 contributors · MIT"],
+      ["56%", "leaderboard active"],
+      ["4 platforms", "LC · CF · GFG · GitHub"],
     ],
     context: [
-      "Coordinating campus orientation or coding contests involves two contrasting workflows: bulk-preparing hundreds of attendee QR passes on an organizer laptop, then validating them rapidly on volunteer phones at noisy entry gates.",
-      "Cluttered navigation menus and fragmented mobile views previously slowed volunteers down every time a line formed at multiple registration stages.",
+      "Students and aspiring software engineers struggle to manage coding preparation across multiple platforms—progress, practice questions, contest schedules, and achievements stay scattered across LeetCode, Codeforces, GeeksforGeeks, and GitHub.",
+      "Without a structured approach to interview preparation or a central place to showcase their coding journey, staying consistent and spotting weak areas is hard.",
     ],
     research: [
-      "Audit logs and commit history surfaced a core ergonomics bottleneck: desktop sidebars and nested hamburger drawers consumed nearly half the mobile viewport needed for stable QR framing.",
-      "Separating pre-event CSV distribution screens cleanly from full-bleed stage check-in views keeps check-in volunteers focused solely on camera feedback.",
+      "Early builds suffered slow server response times caused by inefficient MongoDB queries, repeated external platform API calls, and frequent data synchronization.",
+      "Optimizing MongoDB queries and indexing, introducing Redis caching for frequently accessed data, offloading syncs to BullMQ, and enforcing rate limits resolved server responsiveness bottlenecks.",
     ],
     objectives: {
       summary: [
-        "Streamline end-to-end attendee check-in from CSV roster ingestion and email pass distribution to rapid multi-stage QR camera scanning.",
-        "Make stage switching effortless on budget mobile browsers while guarding camera permission denials gracefully.",
+        "Centralize coding profiles, structured DSA practice sheets, company-specific interview questions, contest calendars, collaborative coding rooms, and leaderboards.",
+        "Keep cross-platform stats fresh and dashboards fast despite external rate limits and latency.",
       ],
       goals: [
-        "Unified full-bleed mobile QR scanner layout free of chrome distractions",
-        "Firebase authentication supporting Google Workspace and email credentials",
-        "Clear separation between pre-event batch pass mailing and multi-stage gate validation",
+        "Unified profile aggregation across LeetCode, GitHub, Codeforces, GeeksforGeeks, and CLIST",
+        "Topic-wise DSA sheets, company interview prep, daily goals, coding rooms, and global rankings",
+        "Indexed MongoDB persistence paired with Redis caching, rate limiting, and BullMQ background jobs",
       ],
     },
     solution: [
-      "Organizers sign in, upload a verified student CSV to dispatch personalized QR codes via email, and assign volunteer checkpoints per session or meal stage.",
-      "At the venue, volunteers open the active stage on their phone and receive instant decoded feedback against attendee status without navigating multi-step menus.",
+      "Users sign in with Google OAuth, link their coding handles to sync stats automatically into a unified public profile, follow structured DSA sheets and daily goals, practice company-specific questions, and compete in coding rooms and leaderboards.",
+      "Upcoming contests sync via the CLIST API while Resend powers transactional email notifications.",
     ],
     engineering: {
       summary: [
-        "Built with React, TypeScript, and Vite for fast mobile bundle loads on campus Wi-Fi, using React Router to isolate admin distribution from scanner routes.",
-        "Firebase Authentication handles identity and role sessions while the HTML5 QR scanning engine interfaces directly with device camera streams.",
+        "Three-tier architecture with a React.js, JavaScript, Vite, Tailwind CSS, Shadcn UI, Framer Motion, and React Hot Toast frontend hosted on Vercel, communicating over REST APIs with a Node.js/Express backend on Render.",
+        "MongoDB + Mongoose store user profiles, coding statistics, and practice progress; JWT handles auth; Redis caches hot data; BullMQ + Node-cron run scheduled updates and automatic retries; Docker containerizes deployment.",
       ],
       specs: [
-        ["Frontend", "React + Vite + Router"],
-        ["Identity", "Firebase (Google + Email)"],
-        ["Scanning", "HTML5 QR Camera Stream"],
+        ["Frontend (Vercel)", "React + Vite + Shadcn UI"],
+        ["Backend (Render)", "Node.js + Express + BullMQ"],
+        ["Data & Cache", "MongoDB + Mongoose + Redis"],
+      ],
+      stackDetails: [
+        ["Languages", "JavaScript"],
+        [
+          "Libraries",
+          "React, Express, Tailwind CSS, Cheerio, Node-cron, Framer Motion",
+        ],
+        ["APIs", "LeetCode & GitHub GraphQL, Codeforces, GeeksforGeeks, CLIST"],
+        ["Auth & Mail", "Google OAuth, JWT, Resend Email API, Docker"],
       ],
     },
     decisions: [
-      "Early builds duplicated stage routes with mismatched mobile headers and hamburger navigation; consolidating all stage scanners into one unified chrome-free layout eliminated redundant code and maximized camera framing area.",
-      "Deferring email pass generation to dedicated CSV batch screens avoids slowing down live gate scanners during peak check-in bursts.",
+      "Moving external GraphQL/REST platform aggregation (LeetCode, GitHub, Codeforces, GeeksforGeeks) into BullMQ background queues with automatic retries decoupled user page speed from third-party API latency.",
+      "Combining MongoDB indexing with Redis caching and endpoint rate limiting kept Render p95 latency bounded under concurrent requests.",
     ],
     product: [
-      "Upload a test roster CSV to preview pass dispatch, then switch to any event checkpoint to scan QR credentials and observe instant duplicate or stage feedback.",
-      "Permission-denial and unrecognized-code states surface actionable instructions cleanly instead of silently freezing the preview frame.",
+      "Completed and live at www.kompile.tech (started May 1, launched December 1, 2026) under the MIT open-source license.",
+      "Watch the walkthrough demo video below covering unified profiles, DSA sheets, coding rooms, contest tracking, and leaderboards.",
     ],
     results: [
-      "Supports end-to-end dual auth, bulk CSV import, stage-based QR verification, and the consolidated mobile scanner layout captured in repository history.",
-      "Operational architecture and layout improvements are verified in source; live festival gate scan-per-minute metrics and offline queue telemetry are not published.",
+      "Verified MongoDB records as of Dec 30, 2026: 27 registered users (12 new in Dec), 15/27 (56%) on the global leaderboard, 6 synced coding profiles, and 76 question completions by 3 solvers in Dec; production benchmark recorded 470 ms p95 latency at 4 concurrent requests (100% across 160 requests).",
+      "MIT open-source repository has 3+ GitHub stars, 3 contributors, and 73 pull requests; codebase is also adopted by the Learner Career Council of Newton School of Technology for their DSA platform.",
     ],
     future: [
-      "Campus auditorium basements frequently suffer intermittent connectivity right at check-in tables.",
-      "Planned hardening adds IndexedDB offline pass caching with background sync reconciliation, haptic scan confirmations, and telemetry tracking time-to-first-scan.",
+      "Future development focuses on AI-powered practice recommendations, mock interviews, and personalized learning roadmaps.",
+      "Upcoming releases also add automated contest reminders and support for additional coding platforms.",
     ],
-    change: "Unified mobile scanner layout",
-    commit: "8cb6741af8c0d3175875ce247598eaacf7c683c4",
-  },
-  "DCODE-Smaple-Repo": {
-    contributors: [
-      "vedpawar2254",
-      "kevish-dev",
-      "AnuragChoubey-45",
-      "Arpan-Kaur2006",
-      "Kunal241207",
-    ],
-    metrics: [
-      ["1", "shared README"],
-      ["1", "entry per contributor"],
-      ["GitHub", "fork & PR flow"],
-      ["Markdown", "zero setup cost"],
-      ["PR #17+", "merged history"],
-      ["0", "runtime prerequisites"],
-    ],
-    context: [
-      "First-time student contributors trying open source often hit three simultaneous blockers before shipping one line: configuring local runtimes, understanding unfamiliar codebases, and learning Git branching etiquette.",
-      "When a setup script fails, beginners cannot tell whether their Git branch is broken or the local environment is missing a tool.",
-    ],
-    research: [
-      "Tracing early campus workshop merges showed that isolating Git mechanics (forking, branching, committing cleanly, and responding to PR reviews) from compiler tooling dramatically raises first-PR completion.",
-      "Inspecting existing merged entries (#17, #88) also highlights real maintenance patterns like spotting repeated lines or broken GitHub handle links during review.",
-    ],
-    objectives: {
-      summary: [
-        "Provide an approachable, zero-setup repository where every student can open, review, and merge an authentic open source pull request safely.",
-        "Teach clean single-line diffs, fork synchronization, and responsive review iteration without compiler barriers.",
-      ],
-      goals: [
-        "Zero local build dependencies—editable directly via Git or GitHub workflow",
-        "Strict one-contributor-per-diff discipline to keep merge conflicts localized",
-        "Authentic maintainer review loop verifying handle links and formatting",
-      ],
-    },
-    solution: [
-      "Contributors fork the club repository, create a dedicated feature branch, append their name and verified GitHub profile link under the README roster, and submit a pull request.",
-      "Maintainers inspect the rendered Markdown diff alongside profile URLs so learners experience every step of upstream collaboration.",
-    ],
-    engineering: {
-      summary: [
-        "Markdown tables and lists serve as a transparent structured dataset trackable directly through standard Git diffs and GitHub's preview renderer.",
-        "Every merged entry preserves clean commit authorship and traceable PR history on main without external CI database overhead.",
-      ],
-      specs: [
-        ["Data Format", "Structured Markdown"],
-        ["VCS Workflow", "Fork -> Branch -> PR"],
-        ["Verification", "Diff & Handle Review"],
-      ],
-    },
-    decisions: [
-      "Asking 100 students to append at the end of one file invites merge conflicts whenever multiple PRs open together; scoped single-line formatting makes resolving adjacent conflicts straightforward for newcomers.",
-      "Spotting duplicate entries in historical merges proved why maintainers must click rendered profile links rather than approving diffs by formatting alone.",
-    ],
-    product: [
-      "Locate the contributor roster section in the repository README, inspect how surrounding links are formatted, and preview your entry before committing.",
-      "Each merged pull request remains visible in GitHub history as a concrete, shareable first open source milestone.",
-    ],
-    results: [
-      "Merged pull requests spanning #17 through #88 demonstrate active cohort onboarding and public review history across student batches.",
-      "Because duplicate entries exist in earlier cohorts, raw line counts would overstate unique contributors without deduplicating handles.",
-    ],
-    future: [
-      "Automated hygiene checks keep large beginner repositories welcoming without slowing mentors down.",
-      "Adding a lightweight GitHub Action to check duplicate URLs, mismatched handles, and trailing formatting will surface actionable self-fix hints on new PRs.",
-    ],
-    change: "First contribution merged in PR #17",
-    commit: "5aa8d3261523a38bccb070937ea1f315388f4fc8",
-  },
-  YASML_experimental: {
-    contributors: ["vedpawar2254", "KatalKavya96"],
-    metrics: [
-      ["7", "design goals"],
-      ["1", "experimental core"],
-      ["DevTools", "early trace UI"],
-      ["Modular", "namespaced slices"],
-      ["Strict TS", "inferred hooks"],
-      ["Research", "pre-Repplix spike"],
-    ],
-    context: [
-      "Minimal hook-based stores eliminate boilerplate quickly, yet make cross-slice state mutations hard to trace during complex bugs. Traditional action-heavy libraries aid time-travel debugging, yet demand verbose reducers for minor toggles.",
-      "DevClub engineers initiated YASML as a clean design spike to explore whether concise React stores could still preserve Redux-caliber action inspection.",
-    ],
-    research: [
-      "The proposal explicitly weighs Zustand's effortless selector hooks against Redux's structured action timeline, while investigating whether server cache synchronization belongs inside client stores or cleanly beside them.",
-      "Prototyping the first DevTools bridge highlighted the tension between isolated per-slice subscriptions and reconstructing one canonical global event log.",
-    ],
-    objectives: {
-      summary: [
-        "Preserve strict TypeScript inference directly from store definitions with zero manual generic annotations across components.",
-        "Support framework-agnostic store cores, selective component re-renders, modular namespaces, and inspectable action histories.",
-      ],
-      goals: [
-        "Automatic TypeScript return-type inference for actions and selectors",
-        "Namespaced store registry feeding one unified action timeline inspector",
-        "Experimental async action lifecycle and middleware extension points",
-      ],
-    },
-    solution: [
-      "Pair declarative store slices with explicitly named action handlers registered through a central coordinator for developer-tools inspection.",
-      "Direct ongoing production work toward Repplix while keeping YASML cleanly documented as an interactive architecture reference.",
-    ],
-    engineering: {
-      summary: [
-        "The codebase houses the initial TypeScript core slice container, a counter sandbox, and the foundational DevTools trace bridge.",
-        "Extended goals around server caching, persistence adapters, and middleware chains remain architectural blueprints documented in the README specification.",
-      ],
-      specs: [
-        ["Core Engine", "TypeScript Store Core"],
-        ["Debugging", "Action DevTools Bridge"],
-        ["Status", "Experimental Spike"],
-      ],
-    },
-    decisions: [
-      "Allowing components to subscribe directly to leaf slices optimizes render performance, yet scatters mutation history unless actions register through one shared dispatcher.",
-      "Recording the early DevTools commit preserved concrete trace experiments even after active productization pivoted into Repplix.",
-    ],
-    product: [
-      "Test the embedded counter below to trace how an action click advances store state predictably and updates serialized JSON state in real time.",
-      "Treat repository modules as architectural R&D illustrating scoped design exploration before committing to downstream library APIs.",
-    ],
-    results: [
-      "Seven explicit architectural goals, core prototypes, and initial DevTools hooks are preserved cleanly in repository history.",
-      "The README transparently directs active contributors toward Repplix, without claiming unfinished middleware features shipped here.",
-    ],
-    future: [
-      "Action timelines only prove valuable when async and sync transitions interleave deterministically under inspection.",
-      "Evaluating successor engines requires replaying interleaved optimistic mutations and asserting state snapshot equivalence against the central log.",
-    ],
-    change: "Early developer-tools implementation",
-    commit: "a770cb02342d115676d3cdcd9a9c8ebcc1491687",
-  },
-  "Open-Source-Tracker-NST": {
-    contributors: ["saiudayagiri", "Dreamstick9", "yats0x7", "shub-nova"],
-    metrics: [
-      ["15 min", "CronJob sync"],
-      ["2", "PR & issue feeds"],
-      ["Valkey", "REST-backed store"],
-      ["k8s", "in-cluster worker"],
-      ["Anti-spam", "PR quality rules"],
-      ["Admin UI", "manual overrides"],
-    ],
-    context: [
-      "Counting raw GitHub commit counts or trivial README edits turns an open source leaderboard into noise within days. Students need transparent rules explaining what qualifies and why fresh merges sometimes lag.",
-      "Operational reliability matters just as much: a campus dashboard looks healthy at first glance even days after its background scraper silently stalls.",
-    ],
-    research: [
-      "Comparing GitHub Search API collection against cluster deployment notes surfaced two hidden pitfalls: scheduled GitHub Actions workflows drifted heavily on free tiers, and homepage SSR caching could go stale silently.",
-      "Moving sync execution into a dedicated Kubernetes CronJob backed by Valkey separated scraping limits cleanly from user page latency.",
-    ],
-    objectives: {
-      summary: [
-        "Aggregate campus pull requests and issues transparently while staying well within public GitHub Search API rate quotas.",
-        "Exclude spam or duplicate PRs automatically before ranking contributors, with clear administrative override tools.",
-      ],
-      goals: [
-        "Reliable 15-minute Kubernetes CronJob ingestion decoupled from GitHub Actions jitter",
-        "Qualification rules distinguishing meaningful merged PRs from spam noise",
-        "Persistent Valkey storage accessed cleanly across web and admin views",
-      ],
-    },
-    solution: [
-      "Ingest GitHub activity periodically in a cluster worker, score eligible merged pull requests against quality filters, and write ranked standings into Valkey.",
-      "Render public leaderboards directly from cached standings while exposing admin endpoints to exclude invalid entries.",
-    ],
-    engineering: {
-      summary: [
-        "Backend collectors query GitHub Search API endpoints under controlled intervals and persist normalized records inside Valkey via a REST proxy.",
-        "Cluster CronJobs refresh datasets every 15 minutes independently of web SSR traffic, while homepage rendering fetches across multiple coordinated slices cleanly.",
-      ],
-      specs: [
-        ["Data Source", "GitHub Search API"],
-        ["Scheduling", "Kubernetes 15m CronJob"],
-        ["State Store", "Valkey + REST Proxy"],
-      ],
-    },
-    decisions: [
-      "GitHub Actions cron triggers frequently delayed or skipped execution windows; migrating collection onto an internal Kubernetes CronJob restored deterministic 15-minute sync cycles.",
-      "Investigating a stale homepage regression also led to explicit server-side rendering across three primary views whenever cache assumptions changed.",
-    ],
-    product: [
-      "Contributors filter standings, inspect which merged pull requests earned points, and audit issue vs PR breakdowns side by side.",
-      "Administrators review flagged submissions cleanly and adjust exclusions without editing database rows manually.",
-    ],
-    results: [
-      "Production campus manifests document active 15-minute Kubernetes CronJob cadence and live Valkey leaderboard storage.",
-      "This interval measures scheduled job cadence rather than GitHub search indexing latency; aggregate spam-rejection counts remain internal.",
-    ],
-    future: [
-      "Students trust leaderboards most when data freshness and exclusion rationale are directly inspectable on screen.",
-      "Planned telemetry exposes the exact last-synced timestamp in the header alongside per-PR exclusion badges explaining why an item was skipped.",
-    ],
-    change: "Homepage rendering fix after a cache change",
-    commit: "2ab4fc5e125e3499cfce388bc2a43b3a9b287a4b",
-  },
-  "tekron-2.0-APK": {
-    contributors: [
-      "CodeMaverick-143",
-      "QuickHarsh",
-      "ganesh3367",
-      "kartikktripathi",
-    ],
-    metrics: [
-      ["3", "account roles"],
-      ["QR", "instant gate scan"],
-      ["2", "admission states"],
-      ["React Native", "iOS & Android APK"],
-      ["Prisma", "PostgreSQL models"],
-      ["Post-event", "wrap-up mode"],
-    ],
-    context: [
-      "During a college tech fest welcoming hundreds of attendees simultaneously, gate volunteers need fast, unambiguous pass scanning while students waiting in line need offline-ready QR passes and venue maps.",
-      "Exposing organizer controls to attendees or locking pre-arrival schedules behind approval gates slows down registration desks across the campus.",
-    ],
-    research: [
-      "Reviewing role guides clarified two distinct attendee phases: invited users holding a QR pass prior to check-in vs admitted participants unlocked into event rooms.",
-      "Designing explicitly around those states prevented hiding the campus map and QR ticket at the exact moment a student reaches the main gate.",
-    ],
-    objectives: {
-      summary: [
-        "Deliver role-tailored mobile experiences cleanly separated across participants, gate admins, and festival super-admins.",
-        "Support full festival lifecycles—from pre-arrival QR readiness and instant entry validation to live schedules and post-event closure.",
-      ],
-      goals: [
-        "Role-guarded Express API controllers separating participant reads from admin mutations",
-        "Pre-approval pass & campus map availability to avoid gate check-in deadlocks",
-        "Dedicated post-event wrap-up view replacing stale schedules once events conclude",
-      ],
-    },
-    solution: [
-      "Invited attendees sign into React Native to access their digital QR entry pass and campus map immediately before arriving.",
-      "Admins scan the ticket at the gate, flip the participant admission state inside PostgreSQL via Prisma, and unlock personalized session schedules and real-time announcements.",
-    ],
-    engineering: {
-      summary: [
-        "The cross-platform React Native client communicates with a Node.js and Express backend backed by PostgreSQL tables modeled through Prisma.",
-        "Route guards inspect authenticated role tokens across three tiers so super-admin broadcasts, admin scanners, and attendee feeds remain isolated.",
-      ],
-      specs: [
-        ["Mobile App", "React Native APK"],
-        ["Backend API", "Node.js + Express"],
-        ["Database", "PostgreSQL + Prisma"],
-      ],
-    },
-    decisions: [
-      "Locking the entire app until gate approval meant participants in line couldn't even pull up their QR ticket or find hall directions; separating the pass screen solved the circular dependency.",
-      "Adding a formal post-event screen later ensured attendees reopening the app after the festival didn't see expired session timers.",
-    ],
-    product: [
-      "Attendees show their crisp QR ticket at entry, switch seamlessly into personalized competition timings once scanned, and receive instant organizer alerts.",
-      "Admins switch rapidly between continuous camera scanning and duplicate-scan warnings without dropping frame rates.",
-    ],
-    results: [
-      "Documentation confirms coverage for three permission tiers, two admission lifecycle states, and the post-festival conclusion flow in production builds.",
-      "Verified APK scanner flows and role routing shipped in source; peak scans-per-minute telemetry at physical venue gates is not published.",
-    ],
-    future: [
-      "Multi-day festival apps face their hardest edge cases around late approvals, repeat scans, and connectivity drops at outdoor gates.",
-      "Dry-run rehearsals can stress-test rapid duplicate QR scans, offline token caching, and graceful state transitions into post-event archives.",
-    ],
-    change: "Post-event conclusion screen",
-    commit: "9a6d6443c7389c57a0b6f19d2de3168e3911cb21",
-  },
-  "cluster-watch": {
-    contributors: ["saiudayagiri"],
-    metrics: [
-      ["2", "campus user guides"],
-      ["6 digits", "email OTP login"],
-      ["2 cores", "reserved per student"],
-      ["4 cores", "burst CPU ceiling"],
-      ["30 d", "SQLite rollups"],
-      ["30 s", "live poll cadence"],
-    ],
-    context: [
-      "Global cluster graphs can spike to 95% CPU without giving students any clue whose training script or misconfigured container is saturating shared campus hardware.",
-      "At the same time, exposing granular pod logs across every user account compromises privacy and breaks clean workspace isolation.",
-    ],
-    research: [
-      "Investigating the campus cluster guide highlighted a subtle UX failure alongside privacy boundaries: periodic 30-second DOM refreshes wiped out in-progress compute request inputs while users were mid-sentence.",
-      "Preserving local interactive form state across background metric polls became just as critical as accurate Kubernetes resource attribution.",
-    ],
-    objectives: {
-      summary: [
-        "Visualize shared campus Kubernetes CPU consumption clearly by owner bucket while keeping individual container internals strictly scoped to signed-in owners.",
-        "Store compact time-series samples locally so students can compare sudden spikes against longer 30-day usage trends without resetting open forms.",
-      ],
-      goals: [
-        "Owner-grouped live CPU visibility with institutional 6-digit OTP access for deep pod views",
-        "Dual-retention telemetry: 1-minute samples for 8 days plus 30-day hourly aggregates",
-        "Non-destructive background UI polling preserving open accordions and form drafts",
-      ],
-    },
-    solution: [
-      "Authenticate members with 6-digit institutional email codes, display cluster-wide owner buckets on the shared overview, and unlock private namespace history, quota usage, and compute request forms per user.",
-      "Record one lightweight SQLite bucket sample every minute alongside clean live UI updates every 30 seconds.",
-    ],
-    engineering: {
-      summary: [
-        "Cluster collectors aggregate Kubernetes node and namespace metrics by owner label, mapping provisioned student namespaces to clear 2-core / 4 GiB reservations and 4-core / 8 GiB burst limits.",
-        "SQLite stores 1-minute bucket rollups for eight days and hourly history for thirty days, while frontend diffing pauses DOM replacement inside focused input controls.",
-      ],
-      specs: [
-        ["Telemetry", "Kubernetes Metrics API"],
-        ["Time Series", "SQLite (1m & 1h buckets)"],
-        ["Auth & Quotas", "Email OTP + k8s Limits"],
-      ],
-    },
-    decisions: [
-      "Blindly replacing full HTML fragments every 30 seconds discarded half-typed compute request forms and collapsed open pod drawers; differential updates skip unchanged sections cleanly.",
-      "Partitioning private pod inspection behind OTP sign-in preserves accountability on shared clusters without exposing neighboring users' env details.",
-    ],
-    product: [
-      "Inspect public cluster CPU bars to spot busy periods, sign in to audit your own pod resource limits, and switch cleanly between 1-hour and 30-day time horizons.",
-      "Submit or edit compute allocation requests uninterrupted while background telemetry continues streaming live.",
-    ],
-    results: [
-      "Provisioned student namespaces enforce 2 reserved CPU cores / 4 GiB RAM with 4-core / 8 GiB ceilings, backed by dual-resolution SQLite retention.",
-      "Commit history verifies the non-destructive refresh patch eliminating form wipes; field survey error counts before vs after the fix are unreported.",
-    ],
-    future: [
-      "Resilient admin tools require automated checks verifying state survival across polling cycles.",
-      "Next Playwright coverage fills partial compute forms across three live refresh ticks, asserting intact input values, cursor focus, and scroll offsets.",
-    ],
-    change: "Preserve form input during live refreshes",
-    commit: "8b661ded25d695f263fb780dd79261aae9fea9ea",
-  },
-  "open-source-dojo": {
-    contributors: [
-      "saiudayagiri",
-      "ArushSingla",
-      "GauravRajput99",
-      "aashish-kumar0",
-      "CreativeCD",
-    ],
-    metrics: [
-      ["6", "progressive quests"],
-      ["1", "PR per quest"],
-      ["Python", "bug-fix capstone"],
-      ["Auto-bot", "branch feedback"],
-      ["Fork sync", "upstream workflow"],
-      ["SVG + Tests", "multi-skill track"],
-    ],
-    context: [
-      "Opening a meaningful pull request in a real software project combines Git branching, upstream syncing, test suites, naming conventions, and iterative review—too many hurdles to debug from a vague red CI X.",
-      "Beginners frequently waste hours pushing extra commits onto wrong base branches while automated bots complain about unrelated upstream diffs.",
-    ],
-    research: [
-      "Inspecting historical Dojo quest submissions exposed the top beginner pitfall: targeting an unintended base branch pulled dozens of unrelated repository files into a first PR.",
-      "Validating branch targeting BEFORE inspecting quest file contents gives learners one clear, calm instruction instead of twenty false file errors.",
-    ],
-    objectives: {
-      summary: [
-        "Sequence open source mastery across six concrete, progressively technical pull requests from Markdown edits and SVGs up to typed Python implementations and bug fixes.",
-        "Teach students to read automated review feedback and push follow-up fixes cleanly to the same active branch.",
-      ],
-      goals: [
-        "Zero-ambiguity quest progression bridging non-code edits to Python unit testing",
-        "Deterministic review bot validating branch bases before file rules",
-        "Linked worked PR examples (#6 through #16) demonstrating clean diffs",
-      ],
-    },
-    solution: [
-      "Learners progress step-by-step: Quests 1–3 build Git fluency via contributor lists, glossary docs, and SVG avatars; Quests 4–6 introduce existing tests, typed Python functions, and real issue bug fixes.",
-      "The grading bot evaluates each PR asynchronously, comments actionable remediation links directly in GitHub, and auto-merges compliant submissions.",
-    ],
-    engineering: {
-      summary: [
-        "An upstream repository coordinates quest directories while GitHub Actions trigger Python verification scripts against student forks and PR targets.",
-        "Checks inspect base branch pointers, file allowlists, strict Python type signatures, docstrings, and pytest coverage per quest number.",
-      ],
-      specs: [
-        ["Curriculum", "6 Guided Git Quests"],
-        ["Automation", "GitHub Actions + Python"],
-        ["Verification", "Branch + Pytest Rules"],
-      ],
-    },
-    decisions: [
-      "Running file-path validators against a mis-targeted PR flooded students with noisy diffs they never created; aborting early with an explicit branch-fix guide eliminated the confusion.",
-      "Requiring students to update their existing PR instead of closing and reopening taught clean amend/commit iteration under real code review.",
-    ],
-    product: [
-      "Compare Quest 1's naming checklist beside Quest 6's bug-fix issue workflow, fork the repository cleanly, and watch automated bot comments guide each iteration.",
-      "Merging Quest 6 closes the assigned bug issue natively through PR commit linkage.",
-    ],
-    results: [
-      "Repository documentation links canonical merged pull requests for every quest stage (#6 through #16), proving full end-to-end bot automation.",
-      "Worked PR examples confirm curriculum completeness; longitudinal pass-rate statistics across entire student cohorts are not tracked publicly.",
-    ],
-    future: [
-      "Actionable automation turns first-time errors into quick, confident fixes rather than abandoned forks.",
-      "Collecting anonymized revision counts between first failure and final merge per quest will pinpoint any remaining ambiguous bot instructions.",
-    ],
-    change: "Branch validation and linked bot feedback",
-    commit: "8e224da570fdcce1ab5f9aa264c0e8bbd7f2acbc",
+    evidence: "https://github.com/sarthak-gupta229/Kompile",
+    change: "MongoDB indexing, Redis caching & BullMQ background sync",
   },
 } satisfies Record<string, CaseStudy>;
