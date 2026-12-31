@@ -142,14 +142,18 @@ export function terms(value: string) {
         ].includes(word),
     );
 }
-const index = questions.map((question) => ({
-  question,
-  words: terms(
-    [question.title, question.body, question.topic, synonyms[question.id]].join(
-      " ",
+const buildIndex = (items: readonly Question[]) =>
+  items.map((question) => ({
+    question,
+    words: terms(
+      [
+        question.title,
+        question.body,
+        question.topic,
+        synonyms[question.id],
+      ].join(" "),
     ),
-  ),
-}));
+  }));
 function near(a: string, b: string) {
   if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false;
   let i = 0;
@@ -165,14 +169,17 @@ function near(a: string, b: string) {
       a.slice(i + 2) === b.slice(i + 2))
   );
 }
-export function searchHelp(query: string): Question[] {
+export function searchHelp(
+  query: string,
+  items: readonly Question[] = questions,
+): Question[] {
   const tokens = terms(query);
   if (!tokens.length)
-    return questions.filter((q) =>
+    return items.filter((q) =>
       q.title.toLowerCase().includes(query.toLowerCase()),
     );
   if (tokens.length > 16) return [];
-  return index
+  return buildIndex(items)
     .flatMap(({ question, words }) => {
       let score = 0;
       for (const token of tokens) {
