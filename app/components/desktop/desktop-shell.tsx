@@ -1,5 +1,6 @@
 "use client";
 
+import { useSite } from "@/app/context/site";
 import { Wallpaper } from "./wallpaper";
 import { MenuClock } from "./menu-clock";
 import { AnimatePresence } from "motion/react";
@@ -53,6 +54,8 @@ export function DesktopShell({
 }
 
 function Desktop() {
+  const { copy, brand } = useSite();
+
   const { label, items, preferences } = useDesktop();
 
   const [windows, setWindows] = useState<Entry[]>([]);
@@ -166,8 +169,14 @@ function Desktop() {
         className="flex items-center rounded-lg border border-white/40 bg-paper/95 px-2 py-1.5 text-ink shadow-[0_2px_8px_#22361612] data-solid:bg-paper sm:pr-2 sm:pl-4 dark:border-black/40"
       >
         <h1 className="mr-auto flex items-center gap-2 px-1 text-xl font-normal tracking-tight desktop:mr-5">
-          <Image src={fox} width={33} height={32} alt="" />
-          DevClub
+          <Image
+            unoptimized
+            src={brand.logo || fox}
+            width={33}
+            height={32}
+            alt=""
+          />
+          {copy["desktop-shell"]["DevClub"]}
         </h1>
         <Navigation open={open} />
         {preferences.clock && <MenuClock />}
@@ -181,7 +190,11 @@ function Desktop() {
           onClick={() => open("Join DevClub")}
         >
           <span>
-            Join<span className="hidden sm:inline"> DevClub</span>
+            {copy["desktop-shell"]["Join"]}
+            <span className="hidden sm:inline">
+              {" "}
+              {copy["desktop-shell"]["DevClub"]}
+            </span>
           </span>{" "}
           <Glyph name="external" />
         </TooltipButton>
