@@ -1,7 +1,8 @@
 import { Component, createRef, type ReactNode } from "react";
-import { members, type Member } from "@/app/data/community";
+import { type Member } from "@/app/data/community";
 
 type StageProps = {
+  members: readonly Member[];
   current?: Member;
   pointer: boolean;
   children: ReactNode;
@@ -39,7 +40,7 @@ export class PortraitStage extends Component<StageProps> {
     const target =
       member &&
       root.querySelector<HTMLElement>(
-        `[data-portrait="${members.indexOf(member)}"]`,
+        `[data-portrait="${this.props.members.indexOf(member)}"]`,
       );
     const from =
       pointer &&

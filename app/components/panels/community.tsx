@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import {
   Zap,
   Music,
@@ -16,7 +17,7 @@ import {
 } from "@/app/components/ui/doodles";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useWindowHistory } from "@/app/context/window-history";
-import { batches, members, type Member } from "@/app/data/community";
+import { batches, type Member } from "@/app/data/community";
 import { AvatarTracking } from "./avatar-tracking";
 import { WindowTools, toolLink } from "../window/window-tools";
 import { IllustrationPlayback } from "./illustration-motion";
@@ -60,6 +61,8 @@ function matches(member: Member, query: string) {
 }
 
 export function Community() {
+  const { members, copy } = useSite();
+
   const [query, setQuery] = useState("");
   const {
     value: current,
@@ -129,7 +132,7 @@ export function Community() {
                   onClick={(e) => visit(undefined, e.detail > 0)}
                 >
                   <Users />
-                  Everyone
+                  {copy["community"]["Everyone"]}
                 </button>
                 {group.length > 1 && (
                   <>
@@ -187,17 +190,17 @@ export function Community() {
                 >
                   <Dices />
                   <span className="hidden @min-[54rem]:inline">
-                    Surprise me
+                    {copy["community"]["Surprise me"]}
                   </span>
                 </button>
               </WindowTools>
             )}
-            <h3 className="sr-only">Meet the team</h3>
+            <h3 className="sr-only">{copy["community"]["Meet the team"]}</h3>
             <p role="status" className="sr-only">
               {count}
             </p>
           </div>
-          <PortraitStage current={current} pointer={pointer}>
+          <PortraitStage members={members} current={current} pointer={pointer}>
             {group.length ? (
               <div
                 className={
@@ -217,7 +220,7 @@ export function Community() {
                         }
                       >
                         <h4 className="text-base font-semibold tracking-tight text-ink @sm:text-lg">
-                          Batch {sectionBatch}
+                          {copy["community"]["Batch"]} {sectionBatch}
                         </h4>
                         <span className="text-xs font-medium text-ink/60 tabular-nums">
                           {list.length}{" "}
@@ -248,9 +251,9 @@ export function Community() {
             ) : (
               <div className="grid justify-items-center gap-3 py-16">
                 <Search />
-                <p>No matching people or projects.</p>
+                <p>{copy["community"]["No matching people or projects"]}</p>
                 <button className={toolLink} onClick={() => setQuery("")}>
-                  Show everyone
+                  {copy["community"]["Show everyone"]}
                 </button>
               </div>
             )}
@@ -285,6 +288,8 @@ function MemberButton({
     fromPointer: boolean,
   ) => void;
 }) {
+  const { members } = useSite();
+
   const [stars, setStars] = useState(false);
   const seed = members.indexOf(member);
   const Emote = emotes[seed % emotes.length];
