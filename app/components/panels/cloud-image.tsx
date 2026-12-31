@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import Image from "next/image";
 import {
   animate,
@@ -26,6 +27,8 @@ export function PreviewImage({
   keyboard: boolean;
   canStep: boolean;
 }) {
+  const { copy } = useSite();
+
   const area = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [failed, setFailed] = useState(false);
@@ -70,14 +73,15 @@ export function PreviewImage({
       {failed ? (
         <div className="grid justify-items-center gap-2 px-10 text-center text-sm text-ink/75">
           <ImageOff size={30} />
-          <p>Preview unavailable</p>
+          <p>{copy["cloud-image"]["Preview unavailable"]}</p>
           <a
-            href={cloudFileUrl(photo.id)}
+            href={photo.image || cloudFileUrl(photo.id)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-sm font-medium text-violet-800 underline dark:text-violet-300"
           >
-            Open in Google Drive <ArrowUpRight size={16} />
+            {copy["cloud-image"]["Open in Google Drive"]}{" "}
+            <ArrowUpRight size={16} />
           </a>
         </div>
       ) : (
@@ -160,7 +164,7 @@ export function PreviewImage({
           >
             <Image
               data-id={photo.id}
-              src={cloudPhotoUrl(photo.id, 900)}
+              src={photo.image || cloudPhotoUrl(photo.id, 900)}
               alt={photo.title}
               width={photo.width}
               height={photo.height}

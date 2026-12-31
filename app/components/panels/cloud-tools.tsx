@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { Bookmark, LayoutGrid, PanelsTopLeft, Layers } from "../ui/doodles";
 import { Portrait, Landscape } from "./cloud-icons";
 import { Slider } from "./slider";
@@ -44,6 +45,8 @@ export function CloudTools({
   savedCount: number;
   toggleSaved: () => void;
 }) {
+  const { copy } = useSite();
+
   return (
     <WindowTools label="Search Drive photos" value={query} change={change}>
       <Slider
@@ -77,7 +80,9 @@ export function CloudTools({
         onClick={toggleSaved}
       >
         <Bookmark saved={savedOnly} />
-        <span className="hidden @min-[55rem]:inline">Saved</span>
+        <span className="hidden @min-[55rem]:inline">
+          {copy["cloud-tools"]["Saved"]}
+        </span>
         {savedCount > 0 && (
           <span className="text-xs tabular-nums">{savedCount}</span>
         )}
