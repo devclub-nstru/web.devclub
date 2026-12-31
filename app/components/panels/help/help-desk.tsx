@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   Bookmark,
@@ -12,12 +13,11 @@ import {
   useIsPresent,
   useReducedMotion,
 } from "motion/react";
-import { contact } from "@/app/data/club";
-import { byId, highlights, questions, type Question } from "@/app/data/faq";
+
+import { highlights, type Question } from "@/app/data/faq";
 import {
   isTopic,
   linkedQuestion,
-  lookup,
   searchHelp,
   type Section,
 } from "@/app/lib/help";
@@ -41,13 +41,21 @@ const filters = [
 const textAction =
   "inline-flex min-h-8 items-center gap-1.5 rounded-md text-sm font-medium text-sky-800 hover:underline dark:text-sky-300 motion-safe:active:not-focus-visible:scale-97";
 
-function sectionQuestions(section: Section, saved: string[]) {
+function sectionQuestions(
+  section: Section,
+  saved: string[],
+  questions: readonly Question[],
+) {
+  const lookup = (ids: readonly string[]) =>
+    ids.flatMap((id) => questions.find((q) => q.id === id) ?? []);
   if (section === "Overview") return lookup(highlights);
   if (section === "Saved") return lookup(saved);
   return questions.filter((q) => q.topic === section);
 }
 
 export function HelpDesk({ open }: Props) {
+  const { byId } = useSite();
+
   const storage = useHelpStorage();
   const { data, setData } = storage;
   const [initial] = useState<Page>(() => {
@@ -156,6 +164,8 @@ function Reader({
   choose: (value: Section) => void;
   unlocked: boolean;
 }) {
+  const { copy, contact, questions } = useSite();
+
   const present = useIsPresent();
   const { section, focus } = page;
   const { data, setData, warning } = storage;
@@ -170,8 +180,8 @@ function Reader({
   const guided =
     !search && (section === "Find my answer" || section === "Dictionary");
   const base = search
-    ? searchHelp(search)
-    : sectionQuestions(section, data.saved);
+    ? searchHelp(search, questions)
+    : sectionQuestions(section, data.saved, questions);
   const results = base.filter(
     (q) => filter === "All answers" || data.positive.includes(q.id),
   );
@@ -264,8 +274,11 @@ function Reader({
               role="status"
               className="text-sm text-orange-900 dark:text-orange-200"
             >
-              Browser storage unavailable or unreadable. Changes may only last
-              in this window.
+              {
+                copy["help-desk"][
+                  "Browser storage unavailable or unreadable Changes"
+                ]
+              }
             </p>
           )}
           <HelpHeader
@@ -297,6 +310,19 @@ function Reader({
                     {results.length}
                   </span>
                 </span>
+                {results.length > 1 && (
+                  <button
+                    className={textAction}
+                    onClick={() =>
+                      toggleQuestions(
+                        results.map((q) => q.id),
+                        !all,
+                      )
+                    }
+                  >
+                    {all ? "Collapse all" : "Expand all"}
+                  </button>
+                )}
               </div>
               {results.length ? (
                 <ul>
@@ -359,13 +385,13 @@ function Reader({
             </>
           )}
           <footer className="mt-5 flex flex-wrap items-center justify-between gap-2 text-sm text-ink/65">
-            <span>Still stuck?</span>
+            <span>{copy["help-desk"]["Still stuck"]}</span>
             <a
               href={"mailto:" + contact + "?subject=DevClub%20Help%20Desk"}
               className={textAction}
             >
               <Mail size={15} />
-              Ask the team
+              {copy["help-desk"]["Ask the team"]}
             </a>
           </footer>
         </div>
