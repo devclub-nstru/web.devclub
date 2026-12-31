@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
@@ -22,7 +23,6 @@ import {
   formatIssueDate,
   formatIssueNumber,
   newsletterCategories,
-  newsletterSubscribeUrl,
   type NewsletterCategory,
   type NewsletterIssue,
 } from "@/app/data/newsletter";
@@ -76,6 +76,8 @@ function matchesQuery(issue: NewsletterIssue, q: string) {
 }
 
 export function Newsletter() {
+  const { copy, newsletterSubscribeUrl } = useSite();
+
   const issues = useNewsletterIssues();
   const validIds = useMemo(() => issues.map((item) => item.id), [issues]);
   const { bookmarks, read, toggleBookmark, markRead, warning } =
@@ -237,7 +239,9 @@ export function Newsletter() {
             }
           >
             <Bookmark saved={savedOnly} />
-            <span className="hidden @2xl:inline">Bookmarks</span>
+            <span className="hidden @2xl:inline">
+              {copy["newsletter"]["Bookmarks"]}
+            </span>
             {bookmarks.size > 0 && (
               <span className="rounded-full bg-[#c2410c]/12 px-1.5 py-0.5 text-xs font-semibold text-[#c2410c] tabular-nums dark:bg-orange-500/20 dark:text-orange-300">
                 {bookmarks.size}
@@ -251,8 +255,11 @@ export function Newsletter() {
             role="alert"
             className="mb-3 rounded-md bg-amber-100 p-2 text-sm dark:bg-amber-500/20 dark:text-amber-100"
           >
-            Browser storage unavailable. Bookmarks and reading progress may be
-            lost when you close Newsletter.
+            {
+              copy["newsletter"][
+                "Browser storage unavailable Bookmarks and reading"
+              ]
+            }
           </p>
         )}
         {activeIssue && (
@@ -280,7 +287,8 @@ export function Newsletter() {
               <div className="flex items-center justify-between gap-2 border-b border-ink/10 px-3 py-2 @sm:px-5 @3xl:px-7">
                 <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold tabular-nums">
                   <span className="tracking-wider text-[#c2410c] dark:text-orange-400">
-                    ISSUE {formatIssueNumber(activeIssue.issue)}
+                    {copy["newsletter"]["ISSUE"]}{" "}
+                    {formatIssueNumber(activeIssue.issue)}
                   </span>
                   <span
                     className="hidden text-ink/30 @sm:inline"
@@ -412,7 +420,7 @@ export function Newsletter() {
                     onClick={() => markRead(activeIssue.id)}
                     className="group/cta inline-flex min-h-10 items-center gap-2 rounded-tool border border-ink/20 bg-tangerine px-2.5 text-sm font-medium text-ink shadow-sm transition-colors duration-150 hover:bg-orange-300 motion-safe:active:not-focus-visible:scale-97 dark:border-black/40 dark:text-paper"
                   >
-                    Continue reading on Substack
+                    {copy["newsletter"]["Continue reading on Substack"]}{" "}
                     <ArrowUpRight className="size-4 transition-transform duration-150 motion-safe:pointer-fine:group-hover/cta:translate-x-0.5 motion-safe:pointer-fine:group-hover/cta:-translate-y-0.5" />
                   </a>
                   <a
@@ -422,7 +430,7 @@ export function Newsletter() {
                     className="group/sub inline-flex min-h-10 items-center gap-1.5 rounded-tool border border-ink/15 bg-paper px-3.5 text-sm font-medium text-ink transition-colors hover:border-[#c2410c]/40 hover:text-[#9a3412] dark:border-black/35 dark:hover:border-orange-400/40 dark:hover:text-orange-300"
                   >
                     <Mail className="size-4 text-[#c2410c] transition-transform duration-200 ease-settle dark:text-orange-400 motion-safe:pointer-fine:group-hover/sub:scale-105 motion-safe:pointer-fine:group-hover/sub:-rotate-6" />
-                    Subscribe free
+                    {copy["newsletter"]["Subscribe free"]}
                   </a>
                 </div>
               </motion.div>
@@ -439,10 +447,14 @@ export function Newsletter() {
             <footer className="mt-5 flex items-center justify-between gap-3 border-t border-ink/15 pt-3 dark:border-black/30">
               <div className="min-w-0">
                 <p className="text-xs font-semibold tracking-wider text-[#c2410c] uppercase">
-                  DevClub Dispatch
+                  {copy["newsletter"]["DevClub Dispatch"]}
                 </p>
                 <p className="mt-0.5 text-sm text-ink/75">
-                  Engineering notes published by DevClub, NST × RU.
+                  {
+                    copy["newsletter"][
+                      "Engineering notes published by DevClub NST"
+                    ]
+                  }
                 </p>
                 <a
                   href={newsletterSubscribeUrl}
@@ -450,7 +462,7 @@ export function Newsletter() {
                   rel="noopener noreferrer"
                   className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-[#c2410c] hover:underline"
                 >
-                  Subscribe on Substack
+                  {copy["newsletter"]["Subscribe on Substack"]}{" "}
                   <ArrowUpRight className="size-4" />
                 </a>
               </div>
@@ -467,7 +479,7 @@ export function Newsletter() {
             </p>
             <button type="button" className={toolLink} onClick={resetFilters}>
               <RotateCcw className="size-4" />
-              Reset filters
+              {copy["newsletter"]["Reset filters"]}
             </button>
           </div>
         )}
