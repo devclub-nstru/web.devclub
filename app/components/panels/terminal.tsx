@@ -6,6 +6,7 @@ import type { Panel } from "@/app/components/panels/contents";
 import { useDesktop } from "@/app/context/desktop-state";
 import type { CatalogV1 } from "@/app/lib/cli/catalog";
 import {
+  ADMIN_BOOTSTRAP_COMMAND,
   completeTerminalInput,
   runTerminalCommand,
   type TerminalLine,
@@ -108,7 +109,7 @@ export function Terminal({ open }: { open: (panel: Panel) => void }) {
       return;
     }
 
-    if (/^(?:open\s+)?admin$/i.test(trimmed)) {
+    if (trimmed.replace(/\s+/g, " ") === ADMIN_BOOTSTRAP_COMMAND) {
       router.push("/admin");
       return;
     }
