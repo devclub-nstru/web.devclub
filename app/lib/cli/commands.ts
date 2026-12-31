@@ -63,6 +63,7 @@ const PANEL_ALIASES: Record<string, Panel> = {
 
 const TOP_COMMANDS = [
   "help",
+  "admin",
   "version",
   "doctor",
   "ls",
@@ -256,6 +257,7 @@ function helpLines(): Omit<TerminalLine, "id">[] {
     line("    <collection> show <id> [--json]"),
     line(""),
     line("DESKTOP & SYSTEM", "accent"),
+    line("  admin                       Sign in to the content dashboard"),
     line("  open <panel>                Open a DevClub OS window"),
     line("  web open <panel>            Alias for open <panel>"),
     line("  ls                          List desktop shortcuts and status"),
