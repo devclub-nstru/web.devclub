@@ -1,5 +1,6 @@
 "use client";
 
+import { useSite } from "@/app/context/site";
 import { MotionConfig, motion } from "motion/react";
 import { useEffect, useRef, useState, type Ref } from "react";
 import {
@@ -9,7 +10,6 @@ import {
   Github,
 } from "@/app/components/ui/doodles";
 import { FoxStamp, type StampOffset } from "./fox-stamp";
-import { contact } from "@/app/data/club";
 
 const field =
   "mt-1.5 block w-full rounded-tool border border-ink/20 bg-paper/60 px-3 py-2 text-base font-normal shadow-xs placeholder:text-ink/50 transition-[border-color,background-color,box-shadow] duration-150 ease-out hover:border-ink/35 focus:border-violet-600 focus:bg-(--color-surface) focus:outline-2 focus:outline-violet-200 dark:border-black/40 dark:hover:border-black/55 dark:focus:border-violet-400 dark:focus:outline-violet-500/35";
@@ -69,6 +69,8 @@ function normalizeGithubHandle(raw: string) {
 }
 
 export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
+  const { contact, copy } = useSite();
+
   const [name, setName] = useState("");
   const [year, setYear] = useState("");
   const [github, setGithub] = useState("");
@@ -152,11 +154,12 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
           <div className="relative z-30 flex items-center justify-between gap-3 border-b border-dashed border-ink/20 pb-4">
             <div className="min-w-0">
               <h3 className="text-xl font-semibold tracking-tight">
-                Your introduction
+                {copy["join-letter"]["Your introduction"]}
               </h3>
               <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-ink/75 select-text">
                 <span>
-                  To <span className="font-medium text-ink">{contact}</span>
+                  {copy["join-letter"]["To"]}{" "}
+                  <span className="font-medium text-ink">{contact}</span>
                 </span>
               </div>
             </div>
@@ -198,7 +201,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
             >
               <div className="grid items-end gap-3 @sm:grid-cols-[1.35fr_0.65fr]">
                 <label className="min-w-0">
-                  Your name{" "}
+                  {copy["join-letter"]["Your name"]}{" "}
                   <span
                     aria-hidden="true"
                     className="text-red-600 dark:text-red-400"
@@ -216,14 +219,14 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                         : "")
                     }
                     autoComplete="given-name"
-                    placeholder="First name"
+                    placeholder={copy["join-letter"]["First name"]}
                     value={name}
                     maxLength={48}
                     onChange={(e) => setName(e.target.value)}
                   />
                 </label>
                 <label className="min-w-0">
-                  Year{" "}
+                  {copy["join-letter"]["Year"]}{" "}
                   <span
                     aria-hidden="true"
                     className="text-red-600 dark:text-red-400"
@@ -240,7 +243,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                         ? " border-red-600/65 dark:border-red-400/70"
                         : "")
                     }
-                    placeholder="Year 1"
+                    placeholder={copy["join-letter"]["Year 1"]}
                     value={year}
                     maxLength={24}
                     onChange={(e) => setYear(e.target.value)}
@@ -248,7 +251,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                 </label>
               </div>
               <label className="min-w-0">
-                GitHub ID{" "}
+                {copy["join-letter"]["GitHub ID"]}{" "}
                 <span
                   aria-hidden="true"
                   className="text-red-600 dark:text-red-400"
@@ -278,7 +281,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                     autoCapitalize="none"
                     autoCorrect="off"
                     spellCheck={false}
-                    placeholder="octocat"
+                    placeholder={copy["join-letter"]["octocat"]}
                     value={github}
                     maxLength={64}
                     onChange={(e) => setGithub(e.target.value)}
@@ -286,7 +289,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                 </div>
               </label>
               <label className="min-w-0">
-                What are you learning?{" "}
+                {copy["join-letter"]["What are you learning"]}{" "}
                 <span
                   aria-hidden="true"
                   className="text-red-600 dark:text-red-400"
@@ -306,13 +309,15 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                       : "")
                   }
                   rows={4}
-                  placeholder="I’m learning Git and would love help with my first pull request."
+                  placeholder={
+                    copy["join-letter"]["I m learning Git and would"]
+                  }
                   maxLength={300}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                 />
                 <span className="mt-1.5 flex items-center justify-between gap-2 text-xs font-normal text-ink/65">
-                  <span>All fields are required</span>
+                  <span>{copy["join-letter"]["All fields are required"]}</span>
                   <span className="tabular-nums">{note.length} / 300</span>
                 </span>
               </label>
@@ -385,7 +390,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
               <div className="mx-4 mt-1 flex shrink-0 items-end justify-between gap-3 border-b border-dashed border-ink/15 pb-3">
                 <div className="min-w-0 space-y-1">
                   <span className="block text-[11px] font-medium tracking-wider text-ink/55 uppercase">
-                    Airmail · NST × RU
+                    {copy["join-letter"]["Airmail NST RU"]}
                   </span>
                   <p className="font-semibold">{subject}</p>
                 </div>
@@ -422,7 +427,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
               }}
               className="inline-flex min-h-11 grow items-center justify-center gap-2 rounded-tool border border-ink/20 bg-tangerine px-3 text-sm font-semibold text-ink shadow-[0_3px_0_#37270830] transition-[background-color,scale] duration-150 ease-out hover:bg-orange-300 motion-safe:active:not-focus-visible:scale-97 dark:border-black/40 dark:text-paper"
             >
-              Ask to join DevClub
+              {copy["join-letter"]["Ask to join DevClub"]}{" "}
               <ArrowUpRight className="size-4" />
             </a>
             <button
@@ -461,7 +466,7 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                 className="col-start-1 row-start-1 inline-flex items-center gap-1.5 [&>svg]:size-4"
               >
                 <Mail />
-                <span>Preview</span>
+                <span>{copy["join-letter"]["Preview"]}</span>
               </motion.span>
               <motion.span
                 aria-hidden={!preview}
@@ -479,13 +484,13 @@ export function JoinLetter({ ref }: { ref: Ref<HTMLElement> }) {
                 className="col-start-1 row-start-1 inline-flex items-center gap-1.5 [&>svg]:size-4"
               >
                 <Pencil />
-                <span>Draft</span>
+                <span>{copy["join-letter"]["Draft"]}</span>
               </motion.span>
             </button>
           </div>
           {submitted && !allValid && (
             <p role="alert" className="text-xs font-medium text-red-700">
-              Please fill out all required fields before sending.
+              {copy["join-letter"]["Please fill out all required fields"]}
             </p>
           )}
         </div>

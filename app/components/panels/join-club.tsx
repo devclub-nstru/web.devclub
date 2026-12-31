@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { Accordion } from "@base-ui/react/accordion";
 import { MotionConfig, motion } from "motion/react";
 import { useRef, useState } from "react";
@@ -13,63 +14,34 @@ import {
 } from "@/app/components/ui/doodles";
 import type { Shortcut } from "@/app/components/ui/icons";
 import { WindowTools, toolLink } from "../window/window-tools";
-import { communityGuide, discord } from "@/app/data/club";
-import { questions } from "@/app/data/faq";
+
 import { JoinLetter } from "./join-letter";
-
-const perks = [
-  {
-    id: "ship-prod",
-    title: "Ship beyond localhost",
-    subtitle: "Push real code that campus actually runs — zero toy to-do apps.",
-    Icon: Flame,
-  },
-  {
-    id: "pr-reviews",
-    title: "Upgrade via pull requests",
-    subtitle:
-      "Catch edge cases in review instead of shipping bugs to main at 2 AM.",
-    Icon: GitPullRequest,
-  },
-  {
-    id: "debug-crew",
-    title: "Bypass Stack Overflow spirals",
-    subtitle:
-      "Pair-debug race conditions and tooling quirks with fast teammates.",
-    Icon: Zap,
-  },
-  {
-    id: "systems-thinking",
-    title: "Think in systems, not just syntax",
-    subtitle:
-      "Design clean APIs, schemas, and UI motion from first principles.",
-    Icon: Braces,
-  },
-] as const;
-
-const membership = questions.filter((q) =>
-  ["eligible", "intake", "year", "time", "outside"].includes(q.id),
-);
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
 function Membership() {
+  const { questions } = useSite();
+  const membership = questions.filter((q) =>
+    ["eligible", "intake", "year", "time", "outside"].includes(q.id),
+  );
+
+  const { copy, communityGuide } = useSite();
+
   const [keyboard, setKeyboard] = useState(false);
   return (
     <section className="grid gap-5 border-t border-ink/15 pt-7 @2xl:grid-cols-[1fr_2fr] @2xl:gap-8">
       <div>
         <h3 className="text-2xl font-semibold tracking-tight">
-          Before you join
+          {copy["join-club"]["Before you join"]}
         </h3>
         <p className="mt-2 text-sm/relaxed text-ink/75">
-          Check Discord for intake dates. The team can confirm eligibility and
-          next steps by email.
+          {copy["join-club"]["Check Discord for intake dates The"]}
         </p>
         <a
           href={communityGuide}
           className="mt-2 inline-flex min-h-10 items-center gap-1 text-sm font-medium underline underline-offset-4 hover:text-violet-800 dark:hover:text-violet-300"
         >
-          Community guide
+          {copy["join-club"]["Community guide"]}{" "}
           <ArrowUpRight className="size-4" />
         </a>
       </div>
@@ -112,6 +84,12 @@ function Membership() {
 }
 
 export function JoinClub({ open }: { open: (item: Shortcut) => void }) {
+  const { copy, discord, perks: benefits } = useSite();
+  const perks = benefits.map((item, i) => ({
+    ...item,
+    Icon: [Flame, GitPullRequest, Zap, Braces][i],
+  }));
+
   const letter = useRef<HTMLElement>(null);
 
   return (
@@ -119,12 +97,11 @@ export function JoinClub({ open }: { open: (item: Shortcut) => void }) {
       <WindowTools>
         <button className={toolLink} onClick={() => open("Community")}>
           <Users />
-          Meet the team
+          {copy["join-club"]["Meet the team"]}
         </button>
         <a className={toolLink} href={discord}>
           <MessagesSquare />
-          Join Discord
-          <ArrowUpRight />
+          {copy["join-club"]["Join Discord"]} <ArrowUpRight />
         </a>
       </WindowTools>
       <article className="mx-auto max-w-6xl space-y-9 p-4 @xl:p-7 @4xl:px-[5%] @4xl:py-9">
@@ -136,14 +113,13 @@ export function JoinClub({ open }: { open: (item: Shortcut) => void }) {
             className="min-w-0 space-y-5"
           >
             <h3 className="text-3xl leading-[1.06] font-semibold tracking-tight text-balance @sm:text-4xl @4xl:text-5xl">
-              Come build{" "}
+              {copy["join-club"]["Come build"]}{" "}
               <span className="text-[#7553bb] dark:text-violet-300">
-                with us.
+                {copy["join-club"]["with us"]}
               </span>
             </h3>
             <p className="leading-relaxed text-ink/80">
-              Tell us what you’re learning and open a pull request on your first
-              campus sprint. We’ll help you draft a clean intro.{" "}
+              {copy["join-club"]["Tell us what you re learning"]}{" "}
               <button
                 type="button"
                 className="font-medium text-teal-800 underline underline-offset-4 hover:text-teal-950 @3xl:hidden dark:text-teal-300 dark:hover:text-teal-200"
@@ -160,13 +136,13 @@ export function JoinClub({ open }: { open: (item: Shortcut) => void }) {
                   });
                 }}
               >
-                Go to draft
+                {copy["join-club"]["Go to draft"]}
               </button>
             </p>
             <div className="space-y-3">
               <div>
                 <h4 className="text-lg font-semibold tracking-tight">
-                  What you unlock in runtime
+                  {copy["join-club"]["What you unlock in runtime"]}
                 </h4>
               </div>
               <ul className="space-y-2">
