@@ -241,7 +241,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Saksham Saini",
-    nickname: "nimit's",
+    nickname: "❤️ nimit",
     batch: "2025-2029",
     role: "Mavens",
     focus: "Real-time media",
@@ -327,7 +327,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Sayed Al Amaan Zaidi",
-    nickname: "blackbox",
+    nickname: "kohinoor",
     batch: "2025-2029",
     role: "Mavens",
     focus: "Execution & networking",
@@ -698,7 +698,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Kevish Sewliya",
-    nickname: "Mr. BS",
+    nickname: "Mr. BSupreme",
     batch: "2024-2028",
     focus: "Real-time & sync",
     avatar: "/members/kevish-sewliya.png",
