@@ -1,20 +1,11 @@
+import { useSite } from "@/app/context/site";
 import { useState } from "react";
 import { Compass } from "@/app/components/ui/doodles";
-import { topics } from "@/app/data/faq";
+
 import { type Section, isTopic } from "@/app/lib/help";
 import { AvatarTracking } from "../avatar-tracking";
 import { Pixel } from "./pixel";
 import { TopicArt } from "./topic-art";
-const hints = [
-  "Press ⌘ or Ctrl + F to search all nine topics.",
-  "Use ↑ and ↓ to move between questions.",
-  "Bookmark a question to save it in this browser.",
-  "Try searching for 42. I hid something there.",
-  "You can copy a link straight to an open answer.",
-  "Shift + F10 opens a shortcut’s menu.",
-  "Try saying hello world in search.",
-];
-
 export function HelpHeader({
   section,
   search,
@@ -30,6 +21,8 @@ export function HelpHeader({
   reading: boolean;
   choose: (section: Section) => void;
 }) {
+  const { copy, hints, helpTopics: topics } = useSite();
+
   const [tip, setTip] = useState(-1);
   const [clicks, setClicks] = useState(0);
   const activeTopic = isTopic(section) && !search ? section : null;
@@ -85,7 +78,7 @@ export function HelpHeader({
             onClick={() => choose("Find my answer")}
           >
             <Compass size={16} />
-            Find my answer
+            {copy["help-header"]["Find my answer"]}
           </button>
         )}
       </div>
