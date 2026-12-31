@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { useState } from "react";
 import { Github, Linkedin } from "../ui/doodles";
 import {
@@ -7,7 +8,7 @@ import {
   MonitorPlay,
 } from "@/app/components/ui/doodles";
 import { Collapsible } from "@base-ui/react/collapsible";
-import { contact } from "@/app/data/club";
+
 import { type Member, type PersonalProject } from "@/app/data/community";
 
 import { ProjectArt } from "./project-art";
@@ -22,6 +23,8 @@ function PersonalWork({
   project: PersonalProject;
   member: Member;
 }) {
+  const { copy, contact } = useSite();
+
   const [keyboard, setKeyboard] = useState(false);
   const subject = encodeURIComponent(
     "Demo request for " + project.name + " by " + member.name,
@@ -39,7 +42,7 @@ function PersonalWork({
               href={`https://github.com/${member.github}/${project.repo}`}
             >
               <Github />
-              GitHub
+              {copy["member-profile"]["GitHub"]}
             </a>
           )}
         </span>
@@ -65,7 +68,7 @@ function PersonalWork({
         >
           <div className="mt-3 border-t border-ink/10 pt-3">
             <strong className="font-medium text-violet-800 dark:text-violet-300">
-              Demo goal
+              {copy["member-profile"]["Demo goal"]}
             </strong>
             <p>{project.milestone}</p>
             {project.stack && (
@@ -83,16 +86,15 @@ function PersonalWork({
             rel="noopener noreferrer"
           >
             <MonitorPlay />
-            Live demo
-            <ArrowUpRight />
+            {copy["member-profile"]["Live demo"]} <ArrowUpRight />
           </a>
         ) : (
           <a
             className={link + " text-violet-800 dark:text-violet-300"}
-            href={`mailto:${member.email ?? contact}?subject=${subject}`}
+            href={`mailto:${member.email || contact}?subject=${subject}`}
           >
             <Mail />
-            Request demo
+            {copy["member-profile"]["Request demo"]}
           </a>
         )}
       </div>
@@ -101,6 +103,8 @@ function PersonalWork({
 }
 
 export function MemberOverview({ member }: { member: Member }) {
+  const { copy, contact } = useSite();
+
   return (
     <div className="min-w-0">
       <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-medium text-violet-800 dark:text-violet-300">
@@ -109,7 +113,7 @@ export function MemberOverview({ member }: { member: Member }) {
           ·
         </span>
         <span className="text-xs font-normal text-ink/65 tabular-nums">
-          Batch {member.batch}
+          {copy["member-profile"]["Batch"]} {member.batch}
         </span>
         {member.role && (
           <>
@@ -147,7 +151,7 @@ export function MemberOverview({ member }: { member: Member }) {
             href={"https://github.com/" + member.github}
           >
             <Github />
-            GitHub
+            {copy["member-profile"]["GitHub"]}
           </a>
         )}
         {member.linkedin && (
@@ -158,14 +162,14 @@ export function MemberOverview({ member }: { member: Member }) {
             href={"https://www.linkedin.com/in/" + member.linkedin}
           >
             <Linkedin />
-            LinkedIn
+            {copy["member-profile"]["LinkedIn"]}
           </a>
         )}
         <a
           className={link}
           href={
             "mailto:" +
-            (member.email ?? contact) +
+            (member.email || contact) +
             "?subject=" +
             encodeURIComponent("Hello " + member.name)
           }
@@ -174,7 +178,7 @@ export function MemberOverview({ member }: { member: Member }) {
           {member.email ? "Email" : "Email via DevClub"}
         </a>
       </div>
-      <h4 className="sr-only">Overview</h4>
+      <h4 className="sr-only">{copy["member-profile"]["Overview"]}</h4>
       {member.overview.map((paragraph) => (
         <p
           key={paragraph}
@@ -188,10 +192,12 @@ export function MemberOverview({ member }: { member: Member }) {
 }
 
 export function MemberProjects({ member }: { member: Member }) {
+  const { copy } = useSite();
+
   return (
     <>
       <h4 className="my-5 flex items-center gap-2 text-xl font-semibold tracking-tight">
-        Personal projects{" "}
+        {copy["member-profile"]["Personal projects"]}{" "}
         <span className="text-sm font-normal text-ink/65">
           {member.projects.length}
         </span>
