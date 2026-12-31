@@ -2,6 +2,8 @@
 
 Run `npm ci` and `npm run dev` to preview the landing page. Desktop shortcuts and the mobile menu open the same windows. Press Cmd/Ctrl + K to search shortcuts by name.
 
+The startup screen appears while the public desktop streams in. The desktop initializes behind it, restores local settings and waits for the font, logo and visible wallpaper to decode. A five-second limit after hydration keeps a stalled asset from blocking access. Reduced motion skips the progress animation. Opening windows or changing settings does not replay startup.
+
 The hand-drawn interface icons live in `app/components/ui/doodles`. Use the shared palette in `draw.tsx` for the 24-unit artwork. Window and toolbar actions are in `actions.tsx`, and technology and social icons are in `brands.tsx`. Shortcuts reuse the same art in `app/components/ui/icons.tsx`, where the newsletter count and Trash contents respond to app state.
 
 Drag across empty desktop space to select shortcuts, then drag the group or use the arrow keys on a selected shortcut. Shift-click or press Space to toggle individual shortcuts. Click the wallpaper to clear the selection or press Escape to cancel a selection in progress. Press Enter to open a focused shortcut. Drop one shortcut or a selected group onto Trash to remove it. A full Trash shows papers and a count. Dropping on other shortcuts swaps positions. Drag a window by its title bar, double-click the title bar to maximize or restore, or press Escape to close the front window. Resize a window by dragging any edge or corner. The controls on the right minimize, maximize or restore, and close each window. Minimized windows keep their contents in the dock until closed or refreshed.
