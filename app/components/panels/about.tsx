@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { WindowTools } from "../window/window-tools";
 import { useWindowHistory } from "@/app/context/window-history";
 import { Tabs } from "@base-ui/react/tabs";
@@ -17,7 +18,6 @@ import Image from "next/image";
 import fox from "@/app/icon.svg";
 import { brandLogos } from "./brand-logos";
 import { useState } from "react";
-import { contact, discord, organization, projects } from "@/app/data/club";
 
 import { Glyph, type Shortcut } from "@/app/components/ui/icons";
 import { AboutNavigation, CopyButton } from "./about-actions";
@@ -33,6 +33,8 @@ const jumpLink =
 const icons = [Layers, Workflow, Braces];
 
 function Contact() {
+  const { contact } = useSite();
+
   return (
     <a
       href={"mailto:" + contact}
@@ -51,6 +53,8 @@ function ProjectTabs({
   selected: number;
   onSelect: (index: number) => void;
 }) {
+  const { projects, organization, copy } = useSite();
+
   const [keyboard, setKeyboard] = useState(false);
   return (
     <Tabs.Root
@@ -142,7 +146,7 @@ function ProjectTabs({
                   href={organization + "/" + project.repo}
                 >
                   <Glyph name="github" />
-                  GitHub
+                  {copy["about"]["GitHub"]}
                 </a>
               </div>
             </div>
@@ -151,14 +155,15 @@ function ProjectTabs({
                 <Terminal className="mt-0.5 size-4 shrink-0" />
                 <p>
                   <strong className="font-medium text-ink">
-                    Try it locally.{" "}
+                    {copy["about"]["Try it locally"]}{" "}
                   </strong>
                   {project.exercise}
                 </p>
               </div>
               <div className="flex min-w-0 flex-wrap items-center justify-between gap-1 rounded-md border border-ink/10 bg-paper px-3 py-1">
                 <samp className="min-w-0 font-mono text-xs/relaxed wrap-anywhere select-text">
-                  git clone {organization}/{project.repo}.git
+                  {copy["about"]["git clone"]} {organization}/{project.repo}
+                  {copy["about"]["git"]}
                 </samp>
                 <CopyButton
                   value={
@@ -176,6 +181,8 @@ function ProjectTabs({
 }
 
 export function About({ open }: { open: (name: Shortcut) => void }) {
+  const { copy, discord, organization, brand } = useSite();
+
   const { value: selected, visit: setSelected } = useWindowHistory(0);
   return (
     <article
@@ -187,7 +194,8 @@ export function About({ open }: { open: (name: Shortcut) => void }) {
         <WindowTools>
           <header className="flex w-full items-center justify-between gap-1 rounded-tool border border-ink/15 bg-(--color-surface) px-2 shadow-sm dark:border-black/35">
             <Image
-              src={fox}
+              unoptimized
+              src={brand.logo || fox}
               width={21}
               height={20}
               alt=""
@@ -199,19 +207,19 @@ export function About({ open }: { open: (name: Shortcut) => void }) {
         <div className="grid items-center gap-7 pt-2 @2xl:grid-cols-[1.1fr_1fr] @4xl:gap-12">
           <div>
             <p className="mb-2 text-sm font-medium text-teal-800 dark:text-teal-300">
-              NST ×{" "}
+              {copy["about"]["NST"]}{" "}
               <a
-                href="https://rishihood.edu.in/"
+                href={copy["about"]["rishihood edu in"]}
                 className="underline-offset-4 hover:underline"
               >
-                Rishihood University
+                {copy["about"]["Rishihood University"]}
               </a>{" "}
-              · Sonipat
+              {copy["about"]["Sonipat"]}
             </p>
             <h2 className="text-4xl/tight font-semibold tracking-tight @4xl:text-5xl">
-              We’re{" "}
+              {copy["about"]["We re"]}{" "}
               <span className="relative inline-block">
-                DevClub
+                {copy["about"]["DevClub"]}{" "}
                 <svg
                   aria-hidden
                   viewBox="0 0 180 12"
@@ -229,9 +237,7 @@ export function About({ open }: { open: (name: Shortcut) => void }) {
               .
             </h2>
             <p className="mt-4 max-w-md leading-relaxed text-ink/80">
-              We’re the student developer club at Newton School of Technology.
-              Our open-source projects range from React components to campus
-              check-in tools. Pick one below and try it right here.
+              {copy["about"]["We re the student developer club"]}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
               <a
@@ -241,12 +247,10 @@ export function About({ open }: { open: (name: Shortcut) => void }) {
                   " bg-tangerine text-ink hover:bg-orange-300 dark:text-paper"
                 }
               >
-                Join Discord
-                <ArrowUpRight />
+                {copy["about"]["Join Discord"]} <ArrowUpRight />
               </a>
               <button className={jumpLink} onClick={() => open("Community")}>
-                Meet the team
-                <ArrowRight />
+                {copy["about"]["Meet the team"]} <ArrowRight />
               </button>
             </div>
           </div>
@@ -256,11 +260,10 @@ export function About({ open }: { open: (name: Shortcut) => void }) {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-x-2">
           <h3 className="text-xl font-semibold tracking-tight @sm:text-2xl">
-            Try our projects
+            {copy["about"]["Try our projects"]}
           </h3>
           <button className={jumpLink} onClick={() => open("Projects")}>
-            All projects
-            <ArrowRight />
+            {copy["about"]["All projects"]} <ArrowRight />
           </button>
         </div>
         <ProjectTabs selected={selected} onSelect={setSelected} />
@@ -280,14 +283,14 @@ export function About({ open }: { open: (name: Shortcut) => void }) {
             <Github />
           </a>
           <a
-            href="https://www.linkedin.com/company/dev-club-nstru/"
+            href={copy["about"]["www linkedin com company dev club"]}
             aria-label="LinkedIn"
             className="grid size-9 place-items-center rounded-tool text-ink/80 transition-[background-color,color,scale] duration-150 ease-out hover:bg-ink/6 hover:text-ink motion-safe:active:not-focus-visible:scale-95 [&>svg]:size-5"
           >
             <Linkedin />
           </a>
           <a
-            href="https://www.instagram.com/devclub.nstru/"
+            href={copy["about"]["www instagram com devclub nstru"]}
             aria-label="Instagram"
             className="grid size-9 place-items-center rounded-tool text-ink/80 transition-[background-color,color,scale] duration-150 ease-out hover:bg-ink/6 hover:text-ink motion-safe:active:not-focus-visible:scale-95 [&>svg]:size-5"
           >
