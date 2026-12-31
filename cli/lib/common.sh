@@ -124,6 +124,7 @@ devclub_is_collection() {
 
 devclub_panel_slug() {
   case "$1" in
+    admin) printf "admin" ;;
     about) printf 'about' ;;
     projects) printf 'projects' ;;
     events) printf 'events' ;;

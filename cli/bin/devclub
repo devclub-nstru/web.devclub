@@ -110,6 +110,7 @@ case "${CMD}" in
     devclub_cmd_doctor "${GLOBAL_JSON}" "$@"
     exit $?
     ;;
+  admin) devclub_cmd_web open admin; exit $? ;;
   web)
     devclub_cmd_web "$@"
     exit $?

@@ -49,3 +49,5 @@ bash cli/tests/test.sh
 - `74`: Local I/O error
 - `75`: Temporary failure (HTTP 429 rate limit or request timeout)
 - `130` / `143`: Interrupted (`SIGINT` / `SIGTERM`)
+
+Run `devclub admin` or `devclub web open admin` to open Signet-protected Studio. The default is http://localhost:3000/admin. Set `DEVCLUB_BASE_URL` to the deployed desktop origin for hosted access. Authentication stays in the browser.

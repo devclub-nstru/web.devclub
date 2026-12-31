@@ -11,6 +11,7 @@ COLLECTIONS
     devclub <collection> show <id> [--json]
 
 DESKTOP & WEB
+  devclub admin               Open DevClub Studio with Signet
   devclub web open <panel>    Open panel deep link (about, projects, events, resources, terminal, community, newsletter, cloud, faq, trash)
 
 REPOSITORY
@@ -248,6 +249,10 @@ devclub_cmd_web() {
   devclub_validate_url "${base}" || return $?
 
   local target="${base}/#panel/${slug}"
+  if [ "${slug}" = "admin" ]; then
+    if [ "${base}" = "${DEVCLUB_DEFAULT_BASE_URL}" ]; then base="http://localhost:3000"; fi
+    target="${base}/admin"
+  fi
   if [ "${DEVCLUB_DRY_RUN:-0}" = "1" ]; then
     printf '%s\n' "${target}"
     return "${EX_OK}"

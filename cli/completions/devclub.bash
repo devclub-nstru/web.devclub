@@ -7,8 +7,8 @@ _devclub_complete() {
     prev="${COMP_WORDS[COMP_CWORD-1]}"
   fi
 
-  local top="help version doctor projects members events resources newsletter faq web repo completion"
-  local panels="about projects events resources terminal community newsletter cloud faq trash"
+  local top="help version doctor admin projects members events resources newsletter faq web repo completion"
+  local panels="admin about projects events resources terminal community newsletter cloud faq trash"
   local repo_cmds="status setup dev check build test"
 
   if [ "${COMP_CWORD}" -eq 1 ]; then
