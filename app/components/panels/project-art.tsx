@@ -777,6 +777,99 @@ const illustrations = {
       </Part>
     </>
   ),
+  collab: (
+    <>
+      <g transform="matrix(.866 .5 -.866 .5 0 -1)">
+        <path d="M-24 -20L0 0L24 -20M0 0V24" strokeWidth="4.4" />
+        <path d="M-24 -20L0 0L24 -20M0 0V24" stroke="white" strokeWidth="1.8" />
+      </g>
+      {(
+        [
+          [-34, -30, "mint", 0],
+          [14, -30, "gold", 360],
+          [-10, 14, "coral", 720],
+        ] as const
+      ).map(([x, y, color, delay]) => (
+        <Part
+          key={color}
+          duration={3400}
+          delay={delay}
+          frames={lift(6, 0.48)}
+          linear
+        >
+          <Block x={x} y={y} w={20} d={20} h={16} color={color}>
+            <circle cx="10" cy="10" r="4.5" fill="#fff8ef" />
+          </Block>
+        </Part>
+      ))}
+      <Part duration={3400} delay={180} frames={lift(8, 0.6)} linear>
+        <Block x={-13} y={-13} w={26} d={26} h={30} color="violet">
+          <circle cx="13" cy="13" r="6" fill="#fff8ef" />
+          <circle cx="13" cy="13" r="2.5" fill="#7752c4" stroke="none" />
+        </Block>
+      </Part>
+    </>
+  ),
+  formflow: (
+    <>
+      <Block x={-36} y={-34} w={72} d={68} h={6} color="cream">
+        <path d="M36 22v10H18v12m18-12h18v12" strokeWidth="2.4" />
+        <Part
+          duration={3800}
+          frames={{
+            opacity: [0, 1, 1, 0, 0],
+            offset: [0, 0.2, 0.62, 0.82, 1],
+          }}
+        >
+          <path d="M36 22v10H18v12" stroke="#e98535" strokeWidth="3" />
+        </Part>
+        <rect x="22" y="7" width="28" height="15" rx="3" fill="#c7b0ff" />
+        <rect x="7" y="44" width="22" height="15" rx="3" fill="#93efcf" />
+        <rect x="43" y="44" width="22" height="15" rx="3" fill="#ffdc73" />
+      </Block>
+      <Part duration={3600} frames={lift(8, 0.72)} linear>
+        <Block
+          x={14}
+          y={10}
+          z={6}
+          w={24}
+          d={22}
+          h={18}
+          color="coral"
+          front={
+            <>
+              <rect
+                x="5"
+                y="9"
+                width="4"
+                height="6"
+                fill="#fff8ef"
+                stroke="none"
+              />
+              <rect
+                x="10"
+                y="5"
+                width="4"
+                height="10"
+                fill="#fff8ef"
+                stroke="none"
+              />
+              <rect
+                x="15"
+                y="7"
+                width="4"
+                height="8"
+                fill="#fff8ef"
+                stroke="none"
+              />
+            </>
+          }
+        >
+          <path d="M6 11h12" stroke="white" strokeWidth="2" />
+        </Block>
+      </Part>
+    </>
+  ),
 };
 
 export function ProjectArt({
