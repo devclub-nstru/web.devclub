@@ -1,16 +1,25 @@
+import { useSite } from "@/app/context/site";
 import Image from "next/image";
 import { useDesktop } from "@/app/context/desktop-state";
 import { wallpapers } from "@/app/lib/wallpaper";
 
 export function Wallpaper({ preview = false }: { preview?: boolean }) {
+  const { copy, wallpapers: published } = useSite();
+
   const {
     preferences: { brightness, blur, fit },
     wallpaper,
     wallpaperFailed,
     failWallpaper,
   } = useDesktop();
-  const src = wallpaperFailed ? wallpapers.Campus : wallpaper;
-  const campus = src === wallpapers.Campus && fit === "Fill";
+  const replacement = Object.entries(wallpapers).find(
+    ([, url]) => url === wallpaper,
+  )?.[0];
+  const src = wallpaperFailed
+    ? wallpapers.Campus
+    : (Object.entries(published).find(([key]) => key === replacement)?.[1] ??
+      wallpaper);
+  const campus = wallpaper === wallpapers.Campus && fit === "Fill";
   const style = {
     filter:
       [
@@ -40,7 +49,7 @@ export function Wallpaper({ preview = false }: { preview?: boolean }) {
         {...shared}
         referrerPolicy="no-referrer"
         className={shared.className + " " + sizing}
-        alt="Wallpaper preview"
+        alt={copy["wallpaper"]["Wallpaper preview"]}
       />
     );
   return (
