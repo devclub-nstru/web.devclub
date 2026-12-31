@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { connect } from "../db/connect.ts";
 
 async function migrate() {
-  const sql = connect(process.env.DATABASE_URL);
+  const sql = connect(process.env.DATABASE_URL, 1);
   try {
     const schema = await readFile(
       new URL("../db/schema.sql", import.meta.url),
