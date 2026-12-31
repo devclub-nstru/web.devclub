@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { ProjectArt } from "../project-art";
 import { Collapsible } from "@base-ui/react/collapsible";
 import {
@@ -12,49 +13,12 @@ import {
   ArrowRight,
 } from "@/app/components/ui/doodles";
 import { useState, useEffect, useRef } from "react";
-import { byId, type Question } from "@/app/data/faq";
-import {
-  contact,
-  discord,
-  organization,
-  communityGuide,
-} from "@/app/data/club";
+import { type Question } from "@/app/data/faq";
+
 import { answerFragment, terms } from "@/app/lib/help";
 import { toolLink } from "../../window/window-tools";
 import type { Panel } from "../contents";
 
-const code: Record<string, string> = {
-  branch: "git status\ngit switch -c docs/readme-fix",
-  fork: "git clone https://github.com/YOUR-USERNAME/component_library.git\ncd component_library\ngit remote -v",
-  conflict: "git status\ngit diff --name-only --diff-filter=U",
-  pr: "git status\ngit diff --stat",
-  first: "git diff\ngit status",
-  language: 'console.log("Hello, DevClub!")',
-};
-const steps: Record<string, string[]> = {
-  first: [
-    "Fork the project and clone your copy.",
-    "Create a branch and make one focused edit.",
-    "Run the project checks and inspect the diff.",
-    "Open a pull request linking the issue. Wait for review before merging.",
-  ],
-  join: [
-    "Introduce yourself and share your year.",
-    "Mention one project or skill you’re interested in.",
-    "Ask about current openings and the next meeting.",
-  ],
-  report: [
-    "Give the issue a searchable title.",
-    "List the steps and the smallest example that fails.",
-    "Include the expected result and a screenshot with personal details removed.",
-  ],
-  sprint: [
-    "Reproduce the duplicate scan.",
-    "Make repeat scans show “Already checked in”.",
-    "Check the attendee count stays at one.",
-    "Explain the new behaviour to the organisers.",
-  ],
-};
 const small =
   "inline-grid size-8 shrink-0 place-items-center rounded-md text-ink/65 hover:bg-sky-100 hover:text-sky-900 aria-pressed:bg-sky-100 aria-pressed:text-sky-800 dark:hover:bg-sky-500/20 dark:hover:text-sky-200 dark:aria-pressed:bg-sky-500/25 dark:aria-pressed:text-sky-200 motion-safe:transition-[color,background-color,scale] motion-safe:duration-150 motion-safe:active:not-focus-visible:scale-95 [&>svg]:size-4";
 const diagram = [
@@ -179,6 +143,17 @@ export function Answer({
   open: (app: Panel) => void;
   jump: (id: string) => void;
 }) {
+  const {
+    code,
+    helpSteps: steps,
+    byId,
+    discord,
+    communityGuide,
+    organization,
+    copy,
+    contact,
+  } = useSite();
+
   const ref = useRef<HTMLButtonElement>(null);
   const related = byId.get(q.related);
   const snippet = code[q.id];
@@ -282,7 +257,7 @@ export function Answer({
             <div className="flex flex-wrap items-center gap-2">
               {(q.topic !== "DevClub OS" || q.panel === "Trash") && (
                 <button className={toolLink} onClick={() => open(q.panel)}>
-                  Open {q.panel}
+                  {copy["answer"]["Open"]} {q.panel}
                   <ArrowUpRight />
                 </button>
               )}
@@ -303,7 +278,7 @@ export function Answer({
                 className="flex items-center gap-1 text-left text-sm font-medium text-sky-800 hover:underline dark:text-sky-300"
                 onClick={() => jump(related.id)}
               >
-                Related · {related.title}
+                {copy["answer"]["Related"]} {related.title}
                 <ArrowRight className="size-4 shrink-0" />
               </button>
             )}
@@ -337,7 +312,7 @@ export function Answer({
                 }
                 className="text-sky-800 underline dark:text-sky-300"
               >
-                Tell the team what’s missing
+                {copy["answer"]["Tell the team what s missing"]}
               </a>
             )}
           </div>
