@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { Settings } from "./settings";
 import { HelpDesk } from "./help/help-desk";
 import { Trash } from "./trash";
@@ -24,6 +25,8 @@ export function Contents({
   panel: Panel;
   open: (item: Panel) => void;
 }) {
+  const { copy } = useSite();
+
   const [query, setQuery] = useState("");
   const { items } = useDesktop();
   if (panel === "Settings") return <Settings />;
@@ -51,7 +54,7 @@ export function Contents({
             type="search"
             aria-label="Search shortcuts"
             className="mb-3 w-full rounded-lg border px-3 py-2"
-            placeholder="Search shortcuts…"
+            placeholder={copy["contents"]["Search shortcuts"]}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
@@ -75,12 +78,12 @@ export function Contents({
               onClick={() => open("Settings")}
             >
               <Glyph name="settings" />
-              Settings
+              {copy["contents"]["Settings"]}
             </button>
           )}
         </div>
         {!matches.length && !showSettings && (
-          <p role="status">No matching shortcuts.</p>
+          <p role="status">{copy["contents"]["No matching shortcuts"]}</p>
         )}
       </>
     );
