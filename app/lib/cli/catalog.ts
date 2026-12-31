@@ -1,11 +1,5 @@
-import { members } from "@/app/data/community";
-import { events } from "@/app/data/events";
-import { questions } from "@/app/data/faq";
-import type { NewsletterIssue } from "@/app/data/newsletter";
-import { catalog } from "@/app/data/projects";
-import { resources } from "@/app/data/resources";
-import { getNewsletterIssues } from "@/app/lib/newsletter";
-
+import type { Site } from "@/app/content/site";
+import { publicSite } from "@/app/server/content";
 export type RecordV1 = {
   id: string;
   title: string;
@@ -42,9 +36,14 @@ function unique(rows: RecordV1[]): readonly RecordV1[] {
   return rows;
 }
 
-export function buildPublicCatalog(
-  issues: readonly NewsletterIssue[],
-): CatalogV1 {
+export function buildPublicCatalog({
+  catalog,
+  members,
+  events,
+  resources,
+  issues,
+  questions,
+}: Site): CatalogV1 {
   return {
     schemaVersion: 1,
     data: {
@@ -68,7 +67,9 @@ export function buildPublicCatalog(
           summary: member.focus,
           category: member.batch,
           tags: member.role ? [member.role] : undefined,
-          url: member.github,
+          url: member.github
+            ? "https://github.com/" + member.github
+            : undefined,
         })),
       ),
       events: unique(
@@ -116,6 +117,5 @@ export function buildPublicCatalog(
 }
 
 export async function getPublicCatalog(): Promise<CatalogV1> {
-  const issues = await getNewsletterIssues();
-  return buildPublicCatalog(issues);
+  return buildPublicCatalog(await publicSite());
 }

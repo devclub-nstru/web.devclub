@@ -24,8 +24,7 @@ export async function GET() {
     return new Response(json, {
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control":
-          "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
+        "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
       },
     });
