@@ -1,3 +1,5 @@
+import { organization } from "@/app/data/club";
+import { useSite } from "@/app/context/site";
 import { WindowTools, toolLink } from "../window/window-tools";
 import { Glyph } from "../ui/icons";
 import { ToolFilter } from "../window/tool-filter";
@@ -15,7 +17,6 @@ import {
 } from "@/app/components/ui/doodles";
 import { Slider } from "./slider";
 
-import { organization } from "@/app/data/club";
 import { categories, type Project } from "@/app/data/projects";
 
 const sources = [
@@ -59,6 +60,8 @@ export function ProjectFilters({
   setCompact,
   matches,
 }: FilterProps) {
+  const { organization, copy } = useSite();
+
   const fromOwner = matches.filter(
     (p) => owner === "All sources" || projectSource(p) === owner,
   );
@@ -113,7 +116,9 @@ export function ProjectFilters({
         className={toolLink}
       >
         <Glyph name="github" />
-        <span className="hidden @min-[54rem]:inline">GitHub</span>
+        <span className="hidden @min-[54rem]:inline">
+          {copy["project-filters"]["GitHub"]}
+        </span>
       </a>
     </WindowTools>
   );

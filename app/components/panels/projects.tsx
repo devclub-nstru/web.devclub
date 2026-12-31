@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { useWindowHistory } from "@/app/context/window-history";
 import { ChevronRight, RotateCcw } from "@/app/components/ui/doodles";
 import {
@@ -7,7 +8,7 @@ import {
   type Source,
 } from "./project-filters";
 import { useLayoutEffect, useRef, useState } from "react";
-import { catalog, type Project } from "@/app/data/projects";
+import { type Project } from "@/app/data/projects";
 import { ProjectDetails } from "./project-details";
 import { IllustrationPlayback } from "./illustration-motion";
 import { ProjectArt } from "./project-art";
@@ -67,6 +68,8 @@ function ProjectCard({
 }
 
 export function Projects() {
+  const { catalog, copy } = useSite();
+
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category>("All");
   const [owner, setOwner] = useState<Source>("All sources");
@@ -188,27 +191,28 @@ export function Projects() {
             <div className="grid justify-items-center gap-4 rounded-xl border border-dashed border-ink/20 bg-(--color-surface) px-5 py-10 text-center shadow-sm dark:border-black/35">
               <div className="space-y-1">
                 <h4 className="text-xl font-semibold tracking-tight">
-                  0 repos found. Not even inside{" "}
+                  {copy["projects"]["0 repos found Not even inside"]}{" "}
                   <code className="rounded bg-paper px-1.5 py-0.5 text-[#75469b] dark:text-violet-300">
-                    node_modules
+                    {copy["projects"]["node modules"]}
                   </code>
                   .
                 </h4>
                 <p className="text-sm text-ink/70">
-                  We checked every branch, stashed commit, and rubber duck on
-                  campus.
+                  {copy["projects"]["We checked every branch stashed commit"]}
                 </p>
               </div>
               <div className="w-full max-w-md rounded-lg border border-ink/15 bg-paper px-4 py-3 text-left font-mono text-xs/relaxed wrap-anywhere text-ink/80 dark:border-black/35">
                 <p className="font-medium text-[#75469b] dark:text-violet-300">
-                  $ git grep{" "}
+                  {copy["projects"]["git grep"]}{" "}
                   {query.trim()
                     ? `"${query.trim().length > 28 ? query.trim().slice(0, 28) + "…" : query.trim()}"`
                     : "--all"}
                 </p>
-                <p>fatal: zero student repos survived that query.</p>
+                <p>
+                  {copy["projects"]["fatal zero student repos survived that"]}
+                </p>
                 <p className="text-ink/55">
-                  hint: blame a typo, bribe the compiler, or hit reset below.
+                  {copy["projects"]["hint blame a typo bribe the"]}
                 </p>
               </div>
               <button
@@ -217,7 +221,7 @@ export function Projects() {
                 onClick={reset}
               >
                 <RotateCcw />
-                Reset filters
+                {copy["projects"]["Reset filters"]}
               </button>
             </div>
           )}
