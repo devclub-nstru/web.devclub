@@ -15,8 +15,10 @@ import {
 import type { Shortcut } from "@/app/components/ui/icons";
 import { usePreferences } from "@/app/hooks/preferences";
 
+import { useSite } from "./site";
 const subscribe = () => () => undefined;
 function useItems() {
+  const { shortcuts } = useSite();
   const hydrated = useSyncExternalStore(
     subscribe,
     () => true,
@@ -42,7 +44,8 @@ function useItems() {
     );
   }
   function label(id: string) {
-    return items.find((item) => item.id === id)?.name ?? id;
+    const name = items.find((item) => item.id === id)?.name;
+    return name === id ? (shortcuts[id] ?? id) : (name ?? id);
   }
   return {
     ...usePreferences(hydrated),
