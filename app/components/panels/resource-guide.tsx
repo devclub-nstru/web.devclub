@@ -1,5 +1,6 @@
+import { useSite } from "@/app/context/site";
 import { ArrowUpRight, ArrowRight } from "@/app/components/ui/doodles";
-import { lessons } from "@/app/data/resource-lessons";
+
 import type { Resource } from "@/app/data/resources";
 import { ProjectArt } from "./project-art";
 import {
@@ -18,6 +19,8 @@ export function ResourceGuide({
   visit: (item: Resource, pointer: boolean) => void;
   finish: (pointer: boolean) => void;
 }) {
+  const { lessons, copy } = useSite();
+
   const { item, marks, toggle } = props;
   const lesson = lessons[item.id];
   const count = completedSteps(item, marks);
@@ -40,7 +43,7 @@ export function ResourceGuide({
             rel="noopener noreferrer"
             className="inline-flex min-h-10 items-center gap-2 rounded-md border border-ink/20 bg-tangerine px-3 text-sm font-medium text-ink shadow-sm transition-colors hover:bg-orange-300 focus-visible:transition-none dark:text-paper"
           >
-            Open on {item.source}
+            {copy["resource-guide"]["Open on"]} {item.source}
             <ArrowUpRight size={16} />
           </a>
         </div>
@@ -66,13 +69,14 @@ export function ResourceGuide({
         <aside className="group/checklist @min-[44rem]:sticky @min-[44rem]:top-5 @min-[44rem]:border-l @min-[44rem]:border-ink/15 @min-[44rem]:pl-6">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <h4 className="text-xl font-semibold tracking-tight">
-              Practice checklist
+              {copy["resource-guide"]["Practice checklist"]}
             </h4>
             <span
               role="status"
               className="text-sm font-medium text-[#75469b] tabular-nums dark:text-violet-300"
             >
-              {count} of {item.steps.length} done
+              {count} {copy["resource-guide"]["of"]} {item.steps.length}{" "}
+              {copy["resource-guide"]["done"]}
             </span>
           </div>
           <ProgressLine
@@ -105,7 +109,7 @@ export function ResourceGuide({
                 className="flex min-h-10 items-center gap-2 text-left text-sm font-semibold text-violet-800 hover:underline dark:text-violet-300"
                 onClick={(e) => visit(next, e.detail > 0)}
               >
-                Next guide · {next.title}
+                {copy["resource-guide"]["Next guide"]} {next.title}
                 <ArrowRight className="size-4 shrink-0" />
               </button>
             )}
@@ -118,7 +122,7 @@ export function ResourceGuide({
               onClick={(e) => finish(e.detail > 0)}
               className="min-h-9 rounded-md border border-ink/15 bg-(--color-surface) px-3 text-sm font-medium shadow-sm hover:border-ink/35"
             >
-              Return to library
+              {copy["resource-guide"]["Return to library"]}
             </button>
           </div>
         </aside>
