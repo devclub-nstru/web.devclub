@@ -31,7 +31,7 @@ export type Member = {
 export const members: readonly Member[] = [
   {
     name: "Nimit Sharma",
-    nickname: "Quorum",
+    nickname: "bacha",
     batch: "2025-2029",
     role: "Mavens",
     focus: "Distributed storage",
@@ -72,7 +72,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Abhimanyu",
-    nickname: "Socket",
+    nickname: "dotted",
     batch: "2025-2029",
     role: "Mavens",
     focus: "Real-time backends",
@@ -125,7 +125,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Sarthak Gupta",
-    nickname: "Retry",
+    nickname: "retry bhai",
     batch: "2025-2029",
     role: "Mavens",
     focus: "Reliability",
@@ -179,7 +179,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Shikhar Srivastava",
-    nickname: "Pulse",
+    nickname: "404 sleep",
     batch: "2025-2029",
     role: "Associates",
     focus: "Backend & ML",
@@ -241,7 +241,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Saksham Saini",
-    nickname: "Echo",
+    nickname: "nimit's",
     batch: "2025-2029",
     role: "Mavens",
     focus: "Real-time media",
@@ -281,7 +281,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Dittya Maity",
-    nickname: "Pixel",
+    nickname: "claude",
     batch: "2025-2029",
     role: "Associates",
     focus: "Developer tools",
@@ -327,7 +327,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Sayed Al Amaan Zaidi",
-    nickname: "Byte",
+    nickname: "blackbox",
     batch: "2025-2029",
     role: "Mavens",
     focus: "Execution & networking",
@@ -371,7 +371,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Khanak Jain",
-    nickname: "Orbit",
+    nickname: "kanakfromdevclub",
     batch: "2025-2029",
     role: "Associates",
     focus: "Applied AI & storage",
@@ -427,7 +427,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Yatharth Khandelwal",
-    nickname: "Kernel",
+    nickname: "kuchupuchu",
     batch: "2025-2029",
     role: "Mavens",
     focus: "Systems & interfaces",
@@ -494,7 +494,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Arpit Chhimpa",
-    nickname: "Beacon",
+    nickname: "cache me outside",
     batch: "2025-2029",
     role: "Associates",
     focus: "Edge & caching",
@@ -534,7 +534,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Aryan Vibhuti",
-    nickname: "Shard",
+    nickname: "supreme dictator",
     batch: "2024-2028",
     focus: "Data pipelines",
     avatar: "/members/aryan-vibhuti.png",
@@ -574,7 +574,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Bhavya Saini",
-    nickname: "Vector",
+    nickname: "ctrl+f",
     batch: "2025-2029",
     role: "Associates",
     focus: "Search & ranking",
@@ -616,7 +616,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Devishi Grover",
-    nickname: "Prism",
+    nickname: "pixel police",
     batch: "2025-2029",
     role: "Associates",
     focus: "Design systems",
@@ -658,7 +658,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Kapish Garg",
-    nickname: "Ledger",
+    nickname: "splitwise ceo",
     batch: "2025-2029",
     role: "Associates",
     focus: "Backend & reliability",
@@ -698,7 +698,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Kevish Sewliya",
-    nickname: "Signal",
+    nickname: "Mr. BS",
     batch: "2024-2028",
     focus: "Real-time & sync",
     avatar: "/members/kevish-sewliya.png",
@@ -737,7 +737,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Kushagar Garg",
-    nickname: "Forge",
+    nickname: "opensorcerer",
     batch: "2025-2029",
     role: "Mavens",
     focus: "Cloud & containers",
@@ -777,7 +777,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Piyush Yadav",
-    nickname: "Frame",
+    nickname: "huge dictator",
     batch: "2024-2028",
     focus: "Motion & UI",
     avatar: "/members/piyush-yadav.png",
@@ -817,7 +817,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Rajdeep Sanyal",
-    nickname: "Index",
+    nickname: "pookie dictator",
     batch: "2024-2028",
     focus: "Database internals",
     avatar: "/members/rajdeep-sanyal.png",
@@ -857,7 +857,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Shreyansh Agrawal",
-    nickname: "Router",
+    nickname: "raining tubelight",
     batch: "2025-2029",
     role: "Mavens",
     focus: "API infrastructure",
@@ -897,7 +897,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Shubham Rao",
-    nickname: "Node",
+    nickname: "internship",
     batch: "2025-2029",
     role: "Mavens",
     focus: "DevOps & observability",
@@ -937,7 +937,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Subrat Kumar",
-    nickname: "Matrix",
+    nickname: "da**a",
     batch: "2025-2029",
     role: "Associates",
     focus: "Applied ML & vision",
@@ -977,7 +977,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Swastik Mishra",
-    nickname: "Packet",
+    nickname: "antigravity coder",
     batch: "2025-2029",
     role: "Associates",
     focus: "Networking & queues",
@@ -1017,7 +1017,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Vansh Jain",
-    nickname: "Atlas",
+    nickname: "prod on friday",
     batch: "2025-2029",
     role: "Associates",
     focus: "Full-stack web",
@@ -1057,7 +1057,7 @@ export const members: readonly Member[] = [
   },
   {
     name: "Yuvansh Juneja",
-    nickname: "Stream",
+    nickname: "dj localhost",
     batch: "2025-2029",
     role: "Associates",
     focus: "Media & audio tools",
