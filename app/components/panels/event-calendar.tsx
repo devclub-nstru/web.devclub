@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { ChevronLeft, ChevronRight } from "@/app/components/ui/doodles";
 import { formatDate, onDay, type ClubEvent } from "@/app/data/events";
 
@@ -19,6 +20,8 @@ export function EventCalendar({
   browse: (month: string) => void;
   select: (day: string) => void;
 }) {
+  const { copy } = useSite();
+
   const first = new Date(month + "-01");
   const offset = (first.getUTCDay() + 6) % 7;
   function move(delta: number) {
@@ -120,19 +123,20 @@ export function EventCalendar({
           onClick={() => browse(today.slice(0, 7))}
           className="min-h-8 rounded px-1 text-ink/75 hover:bg-paper"
         >
-          Today
+          {copy["event-calendar"]["Today"]}
         </button>
         {!marked.length && nearest ? (
           <button
             className="min-h-8 rounded px-1 text-violet-800 hover:bg-violet-50 dark:text-violet-300 dark:hover:bg-violet-500/18"
             onClick={() => browse(nearest)}
           >
-            Jump to event
+            {copy["event-calendar"]["Jump to event"]}
           </button>
         ) : (
           <span className="flex items-center gap-1.5 text-ink/65">
             <span className="size-1.5 rounded-full bg-[#8050a3]" />
-            {marked.length} event {marked.length === 1 ? "day" : "days"}
+            {marked.length} {copy["event-calendar"]["event"]}{" "}
+            {marked.length === 1 ? "day" : "days"}
           </span>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { useSite } from "@/app/context/site";
 import { ToolFilter } from "../window/tool-filter";
 import {
   CalendarDays,
@@ -20,11 +21,9 @@ import {
   X,
 } from "@/app/components/ui/doodles";
 import { useEffect, useState } from "react";
-import { discord } from "@/app/data/club";
-import { sections } from "@/app/data/content";
+
 import {
   campusToday,
-  events,
   formatDate,
   onDay,
   type ClubEvent,
@@ -65,6 +64,8 @@ function EventCard({
   today: string;
   locate: () => void;
 }) {
+  const { copy } = useSite();
+
   const [keyboard, setKeyboard] = useState(false);
   const date = entry.end
     ? formatDate(entry.start, { day: "numeric", month: "short" }) +
@@ -91,7 +92,7 @@ function EventCard({
                 <span className="rounded bg-paper px-1.5 py-0.5 text-ink/70">
                   {entry.kind}
                 </span>
-                {onDay(entry, today) && <span>Today</span>}
+                {onDay(entry, today) && <span>{copy["events"]["Today"]}</span>}
               </span>
               <span className="my-1 block text-base/tight font-semibold tracking-tight @lg:text-lg">
                 {entry.title}
@@ -121,7 +122,9 @@ function EventCard({
         >
           <div className="mx-3 border-t border-ink/10 py-3 text-sm/relaxed text-ink/80 @min-[25rem]:mx-4">
             {entry.time && (
-              <p className="mb-1 font-medium text-ink">{entry.time} IST</p>
+              <p className="mb-1 font-medium text-ink">
+                {entry.time} {copy["events"]["IST"]}
+              </p>
             )}
             <p>{entry.details}</p>
             {entry.link && (
@@ -141,6 +144,8 @@ function EventCard({
 }
 
 export function Events() {
+  const { events, sections, copy, discord } = useSite();
+
   const [today, setToday] = useState(campusToday);
   const [range, setRange] = useState(0);
   const [query, setQuery] = useState("");
@@ -246,7 +251,9 @@ export function Events() {
             href={sections.Events.links?.[0][1]}
           >
             <Mail />
-            <span className="hidden @min-[54rem]:inline">Contact club</span>
+            <span className="hidden @min-[54rem]:inline">
+              {copy["events"]["Contact club"]}
+            </span>
           </a>
         </WindowTools>
         <div className="grid items-start gap-5 @min-[43rem]:grid-cols-[minmax(17rem,34%)_1fr] @min-[52rem]:gap-7">
@@ -261,13 +268,18 @@ export function Events() {
             />
             {noUpcoming && range !== 1 && (
               <div className="rounded-xl border border-violet-200 bg-violet-50 p-4 text-sm text-violet-950 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-100">
-                <h4 className="font-semibold">What’s next?</h4>
-                <p className="my-1">No upcoming dates announced yet.</p>
+                <h4 className="font-semibold">
+                  {copy["events"]["What s next"]}
+                </h4>
+                <p className="my-1">
+                  {copy["events"]["No upcoming dates announced yet"]}
+                </p>
                 <a
                   className="inline-flex items-center gap-1 font-medium text-violet-800 hover:underline dark:text-violet-300"
                   href={discord}
                 >
-                  Follow on Discord <ArrowUpRight size={16} />
+                  {copy["events"]["Follow on Discord"]}{" "}
+                  <ArrowUpRight size={16} />
                 </a>
               </div>
             )}
@@ -314,14 +326,14 @@ export function Events() {
                 </p>
                 {range === 1 && noUpcoming && (
                   <a className={linkStyle} href={discord}>
-                    Get updates on Discord <ArrowUpRight />
+                    {copy["events"]["Get updates on Discord"]} <ArrowUpRight />
                   </a>
                 )}
                 <button
                   className="text-sm font-medium text-violet-800 hover:underline dark:text-violet-300"
                   onClick={reset}
                 >
-                  Show all events
+                  {copy["events"]["Show all events"]}
                 </button>
               </div>
             )}
