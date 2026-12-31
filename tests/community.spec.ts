@@ -136,7 +136,7 @@ test("Community search, profile history and reduced motion work at phone width",
   await expect(
     frame.getByText("No matching people or projects."),
   ).toBeVisible();
-  await query.fill("  orbit   DOCchat ");
+  await query.fill("  devclub   DOCchat ");
   await expect(frame.getByRole("status")).toHaveText("1 person");
   const result = frame.getByRole("button", { name: /Khanak Jain/ });
   await result.click();
@@ -147,7 +147,7 @@ test("Community search, profile history and reduced motion work at phone width",
   );
   await frame.locator("h2").hover();
   await frame.getByRole("button", { name: "Back", exact: true }).click();
-  await expect(query).toHaveValue("  orbit   DOCchat ");
+  await expect(query).toHaveValue("  devclub   DOCchat ");
   await expect(result).toBeFocused();
 });
 
